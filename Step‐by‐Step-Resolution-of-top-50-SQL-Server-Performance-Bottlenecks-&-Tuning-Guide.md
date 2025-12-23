@@ -1,5 +1,3 @@
-# Step-by-Step Resolution of top 50 SQL Server Performance Bottlenecks & Tuning Guide
-
 
 ## 📑 **TABLE OF CONTENTS WITH HYPERLINKS**
 
