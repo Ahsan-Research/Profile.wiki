@@ -7,7 +7,7 @@
 - [Performance Tuning Checklist](#performance-tuning-checklist)
 - [Emergency Performance Troubleshooting Script](#emergency-performance-troubleshooting-script)
 
-### **Category 1: CPU-Related Bottlenecks (10 Issues)**
+### **Chapter 1: CPU-Related Bottlenecks (10 Issues)**
 1. [High CPU by Poorly Written Queries](#bottleneck-1-high-cpu-by-poorly-written-queries)
 2. [Parameter Sniffing Issues](#bottleneck-2-parameter-sniffing-issues)
 3. [Missing Indexes](#bottleneck-3-missing-indexes)
@@ -19,7 +19,7 @@
 9. [Cursor Abuse](#bottleneck-9-cursor-abuse)
 10. [Non-SARGable Queries](#bottleneck-10-non-sargable-queries)
 
-### **Category 2: Memory-Related Bottlenecks (8 Issues)**
+### **Chapter 2: Memory-Related Bottlenecks (8 Issues)**
 11. [Page Life Expectancy (PLE) Too Low](#bottleneck-11-page-life-expectancy-ple-too-low)
 12. [Memory Grants Overflowing to TempDB](#bottleneck-12-memory-grants-overflowing-to-tempdb)
 13. [Plan Cache Bloat](#bottleneck-13-plan-cache-bloat)
@@ -29,7 +29,7 @@
 17. [Columnstore Memory Pressure](#bottleneck-11-page-life-expectancy-ple-too-low)
 18. [CLR Memory Usage](#bottleneck-11-page-life-expectancy-ple-too-low)
 
-### **Category 3: I/O-Related Bottlenecks (10 Issues)**
+### **Chapter 3: I/O-Related Bottlenecks (10 Issues)**
 19. [High Disk Latency](#bottleneck-15-high-disk-latency)
 20. [TempDB Contention](#bottleneck-16-tempdb-contention)
 21. [Transaction Log Growth Issues](#bottleneck-17-transaction-log-growth-issues)
@@ -41,7 +41,7 @@
 27. [Checkpoint I/O Spikes](#bottleneck-15-high-disk-latency)
 28. [Read-ahead Inefficiencies](#bottleneck-15-high-disk-latency)
 
-### **Category 4: Blocking and Deadlocks (8 Issues)**
+### **Chapter 4: Blocking and Deadlocks (8 Issues)**
 29. [Long-Running Transactions Blocking Others](#bottleneck-19-long-running-transactions-blocking-others)
 30. [Deadlocks](#bottleneck-20-deadlocks)
 31. [Lock Escalation](#bottleneck-21-lock-escalation)
@@ -51,7 +51,7 @@
 35. [Application Lock Timeouts](#bottleneck-20-deadlocks)
 36. [Snapshot Isolation Overhead](#bottleneck-19-long-running-transactions-blocking-others)
 
-### **Category 5: Configuration-Related Bottlenecks (7 Issues)**
+### **Chapter 5: Configuration-Related Bottlenecks (7 Issues)**
 37. [Incorrect MAXDOP Setting](#bottleneck-22-incorrect-maxdop-setting)
 38. [Incorrect Memory Configuration](#bottleneck-23-incorrect-memory-configuration)
 39. [Cost Threshold Too Low](#bottleneck-22-incorrect-maxdop-setting)
@@ -60,7 +60,7 @@
 42. [Trace Flags Missing](#bottleneck-23-incorrect-memory-configuration)
 43. [Instant File Initialization](#bottleneck-18-auto-growth-events-during-peak-hours)
 
-### **Category 6: Index-Related Bottlenecks (7 Issues)**
+### **Chapter 6: Index-Related Bottlenecks (7 Issues)**
 44. [Index Fragmentation](#bottleneck-24-index-fragmentation)
 45. [Missing Indexes](#bottleneck-25-missing-indexes)
 46. [Duplicate Indexes](#bottleneck-25-missing-indexes)
@@ -73,9 +73,7 @@
 
 ### **Introduction: The Performance Tuning Methodology**
 <a id="introduction-the-performance-tuning-methodology"></a>
-**Theoretical Framework:** Performance tuning follows the *scientific method* applied to system optimization: observation → hypothesis → experimentation → conclusion. The *root cause analysis* principle states that symptoms must be traced to underlying causes, not treated superficially. The *bottleneck theory* posits that system performance is constrained by its slowest component, and optimization efforts should focus sequentially on identified constraints.
 
-# **Chapter 1: The Theoretical Foundations of Performance Tuning in SQL Server 2022**
 
 ## **1.1 What is Performance Tuning? The Theoretical Framework**
 
@@ -1010,7 +1008,7 @@ This unified theoretical foundation enables systematic, predictable, and sustain
 
 ---
 
-## **Category 1: CPU-Related Bottlenecks (10 Issues)**
+## **Chapter 1: CPU-Related Bottlenecks (10 Issues)**
 
 ### **Bottleneck 1: High CPU by Poorly Written Queries**
 <a id="bottleneck-1-high-cpu-by-poorly-written-queries"></a>
@@ -1643,7 +1641,7 @@ SELECT * FROM Orders WHERE OrderYear = 2023;
 
 ---
 
-## **Category 2: Memory-Related Bottlenecks (8 Issues)**
+## **Chapter 2: Memory-Related Bottlenecks (8 Issues)**
 
 ### **Bottleneck 11: Page Life Expectancy (PLE) Too Low**
 <a id="bottleneck-11-page-life-expectancy-ple-too-low"></a>
@@ -1917,7 +1915,7 @@ FROM sys.dm_os_process_memory;
 
 ---
 
-## **Category 3: I/O-Related Bottlenecks (10 Issues)**
+## **Chapter 3: I/O-Related Bottlenecks (10 Issues)**
 
 ### **Bottleneck 15: High Disk Latency**
 <a id="bottleneck-15-high-disk-latency"></a>
@@ -2271,7 +2269,7 @@ WHERE mf.database_id > 4; -- Exclude system databases
 
 ---
 
-## **Category 4: Blocking and Deadlocks (8 Issues)**
+## **Chapter 4: Blocking and Deadlocks (8 Issues)**
 
 ### **Bottleneck 19: Long-Running Transactions Blocking Others**
 <a id="bottleneck-19-long-running-transactions-blocking-others"></a>
@@ -2555,7 +2553,7 @@ ALTER DATABASE YourDB SET READ_COMMITTED_SNAPSHOT ON;
 
 ---
 
-## **Category 5: Configuration-Related Bottlenecks (7 Issues)**
+## **Chapter 5: Configuration-Related Bottlenecks (7 Issues)**
 
 ### **Bottleneck 22: Incorrect MAXDOP Setting**
 <a id="bottleneck-22-incorrect-maxdop-setting"></a>
@@ -2704,7 +2702,7 @@ ORDER BY Memory_MB DESC;
 
 ---
 
-## **Category 6: Index-Related Bottlenecks (7 Issues)**
+## **Chapter 6: Index-Related Bottlenecks (7 Issues)**
 
 ### **Bottleneck 24: Index Fragmentation**
 <a id="bottleneck-24-index-fragmentation"></a>
