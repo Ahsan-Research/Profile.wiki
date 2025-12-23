@@ -1,5 +1,5 @@
-# TOP 50 SQL Server Performance Bottlenecks & Tuning Guide
-## Step-by-Step Resolution Using SQL Server Management Studio
+# Step-by-Step Resolution of top 50 SQL Server Performance Bottlenecks & Tuning Guide
+
 
 ## 📑 **TABLE OF CONTENTS WITH HYPERLINKS**
 
