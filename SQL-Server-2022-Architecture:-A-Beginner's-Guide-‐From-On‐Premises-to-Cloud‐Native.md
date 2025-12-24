@@ -149,6 +149,9 @@ Imagine the Buffer Pool as the kitchen's **prep tables and refrigerators**. Inst
 
 **Beginner's Corner:** A common mistake is not giving SQL Server enough memory. If the Buffer Pool is too small, SQL Server must constantly "clean the prep tables" and run to the pantry (disk), causing performance death by a thousand cuts (I/O waits).
 
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/0b4b3bad-b675-4da9-ab96-fb208bdd449b" />
+
+
 ## **2.3 Storage Fundamentals**
 
 How is data physically stored? Let's break it down from largest to smallest:
