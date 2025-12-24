@@ -1,6 +1,7 @@
 <img width="411" height="509" alt="image" src="https://github.com/user-attachments/assets/a84dcef4-b70c-4cfc-9e8a-8a65a811b6ac" />
 
-
+# TOP 25 SQL Server Performance Bottlenecks & Tuning Guide
+## Step-by-Step Resolution Using SQL Server Management Studio
 
 ## 📑 **TABLE OF CONTENTS WITH HYPERLINKS**
 
@@ -22,37 +23,52 @@
 9. [Cursor Abuse](#bottleneck-9-cursor-abuse)
 10. [Non-SARGable Queries](#bottleneck-10-non-sargable-queries)
 
+11. [Memory Pressure from Other Processes](#bottleneck-26-memory-pressure-from-other-processes)
+12. [Inefficient Memory Grants](#bottleneck-27-inefficient-memory-grants)
+13. [Columnstore Memory Pressure](#bottleneck-28-columnstore-memory-pressure)
+14. [CLR Memory Usage](#bottleneck-29-clr-memory-usage)
+15. [RAID Configuration Issues](#bottleneck-30-raid-configuration-issues)
+
+
+
 ### **Chapter 2: Memory-Related Bottlenecks (8 Issues)**
-11. [Page Life Expectancy (PLE) Too Low](#bottleneck-11-page-life-expectancy-ple-too-low)
-12. [Memory Grants Overflowing to TempDB](#bottleneck-12-memory-grants-overflowing-to-tempdb)
-13. [Plan Cache Bloat](#bottleneck-13-plan-cache-bloat)
-14. [Buffer Pool Too Small](#bottleneck-14-buffer-pool-too-small)
-15. [Memory Pressure from Other Processes](#bottleneck-11-page-life-expectancy-ple-too-low)
-16. [Inefficient Memory Grants](#bottleneck-12-memory-grants-overflowing-to-tempdb)
-17. [Columnstore Memory Pressure](#bottleneck-11-page-life-expectancy-ple-too-low)
-18. [CLR Memory Usage](#bottleneck-11-page-life-expectancy-ple-too-low)
+16. [Page Life Expectancy (PLE) Too Low](#bottleneck-11-page-life-expectancy-ple-too-low)
+17. [Memory Grants Overflowing to TempDB](#bottleneck-12-memory-grants-overflowing-to-tempdb)
+18. [Plan Cache Bloat](#bottleneck-13-plan-cache-bloat)
+19. [Buffer Pool Too Small](#bottleneck-14-buffer-pool-too-small)
+20. [Memory Pressure from Other Processes](#bottleneck-11-page-life-expectancy-ple-too-low)
+21. [Inefficient Memory Grants](#bottleneck-12-memory-grants-overflowing-to-tempdb)
+22. [Columnstore Memory Pressure](#bottleneck-11-page-life-expectancy-ple-too-low)
+23. [CLR Memory Usage](#bottleneck-11-page-life-expectancy-ple-too-low)
 
 ### **Chapter 3: I/O-Related Bottlenecks (10 Issues)**
-19. [High Disk Latency](#bottleneck-15-high-disk-latency)
-20. [TempDB Contention](#bottleneck-16-tempdb-contention)
-21. [Transaction Log Growth Issues](#bottleneck-17-transaction-log-growth-issues)
-22. [Auto-growth Events During Peak Hours](#bottleneck-18-auto-growth-events-during-peak-hours)
-23. [RAID Configuration Issues](#bottleneck-15-high-disk-latency)
-24. [SAN Latency](#bottleneck-15-high-disk-latency)
-25. [File Fragmentation](#bottleneck-15-high-disk-latency)
-26. [Backup I/O Contention](#bottleneck-15-high-disk-latency)
-27. [Checkpoint I/O Spikes](#bottleneck-15-high-disk-latency)
-28. [Read-ahead Inefficiencies](#bottleneck-15-high-disk-latency)
+26. [High Disk Latency](#bottleneck-15-high-disk-latency)
+27. [TempDB Contention](#bottleneck-16-tempdb-contention)
+28. [Transaction Log Growth Issues](#bottleneck-17-transaction-log-growth-issues)
+29. [Auto-growth Events During Peak Hours](#bottleneck-18-auto-growth-events-during-peak-hours)
+30. [RAID Configuration Issues](#bottleneck-15-high-disk-latency)
+31. [SAN Latency](#bottleneck-15-high-disk-latency)
+32. [File Fragmentation](#bottleneck-15-high-disk-latency)
+33. [Backup I/O Contention](#bottleneck-15-high-disk-latency)
+34. [Checkpoint I/O Spikes](#bottleneck-15-high-disk-latency)
+35. [Read-ahead Inefficiencies](#bottleneck-15-high-disk-latency)
+36. [SAN Latency](#bottleneck-31-san-latency)
+37. [File Fragmentation](#bottleneck-32-file-fragmentation)
+38. [Backup I/O Contention](#bottleneck-33-backup-io-contention)
+39. [Checkpoint I/O Spikes](#bottleneck-34-checkpoint-io-spikes)
+40. [Read-ahead Inefficiencies](#bottleneck-35-read-ahead-inefficiencies)
+
+--- KABIRI
 
 ### **Chapter 4: Blocking and Deadlocks (8 Issues)**
-29. [Long-Running Transactions Blocking Others](#bottleneck-19-long-running-transactions-blocking-others)
-30. [Deadlocks](#bottleneck-20-deadlocks)
-31. [Lock Escalation](#bottleneck-21-lock-escalation)
-32. [Page Latch Contention](#bottleneck-19-long-running-transactions-blocking-others)
-33. [Transaction Isolation Levels](#bottleneck-19-long-running-transactions-blocking-others)
-34. [Missing Row-level Locks](#bottleneck-21-lock-escalation)
-35. [Application Lock Timeouts](#bottleneck-20-deadlocks)
-36. [Snapshot Isolation Overhead](#bottleneck-19-long-running-transactions-blocking-others)
+41. [Long-Running Transactions Blocking Others](#bottleneck-19-long-running-transactions-blocking-others)
+42. [Deadlocks](#bottleneck-20-deadlocks)
+43. [Lock Escalation](#bottleneck-21-lock-escalation)
+44. [Page Latch Contention](#bottleneck-19-long-running-transactions-blocking-others)
+45. [Transaction Isolation Levels](#bottleneck-19-long-running-transactions-blocking-others)
+46. [Missing Row-level Locks](#bottleneck-21-lock-escalation)
+47. [Application Lock Timeouts](#bottleneck-20-deadlocks)
+48. [Snapshot Isolation Overhead](#bottleneck-19-long-running-transactions-blocking-others)
 
 ### **Chapter 5: Configuration-Related Bottlenecks (7 Issues)**
 37. [Incorrect MAXDOP Setting](#bottleneck-22-incorrect-maxdop-setting)
@@ -62,6 +78,17 @@
 41. [Backup Compression](#bottleneck-23-incorrect-memory-configuration)
 42. [Trace Flags Missing](#bottleneck-23-incorrect-memory-configuration)
 43. [Instant File Initialization](#bottleneck-18-auto-growth-events-during-peak-hours)
+44. [Cost Threshold Too Low](#bottleneck-41-cost-threshold-too-low)
+45. [Max Worker Threads](#bottleneck-42-max-worker-threads)
+46. [Backup Compression](#bottleneck-43-backup-compression)
+47. [Trace Flags Missing](#bottleneck-44-trace-flags-missing)
+48. [Instant File Initialization](#bottleneck-45-instant-file-initialization)
+
+36. [Page Latch Contention](#bottleneck-36-page-latch-contention)
+37. [Transaction Isolation Levels](#bottleneck-37-transaction-isolation-levels)
+38. [Missing Row-level Locks](#bottleneck-38-missing-row-level-locks)
+39. [Application Lock Timeouts](#bottleneck-39-application-lock-timeouts)
+40. [Snapshot Isolation Overhead](#bottleneck-40-snapshot-isolation-overhead)
 
 ### **Chapter 6: Index-Related Bottlenecks (7 Issues)**
 44. [Index Fragmentation](#bottleneck-24-index-fragmentation)
@@ -1894,6 +1921,550 @@ SELECT * FROM Orders WHERE OrderYear = 2023;
 ```
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
+--- KABIRB
+
+
+### **Bottleneck 26: Memory Pressure from Other Processes**
+<a id="bottleneck-26-memory-pressure-from-other-processes"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify external memory pressure
+SELECT 
+    type,
+    name,
+    memory_node_id,
+    pages_kb/1024 AS Memory_MB,
+    virtual_memory_reserved_kb/1024 AS VM_Reserved_MB,
+    virtual_memory_committed_kb/1024 AS VM_Committed_MB,
+    awe_allocated_kb/1024 AS AWE_MB
+FROM sys.dm_os_memory_clerks
+WHERE pages_kb > 1024 * 1024 -- >1GB
+ORDER BY pages_kb DESC;
+
+-- Step 2: Check system memory usage
+SELECT 
+    total_physical_memory_kb/1024 AS Total_Physical_Memory_MB,
+    available_physical_memory_kb/1024 AS Available_Physical_Memory_MB,
+    total_page_file_kb/1024 AS Total_Page_File_MB,
+    available_page_file_kb/1024 AS Available_Page_File_MB,
+    system_cache_kb/1024 AS System_Cache_MB,
+    kernel_paged_pool_kb/1024 AS Kernel_Paged_Pool_MB,
+    kernel_nonpaged_pool_kb/1024 AS Kernel_Nonpaged_Pool_MB
+FROM sys.dm_os_sys_memory;
+
+-- Step 3: Monitor external process memory usage
+-- Use Windows Performance Monitor or Task Manager
+-- Key counters: Process\Working Set for SQL Server and other processes
+
+-- Step 4: Identify memory-intensive external processes
+EXEC xp_cmdshell 'tasklist /FI "MEMUSAGE gt 500000" /FO CSV';
+
+-- Step 5: Configure Resource Governor for memory control
+-- Create resource pool for critical workloads
+CREATE RESOURCE POOL CriticalAppPool WITH (
+    MIN_CPU_PERCENT = 20,
+    MAX_CPU_PERCENT = 100,
+    MIN_MEMORY_PERCENT = 20,
+    MAX_MEMORY_PERCENT = 50
+);
+
+-- Create workload group
+CREATE WORKLOAD GROUP CriticalAppGroup 
+USING CriticalAppPool;
+
+-- Create classifier function
+CREATE FUNCTION dbo.ResourceGovernorClassifier()
+RETURNS SYSNAME
+WITH SCHEMABINDING
+AS
+BEGIN
+    DECLARE @GroupName SYSNAME;
+    
+    IF (APP_NAME() LIKE '%CriticalApp%')
+        SET @GroupName = 'CriticalAppGroup';
+    ELSE
+        SET @GroupName = 'default';
+    
+    RETURN @GroupName;
+END;
+
+-- Assign classifier
+ALTER RESOURCE GOVERNOR 
+WITH (CLASSIFIER_FUNCTION = dbo.ResourceGovernorClassifier);
+
+-- Enable Resource Governor
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+
+-- Step 6: Use Lock Pages in Memory to protect SQL Server memory
+-- Requires Windows Policy: "Lock pages in memory"
+-- Check if enabled:
+SELECT sql_memory_model_desc FROM sys.dm_os_sys_info;
+
+-- Step 7: Monitor and adjust max server memory
+-- Calculate based on total RAM minus other services
+DECLARE @TotalRAM_MB INT = 65536; -- 64GB
+DECLARE @OtherServices_MB INT = 8192; -- 8GB for other services
+DECLARE @MaxSQLMemory_MB INT = @TotalRAM_MB - @OtherServices_MB;
+
+EXEC sp_configure 'max server memory', @MaxSQLMemory_MB;
+RECONFIGURE;
+```
+
+### **Bottleneck 27: Inefficient Memory Grants**
+<a id="bottleneck-27-inefficient-memory-grants"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify queries with excessive memory grants
+SELECT 
+    session_id,
+    request_id,
+    requested_memory_kb/1024 AS Requested_Memory_MB,
+    granted_memory_kb/1024 AS Granted_Memory_MB,
+    used_memory_kb/1024 AS Used_Memory_MB,
+    max_used_memory_kb/1024 AS Max_Used_Memory_MB,
+    query_cost,
+    dop,
+    wait_order,
+    CASE 
+        WHEN requested_memory_kb > 0 THEN 
+            CAST((granted_memory_kb * 100.0 / requested_memory_kb) AS DECIMAL(5,2))
+        ELSE 0 
+    END AS Grant_Percentage
+FROM sys.dm_exec_query_memory_grants
+WHERE granted_memory_kb > 1024 * 1024 -- >1GB grants
+ORDER BY granted_memory_kb DESC;
+
+-- Step 2: Analyze query patterns causing large grants
+SELECT 
+    qs.plan_handle,
+    qs.sql_handle,
+    qs.total_worker_time/1000000 AS Total_CPU_Seconds,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    qs.total_grant_kb/1024 AS Total_Grant_MB,
+    qs.last_grant_kb/1024 AS Last_Grant_MB,
+    qs.min_grant_kb/1024 AS Min_Grant_MB,
+    qs.max_grant_kb/1024 AS Max_Grant_MB,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qs.total_grant_kb > 1024 * 1024 -- >1GB total grants
+ORDER BY qs.total_grant_kb DESC;
+
+-- Step 3: Implement Memory Grant Feedback (SQL Server 2017+)
+-- Check current automatic tuning options
+SELECT * FROM sys.database_automatic_tuning_options;
+
+-- Enable memory grant feedback
+ALTER DATABASE CURRENT SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON);
+
+-- Step 4: Use query hints to control memory grants
+-- Force specific memory grant percentage
+SELECT * FROM dbo.LargeTable 
+ORDER BY SomeColumn
+OPTION (MIN_GRANT_PERCENT = 5, MAX_GRANT_PERCENT = 25);
+
+-- Use resource governor to limit memory grants
+CREATE RESOURCE POOL LimitedMemoryPool WITH (
+    MIN_MEMORY_PERCENT = 10,
+    MAX_MEMORY_PERCENT = 30,
+    CAP_CPU_PERCENT = 100,
+    AFFINITY SCHEDULER = AUTO
+);
+
+-- Step 5: Optimize queries to reduce memory requirements
+-- A) Add appropriate indexes to eliminate sorts
+CREATE INDEX IX_LargeTable_SortColumn 
+ON dbo.LargeTable(SortColumn) 
+INCLUDE (Column1, Column2, Column3);
+
+-- B) Break large queries into smaller batches
+DECLARE @BatchSize INT = 10000;
+DECLARE @StartID INT = 1, @EndID INT;
+
+SELECT @EndID = MAX(ID) FROM dbo.LargeTable;
+
+WHILE @StartID <= @EndID
+BEGIN
+    SELECT Column1, Column2, Column3
+    FROM dbo.LargeTable
+    WHERE ID BETWEEN @StartID AND @StartID + @BatchSize - 1
+    ORDER BY SortColumn
+    OPTION (MAX_GRANT_PERCENT = 10);
+    
+    SET @StartID = @StartID + @BatchSize;
+END;
+
+-- C) Use temporary tables to stage data
+SELECT Column1, Column2, Column3 
+INTO #TempStage
+FROM dbo.LargeTable
+WHERE FilterColumn = 'Criteria';
+
+-- Then process the smaller temp table
+SELECT * FROM #TempStage 
+ORDER BY SortColumn;
+
+-- Step 6: Monitor memory grant usage over time
+CREATE TABLE dbo.MemoryGrantHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CaptureDate DATETIME DEFAULT GETDATE(),
+    SessionID INT,
+    RequestID INT,
+    GrantedMemory_MB DECIMAL(18,2),
+    UsedMemory_MB DECIMAL(18,2),
+    QueryText NVARCHAR(MAX),
+    DatabaseName NVARCHAR(128)
+);
+
+-- Create monitoring job to capture every 5 minutes
+INSERT INTO dbo.MemoryGrantHistory 
+    (SessionID, RequestID, GrantedMemory_MB, UsedMemory_MB, DatabaseName)
+SELECT 
+    mg.session_id,
+    mg.request_id,
+    mg.granted_memory_kb/1024.0,
+    mg.used_memory_kb/1024.0,
+    DB_NAME(r.database_id)
+FROM sys.dm_exec_query_memory_grants mg
+LEFT JOIN sys.dm_exec_requests r ON mg.session_id = r.session_id
+WHERE mg.granted_memory_kb > 102400; -- >100MB grants
+```
+
+### **Bottleneck 28: Columnstore Memory Pressure**
+<a id="bottleneck-28-columnstore-memory-pressure"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Monitor columnstore memory usage
+SELECT 
+    OBJECT_NAME(p.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    au.type_desc AS AllocationType,
+    au.total_pages * 8/1024 AS TotalSize_MB,
+    au.used_pages * 8/1024 AS UsedSize_MB,
+    au.data_pages * 8/1024 AS DataSize_MB
+FROM sys.allocation_units au
+INNER JOIN sys.partitions p ON au.container_id = p.hobt_id
+INNER JOIN sys.indexes i ON p.object_id = i.object_id AND p.index_id = i.index_id
+WHERE i.type_desc IN ('CLUSTERED COLUMNSTORE', 'NONCLUSTERED COLUMNSTORE')
+    AND au.type_desc = 'LOB_DATA'
+ORDER BY TotalSize_MB DESC;
+
+-- Step 2: Check columnstore rowgroup quality
+SELECT 
+    OBJECT_NAME(p.object_id) AS TableName,
+    rg.row_group_id,
+    rg.total_rows,
+    rg.deleted_rows,
+    rg.size_in_bytes/1024/1024 AS Size_MB,
+    rg.state_desc,
+    rg.transition_to_compressed_state_desc,
+    CASE 
+        WHEN rg.total_rows < 100000 THEN 'TOO_SMALL'
+        WHEN rg.deleted_rows > rg.total_rows * 0.2 THEN 'MANY_DELETES'
+        WHEN rg.size_in_bytes/rg.total_rows > 1000 THEN 'LARGE_ROW_SIZE'
+        ELSE 'GOOD'
+    END AS Quality
+FROM sys.dm_db_column_store_row_group_physical_stats rg
+INNER JOIN sys.partitions p ON rg.object_id = p.object_id AND rg.partition_number = p.partition_number
+WHERE rg.state_desc = 'COMPRESSED'
+ORDER BY rg.object_id, rg.row_group_id;
+
+-- Step 3: Optimize columnstore compression
+-- Rebuild to improve compression
+ALTER INDEX IX_Columnstore ON dbo.LargeTable
+REBUILD WITH (
+    MAXDOP = 4,
+    ONLINE = ON
+);
+
+-- Reorganize to merge small rowgroups
+ALTER INDEX IX_Columnstore ON dbo.LargeTable
+REORGANIZE WITH (
+    COMPRESS_ALL_ROW_GROUPS = ON
+);
+
+-- Step 4: Configure columnstore memory limits
+-- Set memory grant percentage for columnstore operations
+ALTER SERVER CONFIGURATION 
+SET PROCESS MEMORY SIZE = 70 PERCENT; -- Default is 80%
+
+-- Step 5: Implement batch mode memory grant feedback
+-- Check if batch mode is enabled
+SELECT 
+    name,
+    desired_state_desc,
+    actual_state_desc
+FROM sys.database_automatic_tuning_options
+WHERE name = 'FORCE_LAST_GOOD_PLAN';
+
+-- Enable automatic tuning for batch mode
+ALTER DATABASE CURRENT 
+SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON);
+
+-- Step 6: Monitor columnstore query performance
+SELECT 
+    qs.plan_handle,
+    qs.total_worker_time/1000000 AS Total_CPU_Seconds,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    qs.execution_count,
+    qs.total_physical_reads/1024/1024 AS Total_Physical_Reads_GB,
+    qs.total_logical_writes/1024/1024 AS Total_Logical_Writes_GB,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qp.query_plan.exist('//*[@BatchMode = "1"]') = 1
+ORDER BY qs.total_worker_time DESC;
+
+-- Step 7: Archive old data to reduce columnstore size
+-- Create partitioned columnstore index
+CREATE PARTITION FUNCTION pf_OrderDate (DATE)
+AS RANGE RIGHT FOR VALUES 
+('2022-01-01', '2023-01-01', '2024-01-01');
+
+CREATE PARTITION SCHEME ps_OrderDate
+AS PARTITION pf_OrderDate
+ALL TO ([PRIMARY]);
+
+CREATE CLUSTERED COLUMNSTORE INDEX CCI_Orders 
+ON dbo.Orders
+ON ps_OrderDate(OrderDate);
+
+-- Switch out old partition
+ALTER TABLE dbo.Orders 
+SWITCH PARTITION 1 TO dbo.Orders_Archive;
+```
+
+### **Bottleneck 29: CLR Memory Usage**
+<a id="bottleneck-29-clr-memory-usage"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Monitor CLR memory usage
+SELECT 
+    type,
+    name,
+    memory_node_id,
+    pages_kb/1024 AS Memory_MB,
+    virtual_memory_reserved_kb/1024 AS VM_Reserved_MB,
+    virtual_memory_committed_kb/1024 AS VM_Committed_MB
+FROM sys.dm_os_memory_clerks
+WHERE type LIKE '%CLR%'
+ORDER BY pages_kb DESC;
+
+-- Step 2: Identify CLR assemblies and their memory usage
+SELECT 
+    a.name AS AssemblyName,
+    a.permission_set_desc,
+    a.create_date,
+    am.assembly_id,
+    am.load_time,
+    OBJECT_NAME(am.object_id) AS ObjectName,
+    am.execute_as_user_id
+FROM sys.assemblies a
+LEFT JOIN sys.assembly_modules am ON a.assembly_id = am.assembly_id
+WHERE a.is_user_defined = 1;
+
+-- Step 3: Monitor CLR execution
+SELECT 
+    clr.*,
+    s.login_name,
+    s.host_name,
+    s.program_name,
+    t.text AS QueryText
+FROM sys.dm_clr_tasks clr
+INNER JOIN sys.dm_exec_sessions s ON clr.session_id = s.session_id
+LEFT JOIN sys.dm_exec_requests r ON clr.session_id = r.session_id
+OUTER APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE clr.execution_type = 1 -- EXTERNAL_SCRIPT
+ORDER BY clr.start_time DESC;
+
+-- Step 4: Configure CLR memory limits
+-- Set CLR enabled configuration (0 = disabled, 1 = enabled)
+EXEC sp_configure 'clr enabled', 1;
+RECONFIGURE;
+
+-- Set CLR strict security (SQL Server 2017+)
+EXEC sp_configure 'clr strict security', 1;
+RECONFIGURE;
+
+-- Step 5: Optimize CLR assembly performance
+-- A) Use SAFE permission set when possible
+ALTER ASSEMBLY YourAssemblyName
+WITH PERMISSION_SET = SAFE;
+
+-- B) Implement connection pooling in CLR code
+-- Example C# code for connection pooling:
+/*
+using (SqlConnection conn = new SqlConnection(connectionString))
+{
+    conn.Open();
+    // Use connection
+}
+*/
+
+-- C) Use parameterized queries in CLR
+-- Example C# code:
+/*
+using (SqlCommand cmd = new SqlCommand("SELECT * FROM Table WHERE ID = @ID", conn))
+{
+    cmd.Parameters.AddWithValue("@ID", id);
+    // Execute command
+}
+*/
+
+-- Step 6: Monitor and limit CLR memory allocation
+-- Create resource governor for CLR workloads
+CREATE RESOURCE POOL CLRPool WITH (
+    MIN_CPU_PERCENT = 5,
+    MAX_CPU_PERCENT = 50,
+    MIN_MEMORY_PERCENT = 5,
+    MAX_MEMORY_PERCENT = 20
+);
+
+CREATE WORKLOAD GROUP CLRWorkloadGroup 
+USING CLRPool;
+
+-- Step 7: Consider alternatives to CLR
+-- A) Use built-in SQL Server functions
+-- B) Use JSON/XML native support (SQL Server 2016+)
+-- C) Use Python/R integration (SQL Server 2017+)
+
+-- Example: Replace CLR string function with built-in
+-- BEFORE (CLR): dbo.CLR_StringFunction(@input)
+-- AFTER (T-SQL): Use STRING_SPLIT, STRING_AGG, etc.
+
+-- Step 8: Clean up unused CLR assemblies
+-- Check if assembly is being used
+SELECT 
+    OBJECT_NAME(object_id) AS ObjectName,
+    type_desc,
+    create_date
+FROM sys.objects
+WHERE assembly_id = (SELECT assembly_id FROM sys.assemblies WHERE name = 'YourAssemblyName');
+
+-- Drop unused assembly
+DROP ASSEMBLY YourAssemblyName;
+```
+
+### **Bottleneck 30: RAID Configuration Issues**
+<a id="bottleneck-30-raid-configuration-issues"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Analyze current disk performance
+SELECT 
+    DB_NAME(vfs.database_id) AS DatabaseName,
+    mf.physical_name,
+    vfs.num_of_reads,
+    vfs.num_of_writes,
+    vfs.io_stall_read_ms,
+    vfs.io_stall_write_ms,
+    vfs.io_stall,
+    vfs.size_on_disk_bytes/1024/1024 AS Size_MB,
+    CASE 
+        WHEN vfs.num_of_reads = 0 THEN 0 
+        ELSE vfs.io_stall_read_ms / vfs.num_of_reads 
+    END AS Avg_Read_Latency_ms,
+    CASE 
+        WHEN vfs.num_of_writes = 0 THEN 0 
+        ELSE vfs.io_stall_write_ms / vfs.num_of_writes 
+    END AS Avg_Write_Latency_ms
+FROM sys.dm_io_virtual_file_stats(NULL, NULL) vfs
+JOIN sys.master_files mf ON vfs.database_id = mf.database_id 
+    AND vfs.file_id = mf.file_id
+ORDER BY vfs.io_stall DESC;
+
+-- Step 2: Check disk queue lengths (requires external monitoring)
+-- Use Performance Monitor counters:
+-- PhysicalDisk\Avg. Disk Queue Length
+-- PhysicalDisk\Avg. Disk sec/Read
+-- PhysicalDisk\Avg. Disk sec/Write
+
+-- Step 3: Implement optimal RAID configurations
+/*
+RAID Recommendations:
+- OS/System Databases: RAID 1 (Mirroring)
+- Transaction Log: RAID 10 (Striping + Mirroring) - Fast writes
+- Data Files: RAID 10 for OLTP, RAID 5/6 for Data Warehouse
+- TempDB: RAID 10 or SSD
+- Backup: RAID 5 or separate disks
+*/
+
+-- Step 4: Configure file placement based on RAID
+-- Separate files based on I/O patterns
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = 'DataFile_RAID10',
+    FILENAME = 'F:\RAID10_Data\DataFile.ndf',
+    SIZE = 50GB,
+    FILEGROWTH = 1GB
+) TO FILEGROUP [PRIMARY];
+
+ALTER DATABASE YourDB 
+ADD LOG FILE (
+    NAME = 'LogFile_RAID10',
+    FILENAME = 'L:\RAID10_Log\LogFile.ldf',
+    SIZE = 20GB,
+    FILEGROWTH = 512MB
+);
+
+-- Step 5: Monitor RAID performance degradation
+CREATE TABLE dbo.DiskPerformanceHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CaptureDate DATETIME DEFAULT GETDATE(),
+    DatabaseName NVARCHAR(128),
+    FileName NVARCHAR(128),
+    ReadsPerSecond INT,
+    WritesPerSecond INT,
+    ReadLatency_ms DECIMAL(10,2),
+    WriteLatency_ms DECIMAL(10,2),
+    QueueLength DECIMAL(10,2)
+);
+
+-- Step 6: Implement storage tiering
+-- Place hot data on SSD, cold data on HDD
+-- Use Filestream or FileTables for large objects
+ALTER DATABASE YourDB 
+ADD FILEGROUP HotDataFG;
+ALTER DATABASE YourDB 
+ADD FILEGROUP ColdDataFG;
+
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = 'HotData_SSD',
+    FILENAME = 'S:\SSD\HotData.ndf',
+    SIZE = 100GB
+) TO FILEGROUP HotDataFG;
+
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = 'ColdData_HDD',
+    FILENAME = 'H:\HDD\ColdData.ndf',
+    SIZE = 500GB
+) TO FILEGROUP ColdDataFG;
+
+-- Move table to appropriate filegroup
+CREATE CLUSTERED INDEX CI_LargeTable 
+ON dbo.LargeTable(ID) 
+WITH (DROP_EXISTING = ON)
+ON HotDataFG;
+
+-- Step 7: Consider Storage Spaces (Windows Server)
+-- Create storage pool with tiering
+-- Use PowerShell: New-StoragePool, New-VirtualDisk
+
+-- Step 8: Regular storage maintenance
+-- Defragment disks
+-- Check for bad sectors
+-- Monitor SMART status
+```
+
+*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
+
 ---
 
 ## **Chapter 2: Memory-Related Bottlenecks (8 Issues)**
@@ -2644,6 +3215,743 @@ WHERE mf.database_id > 4; -- Exclude system databases
 
 ---
 
+### **Bottleneck 31: SAN Latency**
+<a id="bottleneck-31-san-latency"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Monitor SAN latency at SQL Server level
+SELECT 
+    wait_type,
+    waiting_tasks_count,
+    wait_time_ms,
+    max_wait_time_ms,
+    signal_wait_time_ms,
+    wait_time_ms * 1.0 / waiting_tasks_count AS avg_wait_time_ms
+FROM sys.dm_os_wait_stats
+WHERE wait_type IN (
+    'PAGEIOLATCH_SH', 'PAGEIOLATCH_EX',
+    'WRITELOG', 'ASYNC_IO_COMPLETION',
+    'IO_COMPLETION'
+)
+ORDER BY wait_time_ms DESC;
+
+-- Step 2: Check file-level I/O statistics
+WITH FileStats AS (
+    SELECT 
+        DB_NAME(vfs.database_id) AS DatabaseName,
+        mf.physical_name,
+        vfs.num_of_reads,
+        vfs.num_of_writes,
+        vfs.io_stall_read_ms,
+        vfs.io_stall_write_ms,
+        vfs.io_stall,
+        vfs.size_on_disk_bytes/1024/1024/1024 AS Size_GB
+    FROM sys.dm_io_virtual_file_stats(NULL, NULL) vfs
+    JOIN sys.master_files mf ON vfs.database_id = mf.database_id 
+        AND vfs.file_id = mf.file_id
+)
+SELECT 
+    DatabaseName,
+    physical_name,
+    Size_GB,
+    num_of_reads,
+    num_of_writes,
+    io_stall_read_ms,
+    io_stall_write_ms,
+    CASE WHEN num_of_reads > 0 
+         THEN io_stall_read_ms * 1.0 / num_of_reads 
+         ELSE 0 END AS avg_read_latency_ms,
+    CASE WHEN num_of_writes > 0 
+         THEN io_stall_write_ms * 1.0 / num_of_writes 
+         ELSE 0 END AS avg_write_latency_ms
+FROM FileStats
+ORDER BY avg_read_latency_ms + avg_write_latency_ms DESC;
+
+-- Step 3: Identify SAN latency patterns
+-- Monitor during peak hours
+DECLARE @PeakStart TIME = '09:00:00';
+DECLARE @PeakEnd TIME = '17:00:00';
+
+SELECT 
+    wait_type,
+    waiting_tasks_count,
+    wait_time_ms,
+    CASE 
+        WHEN CAST(GETDATE() AS TIME) BETWEEN @PeakStart AND @PeakEnd 
+        THEN 'PEAK'
+        ELSE 'OFF-PEAK'
+    END AS TimePeriod
+FROM sys.dm_os_wait_stats
+WHERE wait_type LIKE '%IO%'
+    AND waiting_tasks_count > 0;
+
+-- Step 4: Optimize SAN configuration
+-- A) Enable SAN caching policies
+-- B) Configure proper queue depth
+-- C) Use multipath I/O (MPIO)
+-- D) Align partitions (64KB or 1MB boundaries)
+
+-- Step 5: Implement Read-Ahead optimization
+-- Check current read-ahead settings
+DBCC TRACEON (3604);
+DBCC PAGE('YourDB', 1, 0, 3);
+DBCC TRACEOFF (3604);
+
+-- Enable trace flag for read-ahead optimization
+DBCC TRACEON (652, -1); -- Disables read-ahead for range scans
+
+-- Step 6: Use buffer pool extension for read-intensive workloads
+-- Requires Enterprise Edition
+ALTER SERVER CONFIGURATION
+SET BUFFER POOL EXTENSION ON
+(FILENAME = 'F:\SSD\BufferPoolExtension.bpe', SIZE = 32GB);
+
+-- Step 7: Monitor SAN performance counters
+/*
+Windows Performance Monitor counters:
+- PhysicalDisk\Avg. Disk sec/Read (target: <10ms)
+- PhysicalDisk\Avg. Disk sec/Write (target: <10ms)
+- PhysicalDisk\Avg. Disk Queue Length (target: <2 per disk)
+- Network Interface\Bytes Total/sec
+*/
+
+-- Step 8: Consider alternative storage solutions
+-- A) Local SSD for TempDB
+-- B) NVMe drives for high-performance needs
+-- C) Storage tiering with SSD caching
+
+-- Example: Move TempDB to local SSD
+USE master;
+GO
+
+ALTER DATABASE tempdb 
+MODIFY FILE (
+    NAME = tempdev,
+    FILENAME = 'D:\SSD\tempdb.mdf'
+);
+
+ALTER DATABASE tempdb 
+MODIFY FILE (
+    NAME = templog,
+    FILENAME = 'D:\SSD\templog.ldf'
+);
+
+-- Restart SQL Server for changes to take effect
+```
+
+### **Bottleneck 32: File Fragmentation**
+<a id="bottleneck-32-file-fragmentation"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Check NTFS file fragmentation
+-- Requires external tool: SysInternals Contig or PowerShell
+
+-- PowerShell command to check fragmentation:
+-- Get-Volume | Get-Partition | Get-Volume | Select DriveLetter, FileSystemLabel, @{Name="Fragmentation";Expression={$_.FileSystemStatistics.PercentFragmentation}}
+
+-- Step 2: Monitor file growth patterns
+SELECT 
+    DB_NAME(database_id) AS DatabaseName,
+    name AS LogicalName,
+    physical_name,
+    (size * 8)/1024 AS Size_MB,
+    growth,
+    is_percent_growth,
+    CASE 
+        WHEN is_percent_growth = 1 THEN 'PERCENT'
+        ELSE 'MB'
+    END AS GrowthType
+FROM sys.master_files
+WHERE database_id > 4
+ORDER BY Size_MB DESC;
+
+-- Step 3: Prevent file fragmentation
+-- A) Pre-size database files
+ALTER DATABASE YourDB 
+MODIFY FILE (
+    NAME = YourDB_Data,
+    SIZE = 50000MB -- Pre-size to 50GB
+);
+
+-- B) Use fixed growth increments (not percent)
+ALTER DATABASE YourDB 
+MODIFY FILE (
+    NAME = YourDB_Data,
+    FILEGROWTH = 1024MB -- 1GB increments
+);
+
+-- C) Enable instant file initialization
+-- Requires Windows Policy: "Perform volume maintenance tasks"
+-- Check if enabled:
+EXEC xp_instance_regread 
+    N'HKEY_LOCAL_MACHINE', 
+    N'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib', 
+    N'Last Counter';
+
+-- Step 4: Defragment database files
+-- Method A: Rebuild indexes (handles internal fragmentation)
+ALTER INDEX ALL ON dbo.LargeTable 
+REBUILD WITH (ONLINE = ON, MAXDOP = 4);
+
+-- Method B: Shrink and regrow (last resort)
+-- First, shrink file
+DBCC SHRINKFILE (YourDB_Data, EMPTYFILE);
+
+-- Then, grow to appropriate size
+ALTER DATABASE YourDB 
+MODIFY FILE (
+    NAME = YourDB_Data,
+    SIZE = 50000MB
+);
+
+-- Step 5: Implement regular maintenance plan
+-- Create maintenance plan for file management
+USE msdb;
+GO
+
+EXEC dbo.sp_add_job
+    @job_name = N'File Maintenance Job',
+    @enabled = 1,
+    @description = N'Weekly file maintenance';
+
+EXEC sp_add_jobstep
+    @job_name = N'File Maintenance Job',
+    @step_name = N'Check File Fragmentation',
+    @subsystem = N'TSQL',
+    @command = N'
+-- Check and log file fragmentation
+INSERT INTO dbo.FileFragmentationLog
+SELECT 
+    GETDATE() AS CheckDate,
+    DB_NAME() AS DatabaseName,
+    vfs.file_id,
+    mf.name,
+    vfs.num_of_reads,
+    vfs.num_of_writes,
+    vfs.io_stall_read_ms,
+    vfs.io_stall_write_ms
+FROM sys.dm_io_virtual_file_stats(DB_ID(), NULL) vfs
+JOIN sys.master_files mf ON vfs.database_id = mf.database_id 
+    AND vfs.file_id = mf.file_id;',
+    @database_name = N'YourDB';
+
+-- Step 6: Use filegroups for better file management
+-- Create multiple filegroups
+ALTER DATABASE YourDB 
+ADD FILEGROUP FG1;
+ALTER DATABASE YourDB 
+ADD FILEGROUP FG2;
+
+-- Add files to filegroups
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = YourDB_Data1,
+    FILENAME = 'F:\Data\DataFile1.ndf',
+    SIZE = 10000MB,
+    FILEGROWTH = 1024MB
+) TO FILEGROUP FG1;
+
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = YourDB_Data2,
+    FILENAME = 'G:\Data\DataFile2.ndf',
+    SIZE = 10000MB,
+    FILEGROWTH = 1024MB
+) TO FILEGROUP FG2;
+
+-- Step 7: Monitor file performance
+CREATE TABLE dbo.FilePerformanceHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CaptureDate DATETIME DEFAULT GETDATE(),
+    DatabaseName NVARCHAR(128),
+    FileName NVARCHAR(128),
+    ReadsPerSecond INT,
+    WritesPerSecond INT,
+    ReadLatency_ms DECIMAL(10,2),
+    WriteLatency_ms DECIMAL(10,2),
+    FileSize_MB DECIMAL(18,2)
+);
+
+-- Create job to capture every hour
+INSERT INTO dbo.FilePerformanceHistory 
+    (DatabaseName, FileName, ReadsPerSecond, WritesPerSecond, 
+     ReadLatency_ms, WriteLatency_ms, FileSize_MB)
+SELECT 
+    DB_NAME(vfs.database_id),
+    mf.name,
+    (vfs.num_of_reads - prev.num_of_reads) / 3600 AS ReadsPerSecond,
+    (vfs.num_of_writes - prev.num_of_writes) / 3600 AS WritesPerSecond,
+    CASE WHEN (vfs.num_of_reads - prev.num_of_reads) > 0 
+         THEN (vfs.io_stall_read_ms - prev.io_stall_read_ms) / 
+              (vfs.num_of_reads - prev.num_of_reads)
+         ELSE 0 END AS ReadLatency_ms,
+    CASE WHEN (vfs.num_of_writes - prev.num_of_writes) > 0 
+         THEN (vfs.io_stall_write_ms - prev.io_stall_write_ms) / 
+              (vfs.num_of_writes - prev.num_of_writes)
+         ELSE 0 END AS WriteLatency_ms,
+    (mf.size * 8)/1024 AS FileSize_MB
+FROM sys.dm_io_virtual_file_stats(NULL, NULL) vfs
+JOIN sys.master_files mf ON vfs.database_id = mf.database_id 
+    AND vfs.file_id = mf.file_id
+LEFT JOIN dbo.FilePerformanceHistory prev ON 
+    DB_NAME(vfs.database_id) = prev.DatabaseName 
+    AND mf.name = prev.FileName
+    AND prev.CaptureDate = DATEADD(HOUR, -1, GETDATE());
+```
+
+### **Bottleneck 33: Backup I/O Contention**
+<a id="bottleneck-33-backup-io-contention"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Monitor backup performance
+SELECT 
+    database_name,
+    backup_start_date,
+    backup_finish_date,
+    DATEDIFF(SECOND, backup_start_date, backup_finish_date) AS Duration_Seconds,
+    backup_size/1024/1024 AS BackupSize_MB,
+    compressed_backup_size/1024/1024 AS CompressedSize_MB,
+    CASE 
+        WHEN backup_size > 0 THEN 
+            CAST((backup_size - compressed_backup_size) * 100.0 / backup_size AS DECIMAL(5,2))
+        ELSE 0 
+    END AS Compression_Percent,
+    physical_device_name,
+    backup_set_id
+FROM msdb.dbo.backupset bs
+INNER JOIN msdb.dbo.backupmediafamily bmf ON bs.media_set_id = bmf.media_set_id
+WHERE backup_start_date > DATEADD(DAY, -7, GETDATE())
+ORDER BY backup_start_date DESC;
+
+-- Step 2: Identify backup-related I/O waits
+SELECT 
+    wait_type,
+    waiting_tasks_count,
+    wait_time_ms,
+    signal_wait_time_ms,
+    wait_time_ms * 1.0 / waiting_tasks_count AS avg_wait_time_ms
+FROM sys.dm_os_wait_stats
+WHERE wait_type IN (
+    'BACKUPIO', 'BACKUPBUFFER', 'BACKUPTHREAD',
+    'IO_COMPLETION', 'WRITELOG'
+)
+ORDER BY wait_time_ms DESC;
+
+-- Step 3: Optimize backup strategy
+-- A) Use backup compression (SQL Server 2008+)
+BACKUP DATABASE YourDB 
+TO DISK = 'D:\Backups\YourDB_Full.bak'
+WITH COMPRESSION, STATS = 5;
+
+-- B) Implement differential backups
+BACKUP DATABASE YourDB 
+TO DISK = 'D:\Backups\YourDB_Diff.bak'
+WITH DIFFERENTIAL, COMPRESSION, STATS = 5;
+
+-- C) Use transaction log backups (for FULL recovery)
+BACKUP LOG YourDB 
+TO DISK = 'D:\Backups\YourDB_Log.trn'
+WITH COMPRESSION, STATS = 5;
+
+-- Step 4: Reduce backup I/O impact
+-- A) Use backup striping (multiple files)
+BACKUP DATABASE YourDB 
+TO DISK = 'D:\Backups\YourDB_Part1.bak',
+       DISK = 'E:\Backups\YourDB_Part2.bak',
+       DISK = 'F:\Backups\YourDB_Part3.bak'
+WITH COMPRESSION, STATS = 5;
+
+-- B) Limit backup I/O with resource governor
+CREATE RESOURCE POOL BackupPool WITH (
+    MIN_IOPS_PER_VOLUME = 100,
+    MAX_IOPS_PER_VOLUME = 1000
+);
+
+CREATE WORKLOAD GROUP BackupGroup 
+USING BackupPool;
+
+-- C) Use backup to URL (Azure Blob Storage)
+BACKUP DATABASE YourDB 
+TO URL = 'https://storageaccount.blob.core.windows.net/container/YourDB.bak'
+WITH CREDENTIAL = 'MyCredential',
+     COMPRESSION, STATS = 5;
+
+-- Step 5: Schedule backups during off-peak hours
+-- Create SQL Server Agent Job
+USE msdb;
+GO
+
+EXEC dbo.sp_add_job
+    @job_name = N'Nightly Backup',
+    @enabled = 1,
+    @description = N'Full backup at 1 AM';
+
+EXEC sp_add_jobstep
+    @job_name = N'Nightly Backup',
+    @step_name = N'Full Backup',
+    @subsystem = N'TSQL',
+    @command = N'
+BACKUP DATABASE YourDB 
+TO DISK = ''D:\Backups\YourDB_Full_'' + 
+    REPLACE(CONVERT(VARCHAR, GETDATE(), 112), ''-'', '''') + ''.bak''
+WITH COMPRESSION, STATS = 5;',
+    @database_name = N'master';
+
+EXEC sp_add_schedule
+    @schedule_name = N'Daily 1AM',
+    @freq_type = 4, -- Daily
+    @freq_interval = 1,
+    @active_start_time = 10000; -- 1:00:00 AM
+
+-- Step 6: Monitor backup performance in real-time
+SELECT 
+    r.session_id,
+    r.command,
+    r.start_time,
+    r.percent_complete,
+    r.estimated_completion_time,
+    r.total_elapsed_time/1000 AS Elapsed_Seconds,
+    r.cpu_time,
+    r.reads,
+    r.writes,
+    t.text AS BackupCommand
+FROM sys.dm_exec_requests r
+CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE r.command LIKE '%BACKUP%'
+    OR r.command LIKE '%RESTORE%';
+
+-- Step 7: Implement backup verification
+-- Verify backup integrity
+RESTORE VERIFYONLY 
+FROM DISK = 'D:\Backups\YourDB_Full.bak'
+WITH CHECKSUM;
+
+-- Test restore periodically
+RESTORE DATABASE YourDB_Test 
+FROM DISK = 'D:\Backups\YourDB_Full.bak'
+WITH 
+    MOVE 'YourDB_Data' TO 'F:\Test\YourDB_Test.mdf',
+    MOVE 'YourDB_Log' TO 'F:\Test\YourDB_Test.ldf',
+    NORECOVERY, STATS = 5;
+
+-- Step 8: Use backup acceleration features
+-- SQL Server 2019+ backup acceleration with checksum
+BACKUP DATABASE YourDB 
+TO DISK = 'D:\Backups\YourDB_Full.bak'
+WITH 
+    COMPRESSION,
+    CHECKSUM,
+    MAXTRANSFERSIZE = 4194304, -- 4MB
+    BUFFERCOUNT = 50
+```
+
+### **Bottleneck 34: Checkpoint I/O Spikes**
+<a id="bottleneck-34-checkpoint-io-spikes"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Monitor checkpoint activity
+SELECT 
+    [Checkpoint Pages/sec] = 
+        (SELECT cntr_value 
+         FROM sys.dm_os_performance_counters 
+         WHERE counter_name = 'Checkpoint pages/sec'),
+    [Background Writer Pages/sec] = 
+        (SELECT cntr_value 
+         FROM sys.dm_os_performance_counters 
+         WHERE counter_name = 'Background writer pages/sec'),
+    [Lazy Writer/sec] = 
+        (SELECT cntr_value 
+         FROM sys.dm_os_performance_counters 
+         WHERE counter_name = 'Lazy writes/sec');
+
+-- Step 2: Check checkpoint configuration
+SELECT 
+    name,
+    value,
+    value_in_use,
+    description
+FROM sys.configurations
+WHERE name IN (
+    'recovery interval',
+    'min server memory',
+    'max server memory'
+);
+
+-- Step 3: Analyze checkpoint patterns
+SELECT 
+    database_id,
+    last_checkpoint_lsn,
+    last_checkpoint_time,
+    checkpoint_begin_time,
+    checkpoint_end_time,
+    checkpoint_duration_ms,
+    checkpoint_target_pages,
+    checkpoint_written_pages
+FROM sys.dm_db_checkpoints
+WHERE database_id = DB_ID('YourDB');
+
+-- Step 4: Optimize checkpoint behavior
+-- A) Adjust recovery interval (default: 0 = 1 minute)
+EXEC sp_configure 'recovery interval', 5; -- 5 minutes
+RECONFIGURE;
+
+-- B) Use indirect checkpoints (SQL Server 2012+)
+ALTER DATABASE YourDB 
+SET TARGET_RECOVERY_TIME = 60 SECONDS; -- 1 minute
+
+-- C) Monitor indirect checkpoint progress
+SELECT 
+    DB_NAME(database_id) AS DatabaseName,
+    target_recovery_time_in_seconds,
+    last_checkpoint_lsn,
+    last_checkpoint_time,
+    current_lsn,
+    current_time
+FROM sys.dm_db_log_stats(DB_ID('YourDB'));
+
+-- Step 5: Reduce checkpoint I/O impact
+-- A) Separate data and log files
+-- B) Place log files on fast storage
+-- C) Use multiple data files
+
+-- Step 6: Monitor dirty pages
+SELECT 
+    DB_NAME(database_id) AS DatabaseName,
+    COUNT(*) * 8/1024 AS DirtyPages_MB
+FROM sys.dm_os_buffer_descriptors
+WHERE is_modified = 1
+GROUP BY database_id
+ORDER BY COUNT(*) DESC;
+
+-- Step 7: Implement checkpoint throttling
+-- Use trace flags for checkpoint control
+DBCC TRACEON (3502, -1); -- Log checkpoint start/end
+DBCC TRACEON (3505, -1); -- Suppress automatic checkpoint
+
+-- For indirect checkpoints:
+DBCC TRACEON (3949, -1); -- Enable checkpoint throttling
+DBCC TRACEON (3989, -1); -- Force flush cache
+
+-- Step 8: Monitor checkpoint performance
+CREATE TABLE dbo.CheckpointHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CaptureDate DATETIME DEFAULT GETDATE(),
+    DatabaseName NVARCHAR(128),
+    CheckpointType NVARCHAR(50),
+    Duration_ms INT,
+    PagesWritten INT,
+    AvgWriteLatency_ms DECIMAL(10,2)
+);
+
+-- Create extended event session for checkpoint monitoring
+CREATE EVENT SESSION [Checkpoint_Monitor] ON SERVER 
+ADD EVENT sqlserver.checkpoint_begin,
+ADD EVENT sqlserver.checkpoint_end
+ADD TARGET package0.ring_buffer
+WITH (STARTUP_STATE=ON);
+GO
+
+ALTER EVENT SESSION [Checkpoint_Monitor] ON SERVER STATE = START;
+
+-- Step 9: Optimize for heavy write workloads
+-- A) Increase log file size to reduce auto-growth
+ALTER DATABASE YourDB 
+MODIFY FILE (
+    NAME = YourDB_Log,
+    SIZE = 20480MB -- 20GB
+);
+
+-- B) Batch large write operations
+DECLARE @BatchSize INT = 1000;
+DECLARE @RowsAffected INT = 1;
+
+WHILE @RowsAffected > 0
+BEGIN
+    UPDATE TOP (@BatchSize) dbo.LargeTable
+    SET Column = 'Value'
+    WHERE Condition = 'Criteria';
+    
+    SET @RowsAffected = @@ROWCOUNT;
+    
+    -- Force checkpoint every 100K rows
+    IF @@ROWCOUNT % 100000 = 0
+        CHECKPOINT;
+END;
+
+-- Step 10: Consider memory configuration
+-- Ensure enough memory for buffer pool
+EXEC sp_configure 'max server memory', 32768; -- 32GB
+RECONFIGURE;
+```
+
+### **Bottleneck 35: Read-ahead Inefficiencies**
+<a id="bottleneck-35-read-ahead-inefficiencies"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Monitor read-ahead activity
+SELECT 
+    [Read-Ahead Pages/sec] = 
+        (SELECT cntr_value 
+         FROM sys.dm_os_performance_counters 
+         WHERE counter_name = 'Readahead pages/sec'),
+    [Page Reads/sec] = 
+        (SELECT cntr_value 
+         FROM sys.dm_os_performance_counters 
+         WHERE counter_name = 'Page reads/sec'),
+    [Read-Ahead Efficiency] = 
+        CASE 
+            WHEN (SELECT cntr_value FROM sys.dm_os_performance_counters 
+                  WHERE counter_name = 'Page reads/sec') > 0
+            THEN (SELECT cntr_value FROM sys.dm_os_performance_counters 
+                  WHERE counter_name = 'Readahead pages/sec') * 100.0 /
+                 (SELECT cntr_value FROM sys.dm_os_performance_counters 
+                  WHERE counter_name = 'Page reads/sec')
+            ELSE 0
+        END;
+
+-- Step 2: Identify queries with poor read-ahead
+SELECT 
+    qs.plan_handle,
+    qs.total_physical_reads,
+    qs.total_logical_reads,
+    qs.execution_count,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qs.total_physical_reads > 100000
+    AND qs.total_physical_reads * 1.0 / qs.total_logical_reads > 0.5 -- High physical reads ratio
+ORDER BY qs.total_physical_reads DESC;
+
+-- Step 3: Analyze table scan patterns
+SELECT 
+    OBJECT_NAME(object_id) AS TableName,
+    user_scans,
+    user_seeks,
+    user_lookups,
+    user_updates,
+    last_user_scan,
+    last_user_seek
+FROM sys.dm_db_index_usage_stats
+WHERE database_id = DB_ID()
+    AND user_scans > 1000
+ORDER BY user_scans DESC;
+
+-- Step 4: Optimize read-ahead behavior
+-- A) Enable trace flags for read-ahead optimization
+DBCC TRACEON (652, -1); -- Disables read-ahead for range scans
+DBCC TRACEON (8744, -1); -- Enables read-ahead for small tables
+
+-- B) Adjust max async I/O (default: 128)
+EXEC sp_configure 'max degree of parallelism', 8;
+RECONFIGURE;
+
+EXEC sp_configure 'cost threshold for parallelism', 50;
+RECONFIGURE;
+
+-- Step 5: Improve index design for better read-ahead
+-- A) Create covering indexes
+CREATE INDEX IX_Covering_Orders 
+ON dbo.Orders (CustomerID, OrderDate)
+INCLUDE (TotalAmount, Status, ShipDate);
+
+-- B) Use columnstore indexes for analytical queries
+CREATE COLUMNSTORE INDEX IX_Columnstore_Orders 
+ON dbo.Orders (OrderID, CustomerID, OrderDate, TotalAmount);
+
+-- C) Partition large tables
+CREATE PARTITION FUNCTION pf_OrderDate (DATE)
+AS RANGE RIGHT FOR VALUES 
+('2022-01-01', '2023-01-01', '2024-01-01');
+
+-- Step 6: Monitor and tune read-ahead size
+-- Check current read-ahead size
+DBCC TRACEON (3604);
+DBCC PAGE('YourDB', 1, 0, 3);
+DBCC TRACEOFF (3604);
+
+-- Use trace flags to control read-ahead
+DBCC TRACEON (652, -1); -- Disable read-ahead for range scans
+DBCC TRACEON (8744, -1); -- Enable read-ahead for small tables
+
+-- Step 7: Implement pre-fetching strategies
+-- A) Use warm-up scripts for frequently accessed data
+SELECT COUNT(*) FROM dbo.LargeTable WITH (NOLOCK);
+
+-- B) Create indexed views for common aggregations
+CREATE VIEW dbo.vw_OrderSummary
+WITH SCHEMABINDING
+AS
+SELECT 
+    CustomerID,
+    COUNT_BIG(*) AS OrderCount,
+    SUM(TotalAmount) AS TotalAmount
+FROM dbo.Orders
+GROUP BY CustomerID;
+GO
+
+CREATE UNIQUE CLUSTERED INDEX IX_vw_OrderSummary 
+ON dbo.vw_OrderSummary(CustomerID);
+
+-- Step 8: Monitor disk layout for sequential access
+-- Check file fragmentation
+SELECT 
+    DB_NAME(database_id) AS DatabaseName,
+    file_id,
+    alloc_unit_type_desc,
+    extent_page_id,
+    allocated_page_page_id,
+    page_type_desc
+FROM sys.dm_db_database_page_allocations(
+    DB_ID('YourDB'), 
+    OBJECT_ID('dbo.LargeTable'), 
+    NULL, NULL, 'DETAILED')
+WHERE page_type_desc = 'DATA_PAGE'
+ORDER BY extent_page_id, allocated_page_page_id;
+
+-- Step 9: Use buffer pool extension
+-- Enable buffer pool extension (Enterprise Edition)
+ALTER SERVER CONFIGURATION
+SET BUFFER POOL EXTENSION ON
+(FILENAME = 'F:\SSD\BufferPoolExtension.bpe', SIZE = 32GB);
+
+-- Step 10: Monitor read-ahead effectiveness
+CREATE TABLE dbo.ReadAheadHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CaptureDate DATETIME DEFAULT GETDATE(),
+    ReadAheadPagesPerSec BIGINT,
+    PageReadsPerSec BIGINT,
+    ReadAheadEfficiency DECIMAL(5,2),
+    BufferCacheHitRatio DECIMAL(5,2)
+);
+
+-- Create job to monitor every minute
+INSERT INTO dbo.ReadAheadHistory 
+    (ReadAheadPagesPerSec, PageReadsPerSec, 
+     ReadAheadEfficiency, BufferCacheHitRatio)
+SELECT 
+    (SELECT cntr_value FROM sys.dm_os_performance_counters 
+     WHERE counter_name = 'Readahead pages/sec'),
+    (SELECT cntr_value FROM sys.dm_os_performance_counters 
+     WHERE counter_name = 'Page reads/sec'),
+    CASE 
+        WHEN (SELECT cntr_value FROM sys.dm_os_performance_counters 
+              WHERE counter_name = 'Page reads/sec') > 0
+        THEN (SELECT cntr_value FROM sys.dm_os_performance_counters 
+              WHERE counter_name = 'Readahead pages/sec') * 100.0 /
+             (SELECT cntr_value FROM sys.dm_os_performance_counters 
+              WHERE counter_name = 'Page reads/sec')
+        ELSE 0
+    END,
+    (SELECT cntr_value FROM sys.dm_os_performance_counters 
+     WHERE counter_name = 'Buffer cache hit ratio')
+```
+
+
+---
+
 ## **Chapter 4: Blocking and Deadlocks (8 Issues)**
 
 ### **Bottleneck 19: Long-Running Transactions Blocking Others**
@@ -2970,6 +4278,1743 @@ ALTER DATABASE YourDB SET READ_COMMITTED_SNAPSHOT ON;
 -- Now reads don't take shared locks
 ```
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
+---
+
+
+## **Category 3: Advanced Blocking & Deadlock Scenarios (5 Issues)**
+
+### **Bottleneck 36: Page Latch Contention**
+<a id="bottleneck-36-page-latch-contention"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify page latch contention
+SELECT 
+    wait_type,
+    waiting_tasks_count,
+    wait_time_ms,
+    max_wait_time_ms,
+    signal_wait_time_ms
+FROM sys.dm_os_wait_stats
+WHERE wait_type LIKE '%PAGELATCH%'
+    AND wait_type NOT LIKE '%BUFFER%'
+ORDER BY wait_time_ms DESC;
+
+-- Step 2: Find hot objects causing latch contention
+SELECT 
+    OBJECT_NAME(page_info.object_id) AS TableName,
+    page_info.file_id,
+    page_info.page_id,
+    page_info.page_type,
+    l.wait_type,
+    COUNT(*) AS ContentionCount
+FROM sys.dm_os_waiting_tasks l
+CROSS APPLY sys.fn_PageResCracker (l.resource_description) AS r
+CROSS APPLY sys.dm_db_page_info(r.db_id, r.file_id, r.page_id, 'DETAILED') AS page_info
+WHERE l.wait_type LIKE '%PAGELATCH%'
+    AND l.resource_description IS NOT NULL
+GROUP BY 
+    page_info.object_id,
+    page_info.file_id,
+    page_info.page_id,
+    page_info.page_type,
+    l.wait_type
+ORDER BY ContentionCount DESC;
+
+-- Step 3: Identify hotspot patterns
+-- Common patterns: Index hotspots, allocation bitmap pages, etc.
+SELECT 
+    t.name AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    au.type_desc AS AllocationType,
+    au.total_pages,
+    au.used_pages,
+    au.data_pages
+FROM sys.allocation_units au
+INNER JOIN sys.partitions p ON au.container_id = p.hobt_id
+INNER JOIN sys.indexes i ON p.object_id = i.object_id AND p.index_id = i.index_id
+INNER JOIN sys.tables t ON i.object_id = t.object_id
+WHERE au.type_desc IN ('IN_ROW_DATA', 'LOB_DATA')
+    AND t.name = 'HotspotTable';
+
+-- Step 4: Implement partitioning to reduce contention
+-- Create partition function
+CREATE PARTITION FUNCTION pf_HashID (INT)
+AS RANGE RIGHT FOR VALUES (1000, 2000, 3000, 4000);
+
+-- Create partition scheme
+CREATE PARTITION SCHEME ps_HashID
+AS PARTITION pf_HashID
+ALL TO ([PRIMARY]);
+
+-- Create partitioned table
+CREATE TABLE dbo.HotspotTable_Partitioned (
+    ID INT IDENTITY(1,1),
+    HashID AS (ID % 5000) PERSISTED,
+    DataColumn VARCHAR(100),
+    CONSTRAINT PK_HotspotTable_Partitioned 
+        PRIMARY KEY CLUSTERED (HashID, ID)
+) ON ps_HashID(HashID);
+
+-- Step 5: Use hash partitioning with computed columns
+ALTER TABLE dbo.HotspotTable
+ADD HashID AS (ID % 16) PERSISTED;
+
+CREATE CLUSTERED INDEX CI_HotspotTable_Hash
+ON dbo.HotspotTable(HashID, ID)
+WITH (DROP_EXISTING = ON);
+
+-- Step 6: Implement delayed durability
+-- Configure database for delayed durability
+ALTER DATABASE YourDB 
+SET DELAYED_DURABILITY = ALLOWED;
+
+-- Use delayed durability in transactions
+BEGIN TRANSACTION
+    -- Your statements here
+COMMIT TRANSACTION WITH (DELAYED_DURABILITY = ON);
+
+-- Step 7: Use memory-optimized tables for high contention
+-- Enable memory-optimized features
+ALTER DATABASE YourDB 
+ADD FILEGROUP MemoryOptimizedFG 
+CONTAINS MEMORY_OPTIMIZED_DATA;
+
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = 'MemoryOptimizedFile',
+    FILENAME = 'F:\MemoryOptimized\MemoryFile'
+) TO FILEGROUP MemoryOptimizedFG;
+
+-- Create memory-optimized table
+CREATE TABLE dbo.HighContentionTable (
+    ID INT IDENTITY(1,1) PRIMARY KEY NONCLUSTERED,
+    DataColumn VARCHAR(100),
+    VersionColumn ROWVERSION
+) WITH (
+    MEMORY_OPTIMIZED = ON,
+    DURABILITY = SCHEMA_AND_DATA
+);
+
+-- Step 8: Implement sequence objects for identity columns
+-- Create sequence with large cache
+CREATE SEQUENCE dbo.Seq_Hotspot
+    AS INT
+    START WITH 1
+    INCREMENT BY 1
+    CACHE 1000; -- Large cache to reduce contention
+
+-- Use sequence instead of identity
+CREATE TABLE dbo.LowContentionTable (
+    ID INT DEFAULT (NEXT VALUE FOR dbo.Seq_Hotspot) PRIMARY KEY,
+    DataColumn VARCHAR(100)
+);
+
+-- Step 9: Monitor latch contention over time
+CREATE TABLE dbo.LatchContentionHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CaptureDate DATETIME DEFAULT GETDATE(),
+    WaitType NVARCHAR(100),
+    WaitCount BIGINT,
+    WaitTime_ms BIGINT,
+    TableName NVARCHAR(128),
+    IndexName NVARCHAR(128)
+);
+
+-- Create monitoring job
+INSERT INTO dbo.LatchContentionHistory 
+    (WaitType, WaitCount, WaitTime_ms)
+SELECT 
+    wait_type,
+    waiting_tasks_count,
+    wait_time_ms
+FROM sys.dm_os_wait_stats
+WHERE wait_type LIKE '%PAGELATCH%';
+
+-- Step 10: Use trace flags for latch contention
+-- Enable trace flag for latch contention mitigation
+DBCC TRACEON (845, -1); -- Enables unlocked buffer allocation
+DBCC TRACEON (4199, -1); -- Enables query optimizer fixes
+
+-- For SQL Server 2019+
+DBCC TRACEON (3427, -1); -- Improves tempdb latch concurrency
+```
+
+### **Bottleneck 37: Transaction Isolation Levels**
+<a id="bottleneck-37-transaction-isolation-levels"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Check current transaction isolation levels
+SELECT 
+    s.session_id,
+    s.login_name,
+    s.host_name,
+    s.program_name,
+    t.isolation_level,
+    t.isolation_level_desc,
+    r.command,
+    t.text AS QueryText
+FROM sys.dm_exec_sessions s
+LEFT JOIN sys.dm_exec_requests r ON s.session_id = r.session_id
+LEFT JOIN sys.dm_exec_connections c ON s.session_id = c.session_id
+OUTER APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE s.is_user_process = 1
+    AND t.isolation_level IS NOT NULL
+ORDER BY s.session_id;
+
+-- Step 2: Identify problematic isolation levels
+-- Look for:
+-- 1. SERIALIZABLE causing excessive blocking
+-- 2. READ UNCOMMITTED causing dirty reads
+-- 3. SNAPSHOT causing tempdb pressure
+
+SELECT 
+    DB_NAME(database_id) AS DatabaseName,
+    COUNT(*) AS TransactionCount,
+    CASE transaction_isolation_level
+        WHEN 0 THEN 'Unspecified'
+        WHEN 1 THEN 'ReadUncommitted'
+        WHEN 2 THEN 'ReadCommitted'
+        WHEN 3 THEN 'Repeatable'
+        WHEN 4 THEN 'Serializable'
+        WHEN 5 THEN 'Snapshot'
+    END AS IsolationLevel
+FROM sys.dm_tran_active_transactions
+GROUP BY database_id, transaction_isolation_level
+ORDER BY TransactionCount DESC;
+
+-- Step 3: Monitor isolation level performance impact
+SELECT 
+    qs.plan_handle,
+    qs.execution_count,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    qs.total_worker_time/1000000 AS Total_CPU_Seconds,
+    qs.total_logical_reads/1024/1024 AS Total_Logical_Reads_GB,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE st.text LIKE '%SET TRANSACTION ISOLATION LEVEL%'
+    OR st.text LIKE '%WITH (%ISOLATION%'
+ORDER BY qs.total_elapsed_time DESC;
+
+-- Step 4: Implement appropriate isolation levels
+-- A) READ COMMITTED (Default)
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+-- B) READ COMMITTED SNAPSHOT (Row Versioning)
+ALTER DATABASE YourDB 
+SET READ_COMMITTED_SNAPSHOT ON;
+
+-- Then use normal READ COMMITTED
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+-- C) SNAPSHOT ISOLATION
+ALTER DATABASE YourDB 
+SET ALLOW_SNAPSHOT_ISOLATION ON;
+
+SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+
+-- Step 5: Use table hints for specific isolation needs
+-- A) NOLOCK for read-only reporting
+SELECT * FROM dbo.LargeTable WITH (NOLOCK)
+WHERE CreatedDate > '2023-01-01';
+
+-- B) READPAST for queue processing
+SELECT TOP 1 * FROM dbo.QueueTable WITH (READPAST, UPDLOCK)
+WHERE Processed = 0
+ORDER BY CreatedDate;
+
+-- C) ROWLOCK for row-level locking
+UPDATE dbo.Orders WITH (ROWLOCK)
+SET Status = 'Processed'
+WHERE OrderID = @OrderID;
+
+-- Step 6: Monitor version store usage (for snapshot/isolation)
+SELECT 
+    DB_NAME(database_id) AS DatabaseName,
+    COUNT(*) * 8/1024 AS VersionStore_MB,
+    SUM(record_length_first_part_in_bytes)/1024/1024 AS RecordSize_MB
+FROM sys.dm_tran_version_store
+GROUP BY database_id
+ORDER BY VersionStore_MB DESC;
+
+-- Check tempdb version store usage
+SELECT 
+    SUM(version_store_reserved_page_count) * 8/1024 AS VersionStore_MB,
+    SUM(user_object_reserved_page_count) * 8/1024 AS UserObjects_MB,
+    SUM(internal_object_reserved_page_count) * 8/1024 AS InternalObjects_MB
+FROM tempdb.sys.dm_db_file_space_usage;
+
+-- Step 7: Implement isolation level best practices
+-- Create stored procedure with appropriate isolation
+CREATE PROCEDURE dbo.GetOrderSummary
+    @CustomerID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    -- Use snapshot for consistent reads without blocking
+    SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+    
+    BEGIN TRANSACTION;
+    
+    SELECT 
+        CustomerID,
+        COUNT(*) AS OrderCount,
+        SUM(TotalAmount) AS TotalAmount
+    FROM dbo.Orders
+    WHERE CustomerID = @CustomerID
+    GROUP BY CustomerID;
+    
+    COMMIT TRANSACTION;
+END;
+
+-- Step 8: Monitor deadlocks by isolation level
+-- Create extended event for deadlock monitoring
+CREATE EVENT SESSION [Deadlocks_By_Isolation] ON SERVER 
+ADD EVENT sqlserver.xml_deadlock_report
+ADD TARGET package0.event_file(SET filename=N'C:\Monitor\Deadlocks.xel')
+WITH (STARTUP_STATE=ON);
+GO
+
+ALTER EVENT SESSION [Deadlocks_By_Isolation] ON SERVER STATE = START;
+
+-- Step 9: Implement retry logic for snapshot isolation
+CREATE PROCEDURE dbo.UpdateOrderWithRetry
+    @OrderID INT,
+    @NewStatus VARCHAR(50)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    DECLARE @RetryCount INT = 0;
+    DECLARE @MaxRetries INT = 3;
+    DECLARE @Success BIT = 0;
+    
+    WHILE @RetryCount < @MaxRetries AND @Success = 0
+    BEGIN
+        BEGIN TRY
+            SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+            
+            BEGIN TRANSACTION;
+            
+            UPDATE dbo.Orders
+            SET Status = @NewStatus,
+                ModifiedDate = GETDATE()
+            WHERE OrderID = @OrderID;
+            
+            COMMIT TRANSACTION;
+            
+            SET @Success = 1;
+        END TRY
+        BEGIN CATCH
+            IF ERROR_NUMBER() = 3960 -- Snapshot isolation transaction aborted
+            BEGIN
+                SET @RetryCount = @RetryCount + 1;
+                
+                IF @RetryCount < @MaxRetries
+                BEGIN
+                    WAITFOR DELAY '00:00:00.100'; -- Small delay before retry
+                END
+                ELSE
+                BEGIN
+                    THROW; -- Re-throw after max retries
+                END
+            END
+            ELSE
+            BEGIN
+                THROW; -- Re-throw other errors
+            END
+        END CATCH
+    END
+END;
+
+-- Step 10: Educate developers on isolation level choices
+-- Create documentation and coding standards
+/*
+Isolation Level Guidelines:
+1. Reporting: READ UNCOMMITTED or SNAPSHOT
+2. OLTP: READ COMMITTED (with RCSI if needed)
+3. Financial: SERIALIZABLE for critical transactions
+4. Queue Processing: READPAST + UPDLOCK
+5. Data Warehousing: NOLOCK for large scans
+*/
+```
+
+### **Bottleneck 38: Missing Row-level Locks**
+<a id="bottleneck-38-missing-row-level-locks"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify lock escalation to page/table level
+SELECT 
+    object_name(object_id) AS TableName,
+    index_id,
+    partition_number,
+    escalated_lock_count,
+    escalation_attempt_count,
+    (escalated_lock_count * 100.0 / 
+        NULLIF(escalated_lock_count + escalation_attempt_count, 0)) 
+        AS EscalationRate
+FROM sys.dm_db_index_operational_stats(
+    DB_ID(), 
+    OBJECT_ID('dbo.YourTable'), 
+    NULL, 
+    NULL
+)
+WHERE escalated_lock_count > 0
+ORDER BY escalated_lock_count DESC;
+
+-- Step 2: Monitor current lock levels
+SELECT 
+    t.name AS TableName,
+    l.resource_type,
+    l.resource_subtype,
+    l.request_mode,
+    l.request_status,
+    l.request_session_id,
+    CASE 
+        WHEN l.resource_type = 'RID' THEN 'ROW'
+        WHEN l.resource_type = 'KEY' THEN 'ROW'
+        WHEN l.resource_type = 'PAGE' THEN 'PAGE'
+        WHEN l.resource_type = 'OBJECT' THEN 'TABLE'
+        ELSE l.resource_type
+    END AS LockLevel,
+    st.text AS QueryText
+FROM sys.dm_tran_locks l
+INNER JOIN sys.tables t ON l.resource_associated_entity_id = t.object_id
+LEFT JOIN sys.dm_exec_requests r ON l.request_session_id = r.session_id
+OUTER APPLY sys.dm_exec_sql_text(r.sql_handle) st
+WHERE t.name = 'YourTable'
+    AND l.resource_database_id = DB_ID()
+ORDER BY l.request_session_id;
+
+-- Step 3: Prevent lock escalation
+-- Option A: Disable lock escalation at table level
+ALTER TABLE dbo.LargeTable 
+SET (LOCK_ESCALATION = DISABLE);
+
+-- Option B: Use ROWLOCK hint
+BEGIN TRANSACTION;
+UPDATE dbo.LargeTable WITH (ROWLOCK)
+SET Column = Value
+WHERE Condition = 'Criteria';
+COMMIT;
+
+-- Option C: Break updates into batches
+DECLARE @BatchSize INT = 1000;
+DECLARE @RowsAffected INT = 1;
+
+WHILE @RowsAffected > 0
+BEGIN
+    UPDATE TOP (@BatchSize) dbo.LargeTable WITH (ROWLOCK)
+    SET Status = 'Processed'
+    WHERE Status = 'Pending';
+    
+    SET @RowsAffected = @@ROWCOUNT;
+    
+    WAITFOR DELAY '00:00:00.010'; -- Small delay between batches
+END;
+
+-- Step 4: Optimize queries for row-level locking
+-- A) Add appropriate indexes
+CREATE INDEX IX_LargeTable_Status 
+ON dbo.LargeTable(Status)
+INCLUDE (OtherColumn)
+WHERE Status IN ('Pending', 'Processing');
+
+-- B) Use covering indexes to avoid lookups
+CREATE INDEX IX_Covering_Orders 
+ON dbo.Orders (CustomerID, OrderDate)
+INCLUDE (TotalAmount, Status, ShipDate);
+
+-- Step 5: Implement partitioning for parallel processing
+-- Create partition function
+CREATE PARTITION FUNCTION pf_OrderDate (DATE)
+AS RANGE RIGHT FOR VALUES 
+('2022-01-01', '2023-01-01', '2024-01-01');
+
+-- Create partition scheme
+CREATE PARTITION SCHEME ps_OrderDate
+AS PARTITION pf_OrderDate
+ALL TO ([PRIMARY]);
+
+-- Recreate clustered index on partition scheme
+CREATE CLUSTERED INDEX CI_Orders 
+ON dbo.Orders(OrderDate)
+ON ps_OrderDate(OrderDate);
+
+-- Step 6: Use filtered indexes for selective updates
+CREATE INDEX IX_Active_Orders 
+ON dbo.Orders (CustomerID, OrderDate)
+INCLUDE (TotalAmount)
+WHERE Status = 'Active';
+
+-- Step 7: Monitor lock wait statistics
+SELECT 
+    wait_type,
+    waiting_tasks_count,
+    wait_time_ms,
+    max_wait_time_ms,
+    signal_wait_time_ms
+FROM sys.dm_os_wait_stats
+WHERE wait_type IN (
+    'LCK_M_R', 'LCK_M_U', 'LCK_M_X', -- Row locks
+    'LCK_M_PAG', 'LCK_M_TAB' -- Page/Table locks
+)
+ORDER BY wait_time_ms DESC;
+
+-- Step 8: Implement row versioning
+-- Enable read committed snapshot
+ALTER DATABASE YourDB 
+SET READ_COMMITTED_SNAPSHOT ON;
+
+-- Or snapshot isolation
+ALTER DATABASE YourDB 
+SET ALLOW_SNAPSHOT_ISOLATION ON;
+
+-- Step 9: Use memory-optimized tables for high contention
+-- Enable memory-optimized features
+ALTER DATABASE YourDB 
+ADD FILEGROUP MemoryOptimizedFG 
+CONTAINS MEMORY_OPTIMIZED_DATA;
+
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = 'MemoryOptimizedFile',
+    FILENAME = 'F:\MemoryOptimized\MemoryFile'
+) TO FILEGROUP MemoryOptimizedFG;
+
+-- Create memory-optimized table
+CREATE TABLE dbo.HighContentionTable (
+    ID INT IDENTITY(1,1) PRIMARY KEY NONCLUSTERED,
+    Column1 VARCHAR(100),
+    Column2 INT,
+    INDEX IX_Hash HASH (Column1) WITH (BUCKET_COUNT = 10000)
+) WITH (
+    MEMORY_OPTIMIZED = ON,
+    DURABILITY = SCHEMA_AND_DATA
+);
+
+-- Step 10: Monitor and tune lock escalation thresholds
+-- Check current lock escalation settings
+SELECT 
+    OBJECT_NAME(object_id) AS TableName,
+    lock_escalation_desc
+FROM sys.tables
+WHERE lock_escalation_desc != 'TABLE';
+
+-- Create monitoring for lock escalation events
+CREATE EVENT SESSION [Lock_Escalation_Monitor] ON SERVER 
+ADD EVENT sqlserver.lock_escalation
+ADD TARGET package0.event_file(SET filename=N'C:\Monitor\LockEscalation.xel')
+WITH (STARTUP_STATE=ON);
+GO
+
+ALTER EVENT SESSION [Lock_Escalation_Monitor] ON SERVER STATE = START;
+```
+
+*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
+### **Bottleneck 39: Application Lock Timeouts**
+<a id="bottleneck-39-application-lock-timeouts"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify lock timeout errors
+SELECT 
+    text,
+    creation_time,
+    program_name,
+    nt_user_name
+FROM sys.traces
+CROSS APPLY fn_trace_gettable(
+    (SELECT TOP 1 value FROM sys.fn_trace_getinfo(default) 
+     WHERE property = 2), default)
+WHERE text LIKE '%timeout%'
+    AND text LIKE '%lock%'
+ORDER BY creation_time DESC;
+
+-- Step 2: Monitor current lock timeouts
+SELECT 
+    session_id,
+    command,
+    blocking_session_id,
+    wait_type,
+    wait_time,
+    last_wait_type,
+    wait_resource,
+    transaction_isolation_level,
+    lock_timeout
+FROM sys.dm_exec_requests
+WHERE blocking_session_id > 0
+    OR lock_timeout > 0
+ORDER BY wait_time DESC;
+
+-- Step 3: Configure lock timeout at different levels
+-- A) Server level (default: -1 = no timeout)
+EXEC sp_configure 'lock timeout', 30000; -- 30 seconds
+RECONFIGURE;
+
+-- B) Session level
+SET LOCK_TIMEOUT 30000; -- 30 seconds
+
+-- C) Query level
+SELECT * FROM dbo.Table
+OPTION (LOCK_TIMEOUT 10000); -- 10 seconds
+
+-- Step 4: Implement retry logic in application
+-- C#/.NET example:
+int retryCount = 0;
+bool success = false;
+int lockTimeout = 30000; // 30 seconds
+
+while (!success && retryCount < 3)
+{
+    try
+    {
+        using (SqlConnection conn = new SqlConnection(connectionString))
+        using (SqlCommand cmd = new SqlCommand("YourProcedure", conn))
+        {
+            conn.Open();
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.CommandTimeout = lockTimeout;
+            
+            // Execute command
+            success = true;
+        }
+    }
+    catch (SqlException ex)
+    {
+        if (ex.Number == 1222) // Lock timeout
+        {
+            retryCount++;
+            Thread.Sleep(100 * retryCount); // Exponential backoff
+        }
+        else if (ex.Number == -2) // Timeout expired
+        {
+            retryCount++;
+            Thread.Sleep(100 * retryCount);
+        }
+        else
+        {
+            throw;
+        }
+    }
+}
+
+-- Step 5: Use application locks (sp_getapplock)
+BEGIN TRY
+    DECLARE @Result INT;
+    
+    -- Acquire application lock
+    EXEC @Result = sp_getapplock 
+        @Resource = 'OrderProcessingLock',
+        @LockMode = 'Exclusive',
+        @LockTimeout = 10000; -- 10 seconds
+    
+    IF @Result >= 0 -- Lock acquired
+    BEGIN
+        -- Perform critical operations
+        UPDATE dbo.Orders 
+        SET Status = 'Processed'
+        WHERE OrderID = @OrderID;
+        
+        -- Release lock
+        EXEC sp_releaseapplock @Resource = 'OrderProcessingLock';
+    END
+    ELSE
+    BEGIN
+        -- Handle lock timeout
+        RAISERROR('Unable to acquire application lock', 16, 1);
+    END
+END TRY
+BEGIN CATCH
+    -- Handle errors
+    THROW;
+END CATCH;
+
+-- Step 6: Implement optimistic concurrency control
+-- Add rowversion/timestamp column
+ALTER TABLE dbo.Orders
+ADD RowVersion ROWVERSION;
+
+-- Use in updates
+CREATE PROCEDURE dbo.UpdateOrder
+    @OrderID INT,
+    @NewStatus VARCHAR(50),
+    @OriginalRowVersion BINARY(8)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    UPDATE dbo.Orders
+    SET Status = @NewStatus,
+        ModifiedDate = GETDATE()
+    WHERE OrderID = @OrderID
+        AND RowVersion = @OriginalRowVersion;
+    
+    IF @@ROWCOUNT = 0
+    BEGIN
+        RAISERROR('Concurrency violation: Row was modified by another user', 16, 1);
+    END
+END;
+
+-- Step 7: Monitor and alert on lock timeouts
+CREATE TABLE dbo.LockTimeoutHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    TimeoutDate DATETIME DEFAULT GETDATE(),
+    SessionID INT,
+    DatabaseName NVARCHAR(128),
+    ObjectName NVARCHAR(128),
+    WaitResource NVARCHAR(256),
+    QueryText NVARCHAR(MAX)
+);
+
+-- Create alert for lock timeout
+EXEC msdb.dbo.sp_add_alert
+    @name = N'Lock Timeout Alert',
+    @message_id = 1222, -- Lock timeout error
+    @severity = 0,
+    @enabled = 1,
+    @delay_between_responses = 60,
+    @include_event_description_in = 1;
+
+-- Step 8: Use READPAST hint for queue processing
+-- Process queue items without waiting
+WHILE 1=1
+BEGIN
+    DECLARE @NextItemID INT;
+    
+    -- Get next item without blocking
+    SELECT TOP 1 @NextItemID = ItemID
+    FROM dbo.ProcessingQueue WITH (READPAST, UPDLOCK)
+    WHERE Status = 'Pending'
+    ORDER BY CreatedDate;
+    
+    IF @NextItemID IS NULL
+        BREAK;
+    
+    -- Process item
+    EXEC dbo.ProcessItem @ItemID = @NextItemID;
+END;
+
+-- Step 9: Implement deadlock priority
+-- Set deadlock priority for critical transactions
+SET DEADLOCK_PRIORITY HIGH;
+
+BEGIN TRANSACTION;
+-- Critical operations
+COMMIT;
+
+-- Step 10: Use snapshot isolation to avoid locks
+ALTER DATABASE YourDB 
+SET ALLOW_SNAPSHOT_ISOLATION ON;
+
+SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+
+BEGIN TRANSACTION;
+-- Read operations don't take shared locks
+SELECT * FROM dbo.LargeTable WHERE Condition;
+COMMIT;
+```
+
+### **Bottleneck 40: Snapshot Isolation Overhead**
+<a id="bottleneck-40-snapshot-isolation-overhead"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Monitor snapshot isolation overhead
+SELECT 
+    DB_NAME(database_id) AS DatabaseName,
+    COUNT(*) * 8/1024 AS VersionStore_MB,
+    SUM(record_length_first_part_in_bytes)/1024/1024 AS RecordSize_MB,
+    MIN(abort_sequence_num) AS OldestActiveTransaction
+FROM sys.dm_tran_version_store
+GROUP BY database_id
+ORDER BY VersionStore_MB DESC;
+
+-- Step 2: Check tempdb version store usage
+SELECT 
+    SUM(version_store_reserved_page_count) * 8/1024 AS VersionStore_MB,
+    SUM(user_object_reserved_page_count) * 8/1024 AS UserObjects_MB,
+    SUM(internal_object_reserved_page_count) * 8/1024 AS InternalObjects_MB,
+    (SUM(version_store_reserved_page_count) * 100.0 / 
+        NULLIF(SUM(version_store_reserved_page_count + 
+              user_object_reserved_page_count + 
+              internal_object_reserved_page_count), 0)) 
+        AS VersionStorePercent
+FROM tempdb.sys.dm_db_file_space_usage;
+
+-- Step 3: Identify long-running transactions
+SELECT 
+    s.session_id,
+    s.login_name,
+    s.host_name,
+    s.program_name,
+    t.transaction_id,
+    t.transaction_begin_time,
+    DATEDIFF(SECOND, t.transaction_begin_time, GETDATE()) AS TransactionAge_Seconds,
+    t.transaction_type,
+    t.transaction_state,
+    est.text AS QueryText
+FROM sys.dm_tran_active_transactions t
+INNER JOIN sys.dm_tran_session_transactions st ON t.transaction_id = st.transaction_id
+INNER JOIN sys.dm_exec_sessions s ON st.session_id = s.session_id
+LEFT JOIN sys.dm_exec_requests r ON s.session_id = r.session_id
+OUTER APPLY sys.dm_exec_sql_text(r.sql_handle) est
+WHERE t.transaction_begin_time < DATEADD(MINUTE, -5, GETDATE())
+ORDER BY TransactionAge_Seconds DESC;
+
+-- Step 4: Monitor snapshot isolation performance
+SELECT 
+    qs.plan_handle,
+    qs.execution_count,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    qs.total_worker_time/1000000 AS Total_CPU_Seconds,
+    qs.total_logical_reads/1024/1024 AS Total_Logical_Reads_GB,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE st.text LIKE '%SET TRANSACTION ISOLATION LEVEL SNAPSHOT%'
+    OR qp.query_plan.exist('//*[@IsRowVersion = "1"]') = 1
+ORDER BY qs.total_elapsed_time DESC;
+
+-- Step 5: Optimize snapshot isolation configuration
+-- A) Use READ_COMMITTED_SNAPSHOT instead of SNAPSHOT
+ALTER DATABASE YourDB 
+SET READ_COMMITTED_SNAPSHOT ON;
+
+-- B) Limit snapshot isolation usage
+ALTER DATABASE YourDB 
+SET ALLOW_SNAPSHOT_ISOLATION OFF;
+
+-- Or enable only when needed
+ALTER DATABASE YourDB 
+SET ALLOW_SNAPSHOT_ISOLATION ON;
+
+-- Use only for specific transactions
+SET TRANSACTION ISOLATION LEVEL SNAPSHOT;
+
+-- Step 6: Manage version store cleanup
+-- Check version store generation rate
+SELECT 
+    DB_NAME(database_id) AS DatabaseName,
+    transaction_sequence_num,
+    version_sequence_num,
+    record_length_first_part_in_bytes,
+    record_image_first_part,
+    record_length_second_part_in_bytes,
+    record_image_second_part
+FROM sys.dm_tran_version_store
+ORDER BY transaction_sequence_num;
+
+-- Force version store cleanup (if needed)
+DBCC FREESYSTEMCACHE ('ALL');
+DBCC FREESESSIONCACHE;
+
+-- Step 7: Implement transaction best practices
+-- A) Keep transactions short
+-- B) Avoid user interaction in transactions
+-- C) Use appropriate isolation levels
+
+CREATE PROCEDURE dbo.ProcessOrder
+    @OrderID INT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET XACT_ABORT ON;
+    
+    BEGIN TRY
+        BEGIN TRANSACTION;
+        
+        -- Quick operations only
+        UPDATE dbo.Orders
+        SET Status = 'Processing'
+        WHERE OrderID = @OrderID;
+        
+        INSERT INTO dbo.OrderHistory (OrderID, Status, ChangedDate)
+        VALUES (@OrderID, 'Processing', GETDATE());
+        
+        COMMIT TRANSACTION;
+        
+        -- Long-running operations outside transaction
+        EXEC dbo.SendNotification @OrderID;
+        EXEC dbo.UpdateInventory @OrderID;
+        
+    END TRY
+    BEGIN CATCH
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+        
+        THROW;
+    END CATCH
+END;
+
+-- Step 8: Monitor and alert on version store growth
+-- Create alert for tempdb version store
+EXEC msdb.dbo.sp_add_alert
+    @name = N'Version Store Growth Alert',
+    @message_id = 0,
+    @severity = 0,
+    @enabled = 1,
+    @delay_between_responses = 300,
+    @notification_message = N'TempDB version store is growing rapidly.',
+    @performance_condition = N'SQLServer:Transactions|Version Store Size (KB)||>|1048576', -- 1GB
+    @include_event_description_in = 1;
+
+-- Step 9: Optimize tempdb for snapshot isolation
+-- Configure multiple tempdb files
+ALTER DATABASE tempdb 
+MODIFY FILE (NAME = tempdev, SIZE = 8GB, FILEGROWTH = 512MB);
+
+DECLARE @i INT = 2;
+WHILE @i <= 8
+BEGIN
+    EXEC (N'ALTER DATABASE tempdb ADD FILE (NAME = tempdev' 
+        + CAST(@i AS NVARCHAR) 
+        + N', FILENAME = N''F:\TempDB\tempdb' 
+        + CAST(@i AS NVARCHAR) 
+        + N'.ndf'', SIZE = 8GB, FILEGROWTH = 512MB)');
+    SET @i += 1;
+END;
+
+-- Step 10: Consider alternatives to snapshot isolation
+-- A) Use READ COMMITTED with NOLOCK for reporting
+SELECT * FROM dbo.LargeTable WITH (NOLOCK)
+WHERE CreatedDate > '2023-01-01';
+
+-- B) Use indexed views for consistent reads
+CREATE VIEW dbo.vw_OrderSummary
+WITH SCHEMABINDING
+AS
+SELECT 
+    CustomerID,
+    COUNT_BIG(*) AS OrderCount,
+    SUM(TotalAmount) AS TotalAmount
+FROM dbo.Orders
+GROUP BY CustomerID;
+GO
+
+CREATE UNIQUE CLUSTERED INDEX IX_vw_OrderSummary 
+ON dbo.vw_OrderSummary(CustomerID);
+
+-- C) Use change data capture or temporal tables
+-- Enable temporal tables (SQL Server 2016+)
+ALTER TABLE dbo.Orders
+ADD 
+    SysStartTime DATETIME2 GENERATED ALWAYS AS ROW START HIDDEN DEFAULT GETUTCDATE(),
+    SysEndTime DATETIME2 GENERATED ALWAYS AS ROW END HIDDEN DEFAULT CONVERT(DATETIME2, '9999-12-31 23:59:59.9999999'),
+    PERIOD FOR SYSTEM_TIME (SysStartTime, SysEndTime);
+
+ALTER TABLE dbo.Orders
+SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.Orders_History));
+```
+
+*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
+---
+
+## **Category 4: Advanced Configuration Bottlenecks (5 Issues)**
+
+### **Bottleneck 41: Cost Threshold Too Low**
+<a id="bottleneck-41-cost-threshold-too-low"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Check current cost threshold for parallelism
+EXEC sp_configure 'show advanced options', 1;
+RECONFIGURE;
+EXEC sp_configure 'cost threshold for parallelism';
+
+-- Step 2: Analyze query costs
+SELECT 
+    qs.plan_handle,
+    qs.total_worker_time/1000000 AS Total_CPU_Seconds,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    qs.execution_count,
+    qs.total_elapsed_time/qs.execution_count/1000 AS Avg_Duration_ms,
+    qs.query_cost,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qp.query_plan.exist('//*[@Parallel = "1"]') = 1
+    AND qs.query_cost < 50 -- Queries with low cost using parallelism
+ORDER BY qs.execution_count DESC;
+
+-- Step 3: Monitor parallel query performance
+SELECT 
+    qs.plan_handle,
+    qs.total_worker_time/1000000 AS Total_CPU_Seconds,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    qs.execution_count,
+    CASE 
+        WHEN qs.total_worker_time > 0 THEN
+            CAST(qs.total_elapsed_time * 1.0 / qs.total_worker_time AS DECIMAL(10,2))
+        ELSE 0
+    END AS Parallelism_Overhead_Ratio,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qp.query_plan.exist('//*[@Parallel = "1"]') = 1
+ORDER BY Parallelism_Overhead_Ratio DESC;
+
+-- Step 4: Determine optimal cost threshold
+-- Analyze query cost distribution
+SELECT 
+    CostRange = 
+        CASE 
+            WHEN query_cost < 5 THEN '0-5'
+            WHEN query_cost < 10 THEN '5-10'
+            WHEN query_cost < 25 THEN '10-25'
+            WHEN query_cost < 50 THEN '25-50'
+            WHEN query_cost < 100 THEN '50-100'
+            ELSE '100+'
+        END,
+    COUNT(*) AS QueryCount,
+    SUM(execution_count) AS TotalExecutions,
+    AVG(total_elapsed_time/execution_count/1000) AS AvgDuration_ms,
+    SUM(total_worker_time)/1000000 AS TotalCPU_Seconds
+FROM sys.dm_exec_query_stats
+WHERE query_cost > 0
+GROUP BY 
+    CASE 
+        WHEN query_cost < 5 THEN '0-5'
+        WHEN query_cost < 10 THEN '5-10'
+        WHEN query_cost < 25 THEN '10-25'
+        WHEN query_cost < 50 THEN '25-50'
+        WHEN query_cost < 100 THEN '50-100'
+        ELSE '100+'
+    END
+ORDER BY MIN(query_cost);
+
+-- Step 5: Set appropriate cost threshold
+-- For modern hardware (default is 5, too low)
+EXEC sp_configure 'cost threshold for parallelism', 50;
+RECONFIGURE;
+
+-- For high-performance servers
+EXEC sp_configure 'cost threshold for parallelism', 100;
+RECONFIGURE;
+
+-- Step 6: Use query hints for specific queries
+-- Force serial execution for small queries
+SELECT * FROM dbo.SmallTable 
+WHERE Column = 'Value'
+OPTION (MAXDOP 1);
+
+-- Force parallel execution for large queries
+SELECT * FROM dbo.LargeTable 
+WHERE Column = 'Value'
+OPTION (MAXDOP 4, QUERYTRACEON 8649);
+
+-- Step 7: Monitor CXPACKET waits
+SELECT 
+    wait_type,
+    waiting_tasks_count,
+    wait_time_ms,
+    max_wait_time_ms,
+    signal_wait_time_ms
+FROM sys.dm_os_wait_stats
+WHERE wait_type = 'CXPACKET'
+ORDER BY wait_time_ms DESC;
+
+-- Step 8: Implement DOP Feedback (SQL Server 2022+)
+-- Enable automatic degree of parallelism feedback
+ALTER DATABASE CURRENT 
+SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON);
+
+-- Check DOP feedback recommendations
+SELECT * FROM sys.dm_db_tuning_recommendations
+WHERE reason LIKE '%DOP%';
+
+-- Step 9: Configure MAXDOP appropriately
+-- Check current MAXDOP
+EXEC sp_configure 'max degree of parallelism';
+
+-- Set MAXDOP based on NUMA nodes
+DECLARE @NumaNodes INT, @CoresPerNuma INT, @LogicalCPUs INT;
+
+SELECT @LogicalCPUs = cpu_count FROM sys.dm_os_sys_info;
+SELECT @NumaNodes = COUNT(DISTINCT memory_node_id) 
+FROM sys.dm_os_nodes 
+WHERE node_state_desc = 'ONLINE';
+
+SET @CoresPerNuma = @LogicalCPUs / @NumaNodes;
+
+DECLARE @RecommendedMAXDOP INT;
+IF @NumaNodes = 1
+BEGIN
+    IF @LogicalCPUs <= 8
+        SET @RecommendedMAXDOP = 0; -- Let SQL Server decide
+    ELSE
+        SET @RecommendedMAXDOP = 8;
+END
+ELSE
+BEGIN
+    SET @RecommendedMAXDOP = @CoresPerNuma;
+    IF @RecommendedMAXDOP > 8
+        SET @RecommendedMAXDOP = 8;
+END
+
+EXEC sp_configure 'max degree of parallelism', @RecommendedMAXDOP;
+RECONFIGURE;
+
+-- Step 10: Create monitoring for parallelism changes
+CREATE TABLE dbo.ParallelismHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CaptureDate DATETIME DEFAULT GETDATE(),
+    CostThreshold INT,
+    MaxDOP INT,
+    CXPACKET_Waits_ms BIGINT,
+    ParallelQueryCount INT,
+    AvgParallelOverhead DECIMAL(10,2)
+);
+
+-- Create job to monitor daily
+INSERT INTO dbo.ParallelismHistory 
+    (CostThreshold, MaxDOP, CXPACKET_Waits_ms, ParallelQueryCount)
+SELECT 
+    (SELECT value FROM sys.configurations WHERE name = 'cost threshold for parallelism'),
+    (SELECT value FROM sys.configurations WHERE name = 'max degree of parallelism'),
+    (SELECT wait_time_ms FROM sys.dm_os_wait_stats WHERE wait_type = 'CXPACKET'),
+    (SELECT COUNT(*) FROM sys.dm_exec_query_stats qs
+     CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+     WHERE qp.query_plan.exist('//*[@Parallel = "1"]') = 1);
+```
+
+### **Bottleneck 42: Max Worker Threads**
+<a id="bottleneck-42-max-worker-threads"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Check current max worker threads configuration
+EXEC sp_configure 'show advanced options', 1;
+RECONFIGURE;
+EXEC sp_configure 'max worker threads';
+
+-- Step 2: Monitor thread usage
+SELECT 
+    scheduler_id,
+    cpu_id,
+    status,
+    is_online,
+    current_tasks_count,
+    runnable_tasks_count,
+    current_workers_count,
+    active_workers_count,
+    work_queue_count,
+    pending_disk_io_count
+FROM sys.dm_os_schedulers
+WHERE status = 'VISIBLE ONLINE'
+ORDER BY scheduler_id;
+
+-- Step 3: Check thread pool usage
+SELECT 
+    SUM(current_workers_count) AS CurrentWorkers,
+    SUM(active_workers_count) AS ActiveWorkers,
+    SUM(runnable_tasks_count) AS RunnableTasks,
+    SUM(work_queue_count) AS WorkQueue,
+    SUM(pending_disk_io_count) AS PendingIO
+FROM sys.dm_os_schedulers
+WHERE status = 'VISIBLE ONLINE';
+
+-- Step 4: Calculate optimal max worker threads
+-- Default formula: 
+-- For <= 4 CPUs: 512
+-- For > 4 CPUs: 512 + ((logical_cpus - 4) * 16)
+
+DECLARE @LogicalCPUs INT;
+SELECT @LogicalCPUs = cpu_count FROM sys.dm_os_sys_info;
+
+DECLARE @RecommendedMaxWorkerThreads INT;
+IF @LogicalCPUs <= 4
+    SET @RecommendedMaxWorkerThreads = 512;
+ELSE
+    SET @RecommendedMaxWorkerThreads = 512 + ((@LogicalCPUs - 4) * 16);
+
+PRINT 'Current CPUs: ' + CAST(@LogicalCPUs AS VARCHAR);
+PRINT 'Recommended max worker threads: ' + CAST(@RecommendedMaxWorkerThreads AS VARCHAR);
+PRINT 'Default max worker threads: ' + CAST(@LogicalCPUs * 256 AS VARCHAR);
+
+-- Step 5: Set max worker threads
+-- For most systems, 0 (default) is fine
+EXEC sp_configure 'max worker threads', 0; -- Let SQL Server manage
+RECONFIGURE;
+
+-- For specialized systems, set specific value
+EXEC sp_configure 'max worker threads', 2048;
+RECONFIGURE;
+
+-- Step 6: Monitor thread starvation
+SELECT 
+    wait_type,
+    waiting_tasks_count,
+    wait_time_ms,
+    max_wait_time_ms,
+    signal_wait_time_ms
+FROM sys.dm_os_wait_stats
+WHERE wait_type IN (
+    'THREADPOOL', -- Thread pool exhaustion
+    'SOS_SCHEDULER_YIELD' -- Scheduler yields
+)
+ORDER BY wait_time_ms DESC;
+
+-- Step 7: Check for thread leaks
+SELECT 
+    s.session_id,
+    s.login_name,
+    s.host_name,
+    s.program_name,
+    r.command,
+    r.status,
+    r.wait_type,
+    r.wait_time,
+    r.last_wait_type,
+    t.text AS QueryText
+FROM sys.dm_exec_sessions s
+LEFT JOIN sys.dm_exec_requests r ON s.session_id = r.session_id
+OUTER APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE s.is_user_process = 1
+    AND s.status = 'sleeping'
+    AND s.last_request_end_time < DATEADD(MINUTE, -10, GETDATE())
+ORDER BY s.last_request_end_time;
+
+-- Step 8: Configure connection pooling
+-- Application connection string:
+-- "Server=YourServer;Database=YourDB;Integrated Security=True;Max Pool Size=100;Min Pool Size=10;Connection Lifetime=300;"
+
+-- Step 9: Use lightweight pooling (fiber mode)
+-- Only for specific workloads (usually not recommended)
+EXEC sp_configure 'lightweight pooling', 1;
+RECONFIGURE;
+
+-- Step 10: Monitor and alert on thread exhaustion
+-- Create performance counter alert
+EXEC msdb.dbo.sp_add_alert
+    @name = N'Worker Thread Exhaustion Alert',
+    @message_id = 0,
+    @severity = 0,
+    @enabled = 1,
+    @delay_between_responses = 300,
+    @notification_message = N'Worker thread usage is high.',
+    @performance_condition = N'SQLServer:General Statistics|User Connections||>|5000',
+    @include_event_description_in = 1;
+
+-- Create extended event for thread pool exhaustion
+CREATE EVENT SESSION [Thread_Pool_Monitor] ON SERVER 
+ADD EVENT sqlserver.thread_pool_task_enqueued
+ADD TARGET package0.event_file(SET filename=N'C:\Monitor\ThreadPool.xel')
+WITH (STARTUP_STATE=ON);
+GO
+
+ALTER EVENT SESSION [Thread_Pool_Monitor] ON SERVER STATE = START;
+```
+
+### **Bottleneck 43: Backup Compression**
+<a id="bottleneck-43-backup-compression"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Check backup compression configuration
+SELECT 
+    value,
+    value_in_use,
+    description
+FROM sys.configurations
+WHERE name = 'backup compression default';
+
+-- Step 2: Analyze backup performance
+SELECT 
+    database_name,
+    backup_start_date,
+    backup_finish_date,
+    DATEDIFF(SECOND, backup_start_date, backup_finish_date) AS Duration_Seconds,
+    backup_size/1024/1024 AS BackupSize_MB,
+    compressed_backup_size/1024/1024 AS CompressedSize_MB,
+    CASE 
+        WHEN backup_size > 0 THEN 
+            CAST((backup_size - compressed_backup_size) * 100.0 / backup_size AS DECIMAL(5,2))
+        ELSE 0 
+    END AS Compression_Percent,
+    physical_device_name,
+    backup_set_id
+FROM msdb.dbo.backupset bs
+INNER JOIN msdb.dbo.backupmediafamily bmf ON bs.media_set_id = bmf.media_set_id
+WHERE backup_start_date > DATEADD(DAY, -7, GETDATE())
+ORDER BY backup_start_date DESC;
+
+-- Step 3: Enable backup compression default
+EXEC sp_configure 'backup compression default', 1;
+RECONFIGURE;
+
+-- Step 4: Use backup compression with appropriate settings
+-- Standard backup with compression
+BACKUP DATABASE YourDB 
+TO DISK = 'D:\Backups\YourDB_Full.bak'
+WITH COMPRESSION, STATS = 5;
+
+-- Backup with specific compression level (SQL Server 2016+)
+BACKUP DATABASE YourDB 
+TO DISK = 'D:\Backups\YourDB_Full.bak'
+WITH COMPRESSION (ALGORITHM = MS_XPRESS), STATS = 5;
+
+-- Step 5: Monitor backup compression CPU impact
+SELECT 
+    r.session_id,
+    r.command,
+    r.start_time,
+    r.percent_complete,
+    r.cpu_time,
+    r.total_elapsed_time/1000 AS Elapsed_Seconds,
+    r.reads/1024/1024 AS Reads_GB,
+    r.writes/1024/1024 AS Writes_GB,
+    t.text AS BackupCommand
+FROM sys.dm_exec_requests r
+CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE r.command LIKE '%BACKUP%'
+    AND t.text LIKE '%COMPRESSION%';
+
+-- Step 6: Implement backup acceleration (SQL Server 2019+)
+BACKUP DATABASE YourDB 
+TO DISK = 'D:\Backups\YourDB_Full.bak'
+WITH 
+    COMPRESSION,
+    MAXTRANSFERSIZE = 4194304, -- 4MB
+    BUFFERCOUNT = 50,
+    CHECKSUM,
+    STATS = 5;
+
+-- Step 7: Use backup striping for large databases
+BACKUP DATABASE YourDB 
+TO DISK = 'D:\Backups\YourDB_Part1.bak',
+       DISK = 'E:\Backups\YourDB_Part2.bak',
+       DISK = 'F:\Backups\YourDB_Part3.bak'
+WITH COMPRESSION, STATS = 5;
+
+-- Step 8: Configure backup compression for specific databases
+-- Enable for specific database
+ALTER DATABASE YourDB 
+SET RECOVERY FULL WITH NO_WAIT;
+
+-- Use script to backup with compression
+DECLARE @DBName NVARCHAR(128);
+DECLARE @BackupPath NVARCHAR(256);
+DECLARE @FileName NVARCHAR(256);
+
+DECLARE db_cursor CURSOR FOR 
+SELECT name 
+FROM sys.databases 
+WHERE name NOT IN ('master', 'model', 'msdb', 'tempdb')
+    AND state = 0; -- Online databases
+
+OPEN db_cursor;
+FETCH NEXT FROM db_cursor INTO @DBName;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SET @BackupPath = 'D:\Backups\';
+    SET @FileName = @BackupPath + @DBName + '_' + 
+        REPLACE(CONVERT(VARCHAR, GETDATE(), 112), '-', '') + '.bak';
+    
+    DECLARE @SQL NVARCHAR(MAX);
+    SET @SQL = 'BACKUP DATABASE [' + @DBName + '] 
+                TO DISK = ''' + @FileName + '''
+                WITH COMPRESSION, STATS = 5;';
+    
+    EXEC sp_executesql @SQL;
+    
+    FETCH NEXT FROM db_cursor INTO @DBName;
+END
+
+CLOSE db_cursor;
+DEALLOCATE db_cursor;
+
+-- Step 9: Monitor backup performance over time
+CREATE TABLE dbo.BackupPerformanceHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    BackupDate DATETIME DEFAULT GETDATE(),
+    DatabaseName NVARCHAR(128),
+    BackupType NVARCHAR(20),
+    Duration_Seconds INT,
+    Size_MB DECIMAL(18,2),
+    CompressedSize_MB DECIMAL(18,2),
+    Compression_Percent DECIMAL(5,2),
+    Throughput_MBps DECIMAL(10,2)
+);
+
+-- Create job to capture backup performance
+INSERT INTO dbo.BackupPerformanceHistory 
+    (DatabaseName, BackupType, Duration_Seconds, 
+     Size_MB, CompressedSize_MB, Compression_Percent, Throughput_MBps)
+SELECT 
+    database_name,
+    type,
+    DATEDIFF(SECOND, backup_start_date, backup_finish_date),
+    backup_size/1024/1024.0,
+    compressed_backup_size/1024/1024.0,
+    CASE 
+        WHEN backup_size > 0 THEN 
+            CAST((backup_size - compressed_backup_size) * 100.0 / backup_size AS DECIMAL(5,2))
+        ELSE 0 
+    END,
+    (backup_size/1024/1024.0) / 
+        NULLIF(DATEDIFF(SECOND, backup_start_date, backup_finish_date), 0)
+FROM msdb.dbo.backupset
+WHERE backup_start_date > DATEADD(HOUR, -1, GETDATE());
+
+-- Step 10: Consider alternative backup solutions
+-- A) Use backup to URL (Azure Blob Storage)
+BACKUP DATABASE YourDB 
+TO URL = 'https://storageaccount.blob.core.windows.net/container/YourDB.bak'
+WITH CREDENTIAL = 'MyCredential',
+     COMPRESSION, STATS = 5;
+
+-- B) Use third-party backup tools
+-- Examples: Redgate SQL Backup, Idera SQL Safe, etc.
+
+-- C) Implement backup encryption (SQL Server 2014+)
+BACKUP DATABASE YourDB 
+TO DISK = 'D:\Backups\YourDB_Full.bak'
+WITH 
+    COMPRESSION,
+    ENCRYPTION (ALGORITHM = AES_256, SERVER CERTIFICATE = BackupCert),
+    STATS = 5;
+```
+
+### **Bottleneck 44: Trace Flags Missing**
+<a id="bottleneck-44-trace-flags-missing"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Check currently enabled trace flags
+DBCC TRACESTATUS(-1);
+
+-- Step 2: Identify common missing trace flags
+/*
+Common Trace Flags:
+- 1117: Uniform file growth across all files in filegroup
+- 1118: Remove single page allocations (tempdb contention)
+- 1222: Capture deadlock graphs in error log
+- 3226: Suppress backup success messages
+- 4199: Query optimizer fixes
+- 8048: Convert serial query memory grants to use shared memory
+- 8079: Fix for DFSORT in batch mode
+- 8721: Disable pre-fetching for DBCC CHECKDB
+- 9024: Disable Log Pool for indirect checkpoints
+*/
+
+-- Step 3: Enable critical trace flags
+-- Start SQL Server with trace flags in Configuration Manager
+-- Or use DBCC TRACEON
+
+-- For tempdb contention (SQL Server 2016+ not needed)
+DBCC TRACEON (1118, -1); -- Uniform extent allocation
+DBCC TRACEON (1117, -1); -- Uniform file growth
+
+-- For deadlock troubleshooting
+DBCC TRACEON (1222, -1); -- Deadlock graphs in error log
+DBCC TRACEON (1204, -1); -- Deadlock chain information
+
+-- For query optimizer fixes
+DBCC TRACEON (4199, -1); -- Enable all query optimizer fixes
+
+-- Step 4: Monitor trace flag impact
+SELECT 
+    trace_flag,
+    status,
+    global,
+    session
+FROM sys.dm_exec_sessions
+CROSS APPLY sys.dm_exec_session_wait_stats(13)
+WHERE session_id = @@SPID;
+
+-- Step 5: Implement trace flags at startup
+-- Add to SQL Server startup parameters:
+-- -T1117 -T1118 -T1222 -T3226 -T4199
+
+-- Step 6: Use trace flags for specific scenarios
+-- For memory grant issues
+DBCC TRACEON (9347, -1); -- Disable batch mode for rowstore
+DBCC TRACEON (9389, -1); -- Dynamic memory grant for batch mode
+
+-- For cardinality estimation
+DBCC TRACEON (2312, -1); -- Use CE 70
+DBCC TRACEON (9481, -1); -- Use legacy cardinality estimator
+
+-- For tempdb performance
+DBCC TRACEON (3427, -1); -- Improve tempdb latch concurrency
+
+-- Step 7: Monitor and document trace flags
+CREATE TABLE dbo.TraceFlagHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    ChangeDate DATETIME DEFAULT GETDATE(),
+    TraceFlag INT,
+    Action NVARCHAR(10), -- ENABLE/DISABLE
+    Reason NVARCHAR(500),
+    ChangedBy NVARCHAR(128)
+);
+
+-- Log trace flag changes
+CREATE TRIGGER trg_TraceFlagChange
+ON ALL SERVER
+FOR DDL_SERVER_LEVEL_EVENTS
+AS
+BEGIN
+    IF EVENTDATA().value('(/EVENT_INSTANCE/EventType)[1]', 'NVARCHAR(100)') 
+        = 'TRACE_FLAG_CHANGED'
+    BEGIN
+        INSERT INTO dbo.TraceFlagHistory 
+            (TraceFlag, Action, Reason, ChangedBy)
+        VALUES (
+            EVENTDATA().value('(/EVENT_INSTANCE/TraceFlag)[1]', 'INT'),
+            EVENTDATA().value('(/EVENT_INSTANCE/Action)[1]', 'NVARCHAR(10)'),
+            EVENTDATA().value('(/EVENT_INSTANCE/Reason)[1]', 'NVARCHAR(500)'),
+            EVENTDATA().value('(/EVENT_INSTANCE/LoginName)[1]', 'NVARCHAR(128)')
+        );
+    END
+END;
+
+-- Step 8: Use DBCC TRACEON for session-specific flags
+-- Enable for current session only
+DBCC TRACEON (8675); -- Show query optimization steps
+
+-- Enable globally
+DBCC TRACEON (8675, -1);
+
+-- Step 9: Review and clean up unnecessary trace flags
+-- Check which trace flags are still needed
+SELECT 
+    tf.trace_flag,
+    tf.status,
+    tf.global,
+    tf.session,
+    CASE 
+        WHEN tf.trace_flag = 1117 THEN 'Uniform file growth'
+        WHEN tf.trace_flag = 1118 THEN 'Uniform extent allocation'
+        WHEN tf.trace_flag = 1222 THEN 'Deadlock graphs'
+        WHEN tf.trace_flag = 3226 THEN 'Suppress backup messages'
+        WHEN tf.trace_flag = 4199 THEN 'Query optimizer fixes'
+        ELSE 'Other'
+    END AS Description
+FROM sys.dm_exec_sessions s
+CROSS APPLY sys.dm_exec_session_wait_stats(s.session_id) tf
+WHERE s.session_id = @@SPID
+    AND tf.trace_flag IS NOT NULL;
+
+-- Step 10: Test trace flag impact
+-- Create baseline before enabling trace flag
+EXEC sp_create_baseline @baseline_name = 'Before_TF4199';
+
+-- Enable trace flag
+DBCC TRACEON (4199, -1);
+
+-- Run workload tests
+EXEC sp_run_workload @workload_name = 'StandardWorkload';
+
+-- Compare performance
+EXEC sp_compare_baseline 
+    @baseline1 = 'Before_TF4199',
+    @baseline2 = 'Current';
+
+-- Disable if no improvement
+DBCC TRACEOFF (4199, -1);
+```
+
+### **Bottleneck 45: Instant File Initialization**
+<a id="bottleneck-45-instant-file-initialization"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Check if Instant File Initialization is enabled
+EXEC xp_instance_regread 
+    N'HKEY_LOCAL_MACHINE', 
+    N'SOFTWARE\Microsoft\Windows NT\CurrentVersion\Perflib', 
+    N'Last Counter';
+
+-- Alternative method
+SELECT 
+    servicename,
+    instant_file_initialization_enabled
+FROM sys.dm_server_services
+WHERE servicename LIKE '%SQL Server%';
+
+-- Step 2: Monitor file growth operations
+SELECT 
+    te.name AS EventName,
+    t.text_data,
+    te.timestamp,
+    DB_NAME(te.database_id) AS DatabaseName,
+    te.file_name,
+    te.duration/1000 AS Duration_Seconds,
+    te.growth_in_kb/1024 AS Growth_MB
+FROM sys.trace_events te
+LEFT JOIN sys.trace_subclass_values t 
+    ON te.trace_event_id = t.trace_event_id
+WHERE te.name LIKE '%Auto Grow%' 
+    OR te.name LIKE '%File Growth%'
+ORDER BY te.timestamp DESC;
+
+-- Step 3: Enable Instant File Initialization
+-- Requirements:
+-- 1. SQL Server service account must have "Perform volume maintenance tasks" permission
+-- 2. SQL Server 2005+
+
+-- Steps to enable:
+-- 1. Open Local Security Policy (secpol.msc)
+-- 2. Navigate to: Local Policies > User Rights Assignment
+-- 3. Find "Perform volume maintenance tasks"
+-- 4. Add SQL Server service account
+-- 5. Restart SQL Server service
+
+-- Step 4: Verify IFI is working
+-- Check error log for file initialization messages
+EXEC sp_readerrorlog 0, 1, 'zero';
+
+-- Monitor file growth performance
+SELECT 
+    DB_NAME(database_id) AS DatabaseName,
+    name AS LogicalName,
+    (size * 8)/1024 AS Size_MB,
+    growth,
+    is_percent_growth,
+    physical_name
+FROM sys.master_files
+WHERE growth > 0
+ORDER BY Size_MB DESC;
+
+-- Step 5: Optimize file growth settings
+-- Pre-size files to reduce growth operations
+ALTER DATABASE YourDB 
+MODIFY FILE (
+    NAME = YourDB_Data,
+    SIZE = 50000MB -- 50GB
+);
+
+-- Set appropriate growth increments
+ALTER DATABASE YourDB 
+MODIFY FILE (
+    NAME = YourDB_Data,
+    FILEGROWTH = 1024MB -- 1GB increments (not percent!)
+);
+
+-- Step 6: Monitor tempdb file growth
+-- TempDB benefits significantly from IFI
+SELECT 
+    name,
+    physical_name,
+    (size * 8)/1024 AS Size_MB,
+    growth,
+    is_percent_growth
+FROM tempdb.sys.database_files;
+
+-- Configure TempDB for optimal performance
+USE master;
+GO
+
+ALTER DATABASE tempdb 
+MODIFY FILE (
+    NAME = tempdev,
+    SIZE = 8192MB, -- 8GB
+    FILEGROWTH = 512MB
+);
+
+-- Add multiple tempdb files
+DECLARE @i INT = 2;
+WHILE @i <= 8
+BEGIN
+    EXEC (N'ALTER DATABASE tempdb ADD FILE (NAME = tempdev' 
+        + CAST(@i AS NVARCHAR) 
+        + N', FILENAME = N''F:\TempDB\tempdb' 
+        + CAST(@i AS NVARCHAR) 
+        + N'.ndf'', SIZE = 8192MB, FILEGROWTH = 512MB)');
+    SET @i += 1;
+END;
+
+-- Step 7: Implement monitoring for file growth
+CREATE TABLE dbo.FileGrowthHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    GrowthDate DATETIME DEFAULT GETDATE(),
+    DatabaseName NVARCHAR(128),
+    FileName NVARCHAR(128),
+    GrowthSize_MB DECIMAL(18,2),
+    Duration_Seconds INT,
+    Throughput_MBps DECIMAL(10,2)
+);
+
+-- Create extended event session
+CREATE EVENT SESSION [File_Growth_Monitor] ON SERVER 
+ADD EVENT sqlserver.database_file_size_change
+ADD TARGET package0.event_file(SET filename=N'C:\Monitor\FileGrowth.xel')
+WITH (STARTUP_STATE=ON);
+GO
+
+ALTER EVENT SESSION [File_Growth_Monitor] ON SERVER STATE = START;
+
+-- Step 8: Consider security implications of IFI
+/*
+Security Considerations:
+- IFI does not zero out allocated space
+- Deleted data may be accessible until overwritten
+- Use Transparent Data Encryption (TDE) for sensitive data
+- Regular backups and restore testing
+*/
+
+-- Enable TDE for sensitive databases
+USE master;
+GO
+
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'StrongPassword';
+GO
+
+CREATE CERTIFICATE MyServerCert WITH SUBJECT = 'My TDE Certificate';
+GO
+
+USE YourDB;
+GO
+
+CREATE DATABASE ENCRYPTION KEY
+WITH ALGORITHM = AES_256
+ENCRYPTION BY SERVER CERTIFICATE MyServerCert;
+GO
+
+ALTER DATABASE YourDB 
+SET ENCRYPTION ON;
+GO
+
+-- Step 9: Monitor disk space usage
+-- Create alert for low disk space
+EXEC msdb.dbo.sp_add_alert
+    @name = N'Low Disk Space Alert',
+    @message_id = 0,
+    @severity = 0,
+    @enabled = 1,
+    @delay_between_responses = 300,
+    @notification_message = N'Disk space is running low.',
+    @performance_condition = N'LogicalDisk(_Total)|% Free Space||<|10',
+    @include_event_description_in = 1;
+
+-- Step 10: Document IFI configuration
+-- Create configuration documentation
+SELECT 
+    'Instant File Initialization' AS Feature,
+    CASE 
+        WHEN EXISTS (
+            SELECT 1 FROM sys.dm_server_services 
+            WHERE servicename LIKE '%SQL Server%' 
+            AND instant_file_initialization_enabled = 1
+        ) THEN 'ENABLED'
+        ELSE 'DISABLED'
+    END AS Status,
+    GETDATE() AS CheckDate,
+    @@SERVERNAME AS ServerName;
+```
+
+*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
+
+
 
 ---
 
@@ -3449,6 +6494,1698 @@ ORDER BY TableName, IndexName;
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
 ---
+---
+
+## **Category 5: Advanced Index-Related Bottlenecks (5 Issues)**
+
+### **Bottleneck 46: Duplicate Indexes**
+<a id="bottleneck-46-duplicate-indexes"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify duplicate indexes
+WITH IndexColumns AS (
+    SELECT 
+        i.object_id,
+        i.index_id,
+        i.name AS IndexName,
+        i.type_desc,
+        i.is_unique,
+        i.is_primary_key,
+        i.fill_factor,
+        STUFF((
+            SELECT ', ' + COL_NAME(ic.object_id, ic.column_id) + 
+                   CASE WHEN ic.is_descending_key = 1 THEN ' DESC' ELSE '' END
+            FROM sys.index_columns ic
+            WHERE ic.object_id = i.object_id 
+                AND ic.index_id = i.index_id
+                AND ic.key_ordinal > 0
+            ORDER BY ic.key_ordinal
+            FOR XML PATH('')
+        ), 1, 2, '') AS KeyColumns,
+        STUFF((
+            SELECT ', ' + COL_NAME(ic.object_id, ic.column_id)
+            FROM sys.index_columns ic
+            WHERE ic.object_id = i.object_id 
+                AND ic.index_id = i.index_id
+                AND ic.key_ordinal = 0
+                AND ic.is_included_column = 1
+            ORDER BY ic.column_id
+            FOR XML PATH('')
+        ), 1, 2, '') AS IncludedColumns
+    FROM sys.indexes i
+    WHERE i.object_id > 100
+        AND i.type_desc IN ('CLUSTERED', 'NONCLUSTERED')
+        AND i.is_disabled = 0
+        AND i.is_hypothetical = 0
+)
+SELECT 
+    OBJECT_SCHEMA_NAME(ic1.object_id) + '.' + 
+        OBJECT_NAME(ic1.object_id) AS TableName,
+    ic1.IndexName AS Index1,
+    ic2.IndexName AS Index2,
+    ic1.type_desc,
+    ic1.KeyColumns,
+    ic1.IncludedColumns,
+    'DROP INDEX [' + ic2.IndexName + '] ON [' + 
+        OBJECT_SCHEMA_NAME(ic2.object_id) + '].[' + 
+        OBJECT_NAME(ic2.object_id) + '];' AS DropStatement
+FROM IndexColumns ic1
+INNER JOIN IndexColumns ic2 ON ic1.object_id = ic2.object_id
+    AND ic1.index_id < ic2.index_id
+    AND ic1.KeyColumns = ic2.KeyColumns
+    AND ISNULL(ic1.IncludedColumns, '') = ISNULL(ic2.IncludedColumns, '')
+    AND ic1.is_unique = ic2.is_unique
+ORDER BY TableName, ic1.IndexName;
+
+-- Step 2: Analyze index usage before dropping
+SELECT 
+    OBJECT_NAME(s.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc,
+    s.user_seeks,
+    s.user_scans,
+    s.user_lookups,
+    s.user_updates,
+    s.last_user_seek,
+    s.last_user_scan,
+    s.last_user_lookup,
+    CASE 
+        WHEN s.user_seeks + s.user_scans + s.user_lookups = 0 THEN 0
+        ELSE CAST(s.user_updates * 1.0 / 
+            (s.user_seeks + s.user_scans + s.user_lookups + 1) AS DECIMAL(10,2))
+    END AS UpdateToReadRatio
+FROM sys.dm_db_index_usage_stats s
+INNER JOIN sys.indexes i ON s.object_id = i.object_id 
+    AND s.index_id = i.index_id
+WHERE s.database_id = DB_ID()
+    AND OBJECT_NAME(s.object_id) = 'YourTableName'
+ORDER BY s.user_seeks + s.user_scans + s.user_lookups DESC;
+
+-- Step 3: Check for overlapping indexes (partial duplicates)
+WITH IndexDefinitions AS (
+    SELECT 
+        i.object_id,
+        i.index_id,
+        i.name AS IndexName,
+        i.type_desc,
+        (
+            SELECT CAST(ic.column_id AS VARCHAR(10)) + 
+                   CASE WHEN ic.is_descending_key = 1 THEN 'D' ELSE 'A' END + '|'
+            FROM sys.index_columns ic
+            WHERE ic.object_id = i.object_id 
+                AND ic.index_id = i.index_id
+                AND ic.key_ordinal > 0
+            ORDER BY ic.key_ordinal
+            FOR XML PATH('')
+        ) AS KeyDefinition
+    FROM sys.indexes i
+    WHERE i.object_id > 100
+        AND i.type_desc = 'NONCLUSTERED'
+        AND i.is_disabled = 0
+)
+SELECT 
+    OBJECT_SCHEMA_NAME(id1.object_id) + '.' + 
+        OBJECT_NAME(id1.object_id) AS TableName,
+    id1.IndexName AS Index1,
+    id2.IndexName AS Index2,
+    id1.KeyDefinition AS Index1_Keys,
+    id2.KeyDefinition AS Index2_Keys,
+    CASE 
+        WHEN id1.KeyDefinition LIKE id2.KeyDefinition + '%' 
+            THEN 'Index2 is subset of Index1'
+        WHEN id2.KeyDefinition LIKE id1.KeyDefinition + '%' 
+            THEN 'Index1 is subset of Index2'
+        ELSE 'Overlapping'
+    END AS Relationship
+FROM IndexDefinitions id1
+INNER JOIN IndexDefinitions id2 ON id1.object_id = id2.object_id
+    AND id1.index_id < id2.index_id
+    AND (id1.KeyDefinition LIKE id2.KeyDefinition + '%' 
+         OR id2.KeyDefinition LIKE id1.KeyDefinition + '%')
+ORDER BY TableName, id1.IndexName;
+
+-- Step 4: Create consolidated indexes
+-- Before: Two duplicate indexes
+-- CREATE INDEX IX_Orders_CustomerID ON dbo.Orders(CustomerID);
+-- CREATE INDEX IX_Orders_CustomerID_Include ON dbo.Orders(CustomerID) INCLUDE (TotalAmount);
+
+-- After: Single consolidated index
+CREATE INDEX IX_Orders_CustomerID_Consolidated 
+ON dbo.Orders(CustomerID)
+INCLUDE (TotalAmount, OrderDate, Status)
+WITH (DROP_EXISTING = ON, ONLINE = ON);
+
+-- Step 5: Implement index maintenance monitoring
+CREATE TABLE dbo.DuplicateIndexHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CheckDate DATETIME DEFAULT GETDATE(),
+    TableName NVARCHAR(128),
+    DuplicateIndexes NVARCHAR(MAX),
+    IndexSize_MB DECIMAL(18,2),
+    Recommendation NVARCHAR(MAX)
+);
+
+-- Create job to check weekly
+INSERT INTO dbo.DuplicateIndexHistory 
+    (TableName, DuplicateIndexes, IndexSize_MB, Recommendation)
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id),
+    STRING_AGG(i.name, ', '),
+    SUM(ps.used_page_count) * 8/1024.0,
+    'Consider consolidating duplicate indexes'
+FROM sys.indexes i
+INNER JOIN sys.dm_db_partition_stats ps 
+    ON i.object_id = ps.object_id AND i.index_id = ps.index_id
+WHERE i.object_id > 100
+    AND i.type_desc = 'NONCLUSTERED'
+    AND i.is_disabled = 0
+GROUP BY i.object_id
+HAVING COUNT(*) > 1;
+
+-- Step 6: Use Ola Hallengren's Index Maintenance
+-- Download from: https://ola.hallengren.com
+-- Schedule to run during maintenance window
+
+-- Example:
+EXECUTE dbo.IndexOptimize
+    @Databases = 'USER_DATABASES',
+    @FragmentationLow = NULL,
+    @FragmentationMedium = 'INDEX_REORGANIZE',
+    @FragmentationHigh = 'INDEX_REBUILD',
+    @FragmentationLevel1 = 5,
+    @FragmentationLevel2 = 30,
+    @UpdateStatistics = 'ALL',
+    @OnlyModifiedStatistics = 'Y',
+    @LogToTable = 'Y';
+
+-- Step 7: Monitor index usage after consolidation
+-- Wait 1-2 weeks after dropping duplicates
+SELECT 
+    OBJECT_NAME(s.object_id) AS TableName,
+    i.name AS IndexName,
+    s.user_seeks,
+    s.user_scans,
+    s.user_lookups,
+    s.user_updates,
+    CASE 
+        WHEN s.user_seeks + s.user_scans + s.user_lookups = 0 THEN 0
+        ELSE CAST(s.user_updates * 1.0 / 
+            (s.user_seeks + s.user_scans + s.user_lookups + 1) AS DECIMAL(10,2))
+    END AS UpdateToReadRatio,
+    DATEDIFF(DAY, s.last_user_seek, GETDATE()) AS DaysSinceLastSeek
+FROM sys.dm_db_index_usage_stats s
+INNER JOIN sys.indexes i ON s.object_id = i.object_id 
+    AND s.index_id = i.index_id
+WHERE s.database_id = DB_ID()
+    AND i.name LIKE '%Consolidated%'
+ORDER BY s.user_seeks + s.user_scans + s.user_lookups DESC;
+
+-- Step 8: Implement index naming conventions
+-- Standard: IX_TableName_Column1_Column2_Inc
+-- Examples: 
+-- IX_Orders_CustomerID_OrderDate_Inc
+-- IX_Products_CategoryID_Price_Inc
+
+-- Step 9: Use filtered indexes instead of duplicates
+-- Before: Multiple indexes for different statuses
+-- CREATE INDEX IX_Orders_Active ON dbo.Orders(CustomerID) WHERE Status = 'Active';
+-- CREATE INDEX IX_Orders_Pending ON dbo.Orders(CustomerID) WHERE Status = 'Pending';
+
+-- After: Consider if separate indexes are truly needed
+-- If queries always filter by status, filtered indexes are good
+
+-- Step 10: Document index strategy
+CREATE TABLE dbo.IndexInventory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    InventoryDate DATETIME DEFAULT GETDATE(),
+    TableName NVARCHAR(128),
+    IndexName NVARCHAR(128),
+    IndexType NVARCHAR(50),
+    KeyColumns NVARCHAR(MAX),
+    IncludedColumns NVARCHAR(MAX),
+    FilterDefinition NVARCHAR(MAX),
+    IndexSize_MB DECIMAL(18,2),
+    IsUnique BIT,
+    FillFactor INT,
+    IsDisabled BIT
+);
+
+-- Populate inventory
+INSERT INTO dbo.IndexInventory 
+    (TableName, IndexName, IndexType, KeyColumns, IncludedColumns, 
+     FilterDefinition, IndexSize_MB, IsUnique, FillFactor, IsDisabled)
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id),
+    i.name,
+    i.type_desc,
+    (
+        SELECT STRING_AGG(
+            COL_NAME(ic.object_id, ic.column_id) + 
+            CASE WHEN ic.is_descending_key = 1 THEN ' DESC' ELSE '' END, 
+            ', '
+        ) WITHIN GROUP (ORDER BY ic.key_ordinal)
+        FROM sys.index_columns ic
+        WHERE ic.object_id = i.object_id 
+            AND ic.index_id = i.index_id
+            AND ic.key_ordinal > 0
+    ),
+    (
+        SELECT STRING_AGG(COL_NAME(ic.object_id, ic.column_id), ', ')
+        FROM sys.index_columns ic
+        WHERE ic.object_id = i.object_id 
+            AND ic.index_id = i.index_id
+            AND ic.key_ordinal = 0
+            AND ic.is_included_column = 1
+    ),
+    i.filter_definition,
+    SUM(ps.used_page_count) * 8/1024.0,
+    i.is_unique,
+    i.fill_factor,
+    i.is_disabled
+FROM sys.indexes i
+INNER JOIN sys.dm_db_partition_stats ps 
+    ON i.object_id = ps.object_id AND i.index_id = ps.index_id
+WHERE i.object_id > 100
+    AND i.type_desc IN ('CLUSTERED', 'NONCLUSTERED')
+GROUP BY 
+    i.object_id, i.index_id, i.name, i.type_desc, 
+    i.is_unique, i.fill_factor, i.filter_definition, i.is_disabled;
+```
+
+### **Bottleneck 47: Unused Indexes**
+<a id="bottleneck-47-unused-indexes"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify completely unused indexes
+SELECT 
+    OBJECT_SCHEMA_NAME(s.object_id) + '.' + 
+        OBJECT_NAME(s.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    i.is_unique,
+    i.is_primary_key,
+    i.fill_factor,
+    SUM(s.user_seeks + s.user_scans + s.user_lookups) AS TotalReads,
+    SUM(s.user_updates) AS TotalWrites,
+    CASE 
+        WHEN SUM(s.user_seeks + s.user_scans + s.user_lookups) = 0 THEN 0
+        ELSE CAST(SUM(s.user_updates) * 1.0 / 
+            NULLIF(SUM(s.user_seeks + s.user_scans + s.user_lookups), 0) AS DECIMAL(10,2))
+    END AS WriteToReadRatio,
+    MAX(s.last_user_seek) AS LastUserSeek,
+    MAX(s.last_user_scan) AS LastUserScan,
+    MAX(s.last_user_lookup) AS LastUserLookup,
+    'DROP INDEX [' + i.name + '] ON [' + 
+        OBJECT_SCHEMA_NAME(i.object_id) + '].[' + 
+        OBJECT_NAME(i.object_id) + '];' AS DropStatement
+FROM sys.dm_db_index_usage_stats s
+INNER JOIN sys.indexes i ON s.object_id = i.object_id 
+    AND s.index_id = i.index_id
+WHERE s.database_id = DB_ID()
+    AND i.object_id > 100
+    AND i.type_desc IN ('NONCLUSTERED', 'CLUSTERED')
+    AND i.is_primary_key = 0
+    AND i.is_unique_constraint = 0
+    AND i.is_disabled = 0
+    AND i.is_hypothetical = 0
+GROUP BY 
+    s.object_id, i.name, i.type_desc, 
+    i.is_unique, i.is_primary_key, i.fill_factor
+HAVING SUM(s.user_seeks + s.user_scans + s.user_lookups) = 0
+    AND SUM(s.user_updates) > 0 -- Being maintained but never used
+ORDER BY TableName, IndexName;
+
+-- Step 2: Check index size and maintenance cost
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+        OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    SUM(ps.used_page_count) * 8/1024.0 AS IndexSize_MB,
+    SUM(ps.row_count) AS RowCount,
+    CASE 
+        WHEN SUM(ps.row_count) > 0 THEN
+            CAST((SUM(ps.used_page_count) * 8.0 * 1024) / SUM(ps.row_count) AS DECIMAL(10,2))
+        ELSE 0
+    END AS BytesPerRow,
+    i.fill_factor,
+    STATS_DATE(i.object_id, i.index_id) AS StatsLastUpdated
+FROM sys.indexes i
+INNER JOIN sys.dm_db_partition_stats ps 
+    ON i.object_id = ps.object_id AND i.index_id = ps.index_id
+WHERE i.object_id > 100
+    AND i.type_desc IN ('NONCLUSTERED', 'CLUSTERED')
+    AND i.is_primary_key = 0
+GROUP BY 
+    i.object_id, i.name, i.type_desc, i.fill_factor
+ORDER BY IndexSize_MB DESC;
+
+-- Step 3: Consider index usage patterns
+-- Check for indexes used only by system processes
+SELECT 
+    OBJECT_NAME(s.object_id) AS TableName,
+    i.name AS IndexName,
+    s.user_seeks,
+    s.user_scans,
+    s.user_lookups,
+    s.system_seeks,
+    s.system_scans,
+    s.system_lookups,
+    s.user_updates,
+    s.system_updates
+FROM sys.dm_db_index_usage_stats s
+INNER JOIN sys.indexes i ON s.object_id = i.object_id 
+    AND s.index_id = i.index_id
+WHERE s.database_id = DB_ID()
+    AND (s.system_seeks + s.system_scans + s.system_lookups) > 0
+    AND (s.user_seeks + s.user_scans + s.user_lookups) = 0
+ORDER BY TableName, IndexName;
+
+-- Step 4: Check for overlapping unused indexes
+WITH IndexUsage AS (
+    SELECT 
+        i.object_id,
+        i.index_id,
+        i.name AS IndexName,
+        i.type_desc,
+        (
+            SELECT CAST(ic.column_id AS VARCHAR(10)) + '|'
+            FROM sys.index_columns ic
+            WHERE ic.object_id = i.object_id 
+                AND ic.index_id = i.index_id
+                AND ic.key_ordinal > 0
+            ORDER BY ic.key_ordinal
+            FOR XML PATH('')
+        ) AS KeyDefinition,
+        s.user_seeks + s.user_scans + s.user_lookups AS TotalReads
+    FROM sys.indexes i
+    LEFT JOIN sys.dm_db_index_usage_stats s ON i.object_id = s.object_id 
+        AND i.index_id = s.index_id AND s.database_id = DB_ID()
+    WHERE i.object_id > 100
+        AND i.type_desc = 'NONCLUSTERED'
+        AND i.is_primary_key = 0
+)
+SELECT 
+    OBJECT_SCHEMA_NAME(iu1.object_id) + '.' + 
+        OBJECT_NAME(iu1.object_id) AS TableName,
+    iu1.IndexName AS UnusedIndex,
+    iu2.IndexName AS SimilarIndex,
+    iu1.KeyDefinition AS UnusedKeyColumns,
+    iu2.KeyDefinition AS SimilarKeyColumns,
+    iu2.TotalReads AS SimilarIndexReads
+FROM IndexUsage iu1
+INNER JOIN IndexUsage iu2 ON iu1.object_id = iu2.object_id
+    AND iu1.index_id != iu2.index_id
+    AND iu1.KeyDefinition LIKE iu2.KeyDefinition + '%'
+    AND iu1.TotalReads = 0
+    AND iu2.TotalReads > 0
+ORDER BY TableName, iu1.IndexName;
+
+-- Step 5: Implement safe removal process
+-- 1. Disable index first (test)
+ALTER INDEX [IX_UnusedIndex] ON dbo.TableName DISABLE;
+
+-- 2. Monitor for errors/missing index requests
+SELECT 
+    migs.avg_total_user_cost * (migs.avg_user_impact / 100.0) 
+        * (migs.user_seeks + migs.user_scans) AS improvement_measure,
+    mid.statement AS table_name,
+    mid.equality_columns,
+    mid.inequality_columns,
+    mid.included_columns
+FROM sys.dm_db_missing_index_groups mig
+INNER JOIN sys.dm_db_missing_index_group_stats migs 
+    ON migs.group_handle = mig.index_group_handle
+INNER JOIN sys.dm_db_missing_index_details mid 
+    ON mig.index_handle = mid.index_handle
+WHERE mid.database_id = DB_ID()
+    AND mid.object_id = OBJECT_ID('dbo.TableName')
+ORDER BY improvement_measure DESC;
+
+-- 3. If no issues after monitoring period, drop index
+DROP INDEX [IX_UnusedIndex] ON dbo.TableName;
+
+-- Step 6: Create monitoring for index usage
+CREATE TABLE dbo.IndexUsageHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CheckDate DATETIME DEFAULT GETDATE(),
+    TableName NVARCHAR(128),
+    IndexName NVARCHAR(128),
+    UserSeeks BIGINT,
+    UserScans BIGINT,
+    UserLookups BIGINT,
+    UserUpdates BIGINT,
+    LastUserSeek DATETIME,
+    LastUserScan DATETIME,
+    LastUserLookup DATETIME,
+    IndexSize_MB DECIMAL(18,2)
+);
+
+-- Create job to run weekly
+INSERT INTO dbo.IndexUsageHistory 
+    (TableName, IndexName, UserSeeks, UserScans, UserLookups, 
+     UserUpdates, LastUserSeek, LastUserScan, LastUserLookup, IndexSize_MB)
+SELECT 
+    OBJECT_SCHEMA_NAME(s.object_id) + '.' + OBJECT_NAME(s.object_id),
+    i.name,
+    s.user_seeks,
+    s.user_scans,
+    s.user_lookups,
+    s.user_updates,
+    s.last_user_seek,
+    s.last_user_scan,
+    s.last_user_lookup,
+    SUM(ps.used_page_count) * 8/1024.0
+FROM sys.dm_db_index_usage_stats s
+INNER JOIN sys.indexes i ON s.object_id = i.object_id 
+    AND s.index_id = i.index_id
+INNER JOIN sys.dm_db_partition_stats ps 
+    ON i.object_id = ps.object_id AND i.index_id = ps.index_id
+WHERE s.database_id = DB_ID()
+    AND i.object_id > 100
+GROUP BY 
+    s.object_id, i.name, s.user_seeks, s.user_scans, 
+    s.user_lookups, s.user_updates, s.last_user_seek, 
+    s.last_user_scan, s.last_user_lookup;
+
+-- Step 7: Consider index usage by specific queries
+SELECT 
+    qs.plan_handle,
+    qs.execution_count,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qp.query_plan.exist('//*[@Index = "IX_UnusedIndex"]') = 1
+ORDER BY qs.execution_count DESC;
+
+-- Step 8: Review foreign key indexes
+-- Check for indexes supporting foreign keys
+SELECT 
+    OBJECT_SCHEMA_NAME(fk.parent_object_id) + '.' + 
+        OBJECT_NAME(fk.parent_object_id) AS TableName,
+    fk.name AS ForeignKeyName,
+    COL_NAME(fkc.parent_object_id, fkc.parent_column_id) AS ColumnName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    CASE 
+        WHEN i.name IS NULL THEN 'MISSING INDEX'
+        ELSE 'EXISTS'
+    END AS IndexStatus
+FROM sys.foreign_keys fk
+INNER JOIN sys.foreign_key_columns fkc ON fk.object_id = fkc.constraint_object_id
+LEFT JOIN sys.index_columns ic ON fkc.parent_object_id = ic.object_id
+    AND fkc.parent_column_id = ic.column_id
+    AND ic.key_ordinal = 1
+LEFT JOIN sys.indexes i ON ic.object_id = i.object_id 
+    AND ic.index_id = i.index_id
+WHERE fk.is_disabled = 0
+ORDER BY TableName, ForeignKeyName;
+
+-- Step 9: Implement index cleanup procedure
+CREATE PROCEDURE dbo.CleanupUnusedIndexes
+    @DryRun BIT = 1, -- 1 = Show only, 0 = Execute
+    @MinSizeMB INT = 100, -- Minimum index size to consider
+    @MinUnusedDays INT = 90 -- Minimum days unused
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    CREATE TABLE #UnusedIndexes (
+        TableName NVARCHAR(128),
+        IndexName NVARCHAR(128),
+        IndexSize_MB DECIMAL(18,2),
+        LastUsedDate DATETIME,
+        DaysUnused INT,
+        DropStatement NVARCHAR(MAX)
+    );
+    
+    -- Find unused indexes
+    INSERT INTO #UnusedIndexes
+    SELECT 
+        OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id),
+        i.name,
+        SUM(ps.used_page_count) * 8/1024.0,
+        MAX(GREATEST(
+            s.last_user_seek, 
+            s.last_user_scan, 
+            s.last_user_lookup
+        )),
+        DATEDIFF(DAY, 
+            MAX(GREATEST(
+                s.last_user_seek, 
+                s.last_user_scan, 
+                s.last_user_lookup
+            )), 
+            GETDATE()
+        ),
+        'DROP INDEX [' + i.name + '] ON [' + 
+            OBJECT_SCHEMA_NAME(i.object_id) + '].[' + 
+            OBJECT_NAME(i.object_id) + '];'
+    FROM sys.indexes i
+    INNER JOIN sys.dm_db_partition_stats ps 
+        ON i.object_id = ps.object_id AND i.index_id = ps.index_id
+    LEFT JOIN sys.dm_db_index_usage_stats s ON i.object_id = s.object_id 
+        AND i.index_id = s.index_id AND s.database_id = DB_ID()
+    WHERE i.object_id > 100
+        AND i.type_desc = 'NONCLUSTERED'
+        AND i.is_primary_key = 0
+        AND i.is_unique_constraint = 0
+        AND i.is_disabled = 0
+        AND i.is_hypothetical = 0
+        AND SUM(ps.used_page_count) * 8/1024.0 >= @MinSizeMB
+    GROUP BY i.object_id, i.name
+    HAVING MAX(GREATEST(
+                COALESCE(s.last_user_seek, '1900-01-01'), 
+                COALESCE(s.last_user_scan, '1900-01-01'), 
+                COALESCE(s.last_user_lookup, '1900-01-01')
+            )) < DATEADD(DAY, -@MinUnusedDays, GETDATE())
+        OR MAX(GREATEST(
+                COALESCE(s.last_user_seek, '1900-01-01'), 
+                COALESCE(s.last_user_scan, '1900-01-01'), 
+                COALESCE(s.last_user_lookup, '1900-01-01')
+            )) = '1900-01-01';
+    
+    -- Show or execute
+    IF @DryRun = 1
+    BEGIN
+        SELECT * FROM #UnusedIndexes ORDER BY IndexSize_MB DESC;
+    END
+    ELSE
+    BEGIN
+        DECLARE @TableName NVARCHAR(128), @IndexName NVARCHAR(128), 
+                @DropStatement NVARCHAR(MAX);
+        
+        DECLARE index_cursor CURSOR FOR
+        SELECT TableName, IndexName, DropStatement 
+        FROM #UnusedIndexes;
+        
+        OPEN index_cursor;
+        FETCH NEXT FROM index_cursor INTO @TableName, @IndexName, @DropStatement;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+            BEGIN TRY
+                PRINT 'Dropping index: ' + @IndexName + ' on ' + @TableName;
+                EXEC sp_executesql @DropStatement;
+                PRINT 'Successfully dropped.';
+            END TRY
+            BEGIN CATCH
+                PRINT 'Error dropping index ' + @IndexName + ': ' + ERROR_MESSAGE();
+            END CATCH
+            
+            FETCH NEXT FROM index_cursor INTO @TableName, @IndexName, @DropStatement;
+        END
+        
+        CLOSE index_cursor;
+        DEALLOCATE index_cursor;
+    END
+    
+    DROP TABLE #UnusedIndexes;
+END;
+
+-- Step 10: Monitor after cleanup
+-- Run cleanup in dry-run mode first
+EXEC dbo.CleanupUnusedIndexes @DryRun = 1, @MinSizeMB = 100, @MinUnusedDays = 90;
+
+-- Then execute if confident
+EXEC dbo.CleanupUnusedIndexes @DryRun = 0, @MinSizeMB = 100, @MinUnusedDays = 90;
+```
+
+### **Bottleneck 48: Invalid Indexes**
+<a id="bottleneck-48-invalid-indexes"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify disabled indexes
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+        OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    i.is_disabled,
+    i.is_hypothetical,
+    i.filter_definition,
+    i.has_filter,
+    'ALTER INDEX [' + i.name + '] ON [' + 
+        OBJECT_SCHEMA_NAME(i.object_id) + '].[' + 
+        OBJECT_NAME(i.object_id) + '] REBUILD;' AS EnableStatement
+FROM sys.indexes i
+WHERE i.object_id > 100
+    AND (i.is_disabled = 1 OR i.is_hypothetical = 1)
+ORDER BY TableName, IndexName;
+
+-- Step 2: Check for corrupt indexes
+-- Run DBCC CHECKTABLE on tables with disabled indexes
+DECLARE @TableName NVARCHAR(128);
+DECLARE @SQL NVARCHAR(MAX);
+
+DECLARE table_cursor CURSOR FOR 
+SELECT DISTINCT OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id)
+FROM sys.indexes i
+WHERE i.object_id > 100
+    AND i.is_disabled = 1;
+
+OPEN table_cursor;
+FETCH NEXT FROM table_cursor INTO @TableName;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SET @SQL = 'DBCC CHECKTABLE (''' + @TableName + ''') WITH NO_INFOMSGS;';
+    PRINT 'Checking: ' + @TableName;
+    
+    BEGIN TRY
+        EXEC sp_executesql @SQL;
+        PRINT '  No corruption found.';
+    END TRY
+    BEGIN CATCH
+        PRINT '  ERROR: ' + ERROR_MESSAGE();
+    END CATCH
+    
+    FETCH NEXT FROM table_cursor INTO @TableName;
+END
+
+CLOSE table_cursor;
+DEALLOCATE table_cursor;
+
+-- Step 3: Rebuild disabled indexes
+-- Rebuild individual index
+ALTER INDEX [IX_DisabledIndex] ON dbo.TableName REBUILD;
+
+-- Rebuild all disabled indexes in database
+DECLARE @IndexName NVARCHAR(128), @TableName NVARCHAR(128), @SQL NVARCHAR(MAX);
+
+DECLARE index_cursor CURSOR FOR 
+SELECT 
+    i.name,
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id)
+FROM sys.indexes i
+WHERE i.object_id > 100
+    AND i.is_disabled = 1
+    AND i.is_hypothetical = 0;
+
+OPEN index_cursor;
+FETCH NEXT FROM index_cursor INTO @IndexName, @TableName;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SET @SQL = 'ALTER INDEX [' + @IndexName + '] ON [' + @TableName + '] REBUILD;';
+    
+    BEGIN TRY
+        PRINT 'Rebuilding: ' + @IndexName + ' on ' + @TableName;
+        EXEC sp_executesql @SQL;
+        PRINT '  Successfully rebuilt.';
+    END TRY
+    BEGIN CATCH
+        PRINT '  ERROR rebuilding: ' + ERROR_MESSAGE();
+    END CATCH
+    
+    FETCH NEXT FROM index_cursor INTO @IndexName, @TableName;
+END
+
+CLOSE index_cursor;
+DEALLOCATE index_cursor;
+
+-- Step 4: Check for missing statistics
+SELECT 
+    OBJECT_SCHEMA_NAME(o.object_id) + '.' + OBJECT_NAME(o.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    STATS_DATE(i.object_id, i.index_id) AS StatsLastUpdated,
+    DATEDIFF(DAY, STATS_DATE(i.object_id, i.index_id), GETDATE()) AS DaysSinceUpdate,
+    'UPDATE STATISTICS [' + OBJECT_SCHEMA_NAME(i.object_id) + '].[' + 
+        OBJECT_NAME(i.object_id) + '] [' + i.name + '];' AS UpdateStatsStatement
+FROM sys.indexes i
+INNER JOIN sys.objects o ON i.object_id = o.object_id
+WHERE i.object_id > 100
+    AND i.type_desc IN ('CLUSTERED', 'NONCLUSTERED')
+    AND i.is_disabled = 0
+    AND i.is_hypothetical = 0
+    AND (
+        STATS_DATE(i.object_id, i.index_id) IS NULL
+        OR DATEDIFF(DAY, STATS_DATE(i.object_id, i.index_id), GETDATE()) > 30
+    )
+ORDER BY DaysSinceUpdate DESC;
+
+-- Step 5: Update statistics for invalid indexes
+-- Update statistics for specific index
+UPDATE STATISTICS dbo.TableName IX_IndexName;
+
+-- Update all statistics in database
+EXEC sp_updatestats;
+
+-- Update with fullscan for critical tables
+UPDATE STATISTICS dbo.CriticalTable 
+WITH FULLSCAN;
+
+-- Step 6: Check for filtered index consistency
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+        OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    i.filter_definition,
+    i.has_filter,
+    CASE 
+        WHEN i.filter_definition LIKE '%IS NOT NULL%' THEN 'NOT NULL Filter'
+        WHEN i.filter_definition LIKE '%IN (%' THEN 'IN List Filter'
+        WHEN i.filter_definition LIKE '%BETWEEN%' THEN 'Range Filter'
+        ELSE 'Other Filter'
+    END AS FilterType,
+    'DBCC CHECKINDEX (''' + i.name + ''')' AS CheckStatement
+FROM sys.indexes i
+WHERE i.object_id > 100
+    AND i.has_filter = 1
+    AND i.is_disabled = 0
+ORDER BY TableName, IndexName;
+
+-- Step 7: Validate index definitions
+-- Check for column changes affecting indexes
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+        OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    c.name AS ColumnName,
+    t.name AS DataType,
+    c.max_length,
+    c.precision,
+    c.scale,
+    c.is_nullable,
+    CASE 
+        WHEN c.max_length = -1 THEN 'MAX'
+        ELSE CAST(c.max_length AS VARCHAR(10))
+    END AS ActualLength,
+    CASE 
+        WHEN t.name IN ('varchar', 'nvarchar', 'varbinary') 
+            AND c.max_length = -1 THEN 'WARNING: MAX length column in index'
+        WHEN t.name IN ('text', 'ntext', 'image') THEN 'WARNING: Deprecated type in index'
+        ELSE 'OK'
+    END AS Status
+FROM sys.indexes i
+INNER JOIN sys.index_columns ic ON i.object_id = ic.object_id 
+    AND i.index_id = ic.index_id
+INNER JOIN sys.columns c ON ic.object_id = c.object_id 
+    AND ic.column_id = c.column_id
+INNER JOIN sys.types t ON c.user_type_id = t.user_type_id
+WHERE i.object_id > 100
+    AND i.type_desc IN ('CLUSTERED', 'NONCLUSTERED')
+    AND i.is_disabled = 0
+    AND t.name IN ('text', 'ntext', 'image', 'varchar', 'nvarchar', 'varbinary')
+ORDER BY TableName, IndexName, ic.key_ordinal;
+
+-- Step 8: Check for partitioned index consistency
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+        OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    p.partition_number,
+    p.rows,
+    au.total_pages * 8/1024 AS Size_MB,
+    CASE 
+        WHEN i.data_space_id = 0 THEN 'Not Partitioned'
+        ELSE 'Partitioned'
+    END AS PartitionStatus
+FROM sys.indexes i
+INNER JOIN sys.partitions p ON i.object_id = p.object_id 
+    AND i.index_id = p.index_id
+INNER JOIN sys.allocation_units au ON p.hobt_id = au.container_id
+WHERE i.object_id > 100
+    AND i.type_desc IN ('CLUSTERED', 'NONCLUSTERED')
+    AND i.is_disabled = 0
+ORDER BY TableName, IndexName, p.partition_number;
+
+-- Step 9: Implement index health monitoring
+CREATE TABLE dbo.IndexHealthHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CheckDate DATETIME DEFAULT GETDATE(),
+    TableName NVARCHAR(128),
+    IndexName NVARCHAR(128),
+    IndexType NVARCHAR(50),
+    IsDisabled BIT,
+    IsHypothetical BIT,
+    StatsLastUpdated DATETIME,
+    DaysSinceStatsUpdate INT,
+    IndexSize_MB DECIMAL(18,2),
+    HealthStatus NVARCHAR(50) -- GOOD, WARNING, ERROR
+);
+
+-- Create monitoring job
+INSERT INTO dbo.IndexHealthHistory 
+    (TableName, IndexName, IndexType, IsDisabled, IsHypothetical, 
+     StatsLastUpdated, DaysSinceStatsUpdate, IndexSize_MB, HealthStatus)
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id),
+    i.name,
+    i.type_desc,
+    i.is_disabled,
+    i.is_hypothetical,
+    STATS_DATE(i.object_id, i.index_id),
+    DATEDIFF(DAY, STATS_DATE(i.object_id, i.index_id), GETDATE()),
+    SUM(ps.used_page_count) * 8/1024.0,
+    CASE 
+        WHEN i.is_disabled = 1 THEN 'ERROR'
+        WHEN i.is_hypothetical = 1 THEN 'ERROR'
+        WHEN STATS_DATE(i.object_id, i.index_id) IS NULL THEN 'WARNING'
+        WHEN DATEDIFF(DAY, STATS_DATE(i.object_id, i.index_id), GETDATE()) > 30 THEN 'WARNING'
+        ELSE 'GOOD'
+    END
+FROM sys.indexes i
+INNER JOIN sys.dm_db_partition_stats ps 
+    ON i.object_id = ps.object_id AND i.index_id = ps.index_id
+WHERE i.object_id > 100
+    AND i.type_desc IN ('CLUSTERED', 'NONCLUSTERED')
+GROUP BY 
+    i.object_id, i.name, i.type_desc, i.is_disabled, 
+    i.is_hypothetical, STATS_DATE(i.object_id, i.index_id);
+
+-- Step 10: Create automated index repair procedure
+CREATE PROCEDURE dbo.RepairInvalidIndexes
+    @DryRun BIT = 1,
+    @RebuildThreshold INT = 30 -- Days since stats update
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    CREATE TABLE #RepairActions (
+        ActionType NVARCHAR(50),
+        TableName NVARCHAR(128),
+        IndexName NVARCHAR(128),
+        Command NVARCHAR(MAX),
+        Reason NVARCHAR(500)
+    );
+    
+    -- Find disabled indexes
+    INSERT INTO #RepairActions
+    SELECT 
+        'REBUILD',
+        OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id),
+        i.name,
+        'ALTER INDEX [' + i.name + '] ON [' + 
+            OBJECT_SCHEMA_NAME(i.object_id) + '].[' + 
+            OBJECT_NAME(i.object_id) + '] REBUILD;',
+        'Index is disabled'
+    FROM sys.indexes i
+    WHERE i.object_id > 100
+        AND i.is_disabled = 1
+        AND i.is_hypothetical = 0;
+    
+    -- Find outdated statistics
+    INSERT INTO #RepairActions
+    SELECT 
+        'UPDATE STATISTICS',
+        OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id),
+        i.name,
+        'UPDATE STATISTICS [' + OBJECT_SCHEMA_NAME(i.object_id) + '].[' + 
+            OBJECT_NAME(i.object_id) + '] [' + i.name + '] WITH FULLSCAN;',
+        'Statistics outdated for ' + 
+            CAST(DATEDIFF(DAY, STATS_DATE(i.object_id, i.index_id), GETDATE()) AS VARCHAR) + ' days'
+    FROM sys.indexes i
+    WHERE i.object_id > 100
+        AND i.type_desc IN ('CLUSTERED', 'NONCLUSTERED')
+        AND i.is_disabled = 0
+        AND i.is_hypothetical = 0
+        AND STATS_DATE(i.object_id, i.index_id) IS NOT NULL
+        AND DATEDIFF(DAY, STATS_DATE(i.object_id, i.index_id), GETDATE()) > @RebuildThreshold;
+    
+    -- Show or execute
+    IF @DryRun = 1
+    BEGIN
+        SELECT * FROM #RepairActions ORDER BY ActionType, TableName, IndexName;
+    END
+    ELSE
+    BEGIN
+        DECLARE @ActionType NVARCHAR(50), @TableName NVARCHAR(128), 
+                @IndexName NVARCHAR(128), @Command NVARCHAR(MAX), @Reason NVARCHAR(500);
+        
+        DECLARE action_cursor CURSOR FOR
+        SELECT ActionType, TableName, IndexName, Command, Reason 
+        FROM #RepairActions;
+        
+        OPEN action_cursor;
+        FETCH NEXT FROM action_cursor INTO @ActionType, @TableName, @IndexName, @Command, @Reason;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+            BEGIN TRY
+                PRINT 'Executing: ' + @ActionType + ' on ' + @IndexName + ' (' + @Reason + ')';
+                EXEC sp_executesql @Command;
+                PRINT '  Successfully executed.';
+            END TRY
+            BEGIN CATCH
+                PRINT '  ERROR: ' + ERROR_MESSAGE();
+            END CATCH
+            
+            FETCH NEXT FROM action_cursor INTO @ActionType, @TableName, @IndexName, @Command, @Reason;
+        END
+        
+        CLOSE action_cursor;
+        DEALLOCATE action_cursor;
+    END
+    
+    DROP TABLE #RepairActions;
+END;
+
+-- Run repair in dry-run mode
+EXEC dbo.RepairInvalidIndexes @DryRun = 1, @RebuildThreshold = 30;
+```
+
+### **Bottleneck 49: Index Key Column Order**
+<a id="bottleneck-49-index-key-column-order"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Analyze current index key column order
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+        OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    i.is_unique,
+    i.fill_factor,
+    STUFF((
+        SELECT ', ' + COL_NAME(ic.object_id, ic.column_id) + 
+               CASE 
+                   WHEN ic.is_descending_key = 1 THEN ' DESC'
+                   ELSE '' 
+               END +
+               CASE 
+                   WHEN ic.key_ordinal = 1 THEN ' (FIRST)'
+                   WHEN ic.key_ordinal <= 3 THEN ' (EARLY)'
+                   ELSE ' (LATE)'
+               END
+        FROM sys.index_columns ic
+        WHERE ic.object_id = i.object_id 
+            AND ic.index_id = i.index_id
+            AND ic.key_ordinal > 0
+        ORDER BY ic.key_ordinal
+        FOR XML PATH('')
+    ), 1, 2, '') AS KeyColumnsInOrder,
+    STUFF((
+        SELECT ', ' + COL_NAME(ic.object_id, ic.column_id)
+        FROM sys.index_columns ic
+        WHERE ic.object_id = i.object_id 
+            AND ic.index_id = i.index_id
+            AND ic.key_ordinal = 0
+            AND ic.is_included_column = 1
+        ORDER BY ic.column_id
+        FOR XML PATH('')
+    ), 1, 2, '') AS IncludedColumns
+FROM sys.indexes i
+WHERE i.object_id > 100
+    AND i.type_desc IN ('CLUSTERED', 'NONCLUSTERED')
+    AND i.is_disabled = 0
+    AND i.is_hypothetical = 0
+ORDER BY TableName, IndexName;
+
+-- Step 2: Check column selectivity for key order optimization
+WITH ColumnStats AS (
+    SELECT 
+        OBJECT_NAME(c.object_id) AS TableName,
+        c.name AS ColumnName,
+        c.column_id,
+        t.name AS DataType,
+        CASE 
+            WHEN t.name IN ('int', 'bigint', 'smallint', 'tinyint') THEN 'INTEGER'
+            WHEN t.name IN ('decimal', 'numeric', 'money', 'smallmoney') THEN 'NUMERIC'
+            WHEN t.name IN ('date', 'datetime', 'datetime2', 'smalldatetime') THEN 'DATE'
+            WHEN t.name IN ('varchar', 'nvarchar', 'char', 'nchar') THEN 'STRING'
+            ELSE 'OTHER'
+        END AS DataTypeGroup,
+        CASE 
+            WHEN t.name IN ('varchar', 'nvarchar', 'varbinary') 
+                AND c.max_length = -1 THEN 8000
+            ELSE c.max_length
+        END AS MaxLength
+    FROM sys.columns c
+    INNER JOIN sys.types t ON c.user_type_id = t.user_type_id
+    WHERE c.object_id = OBJECT_ID('dbo.YourTable')
+)
+SELECT 
+    TableName,
+    ColumnName,
+    DataType,
+    DataTypeGroup,
+    MaxLength,
+    CASE 
+        WHEN DataTypeGroup = 'INTEGER' THEN 'HIGH'
+        WHEN DataTypeGroup = 'DATE' THEN 'HIGH'
+        WHEN DataTypeGroup = 'NUMERIC' THEN 'MEDIUM'
+        WHEN DataTypeGroup = 'STRING' AND MaxLength <= 50 THEN 'MEDIUM'
+        WHEN DataTypeGroup = 'STRING' AND MaxLength > 50 THEN 'LOW'
+        ELSE 'LOW'
+    END AS SelectivityPotential
+FROM ColumnStats
+ORDER BY 
+    CASE DataTypeGroup
+        WHEN 'INTEGER' THEN 1
+        WHEN 'DATE' THEN 2
+        WHEN 'NUMERIC' THEN 3
+        WHEN 'STRING' THEN 4
+        ELSE 5
+    END,
+    MaxLength;
+
+-- Step 3: Analyze query patterns for optimal column order
+SELECT 
+    qs.plan_handle,
+    qs.execution_count,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE st.text LIKE '%YourTable%'
+    AND st.text LIKE '%WHERE%'
+    OR st.text LIKE '%ORDER BY%'
+    OR st.text LIKE '%GROUP BY%'
+ORDER BY qs.total_elapsed_time DESC;
+
+-- Step 4: Implement optimal column order rules
+/*
+Column Order Guidelines:
+1. Equality columns first (WHERE Column = Value)
+2. Range columns second (WHERE Column > Value)
+3. Include columns in INCLUDE clause
+4. Most selective columns first
+5. Fixed-length columns before variable-length
+6. Integer/Dates before strings
+7. Consider query patterns, not just selectivity
+*/
+
+-- Step 5: Create optimal index based on query patterns
+-- Analyze a specific query pattern
+SELECT 
+    CustomerID,
+    COUNT(*) AS OrderCount,
+    SUM(TotalAmount) AS TotalAmount
+FROM dbo.Orders
+WHERE Status = 'Completed'
+    AND OrderDate >= '2023-01-01'
+    AND OrderDate < '2024-01-01'
+GROUP BY CustomerID
+ORDER BY TotalAmount DESC;
+
+-- Optimal index for this query:
+CREATE INDEX IX_Orders_Status_OrderDate_CustomerID 
+ON dbo.Orders (Status, OrderDate, CustomerID)
+INCLUDE (TotalAmount)
+WHERE Status = 'Completed';
+
+-- Step 6: Check for leading column inefficiency
+-- Find indexes where first column has low selectivity
+WITH IndexFirstColumn AS (
+    SELECT 
+        i.object_id,
+        i.index_id,
+        i.name AS IndexName,
+        COL_NAME(ic.object_id, ic.column_id) AS FirstColumn,
+        c.name AS ColumnName,
+        t.name AS DataType
+    FROM sys.indexes i
+    INNER JOIN sys.index_columns ic ON i.object_id = ic.object_id 
+        AND i.index_id = ic.index_id
+    INNER JOIN sys.columns c ON ic.object_id = c.object_id 
+        AND ic.column_id = c.column_id
+    INNER JOIN sys.types t ON c.user_type_id = t.user_type_id
+    WHERE i.object_id > 100
+        AND i.type_desc = 'NONCLUSTERED'
+        AND i.is_disabled = 0
+        AND ic.key_ordinal = 1
+)
+SELECT 
+    OBJECT_SCHEMA_NAME(ifc.object_id) + '.' + 
+        OBJECT_NAME(ifc.object_id) AS TableName,
+    ifc.IndexName,
+    ifc.FirstColumn,
+    ifc.DataType,
+    CASE 
+        WHEN ifc.DataType IN ('bit', 'tinyint') THEN 'LOW'
+        WHEN ifc.DataType IN ('int', 'date', 'datetime') THEN 'MEDIUM'
+        WHEN ifc.DataType IN ('uniqueidentifier', 'bigint') THEN 'HIGH'
+        WHEN ifc.DataType LIKE '%char%' THEN 'VARIES'
+        ELSE 'UNKNOWN'
+    END AS SelectivityPotential,
+    'Consider reviewing index column order' AS Recommendation
+FROM IndexFirstColumn ifc
+WHERE ifc.DataType IN ('bit', 'tinyint') -- Low selectivity types
+ORDER BY TableName, IndexName;
+
+-- Step 7: Recreate indexes with optimal column order
+-- Drop and recreate with better column order
+DROP INDEX IX_OldIndex ON dbo.TableName;
+
+CREATE INDEX IX_NewIndex 
+ON dbo.TableName (MostSelectiveColumn, LessSelectiveColumn, RangeColumn)
+INCLUDE (Column1, Column2, Column3)
+WITH (ONLINE = ON, MAXDOP = 4);
+
+-- Or use DROP_EXISTING
+CREATE INDEX IX_ExistingIndex 
+ON dbo.TableName (NewColumnOrder1, NewColumnOrder2, NewColumnOrder3)
+INCLUDE (Column1, Column2)
+WITH (DROP_EXISTING = ON, ONLINE = ON);
+
+-- Step 8: Analyze composite index effectiveness
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+        OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc,
+    STUFF((
+        SELECT ', ' + COL_NAME(ic.object_id, ic.column_id) + 
+               ' (' + CAST(COUNT(DISTINCT ic.column_id) AS VARCHAR) + ')'
+        FROM sys.index_columns ic
+        WHERE ic.object_id = i.object_id 
+            AND ic.index_id = i.index_id
+            AND ic.key_ordinal > 0
+        GROUP BY ic.column_id
+        ORDER BY MIN(ic.key_ordinal)
+        FOR XML PATH('')
+    ), 1, 2, '') AS KeyColumnsWithCardinality,
+    COUNT(DISTINCT ic.column_id) AS UniqueKeyColumns
+FROM sys.indexes i
+INNER JOIN sys.index_columns ic ON i.object_id = ic.object_id 
+    AND i.index_id = ic.index_id
+WHERE i.object_id > 100
+    AND i.type_desc = 'NONCLUSTERED'
+    AND i.is_disabled = 0
+    AND ic.key_ordinal > 0
+GROUP BY i.object_id, i.name, i.type_desc
+HAVING COUNT(DISTINCT ic.column_id) > 3 -- More than 3 key columns
+ORDER BY UniqueKeyColumns DESC;
+
+-- Step 9: Implement index column order monitoring
+CREATE TABLE dbo.IndexColumnOrderHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CheckDate DATETIME DEFAULT GETDATE(),
+    TableName NVARCHAR(128),
+    IndexName NVARCHAR(128),
+    KeyColumnOrder NVARCHAR(MAX),
+    KeyColumnCount INT,
+    IncludedColumnCount INT,
+    IndexSize_MB DECIMAL(18,2),
+    UserSeeks BIGINT,
+    UserScans BIGINT,
+    EfficiencyRating NVARCHAR(50) -- GOOD, FAIR, POOR
+);
+
+-- Create monitoring procedure
+CREATE PROCEDURE dbo.MonitorIndexColumnOrder
+AS
+BEGIN
+    INSERT INTO dbo.IndexColumnOrderHistory 
+        (TableName, IndexName, KeyColumnOrder, KeyColumnCount, 
+         IncludedColumnCount, IndexSize_MB, UserSeeks, UserScans, EfficiencyRating)
+    SELECT 
+        OBJECT_SCHEMA_NAME(i.object_id) + '.' + OBJECT_NAME(i.object_id),
+        i.name,
+        STUFF((
+            SELECT ', ' + COL_NAME(ic.object_id, ic.column_id)
+            FROM sys.index_columns ic
+            WHERE ic.object_id = i.object_id 
+                AND ic.index_id = i.index_id
+                AND ic.key_ordinal > 0
+            ORDER BY ic.key_ordinal
+            FOR XML PATH('')
+        ), 1, 2, ''),
+        COUNT(DISTINCT CASE WHEN ic.key_ordinal > 0 THEN ic.column_id END),
+        COUNT(DISTINCT CASE WHEN ic.key_ordinal = 0 THEN ic.column_id END),
+        SUM(ps.used_page_count) * 8/1024.0,
+        ISNULL(s.user_seeks, 0),
+        ISNULL(s.user_scans, 0),
+        CASE 
+            WHEN COUNT(DISTINCT CASE WHEN ic.key_ordinal > 0 THEN ic.column_id END) > 5 
+                THEN 'POOR'
+            WHEN COUNT(DISTINCT CASE WHEN ic.key_ordinal = 0 THEN ic.column_id END) > 10 
+                THEN 'FAIR'
+            ELSE 'GOOD'
+        END
+    FROM sys.indexes i
+    INNER JOIN sys.index_columns ic ON i.object_id = ic.object_id 
+        AND i.index_id = ic.index_id
+    INNER JOIN sys.dm_db_partition_stats ps 
+        ON i.object_id = ps.object_id AND i.index_id = ps.index_id
+    LEFT JOIN sys.dm_db_index_usage_stats s ON i.object_id = s.object_id 
+        AND i.index_id = s.index_id AND s.database_id = DB_ID()
+    WHERE i.object_id > 100
+        AND i.type_desc = 'NONCLUSTERED'
+        AND i.is_disabled = 0
+    GROUP BY 
+        i.object_id, i.name, s.user_seeks, s.user_scans;
+END;
+
+-- Step 10: Create index optimization recommendations
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+        OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    STUFF((
+        SELECT ', ' + COL_NAME(ic.object_id, ic.column_id)
+        FROM sys.index_columns ic
+        WHERE ic.object_id = i.object_id 
+            AND ic.index_id = i.index_id
+            AND ic.key_ordinal > 0
+        ORDER BY ic.key_ordinal
+        FOR XML PATH('')
+    ), 1, 2, '') AS CurrentOrder,
+    CASE 
+        WHEN EXISTS (
+            SELECT 1 FROM sys.index_columns ic2
+            WHERE ic2.object_id = i.object_id 
+                AND ic2.index_id = i.index_id
+                AND ic2.key_ordinal = 1
+                AND COL_NAME(ic2.object_id, ic2.column_id) IN ('Status', 'Type', 'Flag')
+        ) THEN 'Consider moving low-selectivity column out of first position'
+        WHEN (
+            SELECT COUNT(*) FROM sys.index_columns ic3
+            WHERE ic3.object_id = i.object_id 
+                AND ic3.index_id = i.index_id
+                AND ic3.key_ordinal > 0
+        ) > 4 THEN 'Consider reducing key columns (currently >4)'
+        ELSE 'Column order appears reasonable'
+    END AS Recommendation,
+    'CREATE INDEX [' + i.name + '_Optimized] ON [' + 
+        OBJECT_SCHEMA_NAME(i.object_id) + '].[' + 
+        OBJECT_NAME(i.object_id) + '] (SuggestedColumnOrder) ' +
+        'INCLUDE (CurrentKeyColumns) WITH (DROP_EXISTING = ON);' AS SuggestedAction
+FROM sys.indexes i
+WHERE i.object_id > 100
+    AND i.type_desc = 'NONCLUSTERED'
+    AND i.is_disabled = 0;
+```
+
+### **Bottleneck 50: Include Column Bloat**
+<a id="bottleneck-50-include-column-bloat"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify indexes with excessive include columns
+WITH IndexIncludes AS (
+    SELECT 
+        i.object_id,
+        i.index_id,
+        i.name AS IndexName,
+        i.type_desc,
+        COUNT(CASE WHEN ic.key_ordinal = 0 THEN 1 END) AS IncludeColumnCount,
+        SUM(CASE 
+            WHEN t.name IN ('varchar', 'nvarchar', 'varbinary') 
+                AND c.max_length = -1 THEN 8000
+            ELSE c.max_length 
+        END) AS TotalIncludeLength,
+        STRING_AGG(COL_NAME(ic.object_id, ic.column_id), ', ') WITHIN GROUP (
+            ORDER BY ic.column_id
+        ) AS IncludeColumns
+    FROM sys.indexes i
+    INNER JOIN sys.index_columns ic ON i.object_id = ic.object_id 
+        AND i.index_id = ic.index_id
+    INNER JOIN sys.columns c ON ic.object_id = c.object_id 
+        AND ic.column_id = c.column_id
+    INNER JOIN sys.types t ON c.user_type_id = t.user_type_id
+    WHERE i.object_id > 100
+        AND i.type_desc = 'NONCLUSTERED'
+        AND i.is_disabled = 0
+        AND ic.key_ordinal = 0
+        AND ic.is_included_column = 1
+    GROUP BY i.object_id, i.index_id, i.name, i.type_desc
+)
+SELECT 
+    OBJECT_SCHEMA_NAME(ii.object_id) + '.' + 
+        OBJECT_NAME(ii.object_id) AS TableName,
+    ii.IndexName,
+    ii.type_desc,
+    ii.IncludeColumnCount,
+    ii.TotalIncludeLength,
+    ii.IncludeColumns,
+    SUM(ps.used_page_count) * 8/1024.0 AS IndexSize_MB,
+    CASE 
+        WHEN ii.IncludeColumnCount > 10 THEN 'EXCESSIVE'
+        WHEN ii.TotalIncludeLength > 8000 THEN 'LARGE'
+        WHEN ii.IncludeColumnCount > 5 THEN 'MODERATE'
+        ELSE 'REASONABLE'
+    END AS BloatLevel,
+    'Consider reviewing include columns' AS Recommendation
+FROM IndexIncludes ii
+INNER JOIN sys.dm_db_partition_stats ps 
+    ON ii.object_id = ps.object_id AND ii.index_id = ps.index_id
+WHERE ii.IncludeColumnCount > 5 -- More than 5 include columns
+    OR ii.TotalIncludeLength > 4000 -- Total length > 4000 bytes
+GROUP BY 
+    ii.object_id, ii.IndexName, ii.type_desc, ii.IncludeColumnCount,
+    ii.TotalIncludeLength, ii.IncludeColumns
+ORDER BY ii.IncludeColumnCount DESC, TotalIncludeLength DESC;
+
+-- Step 2: Analyze include column usage
+SELECT 
+    OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+        OBJECT_NAME(i.object_id) AS TableName,
+    i.name AS IndexName,
+    COL_NAME(ic.object_id, ic.column_id) AS IncludeColumn,
+    t.name AS DataType,
+    c.max_length,
+    c.precision,
+    c.scale,
+    CASE 
+        WHEN t.name IN ('text', 'ntext', 'image') THEN 'DEPRECATED'
+        WHEN t.name IN ('varchar', 'nvarchar', 'varbinary') 
+            AND c.max_length = -1 THEN 'MAX_LENGTH'
+        WHEN t.name IN ('xml', 'geography', 'geometry') THEN 'COMPLEX_TYPE'
+        ELSE 'STANDARD'
+    END AS ColumnType,
+    'Check if this column is actually needed in queries' AS Analysis
+FROM sys.indexes i
+INNER JOIN sys.index_columns ic ON i.object_id = ic.object_id 
+    AND i.index_id = ic.index_id
+INNER JOIN sys.columns c ON ic.object_id = c.object_id 
+    AND ic.column_id = c.column_id
+INNER JOIN sys.types t ON c.user_type_id = t.user_type_id
+WHERE i.object_id > 100
+    AND i.type_desc = 'NONCLUSTERED'
+    AND i.is_disabled = 0
+    AND ic.key_ordinal = 0
+    AND ic.is_included_column = 1
+    AND t.name IN ('text', 'ntext', 'image', 'xml', 'varchar', 'nvarchar')
+ORDER BY TableName, IndexName, ColumnType;
+
+-- Step 3: Check query patterns using include columns
+-- Find queries that use specific columns
+SELECT 
+    qs.plan_handle,
+    qs.execution_count,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qp.query_plan.exist('//*[@Table = "YourTable"]') = 1
+    AND st.text LIKE '%IncludeColumnName%'
+ORDER BY qs.execution_count DESC;
+
+-- Step 4: Review missing index recommendations
+-- Check if include columns match missing index recommendations
+SELECT 
+    OBJECT_SCHEMA_NAME(mid.object_id) + '.' + 
+        OBJECT_NAME(mid.object_id) AS TableName,
+    i.name AS ExistingIndex,
+    mid.equality_columns,
+    mid.inequality_columns,
+    mid.included_columns AS MissingIncludes,
+    ii.IncludeColumns AS ExistingIncludes,
+    CASE 
+        WHEN CHARINDEX(mid.included_columns, ii.IncludeColumns) > 0 
+            THEN 'PARTIAL_MATCH'
+        WHEN mid.included_columns IS NULL 
+            THEN 'NO_INCLUDES_NEEDED'
+        ELSE 'MISMATCH'
+    END AS MatchStatus
+FROM sys.dm_db_missing_index_details mid
+LEFT JOIN (
+    SELECT 
+        i.object_id,
+        i.name,
+        STRING_AGG(COL_NAME(ic.object_id, ic.column_id), ', ') AS IncludeColumns
+    FROM sys.indexes i
+    INNER JOIN sys.index_columns ic ON i.object_id = ic.object_id 
+        AND i.index_id = ic.index_id
+    WHERE ic.key_ordinal = 0
+        AND ic.is_included_column = 1
+    GROUP BY i.object_id, i.name
+) ii ON mid.object_id = ii.object_id 
+    AND CHARINDEX(i.name, mid.equality_columns) > 0
+LEFT JOIN sys.indexes i ON mid.object_id = i.object_id
+WHERE mid.database_id = DB_ID()
+ORDER BY TableName, ExistingIndex;
+
+-- Step 5: Optimize include columns
+-- Remove unnecessary include columns
+CREATE INDEX IX_Optimized 
+ON dbo.TableName (KeyColumn1, KeyColumn2)
+INCLUDE (NeededColumn1, NeededColumn2) -- Only essential columns
+WITH (DROP_EXISTING = ON, ONLINE = ON);
+
+-- Step 6: Implement include column best practices
+/*
+Include Column Guidelines:
+1. Only include columns used in SELECT clause
+2. Avoid including large columns (VARCHAR(MAX), XML)
+3. Limit include columns to < 5 when possible
+4. Consider filtered indexes instead of many includes
+5. Review include columns quarterly
+*/
+
+-- Step 7: Monitor include column growth
+CREATE TABLE dbo.IncludeColumnHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CheckDate DATETIME DEFAULT GETDATE(),
+    TableName NVARCHAR(128),
+    IndexName NVARCHAR(128),
+    IncludeColumnCount INT,
+    TotalIncludeLength INT,
+    IndexSize_MB DECIMAL(18,2),
+    IndexSizeGrowth_MB DECIMAL(18,2),
+    Status NVARCHAR(50) -- STABLE, GROWING, EXCESSIVE
+);
+
+-- Create monitoring procedure
+CREATE PROCEDURE dbo.MonitorIncludeColumns
+AS
+BEGIN
+    WITH CurrentIncludes AS (
+        SELECT 
+            OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+                OBJECT_NAME(i.object_id) AS TableName,
+            i.name AS IndexName,
+            COUNT(CASE WHEN ic.key_ordinal = 0 THEN 1 END) AS IncludeColumnCount,
+            SUM(CASE 
+                WHEN t.name IN ('varchar', 'nvarchar', 'varbinary') 
+                    AND c.max_length = -1 THEN 8000
+                ELSE c.max_length 
+            END) AS TotalIncludeLength,
+            SUM(ps.used_page_count) * 8/1024.0 AS IndexSize_MB
+        FROM sys.indexes i
+        LEFT JOIN sys.index_columns ic ON i.object_id = ic.object_id 
+            AND i.index_id = ic.index_id
+        LEFT JOIN sys.columns c ON ic.object_id = c.object_id 
+            AND ic.column_id = c.column_id
+        LEFT JOIN sys.types t ON c.user_type_id = t.user_type_id
+        INNER JOIN sys.dm_db_partition_stats ps 
+            ON i.object_id = ps.object_id AND i.index_id = ps.index_id
+        WHERE i.object_id > 100
+            AND i.type_desc = 'NONCLUSTERED'
+            AND i.is_disabled = 0
+            AND (ic.key_ordinal = 0 OR ic.key_ordinal IS NULL)
+        GROUP BY i.object_id, i.name
+    )
+    INSERT INTO dbo.IncludeColumnHistory 
+        (TableName, IndexName, IncludeColumnCount, 
+         TotalIncludeLength, IndexSize_MB, IndexSizeGrowth_MB, Status)
+    SELECT 
+        ci.TableName,
+        ci.IndexName,
+        ci.IncludeColumnCount,
+        ci.TotalIncludeLength,
+        ci.IndexSize_MB,
+        ci.IndexSize_MB - ISNULL(prev.IndexSize_MB, ci.IndexSize_MB),
+        CASE 
+            WHEN ci.IncludeColumnCount > 10 THEN 'EXCESSIVE'
+            WHEN ci.TotalIncludeLength > 8000 THEN 'LARGE'
+            WHEN ci.IndexSize_MB - ISNULL(prev.IndexSize_MB, ci.IndexSize_MB) > 100 
+                THEN 'GROWING'
+            ELSE 'STABLE'
+        END
+    FROM CurrentIncludes ci
+    LEFT JOIN dbo.IncludeColumnHistory prev ON ci.TableName = prev.TableName
+        AND ci.IndexName = prev.IndexName
+        AND prev.CheckDate = (
+            SELECT MAX(CheckDate) 
+            FROM dbo.IncludeColumnHistory 
+            WHERE TableName = ci.TableName 
+                AND IndexName = ci.IndexName
+                AND CheckDate < GETDATE()
+        );
+END;
+
+-- Step 8: Create include column cleanup procedure
+CREATE PROCEDURE dbo.CleanupIncludeColumns
+    @DryRun BIT = 1,
+    @MaxIncludeColumns INT = 5,
+    @MaxIncludeLength INT = 4000
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    CREATE TABLE #IncludeCleanup (
+        TableName NVARCHAR(128),
+        IndexName NVARCHAR(128),
+        CurrentIncludes NVARCHAR(MAX),
+        CurrentIncludeCount INT,
+        CurrentTotalLength INT,
+        RecommendedIncludes NVARCHAR(MAX),
+        RecommendedIncludeCount INT,
+        DropCreateStatement NVARCHAR(MAX)
+    );
+    
+    -- Find indexes with excessive includes
+    WITH IndexAnalysis AS (
+        SELECT 
+            OBJECT_SCHEMA_NAME(i.object_id) + '.' + 
+                OBJECT_NAME(i.object_id) AS TableName,
+            i.name AS IndexName,
+            STUFF((
+                SELECT ', ' + COL_NAME(ic.object_id, ic.column_id)
+                FROM sys.index_columns ic
+                WHERE ic.object_id = i.object_id 
+                    AND ic.index_id = i.index_id
+                    AND ic.key_ordinal = 0
+                    AND ic.is_included_column = 1
+                ORDER BY ic.column_id
+                FOR XML PATH('')
+            ), 1, 2, '') AS IncludeColumns,
+            COUNT(CASE WHEN ic.key_ordinal = 0 THEN 1 END) AS IncludeCount,
+            SUM(CASE 
+                WHEN t.name IN ('varchar', 'nvarchar', 'varbinary') 
+                    AND c.max_length = -1 THEN 8000
+                ELSE c.max_length 
+            END) AS TotalLength,
+            STUFF((
+                SELECT ', ' + COL_NAME(ic.object_id, ic.column_id)
+                FROM sys.index_columns ic
+                WHERE ic.object_id = i.object_id 
+                    AND ic.index_id = i.index_id
+                    AND ic.key_ordinal > 0
+                ORDER BY ic.key_ordinal
+                FOR XML PATH('')
+            ), 1, 2, '') AS KeyColumns
+        FROM sys.indexes i
+        LEFT JOIN sys.index_columns ic ON i.object_id = ic.object_id 
+            AND i.index_id = ic.index_id
+        LEFT JOIN sys.columns c ON ic.object_id = c.object_id 
+            AND ic.column_id = c.column_id
+        LEFT JOIN sys.types t ON c.user_type_id = t.user_type_id
+        WHERE i.object_id > 100
+            AND i.type_desc = 'NONCLUSTERED'
+            AND i.is_disabled = 0
+        GROUP BY i.object_id, i.name
+        HAVING COUNT(CASE WHEN ic.key_ordinal = 0 THEN 1 END) > @MaxIncludeColumns
+            OR SUM(CASE 
+                WHEN t.name IN ('varchar', 'nvarchar', 'varbinary') 
+                    AND c.max_length = -1 THEN 8000
+                ELSE c.max_length 
+            END) > @MaxIncludeLength
+    )
+    INSERT INTO #IncludeCleanup
+    SELECT 
+        TableName,
+        IndexName,
+        IncludeColumns,
+        IncludeCount,
+        TotalLength,
+        -- Simplified recommendation: keep first 5 includes
+        LEFT(IncludeColumns, 
+            CASE 
+                WHEN CHARINDEX(',', IncludeColumns, 
+                    CHARINDEX(',', IncludeColumns, 
+                        CHARINDEX(',', IncludeColumns, 
+                            CHARINDEX(',', IncludeColumns, 
+                                CHARINDEX(',', IncludeColumns) + 1) + 1) + 1) + 1) > 0
+                THEN CHARINDEX(',', IncludeColumns, 
+                    CHARINDEX(',', IncludeColumns, 
+                        CHARINDEX(',', IncludeColumns, 
+                            CHARINDEX(',', IncludeColumns, 
+                                CHARINDEX(',', IncludeColumns) + 1) + 1) + 1) + 1) - 1
+                ELSE LEN(IncludeColumns)
+            END
+        ),
+        CASE 
+            WHEN IncludeCount <= 5 THEN IncludeCount
+            ELSE 5
+        END,
+        'CREATE INDEX [' + IndexName + '_Optimized] ON ' + TableName + 
+            ' (' + KeyColumns + ') INCLUDE (' + 
+            LEFT(IncludeColumns, 
+                CASE 
+                    WHEN CHARINDEX(',', IncludeColumns, 
+                        CHARINDEX(',', IncludeColumns, 
+                            CHARINDEX(',', IncludeColumns, 
+                                CHARINDEX(',', IncludeColumns, 
+                                    CHARINDEX(',', IncludeColumns) + 1) + 1) + 1) + 1) > 0
+                    THEN CHARINDEX(',', IncludeColumns, 
+                        CHARINDEX(',', IncludeColumns, 
+                            CHARINDEX(',', IncludeColumns, 
+                                CHARINDEX(',', IncludeColumns, 
+                                    CHARINDEX(',', IncludeColumns) + 1) + 1) + 1) + 1) - 1
+                    ELSE LEN(IncludeColumns)
+                END
+            ) + ') WITH (DROP_EXISTING = ON, ONLINE = ON);'
+    FROM IndexAnalysis;
+    
+    -- Show or execute
+    IF @DryRun = 1
+    BEGIN
+        SELECT * FROM #IncludeCleanup 
+        ORDER BY CurrentIncludeCount DESC, CurrentTotalLength DESC;
+    END
+    ELSE
+    BEGIN
+        DECLARE @DropCreateStatement NVARCHAR(MAX);
+        
+        DECLARE cleanup_cursor CURSOR FOR
+        SELECT DropCreateStatement FROM #IncludeCleanup;
+        
+        OPEN cleanup_cursor;
+        FETCH NEXT FROM cleanup_cursor INTO @DropCreateStatement;
+        
+        WHILE @@FETCH_STATUS = 0
+        BEGIN
+            BEGIN TRY
+                PRINT 'Optimizing index includes: ' + @DropCreateStatement;
+                EXEC sp_executesql @DropCreateStatement;
+                PRINT '  Successfully optimized.';
+            END TRY
+            BEGIN CATCH
+                PRINT '  ERROR: ' + ERROR_MESSAGE();
+            END CATCH
+            
+            FETCH NEXT FROM cleanup_cursor INTO @DropCreateStatement;
+        END
+        
+        CLOSE cleanup_cursor;
+        DEALLOCATE cleanup_cursor;
+    END
+    
+    DROP TABLE #IncludeCleanup;
+END;
+
+-- Run cleanup in dry-run mode
+EXEC dbo.CleanupIncludeColumns @DryRun = 1, @MaxIncludeColumns = 5, @MaxIncludeLength = 4000;
+
+-- Step 9: Consider filtered indexes instead of many includes
+-- Instead of including many columns, create filtered index for specific queries
+CREATE INDEX IX_Orders_Active_CustomerID 
+ON dbo.Orders (CustomerID)
+INCLUDE (TotalAmount) -- Only essential columns
+WHERE Status = 'Active';
+
+-- Step 10: Regular include column review process
+/*
+Monthly Review Process:
+1. Run IncludeColumnHistory report
+2. Identify growing indexes
+3. Review query patterns
+4. Optimize excessive includes
+5. Document changes
+*/
+```
+
+*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
+---
+
+
+
+
+
+
+
 
 ## **Quick Reference: Top 50 Bottlenecks Summary**
 <a id="quick-reference-top-50-bottlenecks-summary"></a>
@@ -3607,3 +8344,5 @@ WHERE blocked.blocking_session_id > 0;
 
 **Theoretical Conclusion:** Performance tuning embodies the *systems thinking* approach—recognizing that databases are complex adaptive systems where components interact in non-linear ways. The *law of diminishing returns* applies: initial optimizations yield significant gains, but further improvements become progressively harder. Successful tuning requires balancing *exploration* (trying new approaches) with *exploitation* (refining known solutions), following the *scientific method* through hypothesis testing and empirical validation. Ultimately, performance optimization is an ongoing process of measurement, analysis, and refinement in response to changing workloads and business requirements.
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
+-
