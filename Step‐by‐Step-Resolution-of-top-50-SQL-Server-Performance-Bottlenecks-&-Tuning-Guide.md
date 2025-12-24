@@ -2652,16 +2652,14 @@ WHERE assembly_id = (SELECT assembly_id FROM sys.assemblies WHERE name = 'YourAs
 DROP ASSEMBLY YourAssemblyName;
 ```
 
-
-
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
 ---
 
 ## **Chapter 3: I/O-Related Bottlenecks (10 Issues)**
 
-### **Bottleneck 15: High Disk Latency**
-<a id="bottleneck-15-high-disk-latency"></a>
+### **Bottleneck 19: High Disk Latency**
+<a id="bottleneck-19-high-disk-latency"></a>
 
 ### 1. Why Bottleneck:
 - Slow disk response times cause **delays in reading/writing data pages**, leading to query stalls.  
@@ -2760,8 +2758,8 @@ SET BUFFER POOL EXTENSION ON
 ```
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
-### **Bottleneck 16: TempDB Contention**
-<a id="bottleneck-16-tempdb-contention"></a>
+### **Bottleneck 20: TempDB Contention**
+<a id="bottleneck-20-tempdb-contention"></a>
 
 ### 1. Why Bottleneck:
 - TempDB is a **shared workspace** for sorting, hashing, version stores, and intermediate results.  
@@ -2860,8 +2858,8 @@ ORDER BY (tsu.user_objects_alloc_page_count
 ```
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
-### **Bottleneck 17: Transaction Log Growth Issues**
-<a id="bottleneck-17-transaction-log-growth-issues"></a>
+### **Bottleneck 21: Transaction Log Growth Issues**
+<a id="bottleneck-21-transaction-log-growth-issues"></a>
 
 ### 1. Why Bottleneck:
 - Uncontrolled transaction log growth consumes **disk space rapidly**, leading to I/O bottlenecks.  
@@ -2959,8 +2957,8 @@ DBCC SHRINKFILE (YourDB_Log, 10240); -- Shrink to 10GB
 ```
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
-### **Bottleneck 18: Auto-growth Events During Peak Hours**
-<a id="bottleneck-18-auto-growth-events-during-peak-hours"></a>
+### **Bottleneck 22: Auto-growth Events During Peak Hours**
+<a id="bottleneck-22-auto-growth-events-during-peak-hours"></a>
 
 ### 1. Why Bottleneck:
 - Auto-growth triggers when database or log files expand **dynamically during workload spikes**.  
@@ -3071,9 +3069,124 @@ WHERE mf.database_id > 4; -- Exclude system databases
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
 ---
+### **Bottleneck 23: RAID Configuration Issues**
+<a id="bottleneck-30-raid-configuration-issues"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Analyze current disk performance
+SELECT 
+    DB_NAME(vfs.database_id) AS DatabaseName,
+    mf.physical_name,
+    vfs.num_of_reads,
+    vfs.num_of_writes,
+    vfs.io_stall_read_ms,
+    vfs.io_stall_write_ms,
+    vfs.io_stall,
+    vfs.size_on_disk_bytes/1024/1024 AS Size_MB,
+    CASE 
+        WHEN vfs.num_of_reads = 0 THEN 0 
+        ELSE vfs.io_stall_read_ms / vfs.num_of_reads 
+    END AS Avg_Read_Latency_ms,
+    CASE 
+        WHEN vfs.num_of_writes = 0 THEN 0 
+        ELSE vfs.io_stall_write_ms / vfs.num_of_writes 
+    END AS Avg_Write_Latency_ms
+FROM sys.dm_io_virtual_file_stats(NULL, NULL) vfs
+JOIN sys.master_files mf ON vfs.database_id = mf.database_id 
+    AND vfs.file_id = mf.file_id
+ORDER BY vfs.io_stall DESC;
 
-### **Bottleneck 31: SAN Latency**
-<a id="bottleneck-31-san-latency"></a>
+-- Step 2: Check disk queue lengths (requires external monitoring)
+-- Use Performance Monitor counters:
+-- PhysicalDisk\Avg. Disk Queue Length
+-- PhysicalDisk\Avg. Disk sec/Read
+-- PhysicalDisk\Avg. Disk sec/Write
+
+-- Step 3: Implement optimal RAID configurations
+/*
+RAID Recommendations:
+- OS/System Databases: RAID 1 (Mirroring)
+- Transaction Log: RAID 10 (Striping + Mirroring) - Fast writes
+- Data Files: RAID 10 for OLTP, RAID 5/6 for Data Warehouse
+- TempDB: RAID 10 or SSD
+- Backup: RAID 5 or separate disks
+*/
+
+-- Step 4: Configure file placement based on RAID
+-- Separate files based on I/O patterns
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = 'DataFile_RAID10',
+    FILENAME = 'F:\RAID10_Data\DataFile.ndf',
+    SIZE = 50GB,
+    FILEGROWTH = 1GB
+) TO FILEGROUP [PRIMARY];
+
+ALTER DATABASE YourDB 
+ADD LOG FILE (
+    NAME = 'LogFile_RAID10',
+    FILENAME = 'L:\RAID10_Log\LogFile.ldf',
+    SIZE = 20GB,
+    FILEGROWTH = 512MB
+);
+
+-- Step 5: Monitor RAID performance degradation
+CREATE TABLE dbo.DiskPerformanceHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CaptureDate DATETIME DEFAULT GETDATE(),
+    DatabaseName NVARCHAR(128),
+    FileName NVARCHAR(128),
+    ReadsPerSecond INT,
+    WritesPerSecond INT,
+    ReadLatency_ms DECIMAL(10,2),
+    WriteLatency_ms DECIMAL(10,2),
+    QueueLength DECIMAL(10,2)
+);
+
+-- Step 6: Implement storage tiering
+-- Place hot data on SSD, cold data on HDD
+-- Use Filestream or FileTables for large objects
+ALTER DATABASE YourDB 
+ADD FILEGROUP HotDataFG;
+ALTER DATABASE YourDB 
+ADD FILEGROUP ColdDataFG;
+
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = 'HotData_SSD',
+    FILENAME = 'S:\SSD\HotData.ndf',
+    SIZE = 100GB
+) TO FILEGROUP HotDataFG;
+
+ALTER DATABASE YourDB 
+ADD FILE (
+    NAME = 'ColdData_HDD',
+    FILENAME = 'H:\HDD\ColdData.ndf',
+    SIZE = 500GB
+) TO FILEGROUP ColdDataFG;
+
+-- Move table to appropriate filegroup
+CREATE CLUSTERED INDEX CI_LargeTable 
+ON dbo.LargeTable(ID) 
+WITH (DROP_EXISTING = ON)
+ON HotDataFG;
+
+-- Step 7: Consider Storage Spaces (Windows Server)
+-- Create storage pool with tiering
+-- Use PowerShell: New-StoragePool, New-VirtualDisk
+
+-- Step 8: Regular storage maintenance
+-- Defragment disks
+-- Check for bad sectors
+-- Monitor SMART status
+```
+
+*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
+---
+
+### **Bottleneck 24: SAN Latency**
+<a id="bottleneck-24-san-latency"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Monitor SAN latency at SQL Server level
@@ -3196,8 +3309,8 @@ MODIFY FILE (
 -- Restart SQL Server for changes to take effect
 ```
 
-### **Bottleneck 32: File Fragmentation**
-<a id="bottleneck-32-file-fragmentation"></a>
+### **Bottleneck 25: File Fragmentation**
+<a id="bottleneck-25-file-fragmentation"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Check NTFS file fragmentation
@@ -3356,8 +3469,8 @@ LEFT JOIN dbo.FilePerformanceHistory prev ON
     AND prev.CaptureDate = DATEADD(HOUR, -1, GETDATE());
 ```
 
-### **Bottleneck 33: Backup I/O Contention**
-<a id="bottleneck-33-backup-io-contention"></a>
+### **Bottleneck 26: Backup I/O Contention**
+<a id="bottleneck-26-backup-io-contention"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Monitor backup performance
@@ -3502,8 +3615,8 @@ WITH
     BUFFERCOUNT = 50
 ```
 
-### **Bottleneck 34: Checkpoint I/O Spikes**
-<a id="bottleneck-34-checkpoint-io-spikes"></a>
+### **Bottleneck 27: Checkpoint I/O Spikes**
+<a id="bottleneck-27-checkpoint-io-spikes"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Monitor checkpoint activity
@@ -3641,8 +3754,8 @@ EXEC sp_configure 'max server memory', 32768; -- 32GB
 RECONFIGURE;
 ```
 
-### **Bottleneck 35: Read-ahead Inefficiencies**
-<a id="bottleneck-35-read-ahead-inefficiencies"></a>
+### **Bottleneck 28: Read-ahead Inefficiencies**
+<a id="bottleneck-28-read-ahead-inefficiencies"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Monitor read-ahead activity
@@ -3811,8 +3924,8 @@ SELECT
 
 ## **Chapter 4: Blocking and Deadlocks (8 Issues)**
 
-### **Bottleneck 19: Long-Running Transactions Blocking Others**
-<a id="bottleneck-19-long-running-transactions-blocking-others"></a>
+### **Bottleneck 29: Long-Running Transactions Blocking Others**
+<a id="bottleneck-29-long-running-transactions-blocking-others"></a>
 
 ### 1. Why Bottleneck:
 - Long-running transactions hold locks for extended periods, causing **blocking of concurrent queries**.  
@@ -3917,8 +4030,8 @@ COMMIT;
 ```
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
-### **Bottleneck 20: Deadlocks**
-<a id="bottleneck-20-deadlocks"></a>
+### **Bottleneck 30: Deadlocks**
+<a id="bottleneck-30-deadlocks"></a>
 
 ### 1. Why Bottleneck:
 - Deadlocks occur when two or more transactions **compete for resources** and block each other in a cycle.  
@@ -4033,8 +4146,8 @@ while (!success && retryCount < 3)
 ```
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
-### **Bottleneck 21: Lock Escalation**
-<a id="bottleneck-21-lock-escalation"></a>
+### **Bottleneck 31: Lock Escalation**
+<a id="bottleneck-31-lock-escalation"></a>
 
 ### 1. Why Bottleneck:
 - SQL Server escalates many fine-grained row/page locks into a **table-level lock** when thresholds are exceeded.  
@@ -4138,11 +4251,8 @@ ALTER DATABASE YourDB SET READ_COMMITTED_SNAPSHOT ON;
 
 ---
 
-
-## **Category 3: Advanced Blocking & Deadlock Scenarios (5 Issues)**
-
-### **Bottleneck 36: Page Latch Contention**
-<a id="bottleneck-36-page-latch-contention"></a>
+### **Bottleneck 32: Page Latch Contention**
+<a id="bottleneck-32-page-latch-contention"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Identify page latch contention
@@ -4298,8 +4408,8 @@ DBCC TRACEON (4199, -1); -- Enables query optimizer fixes
 DBCC TRACEON (3427, -1); -- Improves tempdb latch concurrency
 ```
 
-### **Bottleneck 37: Transaction Isolation Levels**
-<a id="bottleneck-37-transaction-isolation-levels"></a>
+### **Bottleneck 33: Transaction Isolation Levels**
+<a id="bottleneck-33-transaction-isolation-levels"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Check current transaction isolation levels
@@ -4501,8 +4611,8 @@ Isolation Level Guidelines:
 */
 ```
 
-### **Bottleneck 38: Missing Row-level Locks**
-<a id="bottleneck-38-missing-row-level-locks"></a>
+### **Bottleneck 34: Missing Row-level Locks**
+<a id="bottleneck-34-missing-row-level-locks"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Identify lock escalation to page/table level
@@ -4675,8 +4785,8 @@ ALTER EVENT SESSION [Lock_Escalation_Monitor] ON SERVER STATE = START;
 
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
-### **Bottleneck 39: Application Lock Timeouts**
-<a id="bottleneck-39-application-lock-timeouts"></a>
+### **Bottleneck 35: Application Lock Timeouts**
+<a id="bottleneck-35-application-lock-timeouts"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Identify lock timeout errors
@@ -4877,8 +4987,8 @@ SELECT * FROM dbo.LargeTable WHERE Condition;
 COMMIT;
 ```
 
-### **Bottleneck 40: Snapshot Isolation Overhead**
-<a id="bottleneck-40-snapshot-isolation-overhead"></a>
+### **Bottleneck 36: Snapshot Isolation Overhead**
+<a id="bottleneck-36-snapshot-isolation-overhead"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Monitor snapshot isolation overhead
@@ -5072,12 +5182,192 @@ SET (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.Orders_History));
 
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
+--- KABIR
+
+### **Bottleneck 37: Incorrect MAXDOP Setting**
+<a id="bottleneck-37-incorrect-maxdop-setting"></a>
+
+### 1. Why Bottleneck:
+- **MAXDOP (Maximum Degree of Parallelism)** controls how many CPU cores a query can use.  
+- An incorrect setting can cause **excessive parallelism** (too many threads, high CXPACKET waits) or **underutilization** (queries stuck on a single core).  
+- This leads to **imbalanced CPU usage, slower queries, and wasted resources** in high‑concurrency environments.  
+
+### 2. Resolution:
+- **Check current MAXDOP** with `sp_configure` and review workload patterns.  
+- Follow Microsoft’s guidelines:  
+  - For OLTP workloads → typically `MAXDOP = 1` or cores per NUMA node (max 8).  
+  - For OLAP workloads → allow higher parallelism but capped to avoid thread thrashing.  
+- Adjust **Cost Threshold for Parallelism** to prevent small queries from using parallel plans.  
+- Use **query hints** (`OPTION(MAXDOP n)`) for fine‑tuning specific queries.  
+- Monitor waits (`sys.dm_os_wait_stats`) to validate improvements.  
+
+With the right MAXDOP configuration, SQL Server balances CPU usage and delivers **efficient, predictable performance**.
+
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Check current MAXDOP setting
+EXEC sp_configure 'show advanced options', 1;
+RECONFIGURE;
+EXEC sp_configure 'max degree of parallelism';
+
+-- Step 2: Check NUMA configuration
+SELECT 
+    memory_node_id,
+    online_scheduler_count,
+    idle_scheduler_count,
+    active_worker_count,
+    runnable_tasks_count
+FROM sys.dm_os_nodes
+WHERE node_state_desc = 'ONLINE';
+
+-- Step 3: Determine optimal MAXDOP
+-- Rule 1: For servers with single NUMA node with <= 8 logical processors: MAXDOP = 0
+-- Rule 2: For servers with single NUMA node with > 8 logical processors: MAXDOP = 8
+-- Rule 3: For servers with multiple NUMA nodes: MAXDOP = # of logical processors per NUMA node (max 8)
+
+-- Calculate automatically
+DECLARE @NumaNodes INT, @CoresPerNuma INT, @LogicalCPUs INT;
+
+SELECT @LogicalCPUs = cpu_count FROM sys.dm_os_sys_info;
+SELECT @NumaNodes = COUNT(DISTINCT memory_node_id) 
+FROM sys.dm_os_nodes 
+WHERE node_state_desc = 'ONLINE';
+
+SET @CoresPerNuma = @LogicalCPUs / @NumaNodes;
+
+DECLARE @RecommendedMAXDOP INT;
+IF @NumaNodes = 1
+BEGIN
+    IF @LogicalCPUs <= 8
+        SET @RecommendedMAXDOP = 0; -- Let SQL Server decide
+    ELSE
+        SET @RecommendedMAXDOP = 8;
+END
+ELSE
+BEGIN
+    SET @RecommendedMAXDOP = @CoresPerNuma;
+    IF @RecommendedMAXDOP > 8
+        SET @RecommendedMAXDOP = 8;
+END
+
+PRINT 'Recommended MAXDOP: ' + CAST(@RecommendedMAXDOP AS VARCHAR);
+
+-- Step 4: Set MAXDOP
+EXEC sp_configure 'max degree of parallelism', @RecommendedMAXDOP;
+RECONFIGURE;
+
+-- Step 5: Set Cost Threshold for Parallelism
+-- Default is 5 (too low for modern hardware)
+EXEC sp_configure 'cost threshold for parallelism', 50;
+RECONFIGURE;
+
+-- Step 6: Monitor parallelism usage
+SELECT 
+    qs.plan_handle,
+    qs.total_worker_time,
+    qs.total_elapsed_time,
+    qs.execution_count,
+    qs.total_elapsed_time/qs.execution_count/1000 AS AvgDuration_ms,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qp.query_plan.exist('//*[@Parallel="1"]') = 1
+ORDER BY qs.total_worker_time DESC;
+```
+*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
+### **Bottleneck 38: Incorrect Memory Configuration**
+<a id="bottleneck-38-incorrect-memory-configuration"></a>
+
+### 1. Why Bottleneck:
+- Misconfigured memory settings cause SQL Server to either **over-allocate or under-allocate RAM**.  
+- Too little memory leads to **frequent disk reads** and poor buffer pool performance.  
+- Too much memory starves the OS or other services, causing **paging, instability, and degraded throughput**.  
+- This imbalance results in **slow queries, high I/O, and unpredictable workload performance**.  
+
+### 2. Resolution:
+- **Review current memory settings** with `sp_configure` and DMVs (`sys.dm_os_sys_info`).  
+- Set **max server memory** appropriately: total RAM minus OS and other service needs.  
+- Configure **min server memory** to prevent SQL Server from shrinking too aggressively.  
+- Enable **Lock Pages in Memory (LPIM)** to avoid OS paging of SQL Server memory.  
+- Continuously **monitor buffer pool usage and memory grants** to fine-tune allocations.  
+
+With correct memory configuration, SQL Server balances resources efficiently, ensuring **fast, stable, and predictable performance**.
+
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Check current memory configuration
+SELECT 
+    physical_memory_kb/1024 AS PhysicalMemory_MB,
+    virtual_memory_kb/1024 AS VirtualMemory_MB,
+    committed_kb/1024 AS Committed_MB,
+    committed_target_kb/1024 AS TargetCommitted_MB
+FROM sys.dm_os_sys_info;
+
+-- Step 2: Check current SQL Server memory settings
+SELECT 
+    name,
+    value,
+    value_in_use,
+    description
+FROM sys.configurations
+WHERE name LIKE '%memory%'
+ORDER BY name;
+
+-- Step 3: Calculate optimal max server memory
+-- Formula: Total RAM - (OS + Other Services + Buffer)
+-- For dedicated SQL Server:
+-- OS: 1-4GB (Windows Server), 512MB-2GB (Linux)
+-- Other SQL components: 1-4GB (SSIS, SSRS, SSAS if on same server)
+-- Buffer: 1-4GB (for OS file cache)
+
+DECLARE @TotalRAM_MB INT = 65536; -- 64GB example
+DECLARE @OS_MB INT = 4096; -- 4GB for Windows Server
+DECLARE @OtherServices_MB INT = 2048; -- 2GB for other services
+DECLARE @Buffer_MB INT = 2048; -- 2GB buffer
+DECLARE @MaxServerMemory_MB INT;
+
+SET @MaxServerMemory_MB = @TotalRAM_MB - @OS_MB - @OtherServices_MB - @Buffer_MB;
+PRINT 'Recommended max server memory: ' + CAST(@MaxServerMemory_MB AS VARCHAR) + ' MB';
+
+-- Step 4: Set max server memory
+EXEC sp_configure 'max server memory', @MaxServerMemory_MB;
+RECONFIGURE;
+
+-- Step 5: Set min server memory (prevents paging)
+-- Set to 50-75% of max server memory
+DECLARE @MinServerMemory_MB INT = @MaxServerMemory_MB * 0.5;
+EXEC sp_configure 'min server memory', @MinServerMemory_MB;
+RECONFIGURE;
+
+-- Step 6: Enable Lock Pages in Memory (Enterprise Edition)
+-- Requires Windows policy change and SQL Server restart
+-- Check if enabled:
+SELECT sql_memory_model_desc FROM sys.dm_os_sys_info;
+
+-- Step 7: Configure memory for columnstore indexes
+-- Adjust memory grant percentages
+ALTER SERVER CONFIGURATION 
+SET PROCESS MEMORY SIZE = 70 PERCENT; -- Default is 80%
+
+-- Step 8: Monitor memory usage
+SELECT 
+    type,
+    SUM(pages_kb)/1024 AS Memory_MB,
+    SUM(virtual_memory_reserved_kb)/1024 AS VM_Reserved_MB,
+    SUM(virtual_memory_committed_kb)/1024 AS VM_Committed_MB
+FROM sys.dm_os_memory_clerks
+GROUP BY type
+ORDER BY Memory_MB DESC;
+```
+*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
+
 ---
 
-## **Category 4: Advanced Configuration Bottlenecks (5 Issues)**
+----AHSAN
 
-### **Bottleneck 41: Cost Threshold Too Low**
-<a id="bottleneck-41-cost-threshold-too-low"></a>
+### **Bottleneck 39: Cost Threshold Too Low**
+<a id="bottleneck-39-cost-threshold-too-low"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Check current cost threshold for parallelism
@@ -5245,8 +5535,8 @@ SELECT
      WHERE qp.query_plan.exist('//*[@Parallel = "1"]') = 1);
 ```
 
-### **Bottleneck 42: Max Worker Threads**
-<a id="bottleneck-42-max-worker-threads"></a>
+### **Bottleneck 40: Max Worker Threads**
+<a id="bottleneck-40-max-worker-threads"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Check current max worker threads configuration
@@ -5372,8 +5662,8 @@ GO
 ALTER EVENT SESSION [Thread_Pool_Monitor] ON SERVER STATE = START;
 ```
 
-### **Bottleneck 43: Backup Compression**
-<a id="bottleneck-43-backup-compression"></a>
+### **Bottleneck 41: Backup Compression**
+<a id="bottleneck-41-backup-compression"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Check backup compression configuration
@@ -5542,8 +5832,8 @@ WITH
     STATS = 5;
 ```
 
-### **Bottleneck 44: Trace Flags Missing**
-<a id="bottleneck-44-trace-flags-missing"></a>
+### **Bottleneck 42: Trace Flags Missing**
+<a id="bottleneck-42-trace-flags-missing"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Check currently enabled trace flags
@@ -5680,8 +5970,8 @@ EXEC sp_compare_baseline
 DBCC TRACEOFF (4199, -1);
 ```
 
-### **Bottleneck 45: Instant File Initialization**
-<a id="bottleneck-45-instant-file-initialization"></a>
+### **Bottleneck 43: Instant File Initialization**
+<a id="bottleneck-43-instant-file-initialization"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Check if Instant File Initialization is enabled
@@ -5870,197 +6160,16 @@ SELECT
 
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
-
-
-
 ---
 
 ## **Chapter 5: Configuration-Related Bottlenecks (7 Issues)**
 
-### **Bottleneck 22: Incorrect MAXDOP Setting**
-<a id="bottleneck-22-incorrect-maxdop-setting"></a>
 
-### 1. Why Bottleneck:
-- **MAXDOP (Maximum Degree of Parallelism)** controls how many CPU cores a query can use.  
-- An incorrect setting can cause **excessive parallelism** (too many threads, high CXPACKET waits) or **underutilization** (queries stuck on a single core).  
-- This leads to **imbalanced CPU usage, slower queries, and wasted resources** in high‑concurrency environments.  
-
-### 2. Resolution:
-- **Check current MAXDOP** with `sp_configure` and review workload patterns.  
-- Follow Microsoft’s guidelines:  
-  - For OLTP workloads → typically `MAXDOP = 1` or cores per NUMA node (max 8).  
-  - For OLAP workloads → allow higher parallelism but capped to avoid thread thrashing.  
-- Adjust **Cost Threshold for Parallelism** to prevent small queries from using parallel plans.  
-- Use **query hints** (`OPTION(MAXDOP n)`) for fine‑tuning specific queries.  
-- Monitor waits (`sys.dm_os_wait_stats`) to validate improvements.  
-
-With the right MAXDOP configuration, SQL Server balances CPU usage and delivers **efficient, predictable performance**.
-
-**Step-by-Step Resolution:**
-```sql
--- Step 1: Check current MAXDOP setting
-EXEC sp_configure 'show advanced options', 1;
-RECONFIGURE;
-EXEC sp_configure 'max degree of parallelism';
-
--- Step 2: Check NUMA configuration
-SELECT 
-    memory_node_id,
-    online_scheduler_count,
-    idle_scheduler_count,
-    active_worker_count,
-    runnable_tasks_count
-FROM sys.dm_os_nodes
-WHERE node_state_desc = 'ONLINE';
-
--- Step 3: Determine optimal MAXDOP
--- Rule 1: For servers with single NUMA node with <= 8 logical processors: MAXDOP = 0
--- Rule 2: For servers with single NUMA node with > 8 logical processors: MAXDOP = 8
--- Rule 3: For servers with multiple NUMA nodes: MAXDOP = # of logical processors per NUMA node (max 8)
-
--- Calculate automatically
-DECLARE @NumaNodes INT, @CoresPerNuma INT, @LogicalCPUs INT;
-
-SELECT @LogicalCPUs = cpu_count FROM sys.dm_os_sys_info;
-SELECT @NumaNodes = COUNT(DISTINCT memory_node_id) 
-FROM sys.dm_os_nodes 
-WHERE node_state_desc = 'ONLINE';
-
-SET @CoresPerNuma = @LogicalCPUs / @NumaNodes;
-
-DECLARE @RecommendedMAXDOP INT;
-IF @NumaNodes = 1
-BEGIN
-    IF @LogicalCPUs <= 8
-        SET @RecommendedMAXDOP = 0; -- Let SQL Server decide
-    ELSE
-        SET @RecommendedMAXDOP = 8;
-END
-ELSE
-BEGIN
-    SET @RecommendedMAXDOP = @CoresPerNuma;
-    IF @RecommendedMAXDOP > 8
-        SET @RecommendedMAXDOP = 8;
-END
-
-PRINT 'Recommended MAXDOP: ' + CAST(@RecommendedMAXDOP AS VARCHAR);
-
--- Step 4: Set MAXDOP
-EXEC sp_configure 'max degree of parallelism', @RecommendedMAXDOP;
-RECONFIGURE;
-
--- Step 5: Set Cost Threshold for Parallelism
--- Default is 5 (too low for modern hardware)
-EXEC sp_configure 'cost threshold for parallelism', 50;
-RECONFIGURE;
-
--- Step 6: Monitor parallelism usage
-SELECT 
-    qs.plan_handle,
-    qs.total_worker_time,
-    qs.total_elapsed_time,
-    qs.execution_count,
-    qs.total_elapsed_time/qs.execution_count/1000 AS AvgDuration_ms,
-    qp.query_plan
-FROM sys.dm_exec_query_stats qs
-CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
-WHERE qp.query_plan.exist('//*[@Parallel="1"]') = 1
-ORDER BY qs.total_worker_time DESC;
-```
-*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
-
-### **Bottleneck 23: Incorrect Memory Configuration**
-<a id="bottleneck-23-incorrect-memory-configuration"></a>
-
-### 1. Why Bottleneck:
-- Misconfigured memory settings cause SQL Server to either **over-allocate or under-allocate RAM**.  
-- Too little memory leads to **frequent disk reads** and poor buffer pool performance.  
-- Too much memory starves the OS or other services, causing **paging, instability, and degraded throughput**.  
-- This imbalance results in **slow queries, high I/O, and unpredictable workload performance**.  
-
-### 2. Resolution:
-- **Review current memory settings** with `sp_configure` and DMVs (`sys.dm_os_sys_info`).  
-- Set **max server memory** appropriately: total RAM minus OS and other service needs.  
-- Configure **min server memory** to prevent SQL Server from shrinking too aggressively.  
-- Enable **Lock Pages in Memory (LPIM)** to avoid OS paging of SQL Server memory.  
-- Continuously **monitor buffer pool usage and memory grants** to fine-tune allocations.  
-
-With correct memory configuration, SQL Server balances resources efficiently, ensuring **fast, stable, and predictable performance**.
-
-**Step-by-Step Resolution:**
-```sql
--- Step 1: Check current memory configuration
-SELECT 
-    physical_memory_kb/1024 AS PhysicalMemory_MB,
-    virtual_memory_kb/1024 AS VirtualMemory_MB,
-    committed_kb/1024 AS Committed_MB,
-    committed_target_kb/1024 AS TargetCommitted_MB
-FROM sys.dm_os_sys_info;
-
--- Step 2: Check current SQL Server memory settings
-SELECT 
-    name,
-    value,
-    value_in_use,
-    description
-FROM sys.configurations
-WHERE name LIKE '%memory%'
-ORDER BY name;
-
--- Step 3: Calculate optimal max server memory
--- Formula: Total RAM - (OS + Other Services + Buffer)
--- For dedicated SQL Server:
--- OS: 1-4GB (Windows Server), 512MB-2GB (Linux)
--- Other SQL components: 1-4GB (SSIS, SSRS, SSAS if on same server)
--- Buffer: 1-4GB (for OS file cache)
-
-DECLARE @TotalRAM_MB INT = 65536; -- 64GB example
-DECLARE @OS_MB INT = 4096; -- 4GB for Windows Server
-DECLARE @OtherServices_MB INT = 2048; -- 2GB for other services
-DECLARE @Buffer_MB INT = 2048; -- 2GB buffer
-DECLARE @MaxServerMemory_MB INT;
-
-SET @MaxServerMemory_MB = @TotalRAM_MB - @OS_MB - @OtherServices_MB - @Buffer_MB;
-PRINT 'Recommended max server memory: ' + CAST(@MaxServerMemory_MB AS VARCHAR) + ' MB';
-
--- Step 4: Set max server memory
-EXEC sp_configure 'max server memory', @MaxServerMemory_MB;
-RECONFIGURE;
-
--- Step 5: Set min server memory (prevents paging)
--- Set to 50-75% of max server memory
-DECLARE @MinServerMemory_MB INT = @MaxServerMemory_MB * 0.5;
-EXEC sp_configure 'min server memory', @MinServerMemory_MB;
-RECONFIGURE;
-
--- Step 6: Enable Lock Pages in Memory (Enterprise Edition)
--- Requires Windows policy change and SQL Server restart
--- Check if enabled:
-SELECT sql_memory_model_desc FROM sys.dm_os_sys_info;
-
--- Step 7: Configure memory for columnstore indexes
--- Adjust memory grant percentages
-ALTER SERVER CONFIGURATION 
-SET PROCESS MEMORY SIZE = 70 PERCENT; -- Default is 80%
-
--- Step 8: Monitor memory usage
-SELECT 
-    type,
-    SUM(pages_kb)/1024 AS Memory_MB,
-    SUM(virtual_memory_reserved_kb)/1024 AS VM_Reserved_MB,
-    SUM(virtual_memory_committed_kb)/1024 AS VM_Committed_MB
-FROM sys.dm_os_memory_clerks
-GROUP BY type
-ORDER BY Memory_MB DESC;
-```
-*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
-
----
 
 ## **Chapter 6: Index-Related Bottlenecks (7 Issues)**
 
-### **Bottleneck 24: Index Fragmentation**
-<a id="bottleneck-24-index-fragmentation"></a>
+### **Bottleneck 44: Index Fragmentation**
+<a id="bottleneck-44-index-fragmentation"></a>
 
 ### 1. Why Bottleneck:
 - Over time, frequent inserts, updates, and deletes cause **index pages to become fragmented**.  
@@ -6187,8 +6296,8 @@ WHERE ips.avg_fragmentation_in_percent > 5
 ```
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
-### **Bottleneck 25: Missing Indexes**
-<a id="bottleneck-25-missing-indexes"></a>
+### **Bottleneck 45: Missing Indexes**
+<a id="bottleneck-45-missing-indexes"></a>
 
 ### 1. Why Bottleneck:
 - Without proper indexes, SQL Server is forced to perform **full table scans**, leading to high I/O and CPU usage.  
@@ -6351,9 +6460,8 @@ ORDER BY TableName, IndexName;
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
 ---
----
 
-## **Category 5: Advanced Index-Related Bottlenecks (5 Issues)**
+## **Chapter 7: Advanced Index-Related Bottlenecks (5 Issues)**
 
 ### **Bottleneck 46: Duplicate Indexes**
 <a id="bottleneck-46-duplicate-indexes"></a>
