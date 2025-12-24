@@ -2224,6 +2224,436 @@ SELECT
     process_virtual_memory_low
 FROM sys.dm_os_process_memory;
 ```
+
+
+### **Bottleneck 15: Memory Pressure from Other Processes**
+<a id="bottleneck-26-memory-pressure-from-other-processes"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify external memory pressure
+SELECT 
+    type,
+    name,
+    memory_node_id,
+    pages_kb/1024 AS Memory_MB,
+    virtual_memory_reserved_kb/1024 AS VM_Reserved_MB,
+    virtual_memory_committed_kb/1024 AS VM_Committed_MB,
+    awe_allocated_kb/1024 AS AWE_MB
+FROM sys.dm_os_memory_clerks
+WHERE pages_kb > 1024 * 1024 -- >1GB
+ORDER BY pages_kb DESC;
+
+-- Step 2: Check system memory usage
+SELECT 
+    total_physical_memory_kb/1024 AS Total_Physical_Memory_MB,
+    available_physical_memory_kb/1024 AS Available_Physical_Memory_MB,
+    total_page_file_kb/1024 AS Total_Page_File_MB,
+    available_page_file_kb/1024 AS Available_Page_File_MB,
+    system_cache_kb/1024 AS System_Cache_MB,
+    kernel_paged_pool_kb/1024 AS Kernel_Paged_Pool_MB,
+    kernel_nonpaged_pool_kb/1024 AS Kernel_Nonpaged_Pool_MB
+FROM sys.dm_os_sys_memory;
+
+-- Step 3: Monitor external process memory usage
+-- Use Windows Performance Monitor or Task Manager
+-- Key counters: Process\Working Set for SQL Server and other processes
+
+-- Step 4: Identify memory-intensive external processes
+EXEC xp_cmdshell 'tasklist /FI "MEMUSAGE gt 500000" /FO CSV';
+
+-- Step 5: Configure Resource Governor for memory control
+-- Create resource pool for critical workloads
+CREATE RESOURCE POOL CriticalAppPool WITH (
+    MIN_CPU_PERCENT = 20,
+    MAX_CPU_PERCENT = 100,
+    MIN_MEMORY_PERCENT = 20,
+    MAX_MEMORY_PERCENT = 50
+);
+
+-- Create workload group
+CREATE WORKLOAD GROUP CriticalAppGroup 
+USING CriticalAppPool;
+
+-- Create classifier function
+CREATE FUNCTION dbo.ResourceGovernorClassifier()
+RETURNS SYSNAME
+WITH SCHEMABINDING
+AS
+BEGIN
+    DECLARE @GroupName SYSNAME;
+    
+    IF (APP_NAME() LIKE '%CriticalApp%')
+        SET @GroupName = 'CriticalAppGroup';
+    ELSE
+        SET @GroupName = 'default';
+    
+    RETURN @GroupName;
+END;
+
+-- Assign classifier
+ALTER RESOURCE GOVERNOR 
+WITH (CLASSIFIER_FUNCTION = dbo.ResourceGovernorClassifier);
+
+-- Enable Resource Governor
+ALTER RESOURCE GOVERNOR RECONFIGURE;
+
+-- Step 6: Use Lock Pages in Memory to protect SQL Server memory
+-- Requires Windows Policy: "Lock pages in memory"
+-- Check if enabled:
+SELECT sql_memory_model_desc FROM sys.dm_os_sys_info;
+
+-- Step 7: Monitor and adjust max server memory
+-- Calculate based on total RAM minus other services
+DECLARE @TotalRAM_MB INT = 65536; -- 64GB
+DECLARE @OtherServices_MB INT = 8192; -- 8GB for other services
+DECLARE @MaxSQLMemory_MB INT = @TotalRAM_MB - @OtherServices_MB;
+
+EXEC sp_configure 'max server memory', @MaxSQLMemory_MB;
+RECONFIGURE;
+```
+
+### **Bottleneck 16: Inefficient Memory Grants**
+<a id="bottleneck-27-inefficient-memory-grants"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Identify queries with excessive memory grants
+SELECT 
+    session_id,
+    request_id,
+    requested_memory_kb/1024 AS Requested_Memory_MB,
+    granted_memory_kb/1024 AS Granted_Memory_MB,
+    used_memory_kb/1024 AS Used_Memory_MB,
+    max_used_memory_kb/1024 AS Max_Used_Memory_MB,
+    query_cost,
+    dop,
+    wait_order,
+    CASE 
+        WHEN requested_memory_kb > 0 THEN 
+            CAST((granted_memory_kb * 100.0 / requested_memory_kb) AS DECIMAL(5,2))
+        ELSE 0 
+    END AS Grant_Percentage
+FROM sys.dm_exec_query_memory_grants
+WHERE granted_memory_kb > 1024 * 1024 -- >1GB grants
+ORDER BY granted_memory_kb DESC;
+
+-- Step 2: Analyze query patterns causing large grants
+SELECT 
+    qs.plan_handle,
+    qs.sql_handle,
+    qs.total_worker_time/1000000 AS Total_CPU_Seconds,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    qs.total_grant_kb/1024 AS Total_Grant_MB,
+    qs.last_grant_kb/1024 AS Last_Grant_MB,
+    qs.min_grant_kb/1024 AS Min_Grant_MB,
+    qs.max_grant_kb/1024 AS Max_Grant_MB,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qs.total_grant_kb > 1024 * 1024 -- >1GB total grants
+ORDER BY qs.total_grant_kb DESC;
+
+-- Step 3: Implement Memory Grant Feedback (SQL Server 2017+)
+-- Check current automatic tuning options
+SELECT * FROM sys.database_automatic_tuning_options;
+
+-- Enable memory grant feedback
+ALTER DATABASE CURRENT SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON);
+
+-- Step 4: Use query hints to control memory grants
+-- Force specific memory grant percentage
+SELECT * FROM dbo.LargeTable 
+ORDER BY SomeColumn
+OPTION (MIN_GRANT_PERCENT = 5, MAX_GRANT_PERCENT = 25);
+
+-- Use resource governor to limit memory grants
+CREATE RESOURCE POOL LimitedMemoryPool WITH (
+    MIN_MEMORY_PERCENT = 10,
+    MAX_MEMORY_PERCENT = 30,
+    CAP_CPU_PERCENT = 100,
+    AFFINITY SCHEDULER = AUTO
+);
+
+-- Step 5: Optimize queries to reduce memory requirements
+-- A) Add appropriate indexes to eliminate sorts
+CREATE INDEX IX_LargeTable_SortColumn 
+ON dbo.LargeTable(SortColumn) 
+INCLUDE (Column1, Column2, Column3);
+
+-- B) Break large queries into smaller batches
+DECLARE @BatchSize INT = 10000;
+DECLARE @StartID INT = 1, @EndID INT;
+
+SELECT @EndID = MAX(ID) FROM dbo.LargeTable;
+
+WHILE @StartID <= @EndID
+BEGIN
+    SELECT Column1, Column2, Column3
+    FROM dbo.LargeTable
+    WHERE ID BETWEEN @StartID AND @StartID + @BatchSize - 1
+    ORDER BY SortColumn
+    OPTION (MAX_GRANT_PERCENT = 10);
+    
+    SET @StartID = @StartID + @BatchSize;
+END;
+
+-- C) Use temporary tables to stage data
+SELECT Column1, Column2, Column3 
+INTO #TempStage
+FROM dbo.LargeTable
+WHERE FilterColumn = 'Criteria';
+
+-- Then process the smaller temp table
+SELECT * FROM #TempStage 
+ORDER BY SortColumn;
+
+-- Step 6: Monitor memory grant usage over time
+CREATE TABLE dbo.MemoryGrantHistory (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    CaptureDate DATETIME DEFAULT GETDATE(),
+    SessionID INT,
+    RequestID INT,
+    GrantedMemory_MB DECIMAL(18,2),
+    UsedMemory_MB DECIMAL(18,2),
+    QueryText NVARCHAR(MAX),
+    DatabaseName NVARCHAR(128)
+);
+
+-- Create monitoring job to capture every 5 minutes
+INSERT INTO dbo.MemoryGrantHistory 
+    (SessionID, RequestID, GrantedMemory_MB, UsedMemory_MB, DatabaseName)
+SELECT 
+    mg.session_id,
+    mg.request_id,
+    mg.granted_memory_kb/1024.0,
+    mg.used_memory_kb/1024.0,
+    DB_NAME(r.database_id)
+FROM sys.dm_exec_query_memory_grants mg
+LEFT JOIN sys.dm_exec_requests r ON mg.session_id = r.session_id
+WHERE mg.granted_memory_kb > 102400; -- >100MB grants
+```
+
+### **Bottleneck 17: Columnstore Memory Pressure**
+<a id="bottleneck-28-columnstore-memory-pressure"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Monitor columnstore memory usage
+SELECT 
+    OBJECT_NAME(p.object_id) AS TableName,
+    i.name AS IndexName,
+    i.type_desc AS IndexType,
+    au.type_desc AS AllocationType,
+    au.total_pages * 8/1024 AS TotalSize_MB,
+    au.used_pages * 8/1024 AS UsedSize_MB,
+    au.data_pages * 8/1024 AS DataSize_MB
+FROM sys.allocation_units au
+INNER JOIN sys.partitions p ON au.container_id = p.hobt_id
+INNER JOIN sys.indexes i ON p.object_id = i.object_id AND p.index_id = i.index_id
+WHERE i.type_desc IN ('CLUSTERED COLUMNSTORE', 'NONCLUSTERED COLUMNSTORE')
+    AND au.type_desc = 'LOB_DATA'
+ORDER BY TotalSize_MB DESC;
+
+-- Step 2: Check columnstore rowgroup quality
+SELECT 
+    OBJECT_NAME(p.object_id) AS TableName,
+    rg.row_group_id,
+    rg.total_rows,
+    rg.deleted_rows,
+    rg.size_in_bytes/1024/1024 AS Size_MB,
+    rg.state_desc,
+    rg.transition_to_compressed_state_desc,
+    CASE 
+        WHEN rg.total_rows < 100000 THEN 'TOO_SMALL'
+        WHEN rg.deleted_rows > rg.total_rows * 0.2 THEN 'MANY_DELETES'
+        WHEN rg.size_in_bytes/rg.total_rows > 1000 THEN 'LARGE_ROW_SIZE'
+        ELSE 'GOOD'
+    END AS Quality
+FROM sys.dm_db_column_store_row_group_physical_stats rg
+INNER JOIN sys.partitions p ON rg.object_id = p.object_id AND rg.partition_number = p.partition_number
+WHERE rg.state_desc = 'COMPRESSED'
+ORDER BY rg.object_id, rg.row_group_id;
+
+-- Step 3: Optimize columnstore compression
+-- Rebuild to improve compression
+ALTER INDEX IX_Columnstore ON dbo.LargeTable
+REBUILD WITH (
+    MAXDOP = 4,
+    ONLINE = ON
+);
+
+-- Reorganize to merge small rowgroups
+ALTER INDEX IX_Columnstore ON dbo.LargeTable
+REORGANIZE WITH (
+    COMPRESS_ALL_ROW_GROUPS = ON
+);
+
+-- Step 4: Configure columnstore memory limits
+-- Set memory grant percentage for columnstore operations
+ALTER SERVER CONFIGURATION 
+SET PROCESS MEMORY SIZE = 70 PERCENT; -- Default is 80%
+
+-- Step 5: Implement batch mode memory grant feedback
+-- Check if batch mode is enabled
+SELECT 
+    name,
+    desired_state_desc,
+    actual_state_desc
+FROM sys.database_automatic_tuning_options
+WHERE name = 'FORCE_LAST_GOOD_PLAN';
+
+-- Enable automatic tuning for batch mode
+ALTER DATABASE CURRENT 
+SET AUTOMATIC_TUNING (FORCE_LAST_GOOD_PLAN = ON);
+
+-- Step 6: Monitor columnstore query performance
+SELECT 
+    qs.plan_handle,
+    qs.total_worker_time/1000000 AS Total_CPU_Seconds,
+    qs.total_elapsed_time/1000000 AS Total_Duration_Seconds,
+    qs.execution_count,
+    qs.total_physical_reads/1024/1024 AS Total_Physical_Reads_GB,
+    qs.total_logical_writes/1024/1024 AS Total_Logical_Writes_GB,
+    st.text AS QueryText,
+    qp.query_plan
+FROM sys.dm_exec_query_stats qs
+CROSS APPLY sys.dm_exec_sql_text(qs.sql_handle) st
+CROSS APPLY sys.dm_exec_query_plan(qs.plan_handle) qp
+WHERE qp.query_plan.exist('//*[@BatchMode = "1"]') = 1
+ORDER BY qs.total_worker_time DESC;
+
+-- Step 7: Archive old data to reduce columnstore size
+-- Create partitioned columnstore index
+CREATE PARTITION FUNCTION pf_OrderDate (DATE)
+AS RANGE RIGHT FOR VALUES 
+('2022-01-01', '2023-01-01', '2024-01-01');
+
+CREATE PARTITION SCHEME ps_OrderDate
+AS PARTITION pf_OrderDate
+ALL TO ([PRIMARY]);
+
+CREATE CLUSTERED COLUMNSTORE INDEX CCI_Orders 
+ON dbo.Orders
+ON ps_OrderDate(OrderDate);
+
+-- Switch out old partition
+ALTER TABLE dbo.Orders 
+SWITCH PARTITION 1 TO dbo.Orders_Archive;
+```
+
+### **Bottleneck 18: CLR Memory Usage**
+<a id="bottleneck-29-clr-memory-usage"></a>
+**Step-by-Step Resolution:**
+```sql
+-- Step 1: Monitor CLR memory usage
+SELECT 
+    type,
+    name,
+    memory_node_id,
+    pages_kb/1024 AS Memory_MB,
+    virtual_memory_reserved_kb/1024 AS VM_Reserved_MB,
+    virtual_memory_committed_kb/1024 AS VM_Committed_MB
+FROM sys.dm_os_memory_clerks
+WHERE type LIKE '%CLR%'
+ORDER BY pages_kb DESC;
+
+-- Step 2: Identify CLR assemblies and their memory usage
+SELECT 
+    a.name AS AssemblyName,
+    a.permission_set_desc,
+    a.create_date,
+    am.assembly_id,
+    am.load_time,
+    OBJECT_NAME(am.object_id) AS ObjectName,
+    am.execute_as_user_id
+FROM sys.assemblies a
+LEFT JOIN sys.assembly_modules am ON a.assembly_id = am.assembly_id
+WHERE a.is_user_defined = 1;
+
+-- Step 3: Monitor CLR execution
+SELECT 
+    clr.*,
+    s.login_name,
+    s.host_name,
+    s.program_name,
+    t.text AS QueryText
+FROM sys.dm_clr_tasks clr
+INNER JOIN sys.dm_exec_sessions s ON clr.session_id = s.session_id
+LEFT JOIN sys.dm_exec_requests r ON clr.session_id = r.session_id
+OUTER APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE clr.execution_type = 1 -- EXTERNAL_SCRIPT
+ORDER BY clr.start_time DESC;
+
+-- Step 4: Configure CLR memory limits
+-- Set CLR enabled configuration (0 = disabled, 1 = enabled)
+EXEC sp_configure 'clr enabled', 1;
+RECONFIGURE;
+
+-- Set CLR strict security (SQL Server 2017+)
+EXEC sp_configure 'clr strict security', 1;
+RECONFIGURE;
+
+-- Step 5: Optimize CLR assembly performance
+-- A) Use SAFE permission set when possible
+ALTER ASSEMBLY YourAssemblyName
+WITH PERMISSION_SET = SAFE;
+
+-- B) Implement connection pooling in CLR code
+-- Example C# code for connection pooling:
+/*
+using (SqlConnection conn = new SqlConnection(connectionString))
+{
+    conn.Open();
+    // Use connection
+}
+*/
+
+-- C) Use parameterized queries in CLR
+-- Example C# code:
+/*
+using (SqlCommand cmd = new SqlCommand("SELECT * FROM Table WHERE ID = @ID", conn))
+{
+    cmd.Parameters.AddWithValue("@ID", id);
+    // Execute command
+}
+*/
+
+-- Step 6: Monitor and limit CLR memory allocation
+-- Create resource governor for CLR workloads
+CREATE RESOURCE POOL CLRPool WITH (
+    MIN_CPU_PERCENT = 5,
+    MAX_CPU_PERCENT = 50,
+    MIN_MEMORY_PERCENT = 5,
+    MAX_MEMORY_PERCENT = 20
+);
+
+CREATE WORKLOAD GROUP CLRWorkloadGroup 
+USING CLRPool;
+
+-- Step 7: Consider alternatives to CLR
+-- A) Use built-in SQL Server functions
+-- B) Use JSON/XML native support (SQL Server 2016+)
+-- C) Use Python/R integration (SQL Server 2017+)
+
+-- Example: Replace CLR string function with built-in
+-- BEFORE (CLR): dbo.CLR_StringFunction(@input)
+-- AFTER (T-SQL): Use STRING_SPLIT, STRING_AGG, etc.
+
+-- Step 8: Clean up unused CLR assemblies
+-- Check if assembly is being used
+SELECT 
+    OBJECT_NAME(object_id) AS ObjectName,
+    type_desc,
+    create_date
+FROM sys.objects
+WHERE assembly_id = (SELECT assembly_id FROM sys.assemblies WHERE name = 'YourAssemblyName');
+
+-- Drop unused assembly
+DROP ASSEMBLY YourAssemblyName;
+```
+
+
+
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
 ---
