@@ -508,9 +508,7 @@ INSERT INTO dbo.DesignPatternDecisions VALUES
 - Bridges **theory** (Codd’s normalization, partitioning theory) with **practical SQL implementation**.  
 - Ensures decisions are **documented, repeatable, and evidence-based**.  
 
----
-
-👉 The code block is building a **decision support tool** inside SQL Server:  
+The code block is building a **decision support tool** inside SQL Server:  
 A table that stores **design options + theory + performance impact + example SQL**.  
 It’s like having a **playbook of best practices** directly in your database. 
 
@@ -603,7 +601,7 @@ INSERT INTO dbo.DataTypeEfficiency VALUES
     'Exact arithmetic, financial compliance', 0.60, 0.70);
 ```
 
-** Why This Code is Useful in SQL Server **
+- ** Why This Code is Useful in SQL Server **
 
 - **Optimizes Storage Efficiency**  
   By mapping data patterns to the most efficient SQL Server data types, the code ensures minimal storage usage while maintaining accuracy.
