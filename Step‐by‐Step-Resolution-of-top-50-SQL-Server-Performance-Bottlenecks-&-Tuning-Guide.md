@@ -1,6 +1,6 @@
 <img width="411" height="509" alt="image" src="https://github.com/user-attachments/assets/a84dcef4-b70c-4cfc-9e8a-8a65a811b6ac" />
 
-# TOP 25 SQL Server Performance Bottlenecks & Tuning Guide
+# TOP 50 SQL Server Performance Bottlenecks & Tuning Guide
 ## Step-by-Step Resolution Using SQL Server Management Studio
 
 ## 📑 **TABLE OF CONTENTS WITH HYPERLINKS**
@@ -23,52 +23,38 @@
 9. [Cursor Abuse](#bottleneck-9-cursor-abuse)
 10. [Non-SARGable Queries](#bottleneck-10-non-sargable-queries)
 
-11. [Memory Pressure from Other Processes](#bottleneck-26-memory-pressure-from-other-processes)
-12. [Inefficient Memory Grants](#bottleneck-27-inefficient-memory-grants)
-13. [Columnstore Memory Pressure](#bottleneck-28-columnstore-memory-pressure)
-14. [CLR Memory Usage](#bottleneck-29-clr-memory-usage)
-15. [RAID Configuration Issues](#bottleneck-30-raid-configuration-issues)
-
-
 
 ### **Chapter 2: Memory-Related Bottlenecks (8 Issues)**
-16. [Page Life Expectancy (PLE) Too Low](#bottleneck-11-page-life-expectancy-ple-too-low)
-17. [Memory Grants Overflowing to TempDB](#bottleneck-12-memory-grants-overflowing-to-tempdb)
-18. [Plan Cache Bloat](#bottleneck-13-plan-cache-bloat)
-19. [Buffer Pool Too Small](#bottleneck-14-buffer-pool-too-small)
-20. [Memory Pressure from Other Processes](#bottleneck-11-page-life-expectancy-ple-too-low)
-21. [Inefficient Memory Grants](#bottleneck-12-memory-grants-overflowing-to-tempdb)
-22. [Columnstore Memory Pressure](#bottleneck-11-page-life-expectancy-ple-too-low)
-23. [CLR Memory Usage](#bottleneck-11-page-life-expectancy-ple-too-low)
+11. [Page Life Expectancy (PLE) Too Low](#bottleneck-11-page-life-expectancy-ple-too-low)
+12. [Memory Grants Overflowing to TempDB](#bottleneck-12-memory-grants-overflowing-to-tempdb)
+13. [Plan Cache Bloat](#bottleneck-13-plan-cache-bloat)
+14. [Buffer Pool Too Small](#bottleneck-14-buffer-pool-too-small)
+15. [Memory Pressure from Other Processes](#bottleneck-11-page-life-expectancy-ple-too-low)
+16. [Inefficient Memory Grants](#bottleneck-12-memory-grants-overflowing-to-tempdb)
+17. [Columnstore Memory Pressure](#bottleneck-11-page-life-expectancy-ple-too-low)
+18. [CLR Memory Usage](#bottleneck-11-page-life-expectancy-ple-too-low)
 
 ### **Chapter 3: I/O-Related Bottlenecks (10 Issues)**
-26. [High Disk Latency](#bottleneck-15-high-disk-latency)
-27. [TempDB Contention](#bottleneck-16-tempdb-contention)
-28. [Transaction Log Growth Issues](#bottleneck-17-transaction-log-growth-issues)
-29. [Auto-growth Events During Peak Hours](#bottleneck-18-auto-growth-events-during-peak-hours)
-30. [RAID Configuration Issues](#bottleneck-15-high-disk-latency)
-31. [SAN Latency](#bottleneck-15-high-disk-latency)
-32. [File Fragmentation](#bottleneck-15-high-disk-latency)
-33. [Backup I/O Contention](#bottleneck-15-high-disk-latency)
-34. [Checkpoint I/O Spikes](#bottleneck-15-high-disk-latency)
-35. [Read-ahead Inefficiencies](#bottleneck-15-high-disk-latency)
-36. [SAN Latency](#bottleneck-31-san-latency)
-37. [File Fragmentation](#bottleneck-32-file-fragmentation)
-38. [Backup I/O Contention](#bottleneck-33-backup-io-contention)
-39. [Checkpoint I/O Spikes](#bottleneck-34-checkpoint-io-spikes)
-40. [Read-ahead Inefficiencies](#bottleneck-35-read-ahead-inefficiencies)
-
---- KABIRI
+19. [High Disk Latency](#bottleneck-15-high-disk-latency)
+20. [TempDB Contention](#bottleneck-16-tempdb-contention)
+21. [Transaction Log Growth Issues](#bottleneck-17-transaction-log-growth-issues)
+22. [Auto-growth Events During Peak Hours](#bottleneck-18-auto-growth-events-during-peak-hours)
+23. [RAID Configuration Issues](#bottleneck-15-high-disk-latency)
+24. [SAN Latency](#bottleneck-15-high-disk-latency)
+25. [File Fragmentation](#bottleneck-15-high-disk-latency)
+26. [Backup I/O Contention](#bottleneck-15-high-disk-latency)
+27. [Checkpoint I/O Spikes](#bottleneck-15-high-disk-latency)
+28. [Read-ahead Inefficiencies](#bottleneck-15-high-disk-latency)
 
 ### **Chapter 4: Blocking and Deadlocks (8 Issues)**
-41. [Long-Running Transactions Blocking Others](#bottleneck-19-long-running-transactions-blocking-others)
-42. [Deadlocks](#bottleneck-20-deadlocks)
-43. [Lock Escalation](#bottleneck-21-lock-escalation)
-44. [Page Latch Contention](#bottleneck-19-long-running-transactions-blocking-others)
-45. [Transaction Isolation Levels](#bottleneck-19-long-running-transactions-blocking-others)
-46. [Missing Row-level Locks](#bottleneck-21-lock-escalation)
-47. [Application Lock Timeouts](#bottleneck-20-deadlocks)
-48. [Snapshot Isolation Overhead](#bottleneck-19-long-running-transactions-blocking-others)
+29. [Long-Running Transactions Blocking Others](#bottleneck-19-long-running-transactions-blocking-others)
+30. [Deadlocks](#bottleneck-20-deadlocks)
+31. [Lock Escalation](#bottleneck-21-lock-escalation)
+32. [Page Latch Contention](#bottleneck-19-long-running-transactions-blocking-others)
+33. [Transaction Isolation Levels](#bottleneck-19-long-running-transactions-blocking-others)
+34. [Missing Row-level Locks](#bottleneck-21-lock-escalation)
+35. [Application Lock Timeouts](#bottleneck-20-deadlocks)
+36. [Snapshot Isolation Overhead](#bottleneck-19-long-running-transactions-blocking-others)
 
 ### **Chapter 5: Configuration-Related Bottlenecks (7 Issues)**
 37. [Incorrect MAXDOP Setting](#bottleneck-22-incorrect-maxdop-setting)
@@ -78,17 +64,6 @@
 41. [Backup Compression](#bottleneck-23-incorrect-memory-configuration)
 42. [Trace Flags Missing](#bottleneck-23-incorrect-memory-configuration)
 43. [Instant File Initialization](#bottleneck-18-auto-growth-events-during-peak-hours)
-44. [Cost Threshold Too Low](#bottleneck-41-cost-threshold-too-low)
-45. [Max Worker Threads](#bottleneck-42-max-worker-threads)
-46. [Backup Compression](#bottleneck-43-backup-compression)
-47. [Trace Flags Missing](#bottleneck-44-trace-flags-missing)
-48. [Instant File Initialization](#bottleneck-45-instant-file-initialization)
-
-36. [Page Latch Contention](#bottleneck-36-page-latch-contention)
-37. [Transaction Isolation Levels](#bottleneck-37-transaction-isolation-levels)
-38. [Missing Row-level Locks](#bottleneck-38-missing-row-level-locks)
-39. [Application Lock Timeouts](#bottleneck-39-application-lock-timeouts)
-40. [Snapshot Isolation Overhead](#bottleneck-40-snapshot-isolation-overhead)
 
 ### **Chapter 6: Index-Related Bottlenecks (7 Issues)**
 44. [Index Fragmentation](#bottleneck-24-index-fragmentation)
