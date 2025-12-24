@@ -134,6 +134,8 @@ Think of the SQL Server Database Engine as a highly specialized restaurant kitch
 
 These two engines communicate through a well-defined protocol called **OLE DB**. This separation is genius: the relational engine worries about *what* needs to be done, and the storage engine worries about *how* to do it physically. This allows for deep optimizations on both sides.
 
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/5264742c-361d-4601-bbda-a22bcd51833c" />
+
 ## **2.2 Memory Architecture**
 
 SQL Server is a memory-hungry application by design. Why? Reading from RAM is ~100,000 times faster than reading from disk. Its primary memory structure is the **Buffer Pool**.
