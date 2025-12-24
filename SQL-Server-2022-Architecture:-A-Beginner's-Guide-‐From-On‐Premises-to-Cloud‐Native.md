@@ -164,6 +164,9 @@ How is data physically stored? Let's break it down from largest to smallest:
 
 **Transaction Log File (.ldf):** This is *not* a data log. It's a **sequential record of every change** made to the database, like an append-only journal. This is the key to recovery. While data files are chaotic (like pages in a book being constantly rewritten), the log is orderly. This allows SQL Server to "replay" the journal (REDO) or "undo" it (UNDO) to recover to a consistent point in time.
 
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/72a5027c-e2f4-435b-896f-ab6f7625ad92" />
+
+
 ## **2.4 Transaction Management**
 
 Transactions make ACID real. The process relies on the **Write-Ahead Logging (WAL)** protocol: *No data page modification is written to disk before the corresponding log record is permanently written to the transaction log.*
@@ -176,6 +179,9 @@ Here's the lifecycle of a simple `UPDATE`:
 5. **Checkpoint:** A background process later writes the modified "dirty" data page from the buffer pool to the data file (.mdf). This can happen seconds or minutes later because if the server crashes, the change is already safely in the log and can be redone.
 
 **Beginner's Corner:** A huge transaction log usually means long-running transactions or a lack of log backups (in the FULL recovery model). The log only truncates (reuses space) after a log backup.
+
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/4dc0589f-4211-4af2-803c-27f34a5c5b0c" />
+
 
 ## **2.5 Security Foundation**
 
@@ -192,6 +198,9 @@ Security is layered like an onion:
     - **TLS/SSL:** Encrypts data moving between client and server.
     - **Transparent Data Encryption (TDE):** Encrypts the entire database's data and log files on disk. Protects against physical theft of files.
     - **Always Encrypted:** Encrypts sensitive data (like credit cards) *inside the client application* before it's sent to SQL Server. The database server only ever sees ciphertext. The keys are held by the application, not SQL Server.
+
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/5d9ad0d5-dcb0-48b0-89db-a75099b74d11" />
+
 
 ---
 
@@ -236,6 +245,9 @@ Indexes are structured copies of a subset of your table's data, designed for fas
     *   Massive compression (similar data in one column compresses beautifully).
     *   Batch-mode processing (operating on ~1000 rows at a time, not row-by-row).
     *   **Use Case:** Perfect for data warehouse `SELECT SUM(...) GROUP BY ...` queries. Terrible for single-row `INSERT/UPDATE` operations.
+
+<img width="816" height="1440" alt="image" src="https://github.com/user-attachments/assets/fc58e605-cbed-4242-9205-87f395f7311e" />
+
 
 ## **3.3 In-Memory OLTP**
 
