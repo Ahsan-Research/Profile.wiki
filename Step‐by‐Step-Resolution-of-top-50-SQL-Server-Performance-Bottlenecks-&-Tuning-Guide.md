@@ -3685,6 +3685,8 @@ WITH
 ```
 
 ### **Bottleneck 27: Checkpoint I/O Spikes**
+<a id="bottleneck-27-Checkpoint-i/o-spikes"></a>
+
 ## ⚡ Checkpoint I/O Spikes
 
 ### 1. Why Bottleneck:
