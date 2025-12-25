@@ -367,6 +367,21 @@ INSERT INTO dbo.InstallationConfiguration VALUES
 #### **1.3.2.2 Memory Configuration Theory**
 
 Based on **working set theory** (Denning) and **locality of reference**:
+## ⚡ Memory Configuration Theory
+
+### 1. What is it ?:
+- SQL Server relies heavily on **efficient memory allocation** for query execution, caching, and buffer pool management.  
+- Poor memory configuration (e.g., allocating too much or too little to SQL Server) can cause **memory pressure**, excessive paging, or starvation of the operating system and other services.  
+- This leads to **slower queries, increased I/O, and unstable performance** under heavy workloads.  
+
+### 2. Implementation:
+- Apply **working set theory** and **locality of reference** to size memory appropriately.  
+- Configure **Max Server Memory** to leave enough RAM for the OS and other processes.  
+- Monitor memory usage with DMVs (`sys.dm_os_memory_clerks`, `sys.dm_os_ring_buffers`) to detect pressure.  
+- Enable **Lock Pages in Memory** (for Enterprise Edition) to prevent OS from paging SQL Server memory.  
+- Continuously **benchmark and adjust** based on workload growth and volatility.  
+
+With proper memory configuration, SQL Server ensures **stable performance, reduced I/O, and efficient query execution**.
 
 ```
 Optimal Max Memory = Total RAM - Σ(Other Processes) - Buffer
