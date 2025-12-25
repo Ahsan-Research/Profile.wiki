@@ -4028,6 +4028,7 @@ SELECT
 
 ### **Bottleneck 29: Long-Running Transactions Blocking Others**
 <a id="bottleneck-29-long-running-transactions-blocking-others"></a>
+       
 
 ### 1. Why Bottleneck:
 - Long-running transactions hold locks for extended periods, causing **blocking of concurrent queries**.  
