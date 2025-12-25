@@ -54,7 +54,7 @@
 31. [Lock Escalation](#bottleneck-31-lock-escalation)
 32. [Page Latch Contention](#bottleneck-32-page-latch-Contention)
 33. [Transaction Isolation Levels](#bottleneck-33-transaction-Isolation-Levels)
-34. [Missing Row-level Locks](#bottleneck-34-missing-row-level)
+34. [Missing Row-level Locks](#bottleneck-34-missing-row-level-locks)
 35. [Application Lock Timeouts](#bottleneck-35-application-lock-timeouts)
 36. [Snapshot Isolation Overhead](#bottleneck-36-snapshot-isolation-overhead)
 
@@ -4749,7 +4749,7 @@ Isolation Level Guidelines:
 ```
 
 ### **Bottleneck 34: Missing Row-level Locks**
-<a id="bottleneck-34-missing-row-level-locks"></a>
+<a id="#bottleneck-34-missing-row-level-locks"></a>
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Identify lock escalation to page/table level
