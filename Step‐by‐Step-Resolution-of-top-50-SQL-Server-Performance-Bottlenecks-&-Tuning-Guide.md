@@ -4,6 +4,7 @@
 ## Step-by-Step Resolution Using SQL Server Management Studio
 
 ## 📑 **TABLE OF CONTENTS WITH HYPERLINKS**
+<a id="table-of-content-with-hyperlinks"></a>
 
 ### **Introduction & Methodology**
 - [Introduction: The Performance Tuning Methodology](#introduction-the-performance-tuning-methodology)
