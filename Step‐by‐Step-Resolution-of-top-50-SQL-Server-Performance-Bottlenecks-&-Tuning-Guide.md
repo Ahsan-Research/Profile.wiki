@@ -4,7 +4,8 @@
 ## Step-by-Step Resolution Using SQL Server Management Studio
 
 ## 📑 **TABLE OF CONTENTS WITH HYPERLINKS**
-<a id="table-of-content-with-hyperlinks"></a>
+<a id="table-of-contents-with-hyperlinks"></a>
+       
 
 ### **Introduction & Methodology**
 - [Introduction: The Performance Tuning Methodology](#introduction-the-performance-tuning-methodology)
@@ -48,9 +49,9 @@
 28. [Read-ahead Inefficiencies](#bottleneck-28-read-ahead-inefficiencies)
 
 ### **Chapter 4: Blocking and Deadlocks (8 Issues)**
-29. [Long-Running Transactions Blocking Others](#bottleneck-19-long-running-transactions-blocking-others)
-30. [Deadlocks](#bottleneck-20-deadlocks)
-31. [Lock Escalation](#bottleneck-21-lock-escalation)
+29. [Long-Running Transactions Blocking Others](#bottleneck-29-long-running-transactions-blocking-others)
+30. [Deadlocks](#bottleneck-30-deadlocks)
+31. [Lock Escalation](#bottleneck-31-lock-escalation)
 32. [Page Latch Contention](#bottleneck-32-page-latch-Contention)
 33. [Transaction Isolation Levels](#bottleneck-33-transaction-Isolation-Levels)
 34. [Missing Row-level Locks](#bottleneck-34-missing-row-level)
@@ -8465,13 +8466,6 @@ Monthly Review Process:
 *[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
 ---
-
-
-
-
-
-
-
 
 ## **Quick Reference: Top 50 Bottlenecks Summary**
 <a id="quick-reference-top-50-bottlenecks-summary"></a>
