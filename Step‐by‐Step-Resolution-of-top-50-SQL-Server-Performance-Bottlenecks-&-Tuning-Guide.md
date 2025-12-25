@@ -44,7 +44,7 @@
 25. [File Fragmentation](#bottleneck-25-file-fragmentation)
 26. [Backup I/O Contention](#bottleneck-26-backup-io-contention)
 27. [Checkpoint I/O Spikes](#bottleneck-27-Checkpoint-i/o-spikes)
-28. [Read-ahead Inefficiencies](#bottleneck-15-read-ahead-inefficiencies)
+28. [Read-ahead Inefficiencies](#bottleneck-28-read-ahead-inefficiencies)
 
 ### **Chapter 4: Blocking and Deadlocks (8 Issues)**
 29. [Long-Running Transactions Blocking Others](#bottleneck-19-long-running-transactions-blocking-others)
