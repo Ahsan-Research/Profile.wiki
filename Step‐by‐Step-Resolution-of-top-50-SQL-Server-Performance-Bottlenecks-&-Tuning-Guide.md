@@ -3346,6 +3346,23 @@ MODIFY FILE (
 
 ### **Bottleneck 25: File Fragmentation**
 <a id="bottleneck-25-file-fragmentation"></a>
+## File Fragmentation
+
+### 1. Why Bottleneck:
+- File fragmentation occurs when database files or indexes are stored in **non-contiguous blocks** on disk.  
+- This leads to **slower I/O operations**, as SQL Server must perform multiple disk reads to access sequential data.  
+- Over time, fragmentation increases **backup/restore times, query latency, and overall system overhead**.  
+
+### 2. Resolution:
+- **Monitor fragmentation** using DMVs (`sys.dm_db_index_physical_stats`) to identify affected indexes/files.  
+- Rebuild or reorganize fragmented indexes depending on fragmentation level (e.g., reorganize for 5–30%, rebuild for >30%).  
+- Use **data compression and partitioning** to reduce fragmentation impact.  
+- Place database files on **fast storage (SSD/NVMe)** to minimize I/O delays.  
+- Implement proactive **index maintenance schedules** to keep fragmentation under control.  
+
+By managing file fragmentation effectively, SQL Server ensures **faster I/O, smoother queries, and reliable performance**.
+
+
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Check NTFS file fragmentation
