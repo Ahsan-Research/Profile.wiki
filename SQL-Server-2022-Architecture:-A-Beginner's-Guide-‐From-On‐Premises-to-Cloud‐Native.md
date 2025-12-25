@@ -1,7 +1,12 @@
+
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/a9ba3544-f403-49f1-a81e-4d0bb3a898a1" />
+
+
 # **SQL Server 2022 Architecture: A Beginner's Guide**
 *From On-Premises to Cloud-Native*
 
 ---
+
 
 ## **Preface**
 
