@@ -1,9 +1,26 @@
 
 <img width="848" height="1024" alt="image" src="https://github.com/user-attachments/assets/d2fabe3f-2fc7-4999-aaf5-af355c8ebd62" />
 
+# **The Essential Guide to SQL Server Tuning: Step-by-Step Fixes for 50 Bottlenecks**
+*Optimizing SQL Server: Proven Strategies for the 50 Most Common Bottlenecks*
 
-### The Essential Guide to SQL Server Tuning: Step-by-Step Fixes for 50 Bottlenecks
-### Optimizing SQL Server: Proven Strategies for the 50 Most Common Bottlenecks
+
+
+## Preface
+
+Performance tuning in SQL Server is both an art and a science.  
+Every database administrator and developer eventually encounters the same challenge: queries that run too slowly, systems that fail to scale, and workloads that consume more resources than they should. The difference between frustration and mastery lies in knowing how to identify bottlenecks and apply the right fix at the right time.  
+
+This book was born out of countless hours spent analyzing execution plans, troubleshooting workloads, and bridging theory with practice. It is designed to be more than a technical manual—it is a **step-by-step guide** that empowers you to transform bottlenecks into breakthroughs. By combining **mathematical rigor, theoretical frameworks, and practical scripts**, the chapters walk you through the **50 most common SQL Server performance issues** and their proven resolutions.  
+
+Whether you are a seasoned DBA, a developer optimizing queries, or a student eager to understand the inner workings of SQL Server, this guide offers a structured path to mastery. Each bottleneck is explained with clarity—**why it occurs, how it impacts performance, and how to resolve it effectively**.  
+
+My goal is simple: to make performance tuning approachable, actionable, and inspiring. By the end of this book, you will not only know how to fix problems—you will understand the principles behind them, enabling you to design systems that are efficient, scalable, and resilient.  
+
+Let this book be your companion in the journey from **reactive troubleshooting to proactive optimization**. Together, we will turn complexity into clarity and challenges into opportunities for growth.  
+
+— *Ahsan Kabir*
+
 
 ## 📑 **TABLE OF CONTENTS WITH HYPERLINKS**
 <a id="table-of-contents-with-hyperlinks"></a>
