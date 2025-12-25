@@ -42,7 +42,7 @@
 23. [RAID Configuration Issues](#bottleneck-23-raid-configuration-issues)
 24. [SAN Latency](#bottleneck-24-san-latency)
 25. [File Fragmentation](#bottleneck-25-file-fragmentation)
-26. [Backup I/O Contention](#bottleneck-26-backup-i/o-contention)
+26. [Backup I/O Contention](#bottleneck-26-backup-io-contention)
 27. [Checkpoint I/O Spikes](#bottleneck-27-Checkpoint-i/o-spikes)
 28. [Read-ahead Inefficiencies](#bottleneck-15-read-ahead-inefficiencies)
 
@@ -3523,6 +3523,23 @@ LEFT JOIN dbo.FilePerformanceHistory prev ON
 
 ### **Bottleneck 26: Backup I/O Contention**
 <a id="bottleneck-26-backup-io-contention"></a>
+## Backup I/O Contention
+
+### 1. Why Bottleneck:
+- Backup operations generate **heavy sequential I/O** as SQL Server reads database files and writes backup files.  
+- When backups run during peak workload, they compete with **user queries for disk bandwidth**, causing **slower query response times and increased latency**.  
+- On systems with limited I/O throughput, this contention can lead to **blocked sessions and degraded overall performance**.  
+
+### 2. Resolution:
+- Schedule backups during **off-peak hours** to minimize contention with OLTP workloads.  
+- Place backup files on **dedicated disks or network shares** separate from database files.  
+- Use **backup compression** to reduce I/O volume (balanced against CPU overhead).  
+- Implement **striped backups** across multiple disks to distribute I/O load.  
+- Monitor I/O performance with DMVs (`sys.dm_io_virtual_file_stats`) to detect contention patterns.  
+
+With smart scheduling and optimized backup strategies, SQL Server reduces I/O contention, ensuring **faster backups and smoother workload performance**.
+
+
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Monitor backup performance
