@@ -35,16 +35,16 @@
 18. [CLR Memory Usage](#bottleneck-11-page-life-expectancy-ple-too-low)
 
 ### **Chapter 3: I/O-Related Bottlenecks (10 Issues)**
-19. [High Disk Latency](#bottleneck-15-high-disk-latency)
-20. [TempDB Contention](#bottleneck-16-tempdb-contention)
-21. [Transaction Log Growth Issues](#bottleneck-17-transaction-log-growth-issues)
-22. [Auto-growth Events During Peak Hours](#bottleneck-18-auto-growth-events-during-peak-hours)
-23. [RAID Configuration Issues](#bottleneck-15-high-disk-latency)
-24. [SAN Latency](#bottleneck-15-high-disk-latency)
-25. [File Fragmentation](#bottleneck-15-high-disk-latency)
-26. [Backup I/O Contention](#bottleneck-15-high-disk-latency)
-27. [Checkpoint I/O Spikes](#bottleneck-15-high-disk-latency)
-28. [Read-ahead Inefficiencies](#bottleneck-15-high-disk-latency)
+19. [High Disk Latency](#bottleneck-19-high-disk-latency)
+20. [TempDB Contention](#bottleneck-20-tempdb-contention)
+21. [Transaction Log Growth Issues](#bottleneck-21-transaction-log-growth-issues)
+22. [Auto-growth Events During Peak Hours](#bottleneck-22-auto-growth-events-during-peak-hours)
+23. [RAID Configuration Issues](#bottleneck-23-raid-configuration)
+24. [SAN Latency](#bottleneck-24-san-latency)
+25. [File Fragmentation](#bottleneck-25-file-fragmentation)
+26. [Backup I/O Contention](#bottleneck-26-backup-i/o-contention)
+27. [Checkpoint I/O Spikes](#bottleneck-27-Checkpoint-i/o-spikes)
+28. [Read-ahead Inefficiencies](#bottleneck-15-read-ahead-inefficiencies)
 
 ### **Chapter 4: Blocking and Deadlocks (8 Issues)**
 29. [Long-Running Transactions Blocking Others](#bottleneck-19-long-running-transactions-blocking-others)
