@@ -61,7 +61,7 @@
 ### **Chapter 5: Configuration-Related Bottlenecks (7 Issues)**
 37. [Incorrect MAXDOP Setting](#bottleneck-37-incorrect-maxdop-setting)
 38. [Incorrect Memory Configuration](#bottleneck-38-incorrect-memory-configuration)
-39. [Cost Threshold Too Low](#bottleneck-39-cost-thrshold-too-low)
+39. [Cost Threshold Too Low](#bottleneck-39-cost-threshold-too-low)
 40. [Max Worker Threads](#bottleneck-40-max-worker-threads)
 41. [Backup Compression](#bottleneck-41-backup-compression)
 42. [Trace Flags Missing](#bottleneck-42-trace-flags-missing)
@@ -73,8 +73,9 @@
 46. [Duplicate Indexes](#bottleneck-46-duplicate-indexes)
 47. [Unused Indexes](#bottleneck-47-unused-indexes)
 48. [Invalid Indexes](#bottleneck-48-invalid-indexes)
-49. [Index Key Column Order](#bottleneck-49-index-key-column)
+49. [Index Key Column Order](#bottleneck-49-index-key-column-order)
 50. [Include Column Bloat](#bottleneck-50-include-column-bloat)
+
 
 ---
 
@@ -4750,6 +4751,22 @@ Isolation Level Guidelines:
 
 ### **Bottleneck 34: Missing Row-level Locks**
 <a id="bottleneck-34-missing-row-level-locks"></a>
+## ⚡ Missing Row-level Locks
+
+### 1. Why Bottleneck:
+- When SQL Server fails to apply **row-level locks**, it escalates to **page-level or table-level locks**.  
+- This reduces concurrency, as multiple transactions are blocked even if they target different rows.  
+- The result is **increased blocking, deadlocks, and slower transaction throughput**, especially in high-volume OLTP systems.  
+
+### 2. Resolution:
+- **Enable row-level locking** by ensuring proper indexing and query design to support fine-grained locks.  
+- Use appropriate **isolation levels** (e.g., READ COMMITTED, SNAPSHOT) to minimize lock escalation.  
+- Monitor lock escalation events with DMVs (`sys.dm_tran_locks`, `sys.dm_exec_requests`).  
+- Break large transactions into **smaller batches** to reduce lock contention.  
+- Consider **partitioning or filtered indexes** to isolate workloads and avoid unnecessary lock escalation.  
+
+With proper lock management and query optimization, SQL Server maintains **high concurrency and smoother performance**.
+
 
 **Step-by-Step Resolution:**
 ```sql
