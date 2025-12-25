@@ -39,7 +39,7 @@
 20. [TempDB Contention](#bottleneck-20-tempdb-contention)
 21. [Transaction Log Growth Issues](#bottleneck-21-transaction-log-growth-issues)
 22. [Auto-growth Events During Peak Hours](#bottleneck-22-auto-growth-events-during-peak-hours)
-23. [RAID Configuration Issues](#bottleneck-23-raid-configuration)
+23. [RAID Configuration Issues](#bottleneck-23-raid-configuration-issues)
 24. [SAN Latency](#bottleneck-24-san-latency)
 25. [File Fragmentation](#bottleneck-25-file-fragmentation)
 26. [Backup I/O Contention](#bottleneck-26-backup-i/o-contention)
