@@ -1,7 +1,9 @@
-<img width="411" height="509" alt="image" src="https://github.com/user-attachments/assets/a84dcef4-b70c-4cfc-9e8a-8a65a811b6ac" />
 
-# TOP 50 SQL Server Performance Bottlenecks & Tuning Guide
-## Step-by-Step Resolution Using SQL Server Management Studio
+<img width="848" height="1024" alt="image" src="https://github.com/user-attachments/assets/d2fabe3f-2fc7-4999-aaf5-af355c8ebd62" />
+
+
+# The Essential Guide to SQL Server Tuning: Step-by-Step Fixes for 50 Bottlenecks
+## Optimizing SQL Server: Proven Strategies for the 50 Most Common Bottlenecks
 
 ## 📑 **TABLE OF CONTENTS WITH HYPERLINKS**
 <a id="table-of-contents-with-hyperlinks"></a>
