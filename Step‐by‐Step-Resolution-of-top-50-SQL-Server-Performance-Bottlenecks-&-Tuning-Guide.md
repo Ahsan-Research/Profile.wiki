@@ -4749,7 +4749,8 @@ Isolation Level Guidelines:
 ```
 
 ### **Bottleneck 34: Missing Row-level Locks**
-<a id="#bottleneck-34-missing-row-level-locks"></a>
+<a id="bottleneck-34-missing-row-level-locks"></a>
+
 **Step-by-Step Resolution:**
 ```sql
 -- Step 1: Identify lock escalation to page/table level
