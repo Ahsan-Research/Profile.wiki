@@ -4022,7 +4022,7 @@ SELECT
      WHERE counter_name = 'Buffer cache hit ratio')
 ```
 
----
+*[Back to Table of Contents](#table-of-contents-with-hyperlinks)*
 
 ## **Chapter 4: Blocking and Deadlocks (8 Issues)**
 
