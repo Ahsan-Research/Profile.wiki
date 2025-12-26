@@ -347,6 +347,9 @@ A DBMS is a complex software system with several integrated components:
     *   **Database Administrators (DBAs):** Manage the system, design, security, and performance.
     *   **System Analysts/Designers:** Design the database structure.
 
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/e17932ed-71cd-4a45-816d-121fe50e7d91" />
+
+
 #### **4. Advantages and Disadvantages of DBMS**
 **Advantages:**
 *   **Data Abstraction:** Applications see logical data, not physical storage details.
@@ -362,6 +365,10 @@ A DBMS is a complex software system with several integrated components:
 *   **Performance Overhead:** Abstraction layers can impact speed for very specific, high-performance tasks.
 *   **Single Point of Failure:** The central DBMS becomes a critical component.
 
+<img width="1024" height="1024" alt="image" src="https://github.com/user-attachments/assets/f526bf84-3e13-4029-beda-fe3af5fed25b" />
+
+
+
 #### **5. Role of a Database Administrator (DBA)**
 The DBA is the custodian of the database. Key responsibilities include:
 *   **Design & Implementation:** Creating the initial database schema.
@@ -369,6 +376,9 @@ The DBA is the custodian of the database. Key responsibilities include:
 *   **Performance Tuning:** Monitoring and optimizing queries and storage.
 *   **Backup & Recovery:** Planning and testing procedures to prevent data loss.
 *   **Data Integrity:** Defining and enforcing business rules within the database.
+
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/c27a1b02-5c6f-4b23-8956-49f6645435d5" />
+
 
 ---
 
@@ -428,12 +438,16 @@ Proposed by the ANSI/SPARC committee in the 1970s, this architecture aims to sep
 **Internal Level (Physical Level):** Describes **how** the data is physically stored. It deals with data structures, file organization, indexing, and compression.
 *   **Example:** "The `Student` table is stored in file `STUD.DAT` using a B+ tree index on `StuID`, with records blocked 4KB per page."
 
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/7d72ead4-4e40-4046-8325-ad5e1f098394" />
+
 #### **2. Data Independence**
 The ability to change one schema level without affecting the next higher level.
 *   **Logical Data Independence:** The capacity to change the conceptual schema without altering external schemas or application programs.
     *   **Example:** Adding an `Email` column to the `Student` table should not break the student portal view that doesn't use email. The view definition simply ignores the new column.
 *   **Physical Data Independence:** The capacity to change the internal schema without altering the conceptual schema.
     *   **Example:** Changing the index on `Student` from a B+ tree to a hash index, or moving the database to a new storage device, should not require any change to the `Student` table definition or the queries written against it.
+
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/8f7bd0c5-f512-4f71-bcdd-8b6338437376" />
 
 #### **3. Overview of Data Models**
 A **data model** is a collection of conceptual tools for describing data, data relationships, data semantics, and consistency constraints.
@@ -454,6 +468,9 @@ A **data model** is a collection of conceptual tools for describing data, data r
 *   **Example:** A `Student` object contains not just data (name, ID) but also methods like `calculateGPA()` or `registerForCourse(c)`.
 *   **Use Case:** Particularly suited for complex data types (CAD, multimedia) where behavior is tightly coupled with data.
 
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/6111e659-afc4-4b4c-b9ed-48a708889aac" />
+
+
 #### **4. Comparison of Data Models**
 | **Feature**           | **Hierarchical**       | **Network**            | **Relational**         | **Object-Oriented**    |
 |-----------------------|------------------------|------------------------|------------------------|------------------------|
@@ -463,6 +480,9 @@ A **data model** is a collection of conceptual tools for describing data, data r
 | **Complexity**        | Low (for simple trees) | High (pointer chasing) | Low (for users)        | High                   |
 | **Data Independence** | Low                    | Low                    | High                   | Moderate               |
 | **Query Style**       | Navigational           | Navigational           | Declarative (SQL)      | Navigational/OOP       |
+
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/56c58727-24b9-41c9-83fe-5f84b2f40bc5" />
+
 
 ---
 
@@ -554,8 +574,9 @@ Operations take one or more relations as input and produce a new relation as out
     *   **Example:** `Student ⨝_(Student.StuID = Enrolls.StuID) Enrolls` combines student and enrollment data.
 *   **Rename (ρ):** Renames a relation or its attributes.
 
----
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/54bf7300-4436-4144-9424-e90a87fb3fdf" />
 
+---
 ### **Chapter Summary**
 This chapter established the rigorous mathematical foundation of the relational model. We defined its core building blocks—relations, tuples, attributes, and domains—and emphasized its set-theoretic nature. The concept of keys (super, candidate, primary, foreign) is crucial for tuple identification and relationship establishment. Integrity constraints (domain, entity, referential) are the rules that safeguard data quality. Finally, we introduced the fundamental relational algebra operations that form the basis for all database querying. This theoretical groundwork is essential for understanding SQL (Chapter 4) and relational algebra (Chapter 6).
 
@@ -726,6 +747,9 @@ FROM Student S, Enrolls E
 WHERE S.StuID = E.StuID;
 ```
 
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/6f2d946c-299d-4e03-8abb-320f23626ceb" />
+
+
 **B. OUTER JOIN:** Returns all rows from one table, plus matched rows from the other. Missing values are NULL.
 *   **LEFT OUTER JOIN:** All rows from the left table.
     ```sql
@@ -738,10 +762,55 @@ WHERE S.StuID = E.StuID;
 *   **RIGHT OUTER JOIN:** All rows from the right table.
 *   **FULL OUTER JOIN:** All rows from both tables.
 
+<img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/b0acf39f-d9aa-4716-9025-71cc85db4778" />
+
+
 **C. CROSS JOIN:** Cartesian product of both tables. Rarely used intentionally.
 ```sql
 SELECT * FROM Student CROSS JOIN Course;
 ```
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/c266b060-f422-4e66-becb-1bae49a9d600" />
+
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/9152be10-0965-499e-bee2-f7295646699b" />
+
+## 🔄 SQL Server CROSS JOIN: How It Works
+
+### 🎓 Concept
+- A **CROSS JOIN** returns the **Cartesian product** of two tables.
+- Every row from **Table A** is paired with **every row from Table B**.
+
+### 📘 Example
+
+#### Table A: Students
+| StuID | Name  |
+|-------|-------|
+| 101   | Alice |
+| 102   | Bob   |
+
+#### Table B: Courses
+| CrsCode | Title    |
+|---------|----------|
+| C1      | Math     |
+| C2      | Physics  |
+
+#### Result: CROSS JOIN Output
+| StuID | Name  | CrsCode | Title   |
+|-------|-------|---------|---------|
+| 101   | Alice | C1      | Math    |
+| 101   | Alice | C2      | Physics |
+| 102   | Bob   | C1      | Math    |
+| 102   | Bob   | C2      | Physics |
+
+### SQL Syntax
+```sql
+SELECT *
+FROM Students
+CROSS JOIN Courses;
+
+Use Case
+Useful for generating all combinations (e.g., pairing every student with every course).
+
+Be cautious: large tables can produce huge result sets.
 
 **D. SELF JOIN:** Joining a table to itself. Requires table aliases.
 ```sql
@@ -750,6 +819,42 @@ SELECT S1.Name AS Student1, S2.Name AS Student2, S1.Dept
 FROM Student S1, Student S2
 WHERE S1.Dept = S2.Dept AND S1.StuID < S2.StuID;
 ```
+
+## 🔁 SQL Server SELF JOIN: How It Works
+
+### 🎓 Concept
+- A **SELF JOIN** joins a table to itself.
+- Useful for comparing rows within the same table — like finding **manager-subordinate relationships**.
+
+### 📘 Example
+
+#### Table: Employees
+| EmpID | Name   | ManagerID |
+|-------|--------|-----------|
+| 101   | Alice  | NULL      |
+| 102   | Bob    | 101       |
+| 103   | Carol  | 101       |
+
+#### Result: SELF JOIN Output
+| Employee | Manager |
+|----------|---------|
+| Bob      | Alice   |
+| Carol    | Alice   |
+
+### SQL Syntax
+```sql
+SELECT E1.Name AS Employee, E2.Name AS Manager
+FROM Employees E1
+JOIN Employees E2 ON E1.ManagerID = E2.EmpID;
+
+Use Case
+Organizational charts
+
+Comparing rows within the same dataset
+
+Recursive relationships
+
+
 
 #### **5. Subqueries and Correlated Subqueries**
 A subquery is a query nested inside another query.
