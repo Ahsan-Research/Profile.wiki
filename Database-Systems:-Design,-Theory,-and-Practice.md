@@ -63,7 +63,7 @@ Finally, to you, the reader: thank you for your curiosity and commitment. Master
 **Chapter 13:** Database Administration, Tuning, and Performance  
 **Chapter 14:** Database Application Development and Integration  
 **Chapter 15:** Database Architecture, Selection, and Future Directions
-
+**Chapter 16:** Database Security 
 ---
 
 ### **Chapter Details**  
@@ -264,6 +264,45 @@ Finally, to you, the reader: thank you for your curiosity and commitment. Master
     *   Research Frontiers from Database Literature
     *   Building a Personal Technology Radar and Learning Path
     *   The Evolving Role of the Database Professional
+**Chapter 16: Database Security**
+
+   **16.1 Foundational Security Principles**
+    *   The CIA Triad: Confidentiality, Integrity, Availability
+    *   Additional Security Principles: Least Privilege, Defense in Depth, Separation of Duties
+    *   Distinction Between Security and Privacy
+   **16.2 Access Control Models**
+    *   Discretionary Access Control (DAC) and the GRANT/REVOKE Model
+    *   Mandatory Access Control (MAC) and the Bell-LaPadula Model
+    *   Role-Based Access Control (RBAC): Core, Hierarchical, and Constrained Models
+    *   Attribute-Based Access Control (ABAC) and Policy Evaluation
+    *   Implementation of Row-Level Security (Fine-Grained Access Control)
+   **16.3 Database Encryption**
+    *   Encryption Taxonomy: Data at Rest, in Transit, and in Use
+    *   Transparent Data Encryption (TDE) and Key Management Hierarchies
+    *   Application-Managed Column-Level Encryption
+    *   Homomorphic Encryption: Partial and Fully Homomorphic Schemes
+    *   Post-Quantum Cryptography for Databases
+   **16.4 Database-Specific Attacks and Countermeasures**
+    *   SQL Injection: Union-Based, Error-Based, Blind, and Second-Order Attacks
+    *   Formal Prevention: Parameterized Queries and Stored Procedures
+    *   Inference Attacks and Statistical Disclosure Control
+    *   Differential Privacy as a Formal Guarantee
+    *   Side-Channel Attacks: Timing and Power Analysis
+   **16.5 Audit, Compliance, and Privacy**
+    *   Database Activity Monitoring (DAM) Architectures
+    *   Design of Immutable Audit Trails and Log Management
+    *   Compliance with Frameworks: GDPR, HIPAA, PCI-DSS, SOX
+    *   Data Masking and Anonymization Techniques
+   **16.6 Secure Database Design Principles**
+    *   Secure Schema Design and Data Separation
+    *   Security in Distributed Databases and Federated Systems
+    *   Database Firewalls and Intrusion Detection Systems
+   **16.7 Emerging Security Paradigms**
+    *   Confidential Computing and Trusted Execution Environments (TEEs)
+    *   Blockchain for Immutable Auditing and Decentralized Identity
+    *   AI/ML Security: Adversarial Attacks and Explainable AI
+    *   Quantum-Safe Database Architecture and Migration Strategies 
+
 ---  
 
 # **Database Systems: A Theoretical Foundation**
@@ -4457,8 +4496,449 @@ This final chapter synthesized database knowledge into practical decision-making
 
 ---
 
+# **Chapter 16: Database Security**
 
-**This completes the comprehensive 15-chapter textbook on Database Management Systems.** The book progresses from foundational theory through practical implementation to forward-looking advanced topics, providing university students with both the theoretical grounding and practical insights needed for careers in database technology and data management.
+### **Learning Objectives**
+Upon completing this chapter, you will be able to:
+1. Apply the CIA triad (Confidentiality, Integrity, Availability) to database security design.
+2. Design and implement comprehensive access control systems using RBAC and ABAC models.
+3. Evaluate and apply encryption techniques for data at rest, in transit, and during computation.
+4. Analyze and mitigate database-specific attack vectors including SQL injection and inference attacks.
+5. Design audit trails and implement privacy-preserving technologies in database systems.
+
+---
+
+### **Theoretical Explanations with Examples**
+
+#### **1. Foundational Security Principles**
+**The CIA Triad Extended for Databases:**
+- **Confidentiality:** Preventing unauthorized information disclosure.
+  *Formally:* Information flow control ensuring no data reaches unauthorized subjects.
+- **Integrity:** Preventing unauthorized or improper modification.
+  *Formally:* Maintaining data consistency, accuracy, and trustworthiness.
+- **Availability:** Ensuring authorized users have timely access.
+  *Formally:* System reliability and resistance to denial-of-service attacks.
+
+**Additional Principles:**
+- **Least Privilege:** Users receive minimum permissions necessary.
+- **Defense in Depth:** Multiple overlapping security layers.
+- **Separation of Duties:** Critical operations require multiple individuals.
+- **Auditability:** All security-relevant actions are logged.
+
+**Security vs. Privacy Distinction:**
+- **Security:** Protecting data from unauthorized access.
+- **Privacy:** Controlling how authorized entities use and share data.
+
+#### **2. Access Control Models**
+**Discretionary Access Control (DAC):**
+- Owners control access to their objects.
+- Implemented via **grant/revoke** mechanisms.
+```sql
+-- Traditional SQL implementation
+GRANT SELECT, INSERT ON Employees TO HR_Manager;
+GRANT UPDATE (Salary) ON Employees TO Payroll;
+REVOKE DELETE ON Customers FROM Sales_Team;
+```
+*Limitations:* Vulnerable to Trojan horse attacks; coarse granularity.
+
+**Mandatory Access Control (MAC):**
+- System-wide policies based on security labels.
+- **Bell-LaPadula Model:**
+  - Simple Security Property: No read up (confinement).
+  - Star (*) Property: No write down (integrity).
+- Implemented in multilevel secure databases.
+```sql
+-- Security labels (Classification, Categories)
+ROW: (SECRET, {NUCLEAR, ASIA})
+USER: (CONFIDENTIAL, {ASIA})
+-- Decision: User CANNOT read row (read-up violation)
+```
+
+**Role-Based Access Control (RBAC):**
+- Permissions assigned to roles, users assigned to roles.
+- **RBAC0 (Core):** Users→Roles→Permissions.
+- **RBAC1 (Hierarchical):** Role inheritance.
+- **RBAC2 (Constraints):** Separation of duties.
+```sql
+CREATE ROLE Physician;
+CREATE ROLE Nurse;
+CREATE ROLE Patient;
+
+GRANT SELECT ON Own_Medical_Records TO Patient;
+GRANT SELECT, UPDATE ON Assigned_Patient_Records TO Nurse;
+GRANT SELECT, INSERT, UPDATE ON Department_Patients TO Physician;
+
+-- Separation of Duty Constraint:
+-- Same user cannot be assigned both Physician and Billing_Admin roles
+```
+
+**Attribute-Based Access Control (ABAC):**
+- Decisions based on attributes of user, resource, action, environment.
+```sql
+-- Policy: Physicians can access records during emergency
+IF (user.role = 'Physician' AND 
+    resource.type = 'MedicalRecord' AND 
+    environment.is_emergency = TRUE)
+THEN PERMIT
+ELSE DENY
+```
+*Formally:* ABAC policies as first-order logic predicates.
+
+**Row-Level Security (Fine-Grained Access Control):**
+```sql
+-- PostgreSQL implementation
+CREATE POLICY patient_policy ON medical_records
+    USING (patient_id = CURRENT_USER_ID() 
+           OR attending_physician = CURRENT_USER_ID()
+           OR CURRENT_USER_ROLE() = 'Chief_Medical_Officer');
+
+ALTER TABLE medical_records ENABLE ROW LEVEL SECURITY;
+```
+
+#### **3. Database Encryption**
+
+**Encryption Taxonomy:**
+```
+Database Encryption
+├── Data at Rest
+│   ├── Transparent Data Encryption (TDE)
+│   ├── Column-Level Encryption
+│   └ Tablespace Encryption
+├── Data in Transit
+│   ├── TLS/SSL
+│   └── VPN Tunnels
+└── Data in Use
+    ├── Homomorphic Encryption
+    └── Trusted Execution Environments
+```
+
+**Transparent Data Encryption (TDE):**
+- Encrypts storage (data files, backups).
+- Encryption key hierarchy:
+```
+Master Encryption Key (MEK)
+    ↓ (wrapped by)
+Database Encryption Key (DEK)
+    ↓ (encrypts)
+Data Pages
+```
+*Performance:* ~3-5% overhead with hardware acceleration.
+
+**Column-Level Encryption:**
+```sql
+-- Application-managed encryption
+CREATE TABLE Patients (
+    patient_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    ssn_encrypted VARBINARY(256), -- Encrypted SSN
+    ssn_iv VARBINARY(16)           -- Initialization vector
+);
+
+-- Encryption/decryption in application
+iv = generate_random_iv();
+ciphertext = encrypt_aes_gcm(
+    plaintext_ssn, 
+    column_key, 
+    iv
+);
+```
+
+**Homomorphic Encryption (Theoretical Foundation):**
+- Allows computation on encrypted data.
+- **Partially Homomorphic:** Supports one operation (add OR multiply).
+  - Paillier: Additive homomorphism: ⟦m₁⟧ · ⟦m₂⟧ = ⟦m₁ + m₂⟧
+- **Fully Homomorphic (FHE):** Supports both operations (bootstrapping).
+```python
+# Theoretical example (not practical for databases yet)
+encrypted_salary1 = fhe_encrypt(salary1, public_key)
+encrypted_salary2 = fhe_encrypt(salary2, public_key)
+# Compute average without decrypting
+encrypted_sum = fhe_add(encrypted_salary1, encrypted_salary2)
+encrypted_avg = fhe_divide(encrypted_sum, 2)
+# Only authorized party can decrypt result
+average = fhe_decrypt(encrypted_avg, private_key)
+```
+
+**Post-Quantum Cryptography for Databases:**
+- Preparing for quantum computing threats to RSA/ECC.
+- **Lattice-based:** NTRU, Learning With Errors (LWE).
+- **Hash-based:** SPHINCS+.
+- **Code-based:** McEliece.
+
+#### **4. Database-Specific Attacks and Countermeasures**
+
+**SQL Injection:**
+- **Union-based:** `' UNION SELECT credit_card FROM customers --`
+- **Error-based:** `' AND 1=CONVERT(int, (SELECT @@version)) --`
+- **Blind:** `' AND (SELECT SUBSTRING(password,1,1) FROM users) = 'a' --`
+- **Second-order:** Stored payload executed later.
+
+**Formal Prevention:**
+```python
+# Parameterized queries (Provably safe)
+query = "SELECT * FROM users WHERE username = ? AND password = ?"
+cursor.execute(query, (username, password_hash))
+
+# Stored procedures (with parameter validation)
+CREATE PROCEDURE AuthenticateUser(
+    @Username NVARCHAR(50),
+    @PasswordHash NVARCHAR(64)
+) AS
+BEGIN
+    IF NOT @Username LIKE '[a-zA-Z0-9_]{1,50}' 
+        RAISERROR('Invalid username', 16, 1);
+    
+    SELECT user_id FROM users 
+    WHERE username = @Username 
+      AND password_hash = @PasswordHash;
+END;
+```
+
+**Inference Attacks:**
+- **Statistical:** Deduce sensitive info from aggregate queries.
+```sql
+-- Q1: SELECT AVG(salary) FROM employees WHERE dept = 'Sales'
+-- Q2: SELECT AVG(salary) FROM employees WHERE dept = 'Sales' AND name != 'Alice'
+-- If results differ: Alice's salary = Q1*(n) - Q2*(n-1)
+```
+- **Prevention:** Differential Privacy.
+```sql
+-- ε-differential privacy: Add Laplace noise
+SELECT COUNT(*) + LaplaceNoise(1/ε) 
+FROM sensitive_table 
+WHERE condition;
+
+-- Practical implementation:
+SELECT 
+    department,
+    AVG(salary) + random() * (range/ε) as noisy_avg
+FROM employees 
+GROUP BY department;
+```
+
+**Side-Channel Attacks:**
+- **Timing attacks:** Query time reveals information.
+- **Power analysis:** Power consumption patterns.
+- **Countermeasures:** Constant-time algorithms, blinding techniques.
+
+#### **5. Audit and Compliance**
+
+**Database Activity Monitoring (DAM):**
+- **Network-based:** Monitor SQL traffic.
+- **Agent-based:** Software on database server.
+- **Log-based:** Analyze database logs.
+
+**Audit Trail Design:**
+```sql
+CREATE TABLE security_audit (
+    audit_id BIGSERIAL PRIMARY KEY,
+    event_time TIMESTAMPTZ DEFAULT NOW(),
+    username VARCHAR(100),
+    source_ip INET,
+    action VARCHAR(50), -- SELECT, INSERT, UPDATE, DELETE
+    object_schema VARCHAR(100),
+    object_name VARCHAR(100),
+    sql_text TEXT,
+    old_values JSONB,
+    new_values JSONB,
+    is_success BOOLEAN,
+    violation_type VARCHAR(50) NULL
+) PARTITION BY RANGE (event_time);
+
+-- Create monthly partitions
+CREATE TABLE audit_2024_01 PARTITION OF security_audit
+    FOR VALUES FROM ('2024-01-01') TO ('2024-02-01');
+```
+
+**Compliance Frameworks:**
+- **GDPR:** Right to erasure, data protection by design.
+- **HIPAA:** Healthcare data protection.
+- **PCI-DSS:** Payment card data security.
+- **SOX:** Financial reporting integrity.
+
+**Data Masking and Anonymization:**
+```sql
+-- Static masking (development copies)
+UPDATE customers 
+SET email = CONCAT('user', id, '@example.com'),
+    phone = CONCAT('555-', LPAD(id::text, 4, '0')),
+    ssn = 'XXX-XX-' || RIGHT(ssn, 4);
+
+-- Dynamic masking (production views)
+CREATE VIEW masked_customers AS
+SELECT 
+    id,
+    name,
+    CONCAT('****', RIGHT(email, 10)) as email,
+    CONCAT('XXX-XX-', RIGHT(ssn, 4)) as ssn
+FROM customers;
+```
+
+#### **6. Secure Database Design Principles**
+
+**Secure Schema Design:**
+```sql
+-- Separation of sensitive data
+CREATE SCHEMA secure_data;
+CREATE SCHEMA application_data;
+
+-- Sensitive table with encryption
+CREATE TABLE secure_data.patient_records (
+    record_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    patient_id INT REFERENCES application_data.patients(id),
+    encrypted_diagnosis BYTEA,
+    encryption_key_id INT REFERENCES encryption_keys(id),
+    audit_trail JSONB
+);
+
+-- Application table without sensitive data
+CREATE TABLE application_data.patients (
+    id SERIAL PRIMARY KEY,
+    public_id UUID DEFAULT gen_random_uuid(),
+    name VARCHAR(100),
+    non_sensitive_data JSONB
+);
+```
+
+**Security in Distributed Databases:**
+- **Secure multi-party computation:** Compute on partitioned data.
+- **Federated learning:** Train models without sharing raw data.
+- **Zero-knowledge proofs:** Verify data properties without revealing data.
+
+**Database Firewalls and Intrusion Detection:**
+- **Rule-based:** Block known attack patterns.
+- **Anomaly-based:** Detect deviations from normal behavior.
+- **Machine learning-based:** Learn and adapt to new threats.
+
+```sql
+-- Example firewall rule
+CREATE SECURITY POLICY BLOCK_SUSPICIOUS
+    CHECK (NOT (
+        -- Detect potential SQL injection
+        sql_text LIKE '%UNION%SELECT%' OR
+        sql_text LIKE '%;--%' OR
+        -- Detect excessive failed logins
+        (action = 'AUTH_FAIL' AND 
+         COUNT(*) OVER (PARTITION BY username 
+                       ORDER BY event_time 
+                       RANGE BETWEEN INTERVAL '5 minutes' PRECEDING 
+                       AND CURRENT ROW) > 5)
+    ));
+```
+
+#### **7. Emerging Security Paradigms**
+
+**Confidential Computing:**
+- **Trusted Execution Environments (TEEs):** Intel SGX, AMD SEV.
+- Enclaves for secure query processing.
+```c
+// SGX enclave for sensitive computation
+sgx_status_t process_sensitive_data(
+    const uint8_t* encrypted_input,
+    uint32_t input_size,
+    uint8_t* encrypted_output
+) {
+    // Decrypt inside enclave
+    SensitiveData data = decrypt_in_enclave(encrypted_input);
+    
+    // Process (plaintext only in enclave)
+    Result result = analyze(data);
+    
+    // Encrypt result before leaving enclave
+    encrypt_result(result, encrypted_output);
+    return SGX_SUCCESS;
+}
+```
+
+**Blockchain for Database Security:**
+- Immutable audit logs using Merkle trees.
+- Decentralized identity management.
+- Smart contracts for access control.
+
+**AI/ML Security for Databases:**
+- **Adversarial ML:** Poisoning attacks on learned optimizers.
+- **Explainable AI:** Understanding automated security decisions.
+- **Privacy-preserving ML:** Federated learning for database analytics.
+
+**Quantum-Safe Database Architectures:**
+- Migration strategies from classical to post-quantum cryptography.
+- Hybrid encryption schemes during transition.
+
+---
+
+### **Chapter Summary**
+This chapter presented a comprehensive framework for database security, extending from foundational principles to cutting-edge technologies. We began with the CIA triad and formal access control models, demonstrating how discretionary, mandatory, role-based, and attribute-based controls can be implemented in database systems. Encryption strategies were examined across the data lifecycle—at rest, in transit, and during computation—including emerging technologies like homomorphic encryption. Database-specific attacks, particularly SQL injection and inference attacks, were analyzed with formal prevention methods. Audit and compliance requirements drove the design of robust monitoring systems, while secure design principles addressed architectural considerations. Finally, we explored emerging paradigms including confidential computing, blockchain integration, and quantum-resistant cryptography. Collectively, these topics provide both the theoretical understanding and practical skills needed to design, implement, and maintain secure database systems in an increasingly complex threat landscape.
+
+---
+
+### **Review Questions and Exercises**
+
+#### **Review Questions**
+1.  Explain how the Bell-LaPadula model's "no read up, no write down" properties enforce both confidentiality and integrity in multilevel secure databases.
+2.  Compare the security guarantees of Transparent Data Encryption (TDE) versus column-level encryption. When would you choose each approach?
+3.  How does differential privacy mathematically guarantee protection against inference attacks? What is the role of the ε parameter?
+4.  Describe three different types of SQL injection attacks and the specific defensive technique that prevents each one.
+5.  What are the unique security challenges introduced by distributed databases, and how do secure multi-party computation techniques address them?
+
+#### **Exercises**
+1.  **Access Control Design:**
+    Design an RBAC system for a hospital database with the following requirements:
+    - Doctors can read/write records of their patients
+    - Nurses can read records of assigned patients and update vital signs
+    - Administrators can read all records but not medical details
+    - Researchers can access anonymized data only
+    - Patients can read their own records
+    - Emergency override: During emergency mode, any doctor can access any record
+    
+    Create:
+    - Role definitions and hierarchies
+    - Permission assignments
+    - Constraint definitions (separation of duties)
+    - SQL implementation statements
+
+2.  **Encryption Strategy:**
+    A financial institution needs to secure a customer database with:
+    - 100 million records
+    - Credit card numbers (PCI-DSS compliant)
+    - Social Security numbers
+    - Transaction histories
+    - Regulatory requirement: 10-year retention with encryption
+    
+    Design an encryption strategy addressing:
+    - Which columns to encrypt and with what algorithms
+    - Key management and rotation procedures
+    - Performance impact estimation
+    - Backup encryption approach
+    - Compliance documentation
+
+3.  **SQL Injection Defense Analysis:**
+    Analyze the following vulnerable code:
+    ```python
+    def get_user_data(username):
+        query = f"SELECT * FROM users WHERE username = '{username}'"
+        return execute_query(query)
+    ```
+    Provide:
+    a) Three different attack payloads exploiting this vulnerability
+    b) Parameterized query fix
+    c) Additional defense in depth measures
+    d) Test cases to verify fixes
+    e) Formal proof of safety for your solution
+
+4.  **Privacy-Preserving Database Design:**
+    Design a database for a COVID contact tracing app that must:
+    - Track location data for infection modeling
+    - Alert users of potential exposure
+    - Support research on spread patterns
+    - Maintain user privacy (GDPR compliant)
+    
+    Implement using:
+    - Differential privacy for aggregate queries
+    - Homomorphic encryption for proximity matching
+    - Data minimization principles
+    - Automatic data expiration
+    - Formal privacy guarantee analysis
+
 ---
 
 # **Appendices**
