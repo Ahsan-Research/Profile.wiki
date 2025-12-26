@@ -57,7 +57,12 @@ Finally, to you, the reader: thank you for your curiosity and commitment. Master
 **Chapter 7:** Normalization and Database Design Theory  
 **Chapter 8:** Transaction Management and Concurrency Control  
 **Chapter 9:** Indexing, Hashing, and Query Optimization  
-**Chapter 10:** Advanced Topics: NoSQL, Big Data, and Security  
+**Chapter 10:** Distributed Databases and Cloud-Native Systems  
+**Chapter 11:** Data Warehousing, OLAP, and Business Intelligence  
+**Chapter 12:** Modern Storage, Processing Paradigms, and Emerging Trends  
+**Chapter 13:** Database Administration, Tuning, and Performance  
+**Chapter 14:** Database Application Development and Integration  
+**Chapter 15:** Database Architecture, Selection, and Future Directions
 
 ---
 
