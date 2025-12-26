@@ -274,13 +274,6 @@ This chapter explored the architectural blueprint of a DBMS through the three-sc
 
 ---
 
-### **References for Further Reading**
-1.  Tsichritzis, D. C., & Klug, A. (1978). "The ANSI/X3/SPARC DBMS Framework: Report of the Study Group on Database Management Systems." *Information Systems*. (The original framework proposal).
-2.  Bachman, C. W. (1973). "The Programmer as Navigator." *Communications of the ACM*. (Turing Award lecture presenting the network model perspective).
-3.  Codd, E. F. (1980). "Data Models in Database Management." *ACM SIGMOD Record*. (Codd's comparison of early data models).
-4.  Bertino, E., & Martino, L. (1993). *Object-Oriented Database Systems: Concepts and Architectures*. Addison-Wesley. (A thorough treatment of the OO model).
-
----
 ## **Chapter 3: The Relational Model**
 
 ### **Learning Objectives**
@@ -1829,155 +1822,2465 @@ For the query above, estimate costs of different join orders.
 
 
 ---
-# **Chapter 10: Advanced Topics: NoSQL, Big Data, and Security**
+# **Chapter 10: Distributed Databases and Cloud-Native Systems**
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
-1. Compare NoSQL database types and their use cases.
-2. Explain the CAP theorem and BASE properties.
-3. Describe big data processing frameworks.
-4. Implement database security measures.
-5. Identify emerging trends in database technology.
+1. Design and evaluate data distribution strategies including fragmentation and replication.
+2. Implement and analyze distributed transaction protocols and consistency models.
+3. Architect database systems for cloud environments and serverless computing.
+4. Evaluate trade-offs in geo-distributed database systems using formal models.
+5. Apply consensus algorithms to distributed database problems.
 
 ---
 
 ### **Theoretical Explanations with Examples**
 
-#### **1. NoSQL Databases**
-Motivation: Scalability, flexibility for unstructured data, agile development.
+#### **1. Distributed Database Architecture**
+A distributed database system (DDBS) consists of multiple, logically interrelated databases distributed over a computer network. Unlike centralized systems, distribution introduces fundamental challenges in transparency, autonomy, and heterogeneity.
 
-**Types:**
-1. **Document Stores:** JSON/XML documents. *Example:* MongoDB.
-   ```json
-   {
-     "_id": 1,
-     "name": "Alice",
-     "courses": ["CS101", "CS102"]
-   }
-   ```
+**Design Principles:**
+- **Location Transparency:** Users shouldn't need to know where data is physically stored.
+- **Replication Transparency:** Users shouldn't be aware of data copies.
+- **Fragmentation Transparency:** Users view a single logical database.
 
-2. **Key-Value Stores:** Simple key-value pairs. *Example:* Redis.
-   ```
-   SET user:101 "Alice"
-   GET user:101
-   ```
+**Distribution Strategies:**
+*   **Horizontal Fragmentation (Sharding):** Partitioning of tuples based on a predicate.
+    ```
+    -- Students in California vs. New York
+    Student_CA = σ_(state='CA')(Student)
+    Student_NY = σ_(state='NY')(Student)
+    ```
+    *Challenge:* Joins across fragments require distributed query processing.
 
-3. **Column-Family Stores:** Tables with column families. *Example:* Cassandra.
-   ```sql
-   CREATE TABLE users (
-       user_id int PRIMARY KEY,
-       name text,
-       emails map<text, timestamp>
-   );
-   ```
+*   **Vertical Fragmentation:** Partitioning of attributes.
+    ```
+    -- Student personal info vs. academic info
+    Student_Personal = Π_(sid, name, address)(Student)
+    Student_Academic = Π_(sid, gpa, major)(Student)
+    ```
+    *Requirement:* Each fragment must contain the primary key for reconstruction.
 
-4. **Graph Databases:** Nodes and edges. *Example:* Neo4j.
-   ```cypher
-   MATCH (p:Person)-[:FRIEND]->(f)
-   WHERE p.name = 'Alice'
-   RETURN f.name
-   ```
+*   **Hybrid Fragmentation:** Combination of horizontal and vertical.
 
-#### **2. CAP Theorem and BASE**
-**CAP Theorem (Brewer):** Distributed systems can guarantee at most two of:
-- **Consistency:** All nodes see same data.
-- **Availability:** Every request receives response.
-- **Partition tolerance:** System operates despite network partitions.
+**Allocation and Replication:**
+- **Centralized:** Single copy, single site (simplest but no fault tolerance).
+- **Partitioned:** Fragments distributed, no replication.
+- **Full Replication:** Complete copy at every site (high availability, high update cost).
+- **Selective Replication:** Critical fragments replicated.
 
-**BASE Properties:**
-- **Basically Available:** System seems to work most of the time.
-- **Soft state:** State may change over time.
-- **Eventual consistency:** Given time, all replicas become consistent.
+*Example:* A global e-commerce platform:
+- User profiles: Fully replicated for fast reads globally.
+- Product catalog: Partitioned by region (Americas, EMEA, APAC).
+- Order data: Horizontally fragmented by customer location with local replicas for availability.
 
-#### **3. Big Data Technologies**
-**Hadoop:** Open-source framework for distributed storage (HDFS) and processing (MapReduce).
+#### **2. Distributed Transaction Processing**
+Distributed transactions involve multiple sites, requiring coordination to maintain ACID properties across the network.
 
-**MapReduce Example:** Word count.
-```python
-# Map: (doc_id, text) → list(word, 1)
-# Reduce: (word, [1,1,...]) → (word, count)
-```
+**Two-Phase Commit (2PC) Protocol:**
+The standard atomic commitment protocol.
 
-**Spark:** In-memory processing, faster than Hadoop.
-- **RDDs (Resilient Distributed Datasets).**
+*Phase 1 (Voting Phase):*
+1. Coordinator sends `PREPARE` message to all participants.
+2. Participants force-write `prepare` record to log, then reply `YES` (ready to commit) or `NO`.
 
-**Data Lakes:** Store raw data in native format.
+*Phase 2 (Decision Phase):*
+1. If all `YES`: Coordinator writes `commit` record, sends `COMMIT`.
+2. If any `NO`: Coordinator writes `abort` record, sends `ABORT`.
+3. Participants acknowledge, coordinator writes `complete`.
 
-#### **4. Database Security**
-**Threats:**
-- Unauthorized access
-- SQL injection
-- Data corruption
+*Problem:* **Blocking:** If coordinator fails after sending `PREPARE`, participants remain blocked until recovery.
 
-**Controls:**
-1. **Authentication:** Verify identity (passwords, tokens).
-2. **Authorization:** Access control via **privileges** (SELECT, INSERT).
-   - **Discretionary Access Control (DAC):** Owners grant access.
-   - **Mandatory Access Control (MAC):** System-wide policies (security levels).
-   - **Role-Based Access Control (RBAC):** Assign privileges to roles.
-3. **Encryption:**
-   - **Transparent Data Encryption (TDE):** Encrypt storage.
-   - **Column-level encryption:** For sensitive fields.
-4. **Auditing:** Log access for detection.
+**Three-Phase Commit (3PC):** Non-blocking variant that adds an extra phase to remove blocking. However, more expensive and rarely implemented.
 
-**SQL Injection Prevention:**
-```sql
--- Vulnerable:
-"SELECT * FROM users WHERE name='" + userInput + "';"
--- If userInput = "admin' OR '1'='1", returns all users.
+**Distributed Concurrency Control:**
+- **Distributed Two-Phase Locking (2PL):** Local lock managers coordinate via communication.
+- **Distributed Timestamp Ordering:** Global unique timestamps across sites.
+- **Distributed Optimistic Concurrency Control:** Validation phase checks for conflicts globally.
 
--- Prevention: Use parameterized queries:
-"SELECT * FROM users WHERE name = ?", [userInput]
-```
+#### **3. Consistency Models Beyond ACID**
+The CAP Theorem (Brewer, 2000) formalizes trade-offs in distributed systems: Consistency, Availability, and Partition Tolerance - choose two.
 
-#### **5. Emerging Trends**
-- **Cloud Databases:** DBaaS (Database as a Service).
-- **Blockchain Databases:** Immutable, decentralized ledgers.
-- **Time-Series Databases:** Optimized for temporal data.
-- **Multimodel Databases:** Support multiple data models.
-- **Machine Learning Integration:** Automated tuning, anomaly detection.
+**Formal Proof (Gilbert & Lynch, 2002):**
+Given an asynchronous network with unreliable messaging (partition possible), it's impossible to guarantee all three properties simultaneously.
+
+**Consistency Spectrum:**
+
+| **Model** | **Guarantee** | **Example Use** |
+|-----------|---------------|-----------------|
+| **Strong** | Linearizable; all operations appear instantaneous | Financial systems |
+| **Sequential** | Operations appear in some total order consistent with program order | Distributed queues |
+| **Causal** | Preserves happens-before relationships | Social media feeds |
+| **Eventual** | Given no new updates, all replicas converge | DNS, user profiles |
+
+**PACELC Extension:** If Partition (P), choose between Availability (A) and Consistency (C). Else (E), choose between Latency (L) and Consistency (C).
+
+**Consensus Algorithms:**
+- **Paxos:** The foundational consensus protocol. Three roles: Proposer, Acceptor, Learner. Complex but proven correct.
+- **Raft:** More understandable alternative. Leader election, log replication, safety mechanisms.
+
+*Example:* Google Spanner uses a variant of Paxos for cross-datacenter replication, achieving strong consistency globally.
+
+#### **4. Cloud-Native Database Architectures**
+Cloud computing has transformed database deployment models.
+
+**Database-as-a-Service (DBaaS) Models:**
+- **Managed RDBMS:** Amazon RDS, Google Cloud SQL. Automated backups, patches, scaling.
+- **Serverless Databases:** Amazon Aurora Serverless, Google Firestore. Automatic scaling to zero.
+- **NewSQL Cloud Services:** Google Spanner, CockroachDB. Distributed SQL with strong consistency.
+
+**Cloud Storage Fundamentals:**
+- **Object Storage:** Amazon S3, immutable objects with metadata. Eventually consistent.
+- **Block Storage:** Amazon EBS, virtual disks with consistent semantics.
+- **Managed Disks:** Azure Managed Disks, with integrated snapshots and encryption.
+
+**Auto-scaling Theory:**
+- **Vertical Scaling (Scale-up):** Increase resources of single node. Limited by hardware.
+- **Horizontal Scaling (Scale-out):** Add more nodes. Requires distributed architecture.
+- **Elasticity:** Automatic scaling based on load. Challenges include data rebalancing and connection management.
+
+**Multi-tenancy Architectures:**
+- **Database per Tenant:** Isolated but higher overhead.
+- **Shared Database, Separate Schemas:** Balance of isolation and efficiency.
+- **Shared Database, Shared Schema:** Most efficient but requires careful design.
+
+#### **5. Geo-Distributed Systems**
+Global applications require data placement strategies that consider latency, legal constraints, and disaster recovery.
+
+**Data Placement Strategies:**
+- **Read-optimized:** Data replicated near users (CDN-like).
+- **Write-optimized:** Single write location with async replication.
+- **Legal compliance:** Data sovereignty laws (GDPR) dictate geographic restrictions.
+
+**Multi-Region Replication Patterns:**
+- **Active-Passive:** One primary region, others as read replicas.
+- **Active-Active:** Multiple regions accept writes (requires conflict resolution).
+- **Multi-Leader:** Each region has a writeable copy with eventual consistency.
+
+**Conflict Resolution Strategies:**
+- **Last Write Wins (LWW):** Simple but can lose data.
+- **Conflict-Free Replicated Data Types (CRDTs):** Mathematical structures that guarantee convergence.
+- **Operational Transformation:** Used in collaborative editing (Google Docs).
+
+**Edge Computing Implications:**
+- Databases deployed at network edge for low latency.
+- Synchronization challenges with central cloud.
+- Example: Content delivery with localized personalization.
 
 ---
 
 ### **Chapter Summary**
-The database landscape has evolved beyond traditional relational systems to address scalability, flexibility, and variety of modern data. NoSQL databases offer alternative data models optimized for specific use cases, often trading strict consistency for availability and partition tolerance as per the CAP theorem. Big data technologies like Hadoop and Spark enable processing of massive datasets across clusters. Security remains paramount, with multiple layers of protection required. Emerging trends continue to shape the field, ensuring database technology adapts to new challenges and opportunities.
+This chapter explored the theoretical foundations and practical implementations of distributed and cloud-native database systems. We examined data distribution strategies, including fragmentation and replication, and their impact on query processing. Distributed transaction protocols, particularly the Two-Phase Commit algorithm, were analyzed with their limitations. The CAP theorem provided a fundamental framework for understanding consistency-availability trade-offs in partitioned networks. We surveyed cloud-native architectures, from managed services to serverless databases, emphasizing auto-scaling and multi-tenancy. Finally, geo-distributed systems presented unique challenges in latency optimization and legal compliance. These concepts collectively form the basis for modern, scalable database systems that power global applications.
 
 ---
 
 ### **Review Questions and Exercises**
 
 #### **Review Questions**
-1. When would you choose a document database over a relational database?
-2. Explain the trade-offs in the CAP theorem for a distributed database.
-3. How does MapReduce achieve fault tolerance?
-4. Compare DAC and RBAC authorization models.
-5. What are the advantages of cloud databases?
+1.  Explain why horizontal fragmentation (sharding) improves performance for some queries but degrades it for others.
+2.  Describe the blocking problem in Two-Phase Commit. How does Three-Phase Commit attempt to solve it?
+3.  According to the CAP theorem, why can't a distributed system guarantee consistency, availability, and partition tolerance simultaneously?
+4.  Compare the multi-tenancy models in cloud databases. What are the security implications of each?
+5.  What is the difference between active-active and multi-leader replication? When would you choose one over the other?
+
+#### **Exercises**
+1.  **Fragmentation Design:** A global `Sales` table has attributes: `SaleID`, `ProductID`, `Region`, `Amount`, `Date`. Design a fragmentation scheme for:
+    - Queries often filter by `Region`.
+    - Analytics need all regions.
+    - Legal requirements keep EU data in Europe.
+    Show both horizontal and vertical fragmentation options.
+
+2.  **CAP Theorem Application:** For each system, choose the appropriate CAP trade-off and justify:
+    a) Online banking transaction system
+    b) Social media news feed
+    c) IoT sensor data collection
+    d) Collaborative document editing
+
+3.  **Distributed Transaction:** Design a protocol for transferring money between accounts in different banks (different databases). Consider:
+    - Atomicity across institutions
+    - Network failures
+    - Long-held locks
+    Propose a solution using 2PC and discuss its limitations.
+
+4.  **Consistency Model Analysis:** A globally distributed game needs player inventory data. Players can:
+    - Add items (purchase)
+    - Remove items (use)
+    - Trade items (with other players)
+    Which consistency model is appropriate? Design a replication strategy that balances performance and correctness.
+
+---
+
+
+# **Chapter 11: Data Warehousing, OLAP, and Business Intelligence**
+
+### **Learning Objectives**
+Upon completing this chapter, you will be able to:
+1. Design dimensional models using star, snowflake, and galaxy schemas.
+2. Implement and optimize OLAP operations for analytical queries.
+3. Design and evaluate ETL (Extract, Transform, Load) pipelines.
+4. Compare columnar vs. row-oriented storage architectures.
+5. Apply advanced analytical SQL features for business intelligence.
+
+---
+
+### **Theoretical Explanations with Examples**
+
+#### **1. Data Warehouse Fundamentals**
+A data warehouse (DW) is a subject-oriented, integrated, time-variant, and non-volatile collection of data supporting management decisions (Inmon, 1990). Unlike OLTP systems optimized for transactions, DWs are optimized for complex analytical queries.
+
+**OLTP vs. OLAP Characteristics:**
+
+| **Aspect** | **OLTP (Operational)** | **OLAP (Analytical)** |
+|------------|------------------------|-----------------------|
+| **Purpose** | Run business processes | Support business decisions |
+| **Data** | Current, detailed | Historical, summarized |
+| **Schema** | Normalized (3NF+) | Denormalized (star schema) |
+| **Operations** | Short transactions (CRUD) | Complex read queries |
+| **Users** | Hundreds/thousands | Dozens/hundreds |
+| **Performance Metric** | Transactions/sec | Query response time |
+
+**Data Warehouse Architecture:**
+- **ETL Process:** Extract from source systems, Transform, Load into DW.
+- **Data Marts:** Departmental subsets of the data warehouse.
+- **Operational Data Store (ODS):** Integrated, current data for operational reporting.
+
+**Approaches:**
+- **Inmon's Corporate Information Factory:** Top-down, enterprise-wide normalized DW feeding data marts.
+- **Kimball's Dimensional Data Warehouse:** Bottom-up, starts with conformed dimensional data marts.
+
+#### **2. Dimensional Modeling**
+Dimensional modeling organizes data into facts and dimensions for intuitive querying.
+
+**Star Schema:** Central fact table surrounded by dimension tables.
+```
+Sales_Fact (fact table)
+├── sale_id, date_key, product_key, store_key, customer_key
+├── quantity, amount, profit (measures)
+│
+├── Dim_Date (dimension)
+│   ├── date_key, date, month, quarter, year, day_of_week
+│
+├── Dim_Product
+│   ├── product_key, sku, name, category, brand, supplier
+│
+└── Dim_Store
+    ├── store_key, name, city, state, country, manager
+```
+*Advantages:* Simple, fast queries. *Disadvantage:* Potential redundancy in dimensions.
+
+**Snowflake Schema:** Normalized dimensions (split hierarchical attributes).
+```
+Dim_Product
+├── product_key, sku, name, category_key, brand_key
+│
+├── Dim_Category
+│   ├── category_key, category_name, department_key
+│
+└── Dim_Brand
+    ├── brand_key, brand_name, company
+```
+*Advantages:* Reduces redundancy. *Disadvantage:* More joins, slower queries.
+
+**Galaxy Schema (Fact Constellation):** Multiple fact tables sharing dimensions.
+- Example: `Sales_Fact` and `Inventory_Fact` share `Dim_Product`, `Dim_Date`, `Dim_Store`.
+
+**Slowly Changing Dimensions (SCDs):** Techniques for tracking historical changes.
+
+| **Type** | **Description** | **Use Case** |
+|----------|-----------------|--------------|
+| **Type 1** | Overwrite old value | Correcting errors |
+| **Type 2** | Add new row with version | Historical tracking |
+| **Type 3** | Add previous value column | Limited history |
+| **Type 4** | Separate history table | Volatile dimensions |
+| **Type 6** | Hybrid (1+2+3) | Comprehensive tracking |
+
+*Example Type 2 Implementation:*
+```sql
+CREATE TABLE Dim_Customer (
+    customer_key INT PRIMARY KEY,
+    customer_id INT,
+    name VARCHAR(100),
+    email VARCHAR(100),
+    city VARCHAR(50),
+    start_date DATE,
+    end_date DATE,
+    current_flag BOOLEAN
+);
+-- When a customer moves: close old record (end_date = yesterday), insert new
+```
+
+#### **3. OLAP Operations and Querying**
+OLAP enables multidimensional analysis of data.
+
+**Cube Operations:**
+- **Roll-up:** Increase aggregation level (day → month → quarter).
+- **Drill-down:** Decrease aggregation level (country → state → city).
+- **Slice:** Select one dimension member (products = 'Laptops').
+- **Dice:** Select multiple dimension members (products in ('Laptops', 'Tablets'), time in ('2023-Q1', '2023-Q2')).
+- **Pivot (Rotate):** Reorient cube dimensions.
+
+**SQL for OLAP:**
+```sql
+-- ROLLUP: Hierarchical subtotals
+SELECT year, quarter, month, SUM(sales)
+FROM sales_fact JOIN dim_date USING(date_key)
+GROUP BY ROLLUP(year, quarter, month);
+
+-- CUBE: All combination subtotals
+SELECT region, product_category, SUM(sales)
+GROUP BY CUBE(region, product_category);
+
+-- GROUPING SETS: Specific aggregations
+SELECT region, product_category, year, SUM(sales)
+GROUP BY GROUPING SETS (
+    (region, product_category),
+    (region, year),
+    (product_category, year),
+    ()
+);
+
+-- Window Functions for Advanced Analytics
+SELECT 
+    product_id,
+    date,
+    sales,
+    SUM(sales) OVER (PARTITION BY product_id ORDER BY date 
+                     ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS moving_avg_7d,
+    RANK() OVER (PARTITION BY category ORDER BY sales DESC) AS category_rank,
+    LAG(sales, 1) OVER (PARTITION BY product_id ORDER BY date) AS prev_day_sales
+FROM sales_fact;
+```
+
+**Materialized Views:** Pre-computed query results stored as tables.
+```sql
+CREATE MATERIALIZED VIEW monthly_sales_mv
+AS
+SELECT 
+    d.year, d.month, p.category,
+    SUM(s.amount) as total_sales,
+    COUNT(*) as transaction_count
+FROM sales_fact s
+JOIN dim_date d ON s.date_key = d.date_key
+JOIN dim_product p ON s.product_key = p.product_key
+GROUP BY d.year, d.month, p.category;
+```
+*Challenge:* Maintenance (incremental vs. full refresh).
+
+#### **4. ETL and Data Pipeline Theory**
+The ETL process transforms source data into the data warehouse.
+
+**Extract Strategies:**
+- **Full Extract:** Complete copy each time (simple but expensive).
+- **Incremental Extract:** Only changed data (requires change detection).
+- **Change Data Capture (CDC):** Capture database log changes in real-time.
+
+**Transformation Processing:**
+- **Data Cleansing:** Handle missing values, standardize formats, validate rules.
+- **Deduplication:** Identify and merge duplicate records.
+- **Business Rules:** Apply calculations, derivations, aggregations.
+
+**Load Strategies:**
+- **Full Load:** Replace entire table.
+- **Incremental Load (Upsert):** Insert new, update existing.
+- **Slowly Changing Dimension Handling:** Implement Type 1/2/3 logic.
+
+**Data Quality Dimensions:**
+- **Accuracy:** Data correctly represents real-world values.
+- **Completeness:** All required data present.
+- **Consistency:** Uniform format and semantics.
+- **Timeliness:** Data available when needed.
+- **Validity:** Data conforms to syntax rules.
+- **Uniqueness:** No unintended duplicates.
+
+**Workflow Orchestration:** Directed Acyclic Graphs (DAGs) of tasks with dependencies.
+
+#### **5. Analytical Storage and Processing**
+**Columnar Storage:** Stores data by column rather than row.
+
+*Example:* Row vs. Column storage for a table with 1M rows:
+```
+Row-oriented: [Row1: A1, B1, C1], [Row2: A2, B2, C2], ...
+Column-oriented: [A1, A2, ..., A1M], [B1, B2, ..., B1M], [C1, C2, ..., C1M]
+```
+
+**Advantages of Columnar Storage:**
+1. **Compression:** Similar values in a column compress well (run-length, dictionary encoding).
+2. **Vectorized Processing:** Process columns in batches using SIMD instructions.
+3. **Projection Efficiency:** Read only needed columns.
+
+**Columnar Compression Techniques:**
+- **Dictionary Encoding:** Replace values with integer codes.
+- **Run-Length Encoding:** Store (value, count) pairs for repeated values.
+- **Delta Encoding:** Store differences between consecutive values.
+- **Bit-Packing:** Store small integers in minimal bits.
+
+**Massively Parallel Processing (MPP) Architectures:**
+- Shared-nothing architecture: Each node has independent CPU, memory, disk.
+- Data distributed across nodes.
+- Queries parallelized across nodes.
+- Examples: Amazon Redshift, Google BigQuery, Snowflake.
+
+**Vectorized Query Execution:**
+```python
+# Traditional tuple-at-a-time
+for row in table:
+    result = process(row)
+    
+# Vectorized (column-at-a-time)
+column1 = table['col1']  # Array of values
+column2 = table['col2']  # Array of values
+result = vectorized_process(column1, column2)  # SIMD optimized
+```
+
+---
+
+### **Chapter Summary**
+This chapter covered data warehousing and business intelligence systems designed for analytical processing. We contrasted OLTP and OLAP requirements, introducing dimensional modeling with star and snowflake schemas. Slowly Changing Dimension techniques provide mechanisms for tracking historical changes. OLAP operations enable multidimensional analysis, supported by SQL extensions like window functions and grouping operations. The ETL process transforms raw data into analytical formats, with considerations for data quality and incremental processing. Finally, we examined columnar storage and MPP architectures that enable high-performance analytics on large datasets. These concepts form the foundation of modern business intelligence and data analytics platforms.
+
+---
+
+### **Review Questions and Exercises**
+
+#### **Review Questions**
+1.  Why are data warehouses typically denormalized (star schema) when normalization is preferred for OLTP systems?
+2.  Explain the trade-offs between Type 1, 2, and 3 Slowly Changing Dimensions. When would you use each?
+3.  How do materialized views improve query performance in data warehouses? What are the maintenance challenges?
+4.  Compare row-oriented and column-oriented storage for analytical workloads. Why is columnar storage particularly effective?
+5.  What is the purpose of conformed dimensions in Kimball's dimensional modeling approach?
+
+#### **Exercises**
+1.  **Dimensional Design:** Design a star schema for a university's learning analytics. Track student course interactions, assignments, and outcomes. Include:
+    - At least one fact table with appropriate measures
+    - At least four dimension tables
+    - One slowly changing dimension (Type 2)
+    - One snowflaked dimension for hierarchical data (e.g., Department → College → University)
+
+2.  **OLAP Queries:** Using your university schema, write SQL queries for:
+    a) Monthly enrollment trends over three years with month-over-month growth percentages.
+    b) Student performance by department, showing rank within department and overall.
+    c) A pivot table showing average grade by course category (e.g., Core, Elective) and semester.
+
+3.  **ETL Design:** Design an ETL pipeline to load daily sales data into a data warehouse. The source is an OLTP database with `Orders` and `OrderDetails` tables. Consider:
+    - Incremental extraction (identify new/changed records)
+    - Handling late-arriving data (orders from previous dates)
+    - Slowly Changing Dimension for customer address changes
+    - Data quality checks (e.g., negative quantities, invalid dates)
+
+4.  **Storage Optimization:** A fact table has 100 billion rows with these columns: `timestamp`, `customer_id`, `product_id`, `store_id`, `quantity`, `price`, `discount`, `tax`. Analyze:
+    - Which columns benefit most from columnar compression? What compression techniques would you use for each?
+    - How would you partition this table (e.g., by date range)?
+    - What indexes would you create for common query patterns?
+
+---
+
+
+# **Chapter 12: Modern Storage, Processing Paradigms, and Emerging Trends**
+
+### **Learning Objectives**
+Upon completing this chapter, you will be able to:
+1. Compare and contrast modern database architectures and their theoretical foundations.
+2. Design systems for streaming data processing and real-time analytics.
+3. Evaluate new data models and their applications to specialized domains.
+4. Understand the integration of machine learning with database systems.
+5. Analyze emerging trends in database technology and their theoretical implications.
+
+---
+
+### **Theoretical Explanations with Examples**
+
+#### **1. Modern Database Architectures**
+**The "NoSQL" Landscape Revisited:**
+Beyond the basic categories, modern systems blend characteristics:
+
+**Document Databases (Formal Model):**
+Documents as trees with path-addressable nodes.
+```
+Document = { 
+    "id": "1",
+    "name": "Alice",
+    "education": [
+        {"school": "Stanford", "year": 2020, "degree": "BS"},
+        {"school": "MIT", "year": 2022, "degree": "MS"}
+    ]
+}
+```
+*Theoretical Foundation:* JSON Schema, BSON typing, tree automata for validation.
+*Query Model:* MQL (MongoDB Query Language) = path expressions + filters.
+
+**Graph Databases (Formal Model):**
+Property Graph Model = (V, E, ρ, λ, σ) where:
+- V: vertices, E: edges (directed, labeled)
+- ρ: E → V×V (edge endpoints)
+- λ: E → Label (edge labels)
+- σ: (V∪E) × Key → Value (properties)
+
+*Query Languages:*
+- **Cypher (Neo4j):** Pattern matching declarative language.
+    ```cypher
+    MATCH (p:Person)-[:FRIEND*2]->(fof)
+    WHERE p.name = 'Alice'
+    RETURN fof.name, COUNT(*)
+    ```
+- **Gremlin (Apache TinkerPop):** Graph traversal language.
+- **SPARQL:** RDF query language based on graph patterns.
+
+**Time-Series Databases:**
+Optimized for timestamped data with time-decayed importance.
+- **Data Model:** (timestamp, value, tags)
+- **Operations:** Downsampling, interpolation, time-based aggregations.
+- **Storage:** Time-partitioned, columnar compression of timestamps and values.
+
+**Spatial and Spatiotemporal Databases:**
+- **Spatial Indexing:** R-trees, Quad-trees, Geohashing.
+- **Spatial Operations:** Containment, distance, intersection, k-nearest neighbors.
+- **Spatiotemporal:** Track moving objects over time.
+
+#### **2. NewSQL and Hybrid Systems**
+The "One Size Doesn't Fit All" (Stonebraker, 2005) thesis has evolved into specialized systems:
+
+**Distributed SQL Databases:**
+- **Google Spanner:** Uses TrueTime API (hardware clocks with bounded uncertainty) for global consistency.
+    *Consistency Model:* External consistency (stronger than linearizability).
+    *Innovation:* Synchronized clocks enable lock-free read transactions.
+
+- **CockroachDB:** Geo-distributed SQL with serializable isolation.
+    *Consistency Model:* Uses consensus replication with hybrid logical clocks.
+
+**HTAP (Hybrid Transactional/Analytical Processing):**
+Systems that handle both OLTP and OLAP workloads.
+- **Approaches:**
+    1. **Dual Storage:** Row store for OLTP, columnar for OLAP (Microsoft SQL Server, SAP HANA).
+    2. **Single Storage, Dual Format:** Data stored in both formats (MemSQL).
+    3. **Real-time Materialized Views:** OLAP queries on maintained views.
+
+**Multi-model Databases:**
+Single database supporting multiple data models.
+- **ArangoDB:** Document, graph, and key-value in one.
+- **Oracle Database:** Relational + JSON + graph.
+- *Theoretical Challenge:* Unified query language across models.
+
+#### **3. Stream Processing Foundations**
+**Data Stream Model:**
+Infinite sequence of events: `e₁, e₂, e₃, ...`
+Each event: `(timestamp, payload)`
+
+**Windows:** Finite views over infinite streams.
+- **Tumbling:** Fixed-size, non-overlapping windows.
+- **Sliding:** Fixed-size, overlapping windows.
+- **Session:** Activity-based windows with gaps.
+
+**Stream Processing Algebra:**
+Continuous queries over streams produce streams.
+```
+SELECT user_id, COUNT(*) as click_count
+FROM clickstream
+WINDOW TUMBLING (SIZE 5 MINUTES)
+GROUP BY user_id
+HAVING COUNT(*) > 100;
+```
+
+**Time Semantics:**
+- **Event Time:** When event occurred (in payload).
+- **Processing Time:** When system processed event.
+- **Watermarks:** Progress indicators for event time completeness.
+
+**Stream Join Algorithms:**
+- **Windowed Join:** Join within time windows.
+- **Temporal Join:** Stream-table join with time validity.
+
+#### **4. Streaming Architectures**
+**Lambda Architecture:** Batch layer (accurate) + Speed layer (real-time) + Serving layer.
+- *Criticism:* Complexity of maintaining two codebases.
+
+**Kappa Architecture:** Single stream processing layer.
+- All data as stream, historical data replayed as needed.
+- *Implementation:* Apache Kafka as durable log.
+
+**Stream Processing Engines:**
+- **Apache Flink:** True streaming model with event-time processing.
+- **Apache Spark Streaming:** Micro-batch processing.
+- **Apache Kafka Streams:** Library for Kafka.
+
+**Complex Event Processing (CEP):**
+Pattern matching over event streams.
+```
+PATTERN (A B C)
+WHERE A.type = 'login' AND 
+      B.type = 'page_view' AND 
+      C.type = 'purchase' AND
+      A.user = B.user = C.user AND
+      A.time < B.time < C.time AND
+      C.time - A.time < 1 HOUR
+```
+
+#### **5. Databases and Machine Learning Integration**
+**In-Database Machine Learning:**
+- **MADlib:** Open-source library for PostgreSQL/Greenplum.
+- **Google BigQuery ML:** SQL interface for ML models.
+    ```sql
+    CREATE MODEL my_model
+    OPTIONS(model_type='linear_reg') AS
+    SELECT label, feature1, feature2
+    FROM training_data;
+    ```
+
+**Vector Databases:**
+Store and search high-dimensional vectors (embeddings).
+- **Use Cases:** Similarity search, recommendation, image retrieval.
+- **Indexing:** Locality-Sensitive Hashing (LSH), Hierarchical Navigable Small World (HNSW).
+- **Distance Metrics:** Cosine similarity, Euclidean distance, Manhattan distance.
+
+**Automated Database Tuning:**
+- **Reinforcement Learning:** Learn optimal configuration through trial and error.
+- **Example:** OtterTune (CMU) learns knob settings for DBMS performance.
+
+**Machine Learning for Query Optimization:**
+- **Cardinality Estimation:** Neural networks to predict result sizes.
+- **Join Order Selection:** Reinforcement learning for optimal plans.
+
+#### **6. Specialized Storage Engines**
+**Blockchain Databases:**
+- **Immutability:** Append-only ledger with cryptographic hashing (Merkle trees).
+- **Consensus for Data:** Proof of Work, Proof of Stake, Practical Byzantine Fault Tolerance.
+- **Query Challenges:** Traditional queries on blockchain data inefficient.
+
+**Immutable Databases and Data Versioning:**
+- **Temporal Databases:** SQL:2011 temporal support.
+    ```sql
+    CREATE TABLE employee (
+        id INT,
+        name VARCHAR(100),
+        salary DECIMAL(10,2),
+        PERIOD FOR SYSTEM_TIME
+    ) WITH SYSTEM VERSIONING;
+    ```
+- **Data Lakes with Time Travel:** Delta Lake, Apache Iceberg.
+
+**Confidential Computing:**
+- **Encrypted Databases:** Fully Homomorphic Encryption (FHE) allows computation on encrypted data.
+    *Challenge:* Performance overhead (1000x-1,000,000x slowdown).
+- **Trusted Execution Environments (TEEs):** Intel SGX, AMD SEV.
+
+#### **7. Future Directions and Research Frontiers**
+**Self-Driving Databases:**
+- Autonomous tuning, indexing, partitioning.
+- Predictive scaling and failure prevention.
+- *Research:* End-to-end learning of database components.
+
+**Hardware-Accelerated Databases:**
+- **Persistent Memory (PMEM):** Byte-addressable, persistent storage.
+    *Implication:* Blurring of memory/storage hierarchy.
+- **GPU/TPU Acceleration:** Massively parallel processing for specific operations (joins, scans).
+- **Computational Storage:** Processing near storage devices.
+
+**Sustainable Computing:**
+- Energy-aware query processing.
+- Carbon footprint optimization for cloud deployments.
+- *Metric:* Queries per joule.
+
+**Ethical Considerations:**
+- **Bias in Data:** Training data reflecting historical biases.
+- **Algorithmic Fairness:** Ensuring equal treatment across demographic groups.
+- **Responsible AI:** Transparency, explainability, accountability.
+- **Data Sovereignty and Privacy:** Differential privacy, federated learning.
+
+**Quantum Database Algorithms:**
+- **Grover's Algorithm:** O(√N) search in unsorted database (vs. O(N) classical).
+- **Quantum Machine Learning:** Potential acceleration of ML workloads.
+- *Current State:* Theoretical, requires fault-tolerant quantum computers.
+
+---
+
+### **Chapter Summary**
+This chapter explored the cutting edge of database technology, moving beyond traditional relational systems. We examined modern database architectures including document, graph, and time-series databases, each with specialized data models and query languages. NewSQL systems attempt to combine NoSQL scalability with ACID guarantees, while HTAP systems bridge transactional and analytical workloads. Stream processing addresses the growing need for real-time analytics with specialized time semantics and windowing operations. The integration of machine learning with databases enables new capabilities from vector similarity search to autonomous tuning. Emerging trends point toward specialized hardware acceleration, quantum algorithms, and increased emphasis on ethical considerations. These developments reflect the ongoing evolution of database systems to address increasingly diverse and demanding data management challenges.
+
+---
+
+### **Review Questions and Exercises**
+
+#### **Review Questions**
+1.  Compare the property graph model with the relational model. What types of queries are each optimized for?
+2.  Explain the difference between event time and processing time in stream processing. Why does this distinction matter?
+3.  How do vector databases enable similarity search? What are the computational challenges?
+4.  What are the ethical implications of machine learning integration in databases? Consider bias, fairness, and privacy.
+5.  Why might quantum computing impact database systems, even before fault-tolerant quantum computers exist?
+
+#### **Exercises**
+1.  **Graph Database Design:** Model a social network with users, posts, comments, and likes as a property graph.
+    - Design the node and edge types with their properties.
+    - Write Cypher queries for:
+        a) Find mutual friends between two users.
+        b) Find the most influential users (by network centrality).
+        c) Detect potential communities (clusters of highly connected users).
+
+2.  **Stream Processing Design:** Design a system for real-time fraud detection in credit card transactions.
+    - Define the event schema.
+    - Design streaming queries to detect:
+        a) Multiple transactions in different locations within 5 minutes.
+        b) Unusually large transactions compared to user history.
+        c) Sequences of small transactions followed by a large transaction.
+    - Consider window types and time semantics.
+
+3.  **Vector Database Application:** Design a product recommendation system using vector embeddings.
+    - How would you generate embeddings for products and users?
+    - Design the schema for storing vectors and metadata.
+    - Write pseudocode for finding similar products (k-nearest neighbors).
+    - How would you update recommendations as user behavior changes?
+
+4.  **Future Trend Analysis:** Choose one emerging trend (quantum databases, confidential computing, or sustainable computing).
+    - Research current state-of-the-art (find 2-3 recent papers).
+    - Analyze the theoretical foundations.
+    - Predict practical adoption timeline and challenges.
+    - Design a simple use case demonstrating its potential value.
+
+
+---
+
+# **Chapter 13: Database Administration, Tuning, and Performance**
+
+### **Learning Objectives**
+Upon completing this chapter, you will be able to:
+1. Plan and execute comprehensive database backup and recovery strategies.
+2. Monitor database performance and identify bottlenecks using system catalogs and performance views.
+3. Implement advanced tuning techniques for SQL queries, indexes, and database configuration.
+4. Design and manage database security policies including encryption and access control.
+5. Automate routine DBA tasks and implement high availability solutions.
+
+---
+
+### **Theoretical Explanations with Examples**
+
+#### **1. Database Administration Fundamentals**
+The Database Administrator (DBA) role encompasses strategic planning, implementation, and maintenance of database systems. Modern DBAs function as architects, performance tuners, and security officers.
+
+**DBA Responsibilities Matrix:**
+
+| **Strategic** | **Tactical** | **Operational** |
+|---------------|--------------|-----------------|
+| Capacity planning | Schema design | Backup/recovery |
+| Technology selection | Security policies | Performance monitoring |
+| Architecture design | Standard development | User management |
+| Budget planning | Backup strategy | Space management |
+
+**Database Lifecycle Management:**
+1. **Planning:** Requirements analysis, technology selection, capacity planning.
+2. **Implementation:** Installation, schema creation, data migration.
+3. **Testing:** Performance testing, security testing, disaster recovery drills.
+4. **Deployment:** Go-live, data validation, performance baselining.
+5. **Maintenance:** Ongoing tuning, patching, capacity management.
+6. **Retirement:** Data archiving, system decommissioning.
+
+#### **2. Backup and Recovery Strategies**
+**Recovery Objectives:**
+- **Recovery Point Objective (RPO):** Maximum acceptable data loss (time between last backup and failure).
+- **Recovery Time Objective (RTO):** Maximum acceptable downtime.
+
+**Backup Types and Techniques:**
+
+*Full vs. Differential vs. Incremental:*
+```
+Day 1: Full Backup (100GB)          -- Base backup
+Day 2: Incremental (5GB changes)    -- Changes since last backup
+Day 3: Incremental (7GB changes)    -- Changes since Day 2
+Day 4: Differential (15GB)          -- Changes since full backup
+Day 5: Full Backup                  -- New base
+```
+
+*Recovery Example:*
+```sql
+-- Recovery from Day 5 crash with Day 4 backup:
+1. Restore Day 1 Full Backup
+2. Restore Day 4 Differential Backup
+3. Apply transaction logs from after Day 4 backup
+-- Total data transferred: 100GB + 15GB + log ≈ 115GB+
+
+-- With incremental strategy:
+1. Restore Day 1 Full Backup
+2. Restore Day 2 Incremental
+3. Restore Day 3 Incremental
+4. Apply transaction logs
+-- Total: 100GB + 5GB + 7GB + log ≈ 112GB+
+```
+
+**Point-in-Time Recovery (PITR):**
+```sql
+-- PostgreSQL example
+-- 1. Ensure WAL archiving is enabled
+-- 2. Base backup + continuous WAL files
+-- 3. Recovery to specific timestamp
+CREATE DATABASE restored_db;
+-- recovery.conf:
+restore_command = 'cp /wal_archive/%f %p'
+recovery_target_time = '2023-10-15 14:30:00'
+```
+
+**Backup Topologies:**
+- **Cold Backup:** Database shutdown required. Simple but causes downtime.
+- **Hot Backup:** Database online. Complex but no downtime (requires log management).
+- **Snapshot Backup:** Storage-level snapshots. Fast but storage-vendor specific.
+
+#### **3. Performance Monitoring and Diagnostics**
+**Performance Metrics Hierarchy:**
+```
+Business Metrics (Transactions/second, User satisfaction)
+    ↓
+Database Metrics (Queries/second, Cache hit ratio)
+    ↓
+OS Metrics (CPU%, I/O wait, Memory usage)
+    ↓
+Hardware Metrics (Disk latency, Network throughput)
+```
+
+**Key Performance Indicators (KPIs):**
+
+1. **Throughput Metrics:**
+   - **TPS:** Transactions per second
+   - **QPS:** Queries per second
+   - **MBPS:** Data transfer rate
+
+2. **Latency Metrics:**
+   - **Query Response Time:** P50, P95, P99 percentiles
+   - **Connection Time:** Time to establish connection
+   - **Lock Wait Time:** Time spent waiting for locks
+
+3. **Efficiency Metrics:**
+   - **Cache Hit Ratio:** Buffer pool efficiency
+     ```
+     Hit Ratio = (1 - physical_reads / logical_reads) * 100
+     Target: > 90% for OLTP, > 80% for OLAP
+     ```
+   - **Index Usage Ratio:** Percentage of queries using indexes
+   - **Waste Metrics:** Dead tuples, index fragmentation
+
+**Monitoring Tools and Techniques:**
+
+*System Catalog Analysis:*
+```sql
+-- PostgreSQL: Find unused indexes
+SELECT schemaname, tablename, indexname
+FROM pg_stat_user_indexes 
+WHERE idx_scan = 0;
+
+-- MySQL: Identify slow queries
+SELECT * FROM performance_schema.events_statements_summary_by_digest
+ORDER BY SUM_TIMER_WAIT DESC
+LIMIT 10;
+
+-- Oracle: Find lock contention
+SELECT blocking_session, sid, serial#, wait_class, seconds_in_wait
+FROM v$session WHERE blocking_session IS NOT NULL;
+```
+
+*Wait Event Analysis:*
+```sql
+-- What is the database waiting on?
+-- Common wait events:
+-- 1. db file sequential read: Index lookups
+-- 2. db file scattered read: Full table scans  
+-- 3. enq: TX - row lock contention: Lock waits
+-- 4. log file sync: Commit latency
+```
+
+#### **4. Query Tuning and Optimization**
+**The Tuning Methodology:**
+```
+1. Identify slow queries (slow query log, monitoring)
+2. Analyze execution plans (EXPLAIN, Query Store)
+3. Gather statistics (ANALYZE, UPDATE STATISTICS)
+4. Test optimizations (indexes, query rewrite)
+5. Measure improvement (A/B testing)
+6. Document changes
+```
+
+**Execution Plan Analysis:**
+
+*Example: PostgreSQL EXPLAIN ANALYZE*
+```sql
+EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)
+SELECT o.order_id, c.customer_name, SUM(oi.quantity * oi.unit_price)
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN order_items oi ON o.order_id = oi.order_id
+WHERE o.order_date >= '2023-01-01'
+GROUP BY o.order_id, c.customer_name
+HAVING SUM(oi.quantity * oi.unit_price) > 1000;
+```
+
+*Reading the Plan:*
+- **Seq Scan:** Full table scan (expensive for large tables)
+- **Index Scan:** Index lookup then table access
+- **Index Only Scan:** All data from index (ideal)
+- **Hash Join:** Build hash table, probe (good for large joins)
+- **Nested Loop:** Outer × inner loop (good for small datasets)
+- **Merge Join:** Sorted merge (good for pre-sorted data)
+- **Sort:** In-memory or disk-based sort
+- **Aggregate:** Group by operations
+
+**Common Optimization Patterns:**
+
+1. **Missing Indexes:**
+```sql
+-- Before: Seq Scan on 1M rows
+SELECT * FROM orders WHERE customer_id = 12345;
+
+-- Add index
+CREATE INDEX idx_orders_customer_id ON orders(customer_id);
+
+-- After: Index Scan
+```
+
+2. **Inefficient Joins:**
+```sql
+-- Bad: Cartesian product
+SELECT * FROM A, B, C WHERE A.x = B.y AND B.z = C.w;
+
+-- Better: Explicit join order
+SELECT * FROM A 
+JOIN B ON A.x = B.y
+JOIN C ON B.z = C.w;
+```
+
+3. **Correlated Subquery Issues:**
+```sql
+-- Slow: Executed for each row
+SELECT name, 
+       (SELECT COUNT(*) FROM orders WHERE customer_id = c.customer_id)
+FROM customers c;
+
+-- Fast: Join instead
+SELECT c.name, COUNT(o.order_id)
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.name;
+```
+
+**Index Tuning Strategies:**
+
+*Composite Index Design:*
+```sql
+-- Query: WHERE a = ? AND b > ? ORDER BY c
+-- Optimal index: (a, b, c)  -- equality, range, order by
+
+-- Query: WHERE a = ? AND b = ? AND c LIKE 'prefix%'
+-- Optimal index: (a, b, c)  -- equality, equality, prefix match
+```
+
+*Partial/Filtered Indexes:*
+```sql
+-- Only index active users
+CREATE INDEX idx_active_users ON users(email) 
+WHERE status = 'active';
+
+-- 90% smaller than full index
+```
+
+#### **5. Advanced Tuning Techniques**
+
+**Database Configuration Tuning:**
+
+*Memory Allocation Principles:*
+```
+Total System Memory = OS + Database + Other Apps
+Database Memory = Shared Buffers + Work Memory + Maintenance Memory
+```
+
+*PostgreSQL Example Configuration:*
+```conf
+# shared_buffers: 25% of RAM for dedicated DB server
+shared_buffers = 8GB
+
+# work_mem: For sorting/hashing operations
+work_mem = 64MB  # (total_connections * work_mem) < available RAM
+
+# maintenance_work_mem: For CREATE INDEX, VACUUM
+maintenance_work_mem = 2GB
+
+# effective_cache_size: Estimate of OS + DB cache
+effective_cache_size = 24GB
+```
+
+**Connection Pooling:**
+- **Problem:** Each connection = ~10MB memory + CPU context
+- **Solution:** PgBouncer, connection pools in apps
+- **Formula:** `optimal_pool_size = (cores * 2) + effective_spindles`
+
+**Partitioning for Performance:**
+```sql
+-- Range partitioning by date
+CREATE TABLE sales (
+    sale_id SERIAL,
+    sale_date DATE,
+    amount DECIMAL(10,2)
+) PARTITION BY RANGE (sale_date);
+
+CREATE TABLE sales_2023_q1 PARTITION OF sales
+    FOR VALUES FROM ('2023-01-01') TO ('2023-04-01');
+
+-- Query only scans relevant partition
+SELECT * FROM sales WHERE sale_date >= '2023-02-01';
+```
+
+#### **6. Security Management**
+
+**Encryption Strategies:**
+- **Transparent Data Encryption (TDE):** Encrypts data files at rest.
+- **Column-level Encryption:** Application-managed encryption for sensitive fields.
+- **Encrypted Connections:** TLS/SSL for data in transit.
+
+*Example: Column Encryption with Key Rotation:*
+```sql
+-- Initial setup
+CREATE MASTER KEY ENCRYPTION BY PASSWORD = 'StrongMasterKey!';
+CREATE CERTIFICATE MyCertificate WITH SUBJECT = 'Data Encryption';
+
+-- Encrypt column
+ALTER TABLE patients 
+ADD encrypted_ssn VARBINARY(128);
+
+UPDATE patients 
+SET encrypted_ssn = ENCRYPTBYCERT(
+    CERT_ID('MyCertificate'), 
+    social_security_number
+);
+
+-- Key rotation (new certificate)
+CREATE CERTIFICATE MyNewCertificate WITH SUBJECT = 'New Encryption';
+-- Re-encrypt data with new key
+```
+
+**Access Control Models:**
+```sql
+-- Role-Based Access Control (RBAC)
+CREATE ROLE data_analyst;
+GRANT SELECT ON sales TO data_analyst;
+GRANT data_analyst TO user1, user2;
+
+-- Row-Level Security (PostgreSQL)
+CREATE POLICY user_policy ON documents
+    USING (owner = current_user);
+
+ALTER TABLE documents ENABLE ROW LEVEL SECURITY;
+
+-- Column-Level Privileges
+GRANT SELECT (name, email) ON users TO public;
+GRANT SELECT (salary) ON users TO managers_only;
+```
+
+**Auditing and Compliance:**
+```sql
+-- Create audit trail
+CREATE TABLE audit_log (
+    id BIGSERIAL PRIMARY KEY,
+    user_name TEXT,
+    action_time TIMESTAMPTZ DEFAULT NOW(),
+    table_name TEXT,
+    operation TEXT,
+    old_values JSONB,
+    new_values JSONB
+);
+
+-- Trigger for auditing
+CREATE OR REPLACE FUNCTION audit_trigger()
+RETURNS TRIGGER AS $$
+BEGIN
+    INSERT INTO audit_log 
+    VALUES (current_user, TG_TABLE_NAME, TG_OP, 
+            row_to_json(OLD), row_to_json(NEW));
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+#### **7. High Availability and Disaster Recovery**
+
+**Replication Strategies:**
+
+| **Type** | **Sync Mode** | **RPO** | **RTO** | **Use Case** |
+|----------|---------------|---------|---------|--------------|
+| **Synchronous** | Immediate | 0 | Minutes | Financial transactions |
+| **Asynchronous** | Delayed | Seconds-minutes | Minutes | Read scaling |
+| **Log Shipping** | Batched | Minutes-hours | Hours | Reporting, warm standby |
+| **Delayed Replica** | Intentional delay | Configurable | Hours | Protection from human error |
+
+**Failover Automation:**
+```yaml
+# Example: Patroni HA configuration for PostgreSQL
+scope: mycluster
+name: node1
+
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: 192.168.1.101:8008
+
+etcd:
+  hosts: 192.168.1.100:2379
+
+bootstrap:
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+    postgresql:
+      use_pg_rewind: true
+
+postgresql:
+  listen: 0.0.0.0:5432
+  connect_address: 192.168.1.101:5432
+  data_dir: /var/lib/postgresql/13/main
+  parameters:
+    max_connections: 100
+```
+
+**Disaster Recovery Testing:**
+```
+Quarterly DR Drill Checklist:
+1. Notify stakeholders of planned test
+2. Simulate primary datacenter failure
+3. Promote standby to primary (automated or manual)
+4. Verify application connectivity
+5. Run sample transactions
+6. Measure RTO vs. objective
+7. Fail back to original primary
+8. Document lessons learned
+```
+
+#### **8. Automation and DevOps Integration**
+
+**Infrastructure as Code:**
+```terraform
+# Terraform for database provisioning
+resource "aws_db_instance" "production" {
+  identifier     = "prod-database"
+  engine         = "postgres"
+  engine_version = "13.7"
+  instance_class = "db.m5.2xlarge"
+  allocated_storage = 500
+  
+  vpc_security_group_ids = [aws_security_group.database.id]
+  db_subnet_group_name   = aws_db_subnet_group.main.name
+  
+  backup_retention_period = 30
+  backup_window           = "03:00-04:00"
+  maintenance_window      = "sun:04:00-sun:05:00"
+  
+  tags = {
+    Environment = "production"
+    ManagedBy   = "terraform"
+  }
+}
+```
+
+**Database Change Management:**
+```sql
+-- Liquibase/Flyway migration example
+-- V1__initial_schema.sql
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- V2__add_user_profile.sql
+ALTER TABLE users ADD COLUMN 
+    profile JSONB DEFAULT '{}'::jsonb;
+
+-- V3__add_indexes.sql  
+CREATE INDEX idx_users_created 
+ON users(created_at);
+```
+
+**Monitoring as Code:**
+```yaml
+# Prometheus monitoring rules for database
+groups:
+  - name: database_rules
+    rules:
+    - alert: HighCPUUsage
+      expr: pg_stat_database_sum{metric="cpu_usage"} > 80
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: "High CPU usage on {{ $labels.instance }}"
+        
+    - alert: ReplicationLag
+      expr: pg_replication_lag > 300
+      for: 2m
+      labels:
+        severity: critical
+      annotations:
+        summary: "Replication lag > 5 minutes"
+```
+
+---
+
+### **Chapter Summary**
+This chapter covered the comprehensive role of database administration, moving from theoretical foundations to practical implementation. We explored backup and recovery strategies with precise mathematical formulations for RPO and RTO. Performance monitoring was examined through the lens of multi-level metrics and wait event analysis. Query tuning methodologies provided systematic approaches to optimization, while advanced techniques addressed configuration, partitioning, and indexing strategies. Security management encompassed encryption, access control, and auditing. High availability architectures and disaster recovery planning ensure business continuity. Finally, we discussed automation and DevOps integration, recognizing the evolving role of DBAs in modern, agile environments. These skills collectively enable database professionals to ensure system reliability, performance, and security in production environments.
+
+---
+
+### **Review Questions and Exercises**
+
+#### **Review Questions**
+1.  Explain the relationship between RPO, RTO, and backup strategies. How would you design backups for a system requiring 15-minute RPO and 1-hour RTO?
+2.  What are the trade-offs between synchronous and asynchronous replication? When would you choose each?
+3.  How does the database buffer pool affect performance? What metrics would you monitor to determine if it's properly sized?
+4.  Compare RBAC and Row-Level Security. What are the advantages of each approach?
+5.  Why is connection pooling important for database performance? What problems can arise from improper pool sizing?
 
 #### **Exercises**
 
-**Exercise 1: NoSQL Design**
-Design a document schema for a blog with posts, comments, and tags. Show a sample document.
+1.  **Backup Strategy Design:**
+    A financial trading platform processes 10,000 transactions per hour. Regulations require:
+    - Maximum data loss: 5 minutes (RPO)
+    - Maximum downtime: 15 minutes (RTO)
+    - Data retention: 7 years
+    Database size: 2TB growing at 100GB/month
+    Design a backup strategy including:
+    - Backup types and schedule
+    - Storage requirements calculations
+    - Recovery procedures
+    - Compliance documentation
 
-**Exercise 2: CAP Theorem**
-For each scenario, which two CAP properties would you prioritize?
-1. Online banking system.
-2. Social media feed.
-3. IoT sensor data collection.
+2.  **Performance Troubleshooting:**
+    You're alerted that a critical query slowed from 50ms to 5 seconds overnight.
+    The query:
+    ```sql
+    SELECT customer_id, SUM(amount) 
+    FROM transactions 
+    WHERE transaction_date >= CURRENT_DATE - 30
+      AND status = 'completed'
+    GROUP BY customer_id
+    HAVING SUM(amount) > 10000;
+    ```
+    Available information:
+    - Table: 100M rows, partitioned by month
+    - Indexes: (transaction_date), (status), (customer_id, transaction_date)
+    - Recent change: 10M rows added with status='pending'
+    
+    Diagnose the problem and propose solutions.
 
-**Exercise 3: SQL Injection**
-Given vulnerable code:
-```python
-query = "UPDATE accounts SET balance = balance + " + amount + " WHERE account_id = " + account_id
+3.  **Security Implementation:**
+    Design security for a hospital patient database with:
+    - Patients: Name, SSN, medical history
+    - Doctors: Can view their patients' records
+    - Nurses: Can view assigned patients' basic info
+    - Administrators: Full access but logged
+    - Researchers: Anonymized data only
+    
+    Implement using:
+    - Table partitioning by department
+    - Column-level encryption for SSN
+    - Row-level security for doctor access
+    - Audit logging for all accesses
+    - Views for researchers
+
+4.  **High Availability Design:**
+    Design a high-availability architecture for an e-commerce site with:
+    - 100,000 daily users
+    - Peak: Black Friday (10x normal load)
+    - Primary region: US-East
+    - Disaster recovery: US-West
+    - Requirements: 99.99% availability
+    
+    Include:
+    - Database replication strategy
+    - Failover automation
+    - Load balancing approach
+    - Monitoring and alerting
+    - Cost estimation for cloud resources
+
+---
+
+
+# **Chapter 14: Database Application Development and Integration**
+
+### **Learning Objectives**
+Upon completing this chapter, you will be able to:
+1. Design and implement database applications using various programming paradigms.
+2. Optimize database interactions through connection management and query batching.
+3. Implement and evaluate Object-Relational Mapping (ORM) systems.
+4. Design APIs and microservices that interact efficiently with databases.
+5. Apply data integration patterns in distributed systems.
+
+---
+
+### **Theoretical Explanations with Examples**
+
+#### **1. Application Architecture Patterns**
+**Layered Architecture (n-Tier):**
 ```
-1. Construct an input that maliciously increases any account balance.
-2. Rewrite using parameterized queries.
+Presentation Layer (UI/API)
+       ↓
+Business Logic Layer (Application Code)
+       ↓
+Data Access Layer (ORM/Queries)
+       ↓
+Database Layer (RDBMS/NoSQL)
+```
 
-**Exercise 4: Security Plan**
-For a hospital database with patient records, doctors, and appointments:
-1. Suggest an authentication method.
-2. Design RBAC roles (e.g., Doctor, Nurse, Admin).
-3. List privileges for each role.
+*Trade-offs:* Separation of concerns vs. performance (network hops).
 
+**Clean Architecture/Hexagonal Architecture:**
+- Core business logic independent of frameworks and databases.
+- Database as "plugin" to the application.
+- *Advantage:* Easy to change data storage technology.
+
+**CQRS (Command Query Responsibility Segregation):**
+- Separate models for reads and writes.
+- Write model: Normalized, transactional.
+- Read model: Denormalized, optimized for queries.
+- *Use case:* High-traffic systems with complex queries.
+
+**Event Sourcing:**
+- Store state changes as immutable events.
+- Current state = Σ(events).
+- *Benefit:* Complete audit trail, time travel.
+- *Challenge:* Complex querying of current state.
+
+#### **2. Database Connectivity and APIs**
+
+**Connection Management Patterns:**
+
+*Connection Pool Mathematics:*
+```
+Optimal Pool Size = (T_num * C_m) / T_m
+Where:
+T_num = Total number of threads/processes
+C_m = Average connection time (e.g., 0.5s)
+T_m = Average transaction time (e.g., 0.1s)
+
+Example: 100 threads, 0.5s connection, 0.1s transaction:
+Pool size = (100 * 0.5) / 0.1 = 500
+But constrained by: max_connections on database
+```
+
+*Implementation Examples:*
+
+**Java JDBC:**
+```java
+// Connection pooling with HikariCP
+HikariConfig config = new HikariConfig();
+config.setJdbcUrl("jdbc:postgresql://localhost/db");
+config.setUsername("user");
+config.setPassword("password");
+config.setMaximumPoolSize(20);
+config.setMinimumIdle(5);
+config.setConnectionTimeout(30000); // 30 seconds
+
+HikariDataSource ds = new HikariDataSource(config);
+
+try (Connection conn = ds.getConnection();
+     PreparedStatement stmt = conn.prepareStatement(
+         "SELECT * FROM users WHERE id = ?")) {
+    stmt.setInt(1, userId);
+    ResultSet rs = stmt.executeQuery();
+    // process results
+}
+```
+
+**Python (async/await with connection pool):**
+```python
+import asyncpg
+from asyncpg.pool import Pool
+
+async def get_user(pool: Pool, user_id: int):
+    async with pool.acquire() as connection:
+        return await connection.fetchrow(
+            "SELECT * FROM users WHERE id = $1", user_id
+        )
+
+# Connection pool creation
+pool = await asyncpg.create_pool(
+    host='localhost',
+    user='user',
+    password='password',
+    database='db',
+    min_size=10,
+    max_size=20,
+    max_queries=50000,  # close and reopen connection after
+    max_inactive_connection_lifetime=300  # seconds
+)
+```
+
+**HTTP/REST API Best Practices:**
+```python
+# FastAPI example with connection management
+from fastapi import FastAPI, Depends, HTTPException
+from sqlalchemy.orm import Session
+from contextlib import contextmanager
+
+app = FastAPI()
+
+# Dependency injection for database session
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+@app.get("/users/{user_id}")
+async def read_user(user_id: int, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return user
+
+# PATCH for partial updates (vs PUT for full replacement)
+@app.patch("/users/{user_id}")
+async def update_user(user_id: int, updates: dict, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    
+    for field, value in updates.items():
+        if hasattr(user, field):
+            setattr(user, field, value)
+    
+    db.commit()
+    return user
+```
+
+#### **3. Object-Relational Mapping (ORM) Theory and Practice**
+**The Object-Relational Impedance Mismatch:**
+1. **Granularity:** Objects can have more classes than tables.
+2. **Inheritance:** No direct SQL equivalent for inheritance.
+3. **Identity:** Object identity (pointer) vs. database key.
+4. **Associations:** Object references vs. foreign keys.
+5. **Navigation:** Object graph traversal vs. SQL joins.
+
+**ORM Mapping Strategies:**
+
+*Inheritance Mapping Patterns:*
+```python
+# 1. Single Table Inheritance (all classes in one table)
+class User(Base):
+    __tablename__ = 'users'
+    id = Column(Integer, primary_key=True)
+    type = Column(String(50))  # discriminator
+    name = Column(String(100))
+    # Student-specific
+    student_id = Column(String(20), nullable=True)
+    # Teacher-specific  
+    employee_id = Column(String(20), nullable=True)
+
+# 2. Class Table Inheritance (joined tables)
+class User(Base):
+    __tablename__ = 'users'
+    id = Column(Integer, primary_key=True)
+    type = Column(String(50))
+    name = Column(String(100))
+
+class Student(User):
+    __tablename__ = 'students'
+    id = Column(Integer, ForeignKey('users.id'), primary_key=True)
+    student_id = Column(String(20))
+    gpa = Column(Float)
+
+# 3. Concrete Table Inheritance (separate complete tables)
+class Student(Base):
+    __tablename__ = 'students'
+    id = Column(Integer, primary_key=True)
+    name = Column(String(100))
+    student_id = Column(String(20))
+    gpa = Column(Float)
+```
+
+**Lazy vs. Eager Loading:**
+```python
+# Lazy loading (default in many ORMs)
+user = session.query(User).first()
+print(user.name)  # Loaded in first query
+print(user.orders)  # Triggers second query: SELECT * FROM orders WHERE user_id = ?
+
+# Eager loading (reduce N+1 problem)
+from sqlalchemy.orm import joinedload, selectinload
+
+# Joined eager load (single query with LEFT JOIN)
+users = session.query(User).options(joinedload(User.orders)).all()
+
+# Select IN eager load (2 queries but often faster)
+users = session.query(User).options(selectinload(User.orders)).all()
+```
+
+**N+1 Query Problem Mathematics:**
+```
+Without optimization:
+1 query for users (N rows)
++ N queries for each user's orders
+= N+1 total queries
+
+With eager loading:
+1 query for users with LEFT JOIN orders
+OR
+2 queries: 1 for users, 1 for all their orders
+= 1 or 2 queries regardless of N
+```
+
+**ORM Performance Patterns:**
+
+*Bulk Operations:*
+```python
+# Slow: N inserts = N round trips
+for item in items:
+    db.add(Item(name=item['name']))
+db.commit()  # N inserts executed
+
+# Fast: Bulk insert
+db.bulk_insert_mappings(Item, items)
+db.commit()  # 1 insert with multiple rows
+
+# Batch updates
+db.query(User).filter(User.active == False).update(
+    {"status": "inactive"},
+    synchronize_session=False  # Don't update session objects
+)
+```
+
+#### **4. Advanced Query Patterns**
+
+**Window Functions in Applications:**
+```sql
+-- Rank products by sales in each category
+SELECT 
+    product_id,
+    category,
+    sales,
+    RANK() OVER (PARTITION BY category ORDER BY sales DESC) as rank_in_category,
+    PERCENT_RANK() OVER (PARTITION BY category ORDER BY sales DESC) as percentile
+FROM product_sales
+WHERE quarter = '2023-Q4';
+```
+
+**Common Table Expressions (CTEs) for Complex Logic:**
+```sql
+WITH RECURSIVE org_hierarchy AS (
+    -- Anchor: top-level managers
+    SELECT employee_id, name, manager_id, 1 as level
+    FROM employees
+    WHERE manager_id IS NULL
+    
+    UNION ALL
+    
+    -- Recursive: subordinates
+    SELECT e.employee_id, e.name, e.manager_id, oh.level + 1
+    FROM employees e
+    JOIN org_hierarchy oh ON e.manager_id = oh.employee_id
+)
+SELECT * FROM org_hierarchy ORDER BY level, name;
+```
+
+**Full-Text Search Integration:**
+```sql
+-- PostgreSQL full-text search
+SELECT title, content,
+       ts_rank_cd(
+           to_tsvector('english', content),
+           to_tsquery('english', 'database & performance')
+       ) as rank
+FROM articles
+WHERE to_tsvector('english', content) @@ 
+      to_tsquery('english', 'database & performance')
+ORDER BY rank DESC;
+```
+
+#### **5. Microservices and Database Patterns**
+
+**Database per Service Pattern:**
+```
+Service A → Database A (Order Management)
+Service B → Database B (Inventory Management)
+Service C → Database C (Customer Management)
+```
+*Challenge:* Cross-service queries require API calls, not SQL joins.
+
+**Shared Database Anti-pattern:**
+- Multiple services share same database.
+- *Problem:* Tight coupling, schema conflicts.
+
+**Saga Pattern for Distributed Transactions:**
+```python
+# Compensation-based saga for order processing
+def create_order_saga(order_data):
+    try:
+        # 1. Reserve inventory
+        inventory_result = inventory_service.reserve(
+            order_data['items']
+        )
+        if not inventory_result.success:
+            return {"error": "Insufficient inventory"}
+        
+        # 2. Create order
+        order_result = order_service.create(order_data)
+        
+        # 3. Process payment
+        payment_result = payment_service.charge(
+            order_result.order_id, 
+            order_data['total']
+        )
+        
+        if not payment_result.success:
+            # Compensate: cancel order and release inventory
+            order_service.cancel(order_result.order_id)
+            inventory_service.release(order_data['items'])
+            return {"error": "Payment failed"}
+        
+        return {"success": True, "order_id": order_result.order_id}
+        
+    except Exception as e:
+        # Implement rollback/compensation logic
+        # Log for manual intervention if needed
+        return {"error": str(e)}
+```
+
+**API Composition Pattern:**
+```python
+# Aggregating data from multiple services
+def get_order_details(order_id):
+    order = order_service.get_order(order_id)
+    customer = customer_service.get_customer(order.customer_id)
+    items = []
+    
+    for item in order.items:
+        product = product_service.get_product(item.product_id)
+        items.append({
+            **item,
+            "product_name": product.name,
+            "product_price": product.price
+        })
+    
+    return {
+        "order": order,
+        "customer": customer,
+        "items": items,
+        "total": sum(item.quantity * item.unit_price for item in order.items)
+    }
+```
+
+#### **6. Data Integration and ETL in Applications**
+
+**Change Data Capture (CDC) Patterns:**
+```sql
+-- Using database triggers for CDC
+CREATE TABLE customer_audit (
+    audit_id SERIAL PRIMARY KEY,
+    customer_id INT,
+    changed_at TIMESTAMPTZ DEFAULT NOW(),
+    old_values JSONB,
+    new_values JSONB,
+    operation VARCHAR(10)
+);
+
+CREATE OR REPLACE FUNCTION log_customer_change()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF TG_OP = 'INSERT' THEN
+        INSERT INTO customer_audit(customer_id, new_values, operation)
+        VALUES (NEW.id, row_to_json(NEW), 'INSERT');
+    ELSIF TG_OP = 'UPDATE' THEN
+        INSERT INTO customer_audit(customer_id, old_values, new_values, operation)
+        VALUES (NEW.id, row_to_json(OLD), row_to_json(NEW), 'UPDATE');
+    ELSIF TG_OP = 'DELETE' THEN
+        INSERT INTO customer_audit(customer_id, old_values, operation)
+        VALUES (OLD.id, row_to_json(OLD), 'DELETE');
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER customer_change_trigger
+AFTER INSERT OR UPDATE OR DELETE ON customers
+FOR EACH ROW EXECUTE FUNCTION log_customer_change();
+```
+
+**Log-Based CDC with Debezium:**
+```yaml
+# Debezium connector configuration
+connector.class: io.debezium.connector.postgresql.PostgresConnector
+database.hostname: localhost
+database.port: 5432
+database.user: replicator
+database.password: password
+database.dbname: mydb
+database.server.name: dbserver1
+table.include.list: public.customers,public.orders
+slot.name: debezium_slot
+publication.name: debezium_pub
+plugin.name: pgoutput
+```
+
+**Data Synchronization Strategies:**
+
+1. **Dual-Write Problem:**
+   ```python
+   # Problem: Inconsistent if one write fails
+   db.write(data)      # Success
+   cache.write(data)   # Failure → inconsistency
+   
+   # Solution: Write to DB first, then update cache
+   db.write(data)      # Success
+   cache.delete(key)   # Invalidate cache, not update
+   ```
+
+2. **Cache-Aside Pattern:**
+   ```python
+   def get_user(user_id):
+       # 1. Check cache
+       user = cache.get(f"user:{user_id}")
+       if user:
+           return user
+       
+       # 2. Read from database
+       user = db.query(User).get(user_id)
+       if user:
+           # 3. Populate cache
+           cache.set(f"user:{user_id}", user, ttl=3600)
+       
+       return user
+   ```
+
+3. **Write-Through Cache:**
+   ```python
+   def update_user(user_id, data):
+       # 1. Update database
+       db.update(User).where(id=user_id).values(data)
+       
+       # 2. Update cache
+       user = db.query(User).get(user_id)
+       cache.set(f"user:{user_id}", user, ttl=3600)
+   ```
+
+#### **7. Testing Database Applications**
+
+**Test Pyramid for Database Applications:**
+```
+          / \ 
+         /   \    Few UI Tests
+        /     \   
+       /       \  Some Integration Tests
+      /         \ 
+     /___________\ Many Unit Tests
+```
+
+**Unit Testing Patterns:**
+```python
+# Using repository pattern for testability
+class UserRepository:
+    def __init__(self, session):
+        self.session = session
+    
+    def get_by_email(self, email):
+        return self.session.query(User).filter_by(email=email).first()
+
+# Test with in-memory SQLite
+def test_user_repository():
+    engine = create_engine('sqlite:///:memory:')
+    Session = sessionmaker(bind=engine)
+    session = Session()
+    
+    # Create schema
+    Base.metadata.create_all(engine)
+    
+    repo = UserRepository(session)
+    user = User(email='test@example.com', name='Test User')
+    session.add(user)
+    session.commit()
+    
+    result = repo.get_by_email('test@example.com')
+    assert result.name == 'Test User'
+```
+
+**Integration Testing:**
+```python
+# Test with test container (Docker)
+import pytest
+from testcontainers.postgres import PostgresContainer
+
+@pytest.fixture(scope='session')
+def postgres_container():
+    with PostgresContainer('postgres:13') as postgres:
+        yield postgres
+
+def test_database_integration(postgres_container):
+    engine = create_engine(postgres_container.get_connection_url())
+    # Run integration tests
+```
+
+**Performance Testing:**
+```python
+# Benchmark query performance
+import time
+from locust import HttpUser, task, between
+
+class DatabaseUser(HttpUser):
+    wait_time = between(1, 5)
+    
+    @task(3)
+    def get_user(self):
+        with self.client.get("/users/123", catch_response=True) as response:
+            if response.elapsed.total_seconds() > 1.0:
+                response.failure("Response too slow")
+    
+    @task(1)
+    def create_order(self):
+        self.client.post("/orders", json={
+            "items": [{"product_id": 1, "quantity": 2}],
+            "customer_id": 123
+        })
+```
+
+#### **8. Deployment and CI/CD for Database Applications**
+
+**Database Migration Management:**
+```yaml
+# GitHub Actions workflow for database migrations
+name: Database Migrations
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-migrations:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:13
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    
+    steps:
+    - uses: actions/checkout@v2
+    
+    - name: Run migrations
+      run: |
+        flyway migrate -url=jdbc:postgresql://localhost:5432/postgres \
+          -user=postgres -password=postgres \
+          -locations=filesystem:./migrations
+    
+    - name: Run rollback test
+      run: |
+        flyway repair -url=jdbc:postgresql://localhost:5432/postgres \
+          -user=postgres -password=postgres
+```
+
+**Blue-Green Database Deployment:**
+```
+Phase 1: Deploy new version alongside old
+   App v1 → DB v1 (production)
+   App v2 → DB v2 (staging, same schema)
+
+Phase 2: Redirect read traffic to test
+   App v1 → DB v1 (writes only)
+   App v2 → DB v2 (reads + writes for testing)
+
+Phase 3: Switch over
+   App v2 → DB v2 (production)
+   App v1 → DB v1 (rollback target)
+```
+
+**Database Configuration as Code:**
+```hcl
+# Terraform for database with read replicas
+resource "aws_db_instance" "primary" {
+  identifier     = "myapp-primary"
+  engine         = "postgres"
+  instance_class = "db.t3.large"
+  allocated_storage = 100
+  
+  # ... other config
+}
+
+resource "aws_db_instance" "replica" {
+  count          = 2
+  identifier     = "myapp-replica-${count.index}"
+  replicate_source_db = aws_db_instance.primary.identifier
+  instance_class = "db.t3.medium"
+  
+  # Read replicas should not be publicly accessible
+  publicly_accessible = false
+}
+```
+
+---
+
+### **Chapter Summary**
+This chapter covered the intersection of database theory and application development. We explored architectural patterns from layered designs to microservices, each with implications for database interaction. Connection management and pooling were examined through mathematical models and practical implementations. ORM systems were analyzed for their ability to bridge the object-relational impedance mismatch, with attention to performance considerations like the N+1 problem. Advanced query patterns, including window functions and CTEs, enable complex logic within the database layer. Microservices introduced distributed data challenges addressed by patterns like Saga and API composition. Data integration techniques, from CDC to cache synchronization, ensure consistency across systems. Testing methodologies ensure application reliability, while CI/CD pipelines automate deployment. These concepts collectively enable developers to build robust, scalable applications that leverage database capabilities effectively.
+
+---
+
+### **Review Questions and Exercises**
+
+#### **Review Questions**
+1.  Explain the N+1 query problem in ORMs. What strategies can mitigate it?
+2.  Compare the Saga pattern with traditional distributed transactions (2PC). When would you choose each?
+3.  What are the trade-offs between database-per-service and shared database patterns in microservices?
+4.  How does connection pooling affect application performance? What metrics would you monitor?
+5.  Explain the difference between cache-aside and write-through caching patterns. What are the consistency implications?
+
+#### **Exercises**
+
+1.  **ORM Design:**
+    Design an ORM model for an e-commerce system with:
+    - Products with multiple variants (colors, sizes)
+    - Customers with shipping addresses
+    - Orders containing multiple line items
+    - Reviews for products
+    
+    Include:
+    - Class definitions with relationships
+    - Inheritance strategy for product variants
+    - Optimizations for common queries (eager loading, indexes)
+    - Migration scripts for schema evolution
+
+2.  **Microservice Integration:**
+    Design a distributed system for a food delivery app with services:
+    - Restaurant service (menu, availability)
+    - Order service (orders, status)
+    - Delivery service (drivers, tracking)
+    - Payment service (transactions)
+    
+    For each service:
+    - Choose appropriate database technology
+    - Define service boundaries and APIs
+    - Design saga for order fulfillment
+    - Handle failure scenarios (restaurant unavailable, payment failure)
+
+3.  **Performance Optimization:**
+    A social media feed query is slow:
+    ```sql
+    SELECT p.*, u.name, COUNT(l.id) as likes
+    FROM posts p
+    JOIN users u ON p.user_id = u.id
+    LEFT JOIN likes l ON p.id = l.post_id
+    WHERE p.user_id IN (
+        SELECT followed_id FROM follows WHERE follower_id = ?
+    )
+    GROUP BY p.id, u.id
+    ORDER BY p.created_at DESC
+    LIMIT 50;
+    ```
+    Current performance: 2+ seconds with 1M users, 10M posts.
+    
+    Optimize by:
+    - Analyzing execution plan
+    - Adding appropriate indexes
+    - Rewriting the query
+    - Implementing caching strategy
+    - Considering denormalization
+
+4.  **CI/CD Pipeline:**
+    Design a complete CI/CD pipeline for a database-backed application including:
+    - Automated testing (unit, integration, performance)
+    - Database migration verification
+    - Blue-green deployment strategy
+    - Rollback procedures
+    - Monitoring and alerting integration
+    
+    Create:
+    - GitHub Actions/GitLab CI configuration
+    - Terraform for infrastructure
+    - Migration management strategy
+    - Rollback playbook
+
+---
+
+
+# **Chapter 15: Database Architecture, Selection, and Future Directions**
+
+### **Learning Objectives**
+Upon completing this chapter, you will be able to:
+1. Evaluate and select appropriate database technologies for specific use cases.
+2. Design hybrid database architectures combining multiple technologies.
+3. Analyze emerging database technologies and their theoretical foundations.
+4. Design ethical and sustainable database systems.
+5. Develop a personal learning path for database technology evolution.
+
+---
+
+### **Theoretical Explanations with Examples**
+
+#### **1. Database Technology Selection Framework**
+**The Database Selection Decision Matrix:**
+
+| **Dimension** | **Questions** | **Metrics** |
+|---------------|---------------|-------------|
+| **Data Model** | Structured vs. semi-structured? Relationships? | Schema rigidity, relationship complexity |
+| **Scale** | Data volume? Growth rate? | GB/TB/PB, RPS (reads/sec), WPS (writes/sec) |
+| **Consistency** | ACID required? Eventual OK? | RPO, RTO, consistency guarantees |
+| **Latency** | P99 requirements? Real-time? | Milliseconds vs. seconds |
+| **Durability** | Backup/restore needs? | Retention period, recovery time |
+| **Cost** | Budget constraints? | $/GB, $/transaction, TCO |
+| **Skills** | Team expertise? | Learning curve, hiring availability |
+
+**Decision Tree Example:**
+```
+Start: New application
+├── Need ACID transactions?
+│   ├── Yes → Need horizontal scaling?
+│   │   ├── Yes → NewSQL (CockroachDB, Spanner, Yugabyte)
+│   │   └── No → Traditional RDBMS (PostgreSQL, MySQL)
+│   └── No → Document/Graph/Column-family based on data shape
+└── Analytics workload?
+    ├── Yes → Columnar storage (Redshift, BigQuery, Snowflake)
+    └── No → Continue with operational database
+```
+
+**Total Cost of Ownership (TCO) Analysis:**
+```
+TCO = Hardware + Software + Operational + Opportunity Costs
+
+Hardware: Servers, storage, networking
+Software: Licensing, support contracts
+Operational: DBA time, monitoring tools, backup storage
+Opportunity: Downtime costs, developer productivity
+
+Example: PostgreSQL vs. Managed Service
+PostgreSQL TCO = $5k servers + $0 license + $100k DBA = $105k/year
+Managed TCO = $50k service fee + $10k monitoring = $60k/year
+→ Managed may be cheaper despite higher direct costs
+```
+
+#### **2. Polyglot Persistence and Hybrid Architectures**
+**The Polyglot Persistence Principle:** Use different database technologies for different data storage needs within a single application.
+
+**Example: E-commerce Platform Architecture:**
+```
+Frontend → API Gateway → Microservices
+├── User Service → PostgreSQL (ACID transactions, user data)
+├── Product Catalog → MongoDB (flexible product schemas)
+├── Shopping Cart → Redis (in-memory, fast reads/writes)
+├── Recommendations → Neo4j (graph for "customers who bought")
+├── Analytics → ClickHouse (columnar for reports)
+└── Search → Elasticsearch (full-text product search)
+```
+
+**Data Synchronization Patterns:**
+1. **Dual Writes:** Application writes to multiple databases.
+   *Challenge:* Consistency during failures.
+   ```python
+   # Problem: Inconsistent state if one write fails
+   db1.write(data)  # Success
+   db2.write(data)  # Failure
+   
+   # Solution: Saga pattern with compensation
+   try:
+       db1.write(data)
+       db2.write(data)
+   except:
+       db1.rollback()  # Compensating action
+   ```
+
+2. **Change Data Capture (CDC):** Capture database log changes.
+   ```
+   PostgreSQL → Debezium → Kafka → Multiple Consumers
+        ↓           ↓          ↓
+   Analytics  Search Index  Cache Invalidation
+   ```
+
+3. **Event-Driven Architecture:**
+   ```python
+   # Service emits events, others consume
+   class OrderService:
+       def create_order(self, order_data):
+           order = self.db.create(order_data)
+           self.event_bus.publish('order.created', {
+               'order_id': order.id,
+               'customer_id': order.customer_id,
+               'total': order.total
+           })
+           return order
+   
+   # Other services react
+   class InventoryService:
+       @event_handler('order.created')
+       def update_inventory(self, event):
+           self.db.decrement_stock(event['order_id'])
+   
+   class AnalyticsService:
+       @event_handler('order.created')  
+       def update_metrics(self, event):
+           self.db.increment_daily_sales(event['total'])
+   ```
+
+#### **3. Emerging Database Paradigms**
+
+**Blockchain Databases:**
+*Characteristics:* Immutable, decentralized, cryptographically secured.
+
+*Architecture:*
+```
+Block N: {
+    header: {
+        previous_hash: "abc123",
+        timestamp: 1234567890,
+        nonce: 12345
+    },
+    transactions: [
+        {from: "A", to: "B", amount: 100},
+        {from: "C", to: "D", amount: 50}
+    ],
+    hash: "def456"  # Merkle root of transactions
+}
+```
+
+*Query Challenges:*
+- Traditional queries inefficient on append-only ledger.
+- Solutions: Indexing layers, off-chain databases with periodic commitment.
+
+**Vector Databases for AI:**
+Store and search high-dimensional vectors (embeddings).
+
+*Similarity Search Mathematics:*
+```
+Cosine Similarity: cos(θ) = (A·B) / (||A|| ||B||)
+Euclidean Distance: d = √Σ(Aᵢ - Bᵢ)²
+
+Indexing strategies:
+1. Locality-Sensitive Hashing (LSH): Hash similar vectors to same buckets
+2. Hierarchical Navigable Small World (HNSW): Graph-based approximate search
+3. Product Quantization: Compress vectors for efficient storage
+```
+
+*Example: Semantic Search with Embeddings:*
+```python
+# Generate embeddings
+document_embedding = model.encode("Database management systems")
+query_embedding = model.encode("How to manage databases?")
+
+# Store in vector database
+vector_db.insert(
+    id="doc_123",
+    vector=document_embedding,
+    metadata={"title": "Database Systems", "author": "John Doe"}
+)
+
+# Search similar vectors
+results = vector_db.search(
+    query_vector=query_embedding,
+    top_k=10,
+    distance_metric="cosine"
+)
+```
+
+**Time-Series Databases with ML Integration:**
+- **Anomaly Detection:** Statistical models on time-series data.
+- **Forecasting:** ARIMA, Prophet, LSTM models integrated with storage.
+- **Automated Insights:** Pattern detection in temporal data.
+
+```sql
+-- In-database time-series forecasting
+SELECT time_bucket('1 day', timestamp) as day,
+       avg(temperature) as avg_temp,
+       stddev(temperature) as temp_std,
+       anomaly_detection(temperature) as is_anomaly
+FROM sensor_data
+GROUP BY day
+ORDER BY day;
+```
+
+**Spatiotemporal Databases:**
+Track moving objects over space and time.
+
+*Data Model:*
+```
+Moving Point: (x(t), y(t), z(t), t)
+Example: Vehicle trajectory = [(lat₁, lon₁, t₁), (lat₂, lon₂, t₂), ...]
+
+Queries:
+- "Where was vehicle V at time T?"
+- "Which vehicles were in region R between T1 and T2?"
+- "Predict position at future time T+f"
+```
+
+#### **4. Ethical and Sustainable Database Design**
+
+**Ethical Considerations:**
+
+1. **Privacy by Design:**
+   ```sql
+   -- Differential Privacy: Add calibrated noise
+   SELECT COUNT(*) + LaplaceNoise(ε) FROM users 
+   WHERE condition;
+   
+   -- k-Anonymity: Ensure each group has k members
+   -- l-Diversity: Ensure diversity in sensitive attributes
+   ```
+
+2. **Bias and Fairness:**
+   - **Training Data Bias:** Historical biases in data.
+   - **Algorithmic Fairness:** Equal treatment across groups.
+   - **Mitigation:** Fairness constraints, bias auditing.
+
+3. **Transparency and Explainability:**
+   - Right to explanation for automated decisions.
+   - Audit trails for data provenance.
+   - Model cards for ML models.
+
+**Sustainable Computing:**
+
+*Energy Efficiency Metrics:*
+```
+Performance per Watt = Transactions / Joule
+Carbon Efficiency = Transactions / kg CO₂
+```
+
+*Optimization Strategies:*
+1. **Query Efficiency:** Reduce data movement, optimize joins.
+2. **Storage Tiering:** Hot/warm/cold data with appropriate storage.
+3. **Geographic Optimization:** Place data near renewable energy.
+4. **Schedule Optimization:** Batch processing during off-peak hours.
+
+*Example: Carbon-Aware Scheduling:*
+```python
+def schedule_backup():
+    # Check carbon intensity of grid
+    carbon_data = get_carbon_intensity(region)
+    
+    if carbon_data['intensity'] < threshold:
+        run_backup()
+    else:
+        # Delay until cleaner energy
+        schedule_later(carbon_data['forecast'])
+```
+
+#### **5. Hardware-Database Co-Design**
+
+**Persistent Memory (PMEM) Implications:**
+- Byte-addressable, non-volatile memory.
+- Blurs distinction between memory and storage.
+- Implications for logging, caching, and transaction management.
+
+*Example: PMEM-Optimized Database:*
+```c
+// Traditional: Write to log, then to data page
+write(log_buffer);       // I/O to disk
+fsync(log_file);         // Wait for durability
+write(data_page);        // Update data
+
+// PMEM: Direct persistence
+pmem_memcpy_persistent(data_page, new_data, size);
+// Data immediately persistent
+```
+
+**GPU/TPU Acceleration:**
+- **GPU:** Massive parallelism for scans, joins, sorts.
+- **TPU:** Matrix operations for ML inference in databases.
+
+*Example: GPU-Accelerated Join:*
+```cuda
+// GPU kernel for hash join
+__global__ void hash_join_kernel(int* R, int* S, int* result) {
+    int tid = threadIdx.x + blockIdx.x * blockDim.x;
+    // Each thread processes multiple rows
+    for (int i = tid; i < R_size; i += gridDim.x * blockDim.x) {
+        int hash = hash_function(R[i]);
+        // Parallel probe into hash table
+        result[i] = probe_hash_table(hash, S);
+    }
+}
+```
+
+**Computational Storage:**
+- Processing near data (Smart SSDs, computational storage devices).
+- Reduce data movement between storage and CPU.
+
+*Use Cases:*
+- Filtering at storage level.
+- Compression/decompression.
+- Simple aggregations.
+
+#### **6. Quantum Computing Implications**
+
+**Quantum Database Algorithms:**
+
+1. **Grover's Search Algorithm:**
+   ```
+   Classical: O(N) searches for unsorted database
+   Quantum: O(√N) with Grover's algorithm
+   
+   For N=1M records:
+   Classical: ~1M operations
+   Quantum: ~1,000 operations
+   ```
+
+2. **Quantum Machine Learning:**
+   - Potential exponential speedup for certain ML algorithms.
+   - Quantum neural networks for database optimization.
+
+*Current Limitations:*
+- Noise in current quantum computers.
+- Error correction overhead.
+- Limited qubit count.
+
+**Post-Quantum Cryptography for Databases:**
+- Quantum computers threaten current encryption (RSA, ECC).
+- Preparing for quantum-safe algorithms:
+  - Lattice-based cryptography
+  - Hash-based signatures
+  - Code-based cryptography
+
+#### **7. Autonomous Databases**
+
+**Self-Driving Database Components:**
+
+1. **Automatic Index Management:**
+   ```sql
+   -- AI observes query patterns
+   Query Pattern: SELECT * FROM users WHERE email = ? AND status = 'active'
+   → Creates index: CREATE INDEX idx_users_email_status ON users(email, status)
+   
+   -- Also removes unused indexes
+   Index Usage: idx_old_field → 0 uses in 30 days
+   → DROP INDEX idx_old_field
+   ```
+
+2. **Automatic Tuning:**
+   - Reinforcement learning for configuration parameters.
+   - Bayesian optimization for knob tuning.
+
+3. **Predictive Scaling:**
+   ```
+   Time Series Analysis: Workload pattern detection
+   → Predicts: "Peak load in 2 hours, need +2 nodes"
+   → Automatically scales before load arrives
+   ```
+
+4. **Automatic Diagnosis and Healing:**
+   - Anomaly detection in performance metrics.
+   - Root cause analysis.
+   - Automated remediation (restart, failover, reindex).
+
+#### **8. Future Research Directions**
+
+**Database Research Frontier (Seattle Report, 2022):**
+
+1. **AI/ML and Databases Convergence:**
+   - Learned indexes (replace B-trees with neural networks).
+   - Learned query optimizers.
+   - Natural language to SQL translation.
+
+2. **Hardware-Database Codesign:**
+   - Databases for new hardware (CXL, DPU, IPU).
+   - Near-data processing architectures.
+
+3. **Data Ethics and Governance:**
+   - Technical solutions for privacy regulations.
+   - Fairness in data-driven systems.
+   - Transparency in automated decisions.
+
+4. **Sustainability:**
+   - Carbon-aware query processing.
+   - Energy-proportional databases.
+
+5. **Simplification:**
+   - Reducing database complexity.
+   - Automated administration.
+   - Democratizing data access.
+
+**Personal Learning Path Development:**
+
+*Technology Radar Approach:*
+```
+Adopt: PostgreSQL, Redis, Kafka (established, widely used)
+Trial: CockroachDB, TimescaleDB (proven, growing adoption)
+Assess: Vector databases, Graph databases (emerging, specialized)
+Hold: Blockchain databases (niche, limited use cases)
+```
+
+*Continuous Learning Framework:*
+1. **Foundation:** SQL, transactions, normalization.
+2. **Specialization:** Choose based on career path:
+   - Data Engineering: ETL, data pipelines, warehousing.
+   - Application Development: ORMs, microservices, caching.
+   - Data Science: Analytics, ML integration, visualization.
+   - DevOps: Deployment, monitoring, automation.
+3. **Horizon Scanning:** Conferences, papers, blogs.
+4. **Hands-on Practice:** Side projects, open source contributions.
+
+---
+
+### **Chapter Summary**
+This final chapter synthesized database knowledge into practical decision-making frameworks for technology selection and architecture design. We examined polyglot persistence strategies for building hybrid systems that leverage multiple database technologies. Emerging paradigms like blockchain, vector, and spatiotemporal databases were analyzed for their specialized applications. Ethical considerations and sustainable computing practices highlighted the broader responsibilities of database professionals. Hardware innovations from persistent memory to quantum computing present both challenges and opportunities for future database systems. Autonomous database capabilities foreshadow a future of self-managing systems. Finally, we outlined research frontiers and personal learning strategies to navigate the rapidly evolving database landscape. This chapter prepares students not just for today's database challenges, but for leading the development of tomorrow's data management solutions.
+
+---
+
+### **Review Questions and Exercises**
+
+#### **Review Questions**
+1.  What criteria would you use to choose between a traditional RDBMS and a NoSQL database for a new project?
+2.  Explain the challenges of polyglot persistence. How would you ensure data consistency across different database technologies?
+3.  What are the ethical implications of using machine learning on database contents? How can bias be mitigated?
+4.  How might quantum computing affect database systems in the next decade? What should database professionals learn today to prepare?
+5.  What is the role of a database architect in an era of autonomous databases?
+
+#### **Exercises**
+
+1.  **Database Selection Case Study:**
+    You're designing a ride-sharing application (like Uber/Lyft) with:
+    - 1M daily active users
+    - Real-time driver matching
+    - Payment processing
+    - Trip history and analytics
+    - Driver ratings and reviews
+    
+    Design the database architecture including:
+    - Technology choices for each component
+    - Data flow between components
+    - Scalability considerations
+    - Cost estimation for cloud deployment
+    - Disaster recovery plan
+
+2.  **Hybrid Architecture Design:**
+    Design a hybrid database architecture for an IoT platform collecting data from 100,000 sensors sending data every 5 seconds.
+    Requirements:
+    - Real-time alerting (latency < 1 second)
+    - 1-year data retention
+    - Complex analytics on historical data
+    - Anomaly detection using ML
+    
+    Include:
+    - Ingestion pipeline design
+    - Storage technologies for hot/warm/cold data
+    - Query patterns and optimization
+    - Cost-performance trade-offs
+
+3.  **Ethical Database Design:**
+    Design a database system for a hiring platform that must ensure:
+    - Fairness across demographic groups
+    - Privacy of candidate data
+    - Transparency in ranking algorithms
+    - Right to explanation for rejections
+    
+    Propose:
+    - Data collection guidelines to avoid bias
+    - Database schema with privacy considerations
+    - Query design for fair candidate selection
+    - Audit mechanisms for compliance
+
+4.  **Future Technology Roadmap:**
+    Research one emerging database technology (e.g., vector databases, blockchain databases, quantum databases).
+    Create a 5-year adoption roadmap including:
+    - Current state assessment
+    - Key technical challenges
+    - Predicted maturity timeline
+    - Skills needed for adoption
+    - Potential use cases in your industry
+    - Risk assessment for early adoption
+
+---
+
+
+**This completes the comprehensive 15-chapter textbook on Database Management Systems.** The book progresses from foundational theory through practical implementation to forward-looking advanced topics, providing university students with both the theoretical grounding and practical insights needed for careers in database technology and data management.
 ---
 
 # **Appendices**
