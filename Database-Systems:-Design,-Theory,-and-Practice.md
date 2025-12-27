@@ -241,7 +241,6 @@ It incorporates:
 
 ---
 
-
 ✅ **All links are fully internal and ready for use in GitHub, Jupyter Book, MkDocs, or any Markdown-based textbook.**
 
 Let me know if you’d like this as a **single downloadable `.md` file**, or formatted for **LaTeX/PDF export**!
@@ -266,7 +265,7 @@ Relational databases like MSSQL Server, MySQL or PostgreSQL are implemented usin
 #### **2. Limitations of File-Based Systems**
 File-based systems store data in separate, application-specific files.
 
-**Example:** A university uses one file (`students.txt`) for the registrar's office and another (`dorm_assignments.txt`) for housing. Both files contain student names and IDs.
+**Example: ** A university uses one file (`students.txt`) for the registrar's office and another (`dorm_assignments.txt`) for housing. Both files contain student names and IDs.
 *   **Data Redundancy:** The same data (name, ID) is stored in multiple places, wasting storage.
 *   **Data Inconsistency:** If a student changes their name in the registrar's file but not in housing, the data becomes inconsistent.
 *   **Data Isolation:** Data is scattered in different files with different formats, making it hard to write programs that need combined data.
