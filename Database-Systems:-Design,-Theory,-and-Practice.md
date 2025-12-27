@@ -239,7 +239,7 @@ It incorporates:
 
 # **Chapter Details**
 
-## **Chapter 1: [Introduction to Database Systems](#ch1)**  
+## **Chapter 1: Introduction to Database Systems** <a id="ch1"></a>
 
 Definition and evolution of databases  
 Limitations of file-based systems  
@@ -248,83 +248,83 @@ Advantages and disadvantages of DBMS
 Role of a Database Administrator (DBA)  
 *New: Historical context from U.S. defense (SABRE), finance, and academia*
 
-## **Chapter 2: [Database Architecture and Data Models](#ch2)**  
+## **Chapter 2: Database Architecture and Data Models** <a id="ch2"></a>
 Three-schema architecture  
 Data independence  
 Overview of data models  
 Comparison of data models  
 *New: Brief intro to multi-model and document systems*
 
-## **Chapter 3: [The Relational Model](#ch3)**  
+## **Chapter 3: The Relational Model** <a id="ch3"></a>
 Relations, tuples, attributes, domains  
 Keys and integrity constraints  
 Relational operations
 
-## **Chapter 4: [SQL: Structured Query Language](#ch4)**  
+## **Chapter 4: SQL: Structured Query Language** <a id="ch4"></a> 
 DDL, DML, clauses, joins, subqueries  
 *New: Analytical SQL—window functions, CTEs, ROLLUP*
 
-## **Chapter 5: [Database Design and ER Modeling](#ch5)**  
+## **Chapter 5: Database Design and ER Modeling**<a id="ch5"></a>  
 ER model, attributes, relationships, cardinalities  
 Enhanced ER, ER-to-relational mapping  
 *New: ER for user profiles, social networks, mobile apps*
 
-## **Chapter 6: [Relational Algebra and Calculus](#ch6)**  
+## **Chapter 6: Relational Algebra and Calculus**<a id="ch6"></a>  
 Algebra operations, calculus, equivalence, query solving
 
-## **Chapter 7: [Normalization and Database Design Theory](#ch7)**  
+## **Chapter 7: Normalization and Database Design Theory** <a id="ch7"></a> 
 Functional dependencies, normal forms, decomposition  
 Multi-valued dependencies  
 *New: When *not* to normalize (read-heavy apps)*
 
-## **Chapter 8: [Transaction Management and Concurrency Control](#ch8)**  
+## **Chapter 8: Transaction Management and Concurrency Control** <a id="ch8"></a> 
 ACID, serializability, locking, deadlock, recovery
 
-## **Chapter 9: [Indexing, Hashing, and Query Optimization](#ch9)**  
+## **Chapter 9: Indexing, Hashing, and Query Optimization** <a id="ch9"></a>  
 Indexing types, B/B+ trees, hashing, query processing  
 *New: Vector and cloud indexing*
 
-## **Chapter 10: [Distributed Databases and Cloud-Native Systems](#ch10)**  
+## **Chapter 10: Distributed Databases and Cloud-Native Systems** <a id="ch10"></a> 
 Distributed architectures, sharding, replication  
 CAP, consensus, cloud DBs, geo-distribution  
 *New: CRDTs, conflict resolution*
 
-## **Chapter 11: [Data Warehousing, OLAP, and Business Intelligence](#ch11)**  
+## **Chapter 11: Data Warehousing, OLAP, and Business Intelligence** <a id="ch11"></a> 
 OLTP vs. OLAP, dimensional modeling, ETL  
 *New: dbt, Snowflake, BigQuery workflows*
 
-## **Chapter 12: [Modern Storage, Processing Paradigms, and Emerging Trends](#ch12)**  
+## **Chapter 12: Modern Storage, Processing Paradigms, and Emerging Trends** <a id="ch12"></a>
 NoSQL, NewSQL, streaming, in-DB ML  
 *New: Vector DBs, ethical AI, confidential computing*
 
-## **Chapter 13: [Database Administration, Tuning, and Performance](#ch13)**  
+## **Chapter 13: Database Administration, Tuning, and Performance** <a id="ch13"></a> 
 DBA roles, backup/recovery, HA/DR  
 Performance tuning, security  
 *New: OpenTelemetry, AIOps for observability*
 
-## **Chapter 14: [Database Application Development and Integration](#ch14)**  
+## **Chapter 14: Database Application Development and Integration** <a id="ch14"></a>
 Architecture patterns, ORM, microservices  
 *New: Testing with Testcontainers, mocking*
 
-## **Chapter 15: [Database Architecture, Selection, and Future Directions](#ch15)**  
+## **Chapter 15: Database Architecture, Selection, and Future Directions** <a id="ch15"></a>
 Database selection framework, polyglot persistence  
 Quantum, blockchain, hardware co-design  
 *New: Sustainable, carbon-aware DBs*
 
-## **Chapter 16: [Database Security](#ch16)**  
+## **Chapter 16: Database Security** <a id="ch16"></a>
 AuthN/AuthZ, encryption, auditing, injection  
 *New: Explicit linkage to HIPAA, CCPA, FedRAMP*
 
-## **Chapter 17: [Ethics, Privacy, and Responsible Data Engineering](#ch17)**  
+## **Chapter 17: Ethics, Privacy, and Responsible Data Engineering** <a id="ch17"></a>
 Data as human right, bias, privacy engineering, ethical design
 
-## **Chapter 18: [DevOps, CI/CD, and Infrastructure as Code for Databases](#ch18)**  
+## **Chapter 18: DevOps, CI/CD, and Infrastructure as Code for Databases** <a id="ch18"></a>
 Schema versioning, GitOps, automated testing, Terraform, U.S. compliance
 
-## **Chapter 19: [Real-World Case Studies and Industry Projects](#ch19)**  
+## **Chapter 19: Real-World Case Studies and Industry Projects** <a id="ch19"></a> 
 Netflix, Uber, Airbnb, U.S. Census, student project templates
 
-## **Chapter 20: [Preparing for Careers and Certifications in Data Engineering](#ch20)**  
+## **Chapter 20: Preparing for Careers and Certifications in Data Engineering** <a id="ch20"></a> 
 Career paths, certifications (AWS/GCP/Azure), U.S. job market, ethics in hiring
 
 ---
