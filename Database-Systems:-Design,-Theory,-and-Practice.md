@@ -237,97 +237,6 @@ It incorporates:
 
 ---
 
-# **Chapter Details**
-
-## **Chapter 1: Introduction to Database Systems** <a id="ch1"></a>
-
-Definition and evolution of databases  
-Limitations of file-based systems  
-Components of a DBMS: Hardware, Software, Data, Users  
-Advantages and disadvantages of DBMS  
-Role of a Database Administrator (DBA)  
-*New: Historical context from U.S. defense (SABRE), finance, and academia*
-
-## **Chapter 2: Database Architecture and Data Models** <a id="ch2"></a>
-Three-schema architecture  
-Data independence  
-Overview of data models  
-Comparison of data models  
-*New: Brief intro to multi-model and document systems*
-
-## **Chapter 3: The Relational Model** <a id="ch3"></a>
-Relations, tuples, attributes, domains  
-Keys and integrity constraints  
-Relational operations
-
-## **Chapter 4: SQL: Structured Query Language** <a id="ch4"></a> 
-DDL, DML, clauses, joins, subqueries  
-*New: Analytical SQL—window functions, CTEs, ROLLUP*
-
-## **Chapter 5: Database Design and ER Modeling**<a id="ch5"></a>  
-ER model, attributes, relationships, cardinalities  
-Enhanced ER, ER-to-relational mapping  
-*New: ER for user profiles, social networks, mobile apps*
-
-## **Chapter 6: Relational Algebra and Calculus**<a id="ch6"></a>  
-Algebra operations, calculus, equivalence, query solving
-
-## **Chapter 7: Normalization and Database Design Theory** <a id="ch7"></a> 
-Functional dependencies, normal forms, decomposition  
-Multi-valued dependencies  
-*New: When *not* to normalize (read-heavy apps)*
-
-## **Chapter 8: Transaction Management and Concurrency Control** <a id="ch8"></a> 
-ACID, serializability, locking, deadlock, recovery
-
-## **Chapter 9: Indexing, Hashing, and Query Optimization** <a id="ch9"></a>  
-Indexing types, B/B+ trees, hashing, query processing  
-*New: Vector and cloud indexing*
-
-## **Chapter 10: Distributed Databases and Cloud-Native Systems** <a id="ch10"></a> 
-Distributed architectures, sharding, replication  
-CAP, consensus, cloud DBs, geo-distribution  
-*New: CRDTs, conflict resolution*
-
-## **Chapter 11: Data Warehousing, OLAP, and Business Intelligence** <a id="ch11"></a> 
-OLTP vs. OLAP, dimensional modeling, ETL  
-*New: dbt, Snowflake, BigQuery workflows*
-
-## **Chapter 12: Modern Storage, Processing Paradigms, and Emerging Trends** <a id="ch12"></a>
-NoSQL, NewSQL, streaming, in-DB ML  
-*New: Vector DBs, ethical AI, confidential computing*
-
-## **Chapter 13: Database Administration, Tuning, and Performance** <a id="ch13"></a> 
-DBA roles, backup/recovery, HA/DR  
-Performance tuning, security  
-*New: OpenTelemetry, AIOps for observability*
-
-## **Chapter 14: Database Application Development and Integration** <a id="ch14"></a>
-Architecture patterns, ORM, microservices  
-*New: Testing with Testcontainers, mocking*
-
-## **Chapter 15: Database Architecture, Selection, and Future Directions** <a id="ch15"></a>
-Database selection framework, polyglot persistence  
-Quantum, blockchain, hardware co-design  
-*New: Sustainable, carbon-aware DBs*
-
-## **Chapter 16: Database Security** <a id="ch16"></a>
-AuthN/AuthZ, encryption, auditing, injection  
-*New: Explicit linkage to HIPAA, CCPA, FedRAMP*
-
-## **Chapter 17: Ethics, Privacy, and Responsible Data Engineering** <a id="ch17"></a>
-Data as human right, bias, privacy engineering, ethical design
-
-## **Chapter 18: DevOps, CI/CD, and Infrastructure as Code for Databases** <a id="ch18"></a>
-Schema versioning, GitOps, automated testing, Terraform, U.S. compliance
-
-## **Chapter 19: Real-World Case Studies and Industry Projects** <a id="ch19"></a> 
-Netflix, Uber, Airbnb, U.S. Census, student project templates
-
-## **Chapter 20: Preparing for Careers and Certifications in Data Engineering** <a id="ch20"></a> 
-Career paths, certifications (AWS/GCP/Azure), U.S. job market, ethics in hiring
-
----
 
 ✅ **All links are fully internal and ready for use in GitHub, Jupyter Book, MkDocs, or any Markdown-based textbook.**
 
@@ -336,8 +245,8 @@ Let me know if you’d like this as a **single downloadable `.md` file**, or for
 ---
 
 #AHSAN
-## **Chapter 1: [Introduction to Database Systems](#ch1)**  
-<a id="ch1"></a>
+## **Chapter 1: Introduction to Database Systems** <a id="ch1"></a>
+
 ### **Theoretical Explanations with Examples**
 
 #### **1. Definition and Evolution of Databases**
@@ -428,7 +337,8 @@ This chapter introduced the fundamental concepts of database systems. We contras
 
 # **Database Systems: A Theoretical Foundation**
 
-## **Chapter 2: Database Architecture and Data Models**
+## **Chapter 2: Database Architecture and Data Models** <a id="ch2"></a>
+
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -530,7 +440,7 @@ This chapter explored the architectural blueprint of a DBMS through the three-sc
 
 ---
 
-## **Chapter 3: The Relational Model**
+## **Chapter 3: The Relational Model** <a id="ch3"></a>
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -627,7 +537,7 @@ This chapter established the rigorous mathematical foundation of the relational 
 4.  **Design Analysis:** In the `Enrolls` table example, why is it necessary for the foreign key to be able to be NULL? Provide a scenario.
 
 ---
-# **Chapter 4: SQL: Structured Query Language**
+# **Chapter 4: SQL: Structured Query Language** <a id="ch4"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -1007,7 +917,7 @@ This chapter provided a comprehensive overview of SQL, the universal language fo
     b. Due to a grading error, increase all 'A-' grades in course 'CS305' to 'A'. Write the `UPDATE` statement.
 
 ---
-# **Chapter 5: Database Design and ER Modeling**
+# **Chapter 5: Database Design and ER Modeling**  <a id="ch5"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -1303,7 +1213,7 @@ Map the following ER diagram to a set of relations. Specify primary keys, foreig
 ---
 
 
-# **Chapter 6: Relational Algebra and Calculus**
+# **Chapter 6: Relational Algebra and Calculus**  <a id="ch6"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -1785,7 +1695,7 @@ A car dealership database has `CarSales(Salesperson, Customer, CarModel)`. A sal
 
 
 ---
-# **Chapter 8: Transaction Management and Concurrency Control**
+# **Chapter 8: Transaction Management and Concurrency Control**   <a id="ch8"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -2015,7 +1925,7 @@ Crash!
 ---
 
 
-# **Chapter 9: Indexing, Hashing, and Query Optimization**
+# **Chapter 9: Indexing, Hashing, and Query Optimization**  <a id="ch9"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -2163,7 +2073,7 @@ For the query above, estimate costs of different join orders.
 
 
 ---
-# **Chapter 10: Distributed Databases and Cloud-Native Systems**
+# **Chapter 10: Distributed Databases and Cloud-Native Systems**  <a id="ch10"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -2352,7 +2262,7 @@ This chapter explored the theoretical foundations and practical implementations 
 ---
 
 
-# **Chapter 11: Data Warehousing, OLAP, and Business Intelligence**
+# **Chapter 11: Data Warehousing, OLAP, and Business Intelligence**  <a id="ch11"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -2877,7 +2787,7 @@ This chapter explored the cutting edge of database technology, moving beyond tra
 
 ---
 
-# **Chapter 13: Database Administration, Tuning, and Performance**
+# **Chapter 13: Database Administration, Tuning, and Performance**  <a id="ch13"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -3435,7 +3345,7 @@ This chapter covered the comprehensive role of database administration, moving f
 ---
 
 
-# **Chapter 14: Database Application Development and Integration**
+# **Chapter 14: Database Application Development and Integration**  <a id="ch14"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -4136,7 +4046,7 @@ This chapter covered the intersection of database theory and application develop
 ---
 
 
-# **Chapter 15: Database Architecture, Selection, and Future Directions**
+# **Chapter 15: Database Architecture, Selection, and Future Directions**   <a id="ch15"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -4620,7 +4530,7 @@ This final chapter synthesized database knowledge into practical decision-making
 
 ---
 
-# **Chapter 16: Database Security**
+# **Chapter 16: Database Security**   <a id="ch16></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
@@ -5065,6 +4975,19 @@ This chapter presented a comprehensive framework for database security, extendin
 
 ---
 
+## **Chapter 17: Ethics, Privacy, and Responsible Data Engineering** <a id="ch17"></a>
+Data as human right, bias, privacy engineering, ethical design
+
+## **Chapter 18: DevOps, CI/CD, and Infrastructure as Code for Databases** <a id="ch18"></a>
+Schema versioning, GitOps, automated testing, Terraform, U.S. compliance
+
+## **Chapter 19: Real-World Case Studies and Industry Projects** <a id="ch19"></a> 
+Netflix, Uber, Airbnb, U.S. Census, student project templates
+
+## **Chapter 20: Preparing for Careers and Certifications in Data Engineering** <a id="ch20"></a> 
+Career paths, certifications (AWS/GCP/Azure), U.S. job market, ethics in hiring
+
+---
 # **Appendices**
 
 ## **Appendix A: Mathematical Foundations**
