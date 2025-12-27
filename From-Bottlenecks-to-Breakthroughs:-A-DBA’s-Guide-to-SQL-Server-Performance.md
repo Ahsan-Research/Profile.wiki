@@ -22,7 +22,7 @@ Let this book be your companion in the journey from **reactive troubleshooting t
 — *Ahsan Kabir*
 
 
-## 📑 **TABLE OF CONTENTS WITH HYPERLINKS**
+## 📑 **TABLE OF CONTENTS**
 <a id="table-of-contents-with-hyperlinks"></a>
        
 
