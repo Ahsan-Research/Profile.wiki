@@ -5087,7 +5087,9 @@ This chapter presented a comprehensive framework for database security, extendin
 ---
 
 
-## 17. Ethics, Privacy, and Responsible Data Engineering
+
+# **Chapter 17: Ethics, Privacy, and Responsible Data Engineering**   <a id="ch17"></a> 
+
 
 In an era where data powers everything from medical diagnostics to social media feeds, understanding the ethical implications of data handling is no longer optional—it’s essential. This chapter explores the foundational principles that guide responsible data engineering in academic, corporate, and public-sector contexts.
 
@@ -5176,7 +5178,9 @@ This chapter emphasized that ethical data engineering is a core professional res
 
 ---
 
-## 18. DevOps, CI/CD, and Infrastructure as Code for Databases
+ 
+
+# **Chapter 18: DevOps, CI/CD, and Infrastructure as Code for Databases**   <a id="ch18"></a> 
 
 Modern database management extends far beyond query optimization—it now lives at the intersection of software engineering, operations, and automation. This chapter introduces the DevOps mindset applied to databases, enabling rapid, reliable, and auditable data infrastructure.
 
@@ -5302,7 +5306,7 @@ This chapter covered modern DevOps practices for databases, including schema ver
 
 ---
 
-## 19. Real-World Case Studies and Industry Projects
+# **Chapter 19: Real-World Case Studies and Industry Projects**   <a id="ch19"></a> 
 
 Theory meets practice in this chapter, where we dissect how leading organizations solve real data challenges—and how you can apply similar thinking in academic or capstone projects.
 
@@ -5415,8 +5419,8 @@ This chapter analyzed real-world data architectures at Netflix, Uber, Airbnb, an
    ```
 
 ---
+# **Chapter 20: Preparing for Careers and Certifications in Data Engineering**   <a id="ch20"></a> 
 
-## 20. Preparing for Careers and Certifications in Data Engineering
 
 Your journey from student to professional begins with strategic planning. This chapter maps career trajectories, certifications, and ethical readiness for the modern job market.
 
