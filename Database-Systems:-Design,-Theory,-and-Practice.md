@@ -52,13 +52,14 @@ Finally, to you, the reader: thank you for your curiosity and commitment. Master
 
 ---
 
-#AHSAN Drafe level not a final version 
+#AHSAN Draft 3.2 level not a final version 
 
 ---
 
 
 # **Index**  
-*Database Systems: A Comprehensive Guide for U.S. University Students*  
+
+*Database Systems: A Comprehensive Guide for University Students*  
 
 ---
 
@@ -226,12 +227,6 @@ Finally, to you, the reader: thank you for your curiosity and commitment. Master
 - **[C. Recommended Tools and Technologies](#appendix-c)**  
 - **[D. Case Studies: Silicon Valley and Beyond](#appendix-d)**  
 - **[E. Further Reading and Resources](#appendix-e)**  
-
----
-
-✅ **All links are fully internal and ready for use in GitHub, Jupyter Book, MkDocs, or any Markdown-based textbook.**
-
-Let me know if you’d like this as a **single downloadable `.md` file**, or formatted for **LaTeX/PDF export**!
 
 ---
 
