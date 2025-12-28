@@ -522,15 +522,9 @@ Integrity constraints are the **guardrails of a database**—rules that enforce 
 
 
 #### **4. Relational Operations**
-Operations take one or more relations as input and produce a new relation as output (closure property).
+Operations take one or more relations as input and produce a new relation as output (closure property). Relational algebra provides the **formal, procedural foundation for querying relational databases**—every `SELECT`, `JOIN`, or `WHERE` in SQL has its roots here. These operations are *closed* (output is always a relation), *composable*, and mathematically sound—enabling query optimization, correctness proofs, and deep understanding of how data is retrieved and combined.
 
-```markdown
-### 🔍 **Why Relational Algebra Operations Matter**  
-Relational algebra provides the **formal, procedural foundation for querying relational databases**—every `SELECT`, `JOIN`, or `WHERE` in SQL has its roots here. These operations are *closed* (output is always a relation), *composable*, and mathematically sound—enabling query optimization, correctness proofs, and deep understanding of how data is retrieved and combined.
-
----
-
-### 🧮 Core Relational Algebra Operations
+### Core Relational Algebra Operations
 
 #### **Select (σ)**  
 **What:** Filters tuples from a relation based on a **predicate (condition)**—returns only those that satisfy it. Unary operation (acts on one relation).  
@@ -564,7 +558,7 @@ Relational algebra provides the **formal, procedural foundation for querying rel
 **What:** Assigns a new name to a relation or its attributes—e.g., `ρ_(S(ID, N, D, G))(Student)`.  
 **Why it’s important:** Resolves naming conflicts (e.g., in self-joins), improves readability, and enables attribute reuse in complex expressions.  
 **Use Case:** `ρ_(S1)(Student) ⨝_(S1.StuID = S2.AdvisorID) ρ_(S2)(Student)` finds students and their advisor’s details—using rename to distinguish two instances of the same relation.
-```
+
 
 <img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/54bf7300-4436-4144-9424-e90a87fb3fdf" />
 
@@ -573,7 +567,7 @@ Relational algebra provides the **formal, procedural foundation for querying rel
 
 **Practice:**  
 
-```markdown
+
 ## 🛠️ T-SQL Implementation of the Relational Concepts
 
 Below is a **T-SQL (Transact-SQL)** example that brings the relational model to life in **Microsoft SQL Server**,  
