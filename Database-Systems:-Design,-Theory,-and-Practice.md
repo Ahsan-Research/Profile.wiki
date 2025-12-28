@@ -465,9 +465,9 @@ Upon completing this chapter, you will be able to:
 #### **1. Basic Concepts**
 Relations are tables representing entities or relationships, with rows as tuples (individual records) and columns as attributes (properties like name or age). Domains define the possible values for each attribute (e.g., integer for age, string for name). The relational model is a formal method for structuring and managing data using tables (called relations). Each table consists of:
 
-*Attributes:* Named columns that represent properties (e.g., student_id, name).
-*Tuples:* Rows that represent individual records (e.g., a specific student).
-*Domain:* The set of permissible values for an attribute (e.g., grade ∈ {A, B, C, D, F} or age ∈ integers 0–150).
+*Attributes:* Named columns that represent properties (e.g., student_id, name).  
+*Tuples:* Rows that represent individual records (e.g., a specific student).  
+*Domain:* The set of permissible values for an attribute (e.g., grade ∈ {A, B, C, D, F} or age ∈ integers 0–150).  
 
 These concepts provide a structured way to organize data logically, ensuring consistency and ease of querying, which is essential for efficient storage and retrieval in large-scale systems. It gives a clear, formal way to represent data that supports rigorous querying, normalization, and reasoning about correctness.
 
