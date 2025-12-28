@@ -559,13 +559,32 @@ Operations take one or more relations as input and produce a new relation as out
 **Why it’s important:** Resolves naming conflicts (e.g., in self-joins), improves readability, and enables attribute reuse in complex expressions.  
 **Use Case:** `ρ_(S1)(Student) ⨝_(S1.StuID = S2.AdvisorID) ρ_(S2)(Student)` finds students and their advisor’s details—using rename to distinguish two instances of the same relation.
 
+### Real-life Use Case:
+
+A professor wants a list of names and grades for students who scored above 90 in **CS101**.  
+This requires a **JOIN** between `Students`, `Enrollments`, and `Grades`, followed by **SELECT** and **PROJECT** operations.
+
+---
+
+### Implementation:
+
+In **T-SQL (Microsoft SQL Server)**:
+
+```sql
+SELECT s.name, g.score
+FROM dbo.Students AS s
+INNER JOIN dbo.Enrollments AS e
+    ON s.student_id = e.student_id
+INNER JOIN dbo.Grades AS g
+    ON e.enrollment_id = g.enrollment_id
+WHERE e.course_code = 'CS101'
+  AND g.score > 90;
+
+```
 
 <img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/54bf7300-4436-4144-9424-e90a87fb3fdf" />
 
 ---
-
-
- 
 
 
 ## ***Practice:*** T-SQL Implementation of the Relational Concepts
@@ -574,7 +593,7 @@ Below is a **T-SQL (Transact-SQL)** example that brings the relational model to 
 with explicit attention to *domains*, *attributes*, *tuples*, and *relations*.
 
 ```sql
--- ▶️ Define the relation: 'Students'  
+-- Define the relation: 'Students'  
 -- Each column (attribute) is bound to a domain via data type + constraints  
 CREATE TABLE Students (
     ID   INT NOT NULL 
@@ -587,25 +606,16 @@ CREATE TABLE Students (
 );
 GO
 
--- ▶️ Insert a tuple — an ordered, complete instance satisfying all domain constraints  
+-- Insert a tuple — an ordered, complete instance satisfying all domain constraints  
 INSERT INTO Students (ID, Name, DeptCode, GPA)  
 VALUES (101, N'Alice', 'CS', 3.80);
 GO
 
 
-
-
-> 💡 **Key T-SQL Enhancements over Standard SQL**  
-> - `NVARCHAR` instead of `VARCHAR` → supports Unicode (essential for international names).  
-> - `N'Alice'` literal → Unicode string prefix.  
-> - `GO` batch separators → required in SSMS for DDL/DML separation.  
-> - `CHAR(2)` for `DeptCode` → fixed-length storage (efficient for known-size codes).  
-> - Additional `CHECK` constraint → enforces uppercase and exact length, tightening the domain.
-
 ```
     
 ---
-### **Chapter Summary**
+### **Chapter Summary**  
 This chapter established the rigorous mathematical foundation of the relational model. We defined its core building blocks—relations, tuples, attributes, and domains—and emphasized its set-theoretic nature. The concept of keys (super, candidate, primary, foreign) is crucial for tuple identification and relationship establishment. Integrity constraints (domain, entity, referential) are the rules that safeguard data quality. Finally, we introduced the fundamental relational algebra operations that form the basis for all database querying. This theoretical groundwork is essential for understanding SQL (Chapter 4) and relational algebra (Chapter 6).
 
 ---
@@ -851,22 +861,24 @@ FROM Student S1, Student S2
 WHERE S1.Dept = S2.Dept AND S1.StuID < S2.StuID;
 ```
 
-## 🔁 SQL Server SELF JOIN: How It Works
+## SQL Server SELF JOIN: How It Works
 
-### 🎓 Concept
+### Concept
 - A **SELF JOIN** joins a table to itself.
 - Useful for comparing rows within the same table — like finding **manager-subordinate relationships**.
 
-### 📘 Example
+### Example
 
-#### Table: Employees
+#### Table: Employees  
+
 | EmpID | Name   | ManagerID |
 |-------|--------|-----------|
 | 101   | Alice  | NULL      |
 | 102   | Bob    | 101       |
 | 103   | Carol  | 101       |
 
-#### Result: SELF JOIN Output
+#### Result: SELF JOIN Output  
+
 | Employee | Manager |
 |----------|---------|
 | Bob      | Alice   |
@@ -874,20 +886,17 @@ WHERE S1.Dept = S2.Dept AND S1.StuID < S2.StuID;
 
 ### SQL Syntax
 ```sql
+
 SELECT E1.Name AS Employee, E2.Name AS Manager
 FROM Employees E1
 JOIN Employees E2 ON E1.ManagerID = E2.EmpID;
 
-Use Case
-Organizational charts
+```
+## Use Case:  
+Organizational charts Comparing rows within the same dataset Recursive relationships
 
-Comparing rows within the same dataset
+## ***Practice:*** T-SQL Implementation of the Relational Concepts
 
-Recursive relationships
-
-
-
-#### **5. Subqueries and Correlated Subqueries**
 A subquery is a query nested inside another query.
 
 **A. Scalar Subquery:** Returns a single value. Used with comparison operators (`=`, `>`, `<`).
@@ -975,7 +984,6 @@ WHERE NOT EXISTS (
 );
 ```
 
----
 
 ### **Chapter Summary**
 This chapter provided a comprehensive overview of SQL, the universal language for relational databases. We distinguished between its definitional (DDL) and manipulative (DML) components, demonstrating how to create and modify database structures. The core of the chapter focused on the powerful `SELECT` statement, exploring its clauses and how they map to relational algebra operations. We covered various join types for combining data, with special attention to outer joins for preserving unmatched rows. The concept of subqueries, particularly correlated subqueries, was introduced as a method for expressing complex, multi-step queries. While SQL is declarative, understanding its operational semantics is crucial for writing correct and efficient queries, a foundation that will be built upon in later chapters on optimization.
