@@ -49,25 +49,13 @@ Finally, to you, the reader: thank you for your curiosity and commitment. Master
 **Ahsan Kabir**  
 **Microsoft Citified Trainer and Database Architect**  
 
-#AHSAN
----
-
-Thank you for the clarification!
-
-You're asking for the **full, updated Index in Markdown format**—**specifically for the *Database Systems* textbook**—that I previously enhanced for **U.S. university students**, **including hyperlinked chapter headings and detailed chapter outlines**.
-
-Below is the **complete and finalized Index** for:
-
-> **Database Systems: A Comprehensive Guide for U.S. University Students**
-
-It incorporates:
-- Modern topics (vector DBs, ethical AI, cloud-native systems, DevOps for DBs)
-- U.S.-centric context (CCPA, HIPAA, NIST, FedRAMP)
-- 20 enhanced chapters (including 4 brand-new ones)
-- Internal Markdown hyperlinks for navigation
-- Chapter details mirroring academic rigor + real-world relevance
 
 ---
+
+#AHSAN Drafe level not a final version 
+
+---
+
 
 # **Index**  
 *Database Systems: A Comprehensive Guide for U.S. University Students*  
