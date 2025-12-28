@@ -500,10 +500,10 @@ Keys are attributes (or sets) used to identify tuples uniquely.Keys are the **fo
 #### **3. Integrity Constraints**
 Rules to ensure the accuracy and consistency of data.
 
-### 🛡️ **Why Integrity Constraints Matter**  
+### **Why Integrity Constraints Matter**  
 Integrity constraints are the **guardrails of a database**—rules that enforce correctness, consistency, and trustworthiness of data *at the system level*. Without them, applications could insert invalid, duplicate, or orphaned data, leading to corrupted reports, broken workflows, and costly errors. They shift validation from fragile application code to the robust, centralized database engine—ensuring data quality *regardless* of how it’s entered.
 
-### 🔐 Core Integrity Constraints
+### Core Integrity Constraints
 
 #### **Domain Constraint**  
 **What:** Restricts the values an attribute can take—based on data type, format, range, or enumerated set (e.g., `GPA BETWEEN 0.0 AND 4.0`).  
@@ -565,10 +565,10 @@ Operations take one or more relations as input and produce a new relation as out
 ---
 
 
-**Practice:**  
+ 
 
 
-## 🛠️ T-SQL Implementation of the Relational Concepts
+## ***Practice:*** T-SQL Implementation of the Relational Concepts
 
 Below is a **T-SQL (Transact-SQL)** example that brings the relational model to life in **Microsoft SQL Server**,  
 with explicit attention to *domains*, *attributes*, *tuples*, and *relations*.
