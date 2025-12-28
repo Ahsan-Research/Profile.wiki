@@ -449,9 +449,9 @@ Upon completing this chapter, you will be able to:
 Relations are tables representing entities or relationships, with rows as tuples (individual records) and columns as attributes (properties like name or age). Domains define the possible values for each attribute (e.g., integer for age, string for name). The relational model is a formal method for structuring and managing data using tables (called relations). Each table consists of:
 
 ***Relation:*** A relation is just a set of rows — like a table in Excel, A relation is a *set*, so all tuples must be distinct. The order of tuples is irrelevant.   
-* * No duplicate rows (sets don’t allow repeats!)
-* * No fixed row order (row 1 vs. row 2 doesn’t matter — only content does) 
-* * Example: Student — the name of the table; it holds all student records.
+* No duplicate rows (sets don’t allow repeats!)
+* No fixed row order (row 1 vs. row 2 doesn’t matter — only content does) 
+Example: Student — the name of the table; it holds all student records.
 
 ***Attributes:*** Named columns that represent properties. → Student ID = 101, Name = 'Alice', Major = 'CS', GPA = 3.8.  
                   Even though the relation (table) is unordered, within a tuple, position matters:1st value = ID, 2nd = Name, etc.   
@@ -462,8 +462,8 @@ Relations are tables representing entities or relationships, with rows as tuples
 
 ***Domain:*** The set of permissible values for an attribute. Data type (integer, string, decimal…) Constraints (range, format, allowed values)  
               The domain answers: “What values are allowed here?”.
-*   **Example:** Domain for `GPA` is a decimal number between 0.0 and 4.0.
-*   **Example:** Domain for `DeptCode` is the set `{'CS', 'MA', 'PH', 'EN'}`.   
+*   **Example:** Domain for `GPA` is a decimal number between 0.0 and 4.0.  
+                 Domain for `DeptCode` is the set `{'CS', 'MA', 'PH', 'EN'}`.   
 
 These concepts provide a structured way to organize data logically, ensuring consistency and ease of querying, which is essential for efficient storage and retrieval in large-scale systems. It gives a clear, formal way to represent data that supports rigorous querying, normalization, and reasoning about correctness.
 
@@ -471,11 +471,6 @@ These concepts provide a structured way to organize data logically, ensuring con
 In a university registration system, a "Students" relation stores tuples for each student, with attributes like ID and GPA, domains restricting GPA to 0.0–4.0. E-commerce sites like Amazon use relations for products, where tuples represent items and attributes like price have currency domains.
 
 
-**Implementation:**  
-In SQL: CREATE TABLE Students (ID INT PRIMARY KEY, Name VARCHAR(50), GPA DECIMAL(3,2) CHECK (GPA BETWEEN 0.0 AND 4.0));
-Insert a tuple: INSERT INTO Students (ID, Name, GPA) VALUES (1, 'Alice', 3.8);
-The relational model, introduced by E.F. Codd, is based on the mathematical concept of a **relation**.
-    
 
 #### **2. Keys**
 Keys are attributes (or sets) used to identify tuples uniquely.
@@ -514,6 +509,48 @@ Operations take one or more relations as input and produce a new relation as out
 
 <img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/54bf7300-4436-4144-9424-e90a87fb3fdf" />
 
+---
+
+
+**Practice:**  
+
+```markdown
+## 🛠️ T-SQL Implementation of the Relational Concepts
+
+Below is a **T-SQL (Transact-SQL)** example that brings the relational model to life in **Microsoft SQL Server**,  
+with explicit attention to *domains*, *attributes*, *tuples*, and *relations*.
+
+```sql
+-- ▶️ Define the relation: 'Students'  
+-- Each column (attribute) is bound to a domain via data type + constraints  
+CREATE TABLE Students (
+    ID   INT NOT NULL 
+         PRIMARY KEY,                         -- Domain: ℤ (integers), uniqueness & non-null enforced
+    Name NVARCHAR(50) NOT NULL,               -- Domain: Unicode strings, max 50 chars, no NULLs
+    DeptCode CHAR(2) NOT NULL 
+         CHECK (DeptCode IN ('CS', 'MA', 'PH', 'EN')),  -- Domain: enumerated set {'CS','MA','PH','EN'}
+    GPA  DECIMAL(3,2) NOT NULL 
+         CHECK (GPA BETWEEN 0.00 AND 4.00)    -- Domain: [0.00, 4.00] ⊆ ℝ, 2 decimal precision
+);
+GO
+
+-- ▶️ Insert a tuple — an ordered, complete instance satisfying all domain constraints  
+INSERT INTO Students (ID, Name, DeptCode, GPA)  
+VALUES (101, N'Alice', 'CS', 3.80);
+GO
+
+
+```
+
+> 💡 **Key T-SQL Enhancements over Standard SQL**  
+> - `NVARCHAR` instead of `VARCHAR` → supports Unicode (essential for international names).  
+> - `N'Alice'` literal → Unicode string prefix.  
+> - `GO` batch separators → required in SSMS for DDL/DML separation.  
+> - `CHAR(2)` for `DeptCode` → fixed-length storage (efficient for known-size codes).  
+> - Additional `CHECK` constraint → enforces uppercase and exact length, tightening the domain.
+
+```
+    
 ---
 ### **Chapter Summary**
 This chapter established the rigorous mathematical foundation of the relational model. We defined its core building blocks—relations, tuples, attributes, and domains—and emphasized its set-theoretic nature. The concept of keys (super, candidate, primary, foreign) is crucial for tuple identification and relationship establishment. Integrity constraints (domain, entity, referential) are the rules that safeguard data quality. Finally, we introduced the fundamental relational algebra operations that form the basis for all database querying. This theoretical groundwork is essential for understanding SQL (Chapter 4) and relational algebra (Chapter 6).
