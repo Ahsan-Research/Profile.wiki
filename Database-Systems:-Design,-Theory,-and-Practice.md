@@ -475,9 +475,8 @@ These concepts provide a structured way to organize data logically, ensuring con
 In a university registration system, a "Students" relation stores tuples for each student, with attributes like ID and GPA, domains restricting GPA to 0.0–4.0.
 E-commerce sites like Amazon use relations for products, where tuples represent items and attributes like price have currency domains.
 
-<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/37bc1fcd-bba7-4b52-8d9e-5f44b1cd7247" />
 
-*Implementation:*
+**Implementation:**
 In SQL: CREATE TABLE Students (ID INT PRIMARY KEY, Name VARCHAR(50), GPA DECIMAL(3,2) 
 CHECK (GPA BETWEEN 0.0 AND 4.0));
 Insert a tuple: INSERT INTO Students (ID, Name, GPA) VALUES (1, 'Alice', 3.8);
@@ -766,6 +765,9 @@ Use Case
 Useful for generating all combinations (e.g., pairing every student with every course).
 
 Be cautious: large tables can produce huge result sets.
+
+<img width="1024" height="1536" alt="image" src="https://github.com/user-attachments/assets/37bc1fcd-bba7-4b52-8d9e-5f44b1cd7247" />
+
 
 **D. SELF JOIN:** Joining a table to itself. Requires table aliases.
 ```sql
