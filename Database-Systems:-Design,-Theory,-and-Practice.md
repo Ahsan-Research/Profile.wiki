@@ -5086,24 +5086,6 @@ This chapter presented a comprehensive framework for database security, extendin
 
 ---
 
-## **Chapter 17: Ethics, Privacy, and Responsible Data Engineering** <a id="ch17"></a>
-Data as human right, bias, privacy engineering, ethical design
-
-## **Chapter 18: DevOps, CI/CD, and Infrastructure as Code for Databases** <a id="ch18"></a>
-Schema versioning, GitOps, automated testing, Terraform, U.S. compliance
-
-## **Chapter 19: Real-World Case Studies and Industry Projects** <a id="ch19"></a> 
-Netflix, Uber, Airbnb, U.S. Census, student project templates
-
-## **Chapter 20: Preparing for Careers and Certifications in Data Engineering** <a id="ch20"></a> 
-Career paths, certifications (AWS/GCP/Azure), U.S. job market, ethics in hiring
-
----
-
-# Database Management Systems for the Modern Data Engineer  
-*A University-Level Guide*
-
----
 
 ## 17. Ethics, Privacy, and Responsible Data Engineering
 
