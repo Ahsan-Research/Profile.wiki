@@ -465,33 +465,34 @@ Upon completing this chapter, you will be able to:
 #### **1. Basic Concepts**
 Relations are tables representing entities or relationships, with rows as tuples (individual records) and columns as attributes (properties like name or age). Domains define the possible values for each attribute (e.g., integer for age, string for name). The relational model is a formal method for structuring and managing data using tables (called relations). Each table consists of:
 
-***Attributes:*** Named columns that represent properties (e.g., student_id, name).  
-***Tuples:*** Rows that represent individual records (e.g., a specific student).  
-***Domain:*** The set of permissible values for an attribute (e.g., grade ∈ {A, B, C, D, F} or age ∈ integers 0–150).  
+***Relation:*** A relation is just a set of rows — like a table in Excel, A relation is a *set*, so all tuples must be distinct. The order of tuples is irrelevant.   
+* * No duplicate rows (sets don’t allow repeats!)
+* * No fixed row order (row 1 vs. row 2 doesn’t matter — only content does) 
+* * Example: Student — the name of the table; it holds all student records.
+
+***Attributes:*** Named columns that represent properties. → Student ID = 101, Name = 'Alice', Major = 'CS', GPA = 3.8.  
+                  Even though the relation (table) is unordered, within a tuple, position matters:1st value = ID, 2nd = Name, etc.   
+                  — just like filling out a form. 
+
+***Tuples:*** A tuple is a single row — an ordered list of values records, in the same order as the columns.(e.g., a specific student).   
+              One Row = One Real-World Thing. Example: a student tuple (101, 'Alice', 'CS', 3.8)
+
+***Domain:*** The set of permissible values for an attribute. Data type (integer, string, decimal…) Constraints (range, format, allowed values)  
+              The domain answers: “What values are allowed here?”.
+*   **Example:** Domain for `GPA` is a decimal number between 0.0 and 4.0.
+*   **Example:** Domain for `DeptCode` is the set `{'CS', 'MA', 'PH', 'EN'}`.   
 
 These concepts provide a structured way to organize data logically, ensuring consistency and ease of querying, which is essential for efficient storage and retrieval in large-scale systems. It gives a clear, formal way to represent data that supports rigorous querying, normalization, and reasoning about correctness.
 
-***Real life Use case:***
-In a university registration system, a "Students" relation stores tuples for each student, with attributes like ID and GPA, domains restricting GPA to 0.0–4.0.
-E-commerce sites like Amazon use relations for products, where tuples represent items and attributes like price have currency domains.
+***Real life Use case:***  
+In a university registration system, a "Students" relation stores tuples for each student, with attributes like ID and GPA, domains restricting GPA to 0.0–4.0. E-commerce sites like Amazon use relations for products, where tuples represent items and attributes like price have currency domains.
 
 
-**Implementation:**
-In SQL: CREATE TABLE Students (ID INT PRIMARY KEY, Name VARCHAR(50), GPA DECIMAL(3,2) 
-CHECK (GPA BETWEEN 0.0 AND 4.0));
+**Implementation:**  
+In SQL: CREATE TABLE Students (ID INT PRIMARY KEY, Name VARCHAR(50), GPA DECIMAL(3,2) CHECK (GPA BETWEEN 0.0 AND 4.0));
 Insert a tuple: INSERT INTO Students (ID, Name, GPA) VALUES (1, 'Alice', 3.8);
 The relational model, introduced by E.F. Codd, is based on the mathematical concept of a **relation**.
-
-*   **Relation (Table):** A set of tuples. It is *unordered*.
-    *   **Example:** `Student`
-*   **Tuple (Row):** An ordered set of attribute values representing a single entity.
-    *   **Example:** `(101, 'Alice', 'CS', 3.8)`
-*   **Attribute (Column):** A named column of a relation, representing a property. Each has a **domain**.
-*   **Domain:** The set of allowable values for an attribute. Defines data type and constraints.
-    *   **Example:** Domain for `GPA` is a decimal number between 0.0 and 4.0.
-    *   **Example:** Domain for `DeptCode` is the set `{'CS', 'MA', 'PH', 'EN'}`.
-
-**Important:** A relation is a *set*, so all tuples must be distinct. The order of tuples is irrelevant.
+    
 
 #### **2. Keys**
 Keys are attributes (or sets) used to identify tuples uniquely.
