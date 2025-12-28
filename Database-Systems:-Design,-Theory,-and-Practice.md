@@ -4633,7 +4633,7 @@ This final chapter synthesized database knowledge into practical decision-making
 ---
 
 
-# **Chapter 15: Database Security**   <a id="ch16"></a> 
+# **Chapter 16: Database Security**   <a id="ch16"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
