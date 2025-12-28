@@ -1,20 +1,12 @@
 # **Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers**  
 *Master Core Concepts with Implementations in T-SQL, PL/SQL, Python, and MySQL*
 
-> **Book Structure**  
-Each section contains:  
-🔹 **Theoretical Concept** – Platform-agnostic explanation of the idea  
-🔹 **Syntax & Examples** – Practical implementations in:  
-  ✅ **T-SQL (Microsoft SQL Server)**  
-  ✅ **PL/SQL (Oracle Database)**  
-  ✅ **Python (using SQLAlchemy, pandas, and standard libraries)**  
-  ✅ **MySQL**
 
 ---
 
 ## **Table of Contents**
 
-Click any heading to jump directly to its content.
+
 
 ---
 
@@ -391,18 +383,6 @@ A concise recap of core concepts, highlighting cross-platform similarities and k
 2. **Upsert Simulation**: Write a Python script that upserts employee data into a SQL Server and a MySQL database.  
 3. **Security Comparison**: Compare how row-level security is implemented in SQL Server vs. Oracle.
 
-
----
-# **Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers**  
-*Master Core Concepts with Implementations in T-SQL, PL/SQL, Python, and MySQL*
-
----
-
-## **Table of Contents (Partial)**  
-*(Full TOC in main document)*
-
-- [Chapter 2: Database and Table Design](#chapter-2-database-and-table-design)  
-- [Chapter 3: Basic Data Manipulation](#chapter-3-basic-data-manipulation)
 
 ---
 
@@ -910,8 +890,6 @@ This chapter covered fundamental DML operations. Key insights:
 
 
 
-Absolutely! Below is **Chapter 4: Filtering and Sorting Data**, written **in full detail** and following *exactly* the same structure, tone, depth, and cross-platform format as your sample chapter. It includes **theoretical explanations**, **realistic, tested code examples** in **T-SQL, PL/SQL, Python (SQLAlchemy/pandas), and MySQL**, plus **chapter summary, review questions, and exercises**—all ready for inclusion in your book.
-
 ---
 
 
@@ -1246,7 +1224,7 @@ All content is production-ready for GitBook, PDF export, or classroom use.
 
 ---
 
-```markdown
+
 # 📊 Chapter 5: Advanced Querying  
 *Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers*
 
@@ -1561,7 +1539,7 @@ SELECT COUNT(DISTINCT CategoryID) AS UniqueCategories FROM Products;
 
 ---
 
-```markdown
+
 # 🔗 Chapter 6: Joins and Relationships  
 *Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers*
 
@@ -1814,7 +1792,7 @@ CROSS JOIN Courses c;
 
 ---
 
-```markdown
+
 # 🧩 Chapter 7: Subqueries and Common Table Expressions (CTEs)  
 *Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers*
 
@@ -2150,7 +2128,7 @@ while changed:
 
 ---
 
-```markdown
+
 # 👁️ Chapter 8: Views and Table-Valued Functions  
 *Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers*
 
@@ -2375,7 +2353,7 @@ def get_products_by_category(engine, cat_id):
 
 ---
 
-```markdown
+
 # 🔄 Chapter 9: Advanced Data Modification  
 *Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers*
 
@@ -2607,7 +2585,7 @@ engine.execute("DELETE FROM Orders WHERE OrderDate < '2020-01-01'")
 
 ---
 
-```markdown
+
 # ⚙️ Chapter 10: Stored Procedures and Functions  
 *Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers*
 
