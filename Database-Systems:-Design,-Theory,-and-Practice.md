@@ -593,7 +593,7 @@ VALUES (101, N'Alice', 'CS', 3.80);
 GO
 
 
-```
+
 
 > 💡 **Key T-SQL Enhancements over Standard SQL**  
 > - `NVARCHAR` instead of `VARCHAR` → supports Unicode (essential for international names).  
@@ -4632,7 +4632,8 @@ This final chapter synthesized database knowledge into practical decision-making
 
 ---
 
-# **Chapter 16: Database Security**   <a id="ch16></a> 
+
+# **Chapter 15: Database Security**   <a id="ch16"></a> 
 
 ### **Learning Objectives**
 Upon completing this chapter, you will be able to:
