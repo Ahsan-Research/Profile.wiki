@@ -2,7 +2,6 @@
 
 
 ## **Table of Contents**
----
 
 ### [Chapter 1: Introduction to SQL and Relational Databases](#chapter-1-introduction-to-sql-and-relational-databases)  
 - [What is a Relational Database?](#what-is-a-relational-database)  
@@ -13,7 +12,6 @@
 - [Review Questions](#chapter-1-review-questions)  
 - [Exercises](#chapter-1-exercises)
 
----
 
 ### [Chapter 2: Database and Table Design](#chapter-2-database-and-table-design)  
 - [Creating Databases](#creating-databases)  
@@ -24,7 +22,6 @@
 - [Review Questions](#chapter-2-review-questions)  
 - [Exercises](#chapter-2-exercises)
 
----
 
 ### [Chapter 3: Basic Data Manipulation](#chapter-3-basic-data-manipulation)  
 - [SELECT Statement Fundamentals](#select-statement-fundamentals)  
@@ -35,7 +32,6 @@
 - [Review Questions](#chapter-3-review-questions)  
 - [Exercises](#chapter-3-exercises)
 
----
 
 ### [Chapter 4: Filtering and Sorting Data](#chapter-4-filtering-and-sorting-data)  
 - [WHERE Clause and Logical Operators](#where-clause-and-logical-operators)  
@@ -46,7 +42,6 @@
 - [Review Questions](#chapter-4-review-questions)  
 - [Exercises](#chapter-4-exercises)
 
----
 
 ### [Chapter 5: Advanced Querying](#chapter-5-advanced-querying)  
 - [Aggregate Functions: COUNT, SUM, AVG, MIN, MAX](#aggregate-functions)  
@@ -57,7 +52,6 @@
 - [Review Questions](#chapter-5-review-questions)  
 - [Exercises](#chapter-5-exercises)
 
----
 
 ### [Chapter 6: Joins and Relationships](#chapter-6-joins-and-relationships)  
 - [Understanding Table Relationships](#understanding-table-relationships)  
@@ -69,7 +63,6 @@
 - [Review Questions](#chapter-6-review-questions)  
 - [Exercises](#chapter-6-exercises)
 
----
 
 ### [Chapter 7: Subqueries and Common Table Expressions (CTEs)](#chapter-7-subqueries-and-common-table-expressions-ctes)  
 - [Scalar and Correlated Subqueries](#scalar-and-correlated-subqueries)  
@@ -80,7 +73,6 @@
 - [Review Questions](#chapter-7-review-questions)  
 - [Exercises](#chapter-7-exercises)
 
----
 
 ### [Chapter 8: Views and Table-Valued Functions](#chapter-8-views-and-table-valued-functions)  
 - [Creating and Using Views](#creating-and-using-views)  
@@ -91,7 +83,6 @@
 - [Review Questions](#chapter-8-review-questions)  
 - [Exercises](#chapter-8-exercises)
 
----
 
 ### [Chapter 9: Advanced Data Modification](#chapter-9-advanced-data-modification)  
 - [MERGE / UPSERT Operations](#merge-upsert-operations)  
@@ -102,8 +93,6 @@
 - [Review Questions](#chapter-9-review-questions)  
 - [Exercises](#chapter-9-exercises)
 
----
-
 ### [Chapter 10: Stored Procedures and Functions](#chapter-10-stored-procedures-and-functions)  
 - [Creating and Executing Procedures](#creating-and-executing-procedures)  
 - [Input, Output, and IN OUT Parameters](#parameters)  
@@ -113,7 +102,6 @@
 - [Review Questions](#chapter-10-review-questions)  
 - [Exercises](#chapter-10-exercises)
 
----
 
 ### [Chapter 11: Transactions and Concurrency](#chapter-11-transactions-and-concurrency)  
 - [ACID Properties](#acid-properties)  
@@ -125,7 +113,6 @@
 - [Review Questions](#chapter-11-review-questions)  
 - [Exercises](#chapter-11-exercises)
 
----
 
 ### [Chapter 12: Security and Permissions](#chapter-12-security-and-permissions)  
 - [Authentication vs. Authorization](#authentication-vs-authorization)  
@@ -138,8 +125,6 @@
 - [Review Questions](#chapter-12-review-questions)  
 - [Exercises](#chapter-12-exercises)
 
----
-
 ### [Chapter 13: Performance Tuning and Query Optimization](#chapter-13-performance-tuning-and-query-optimization)  
 - [Execution Plans](#execution-plans)  
 - [Indexing Strategies](#indexing-strategies)  
@@ -149,8 +134,6 @@
 - [Chapter Summary](#chapter-13-summary)  
 - [Review Questions](#chapter-13-review-questions)  
 - [Exercises](#chapter-13-exercises)
-
----
 
 ### [Chapter 14: Programmability and Advanced Features](#chapter-14-programmability-and-advanced-features)  
 - [Triggers](#triggers)  
@@ -162,7 +145,6 @@
 - [Review Questions](#chapter-14-review-questions)  
 - [Exercises](#chapter-14-exercises)
 
----
 
 ### [Chapter 15: Backup, Recovery, and Maintenance](#chapter-15-backup-recovery-and-maintenance)  
 - [Backup Types](#backup-types)  
@@ -173,7 +155,6 @@
 - [Review Questions](#chapter-15-review-questions)  
 - [Exercises](#chapter-15-exercises)
 
----
 
 ### [Chapter 16: DevOps and Automation](#chapter-16-devops-and-automation)  
 - [Version Controlling SQL Scripts](#version-controlling-sql-scripts)  
@@ -184,7 +165,6 @@
 - [Review Questions](#chapter-16-review-questions)  
 - [Exercises](#chapter-16-exercises)
 
----
 
 ### [Chapter 17: Ethics, Privacy, and Responsible Data Engineering](#chapter-17-ethics-privacy-and-responsible-data-engineering)  
 - [Data as a Human Right](#data-as-a-human-right)  
@@ -195,7 +175,6 @@
 - [Review Questions](#chapter-17-review-questions)  
 - [Exercises](#chapter-17-exercises)
 
----
 
 ### [Chapter 18: Infrastructure as Code and Cloud Databases](#chapter-18-infrastructure-as-code-and-cloud-databases)  
 - [Database Version Control Tools](#database-version-control-tools)  
@@ -207,8 +186,6 @@
 - [Review Questions](#chapter-18-review-questions)  
 - [Exercises](#chapter-18-exercises)
 
----
-
 ### [Chapter 19: Real-World Case Studies](#chapter-19-real-world-case-studies)  
 - [Event-Driven Architecture](#event-driven-architecture)  
 - [Real-Time Geospatial Systems](#real-time-geospatial-systems)  
@@ -218,8 +195,6 @@
 - [Chapter Summary](#chapter-19-summary)  
 - [Review Questions](#chapter-19-review-questions)  
 - [Exercises](#chapter-19-exercises)
-
----
 
 ### [Chapter 20: Careers and Certifications](#chapter-20-careers-and-certifications)  
 - [Career Paths](#career-paths)  
@@ -232,6 +207,7 @@
 - [Exercises](#chapter-20-exercises)
 
 ---
+
 
 # Chapter 1: Introduction to SQL and Relational Databases  
 *Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers*  
@@ -327,17 +303,6 @@ services:
 > **Security Note**:  
 > For U.S. healthcare/finance work, **never use default passwords** in CI/CD. Use secrets managers (HashiCorp Vault, AWS Secrets Manager).
 
----
-
-## <a id="your-first-query-across-platforms"></a>Your First Query Across Platforms
-
----
-
-## Syntax and Examples
-
-As a beginner, you usually **do not create the database yourself**. However, for reference, the following examples show **how professionals create databases** in different technologies.
-
----
 
 ## Syntax and Examples
 
