@@ -359,7 +359,11 @@ USE ECommerceDB;
 
 --- ED000
 
-### **Goal**: List active products over $100 — *securely, portably, and idiomatically*.
+### Simple Search
+
+**Requirement:**  
+List all active products with a price greater than **$100**.
+
 
 ✅ **1. T-SQL (SQL Server — Azure SQL Optimized)**  
 ```sql
@@ -385,36 +389,69 @@ WHERE Price > :min_price
 
 ✅ **3. Python (SQLAlchemy + Pandas — Cloud-Ready)**  
 ```python
-from sqlalchemy import create_engine, text
-import pandas as pd
 
-# ✅ Use IAM auth for RDS/Azure (no passwords!)
-engine = create_engine(
-    "mysql+pymysql://iam_user@prod-db.cluster-xyz.us-east-1.rds.amazonaws.com/sales",
-    connect_args={"ssl": {"ssl_ca": "/path/to/rds-ca.pem"}}
-)
+import sqlite3
 
-query = text("""
-    SELECT ProductID, Name, Price
-    FROM Products
-    WHERE Price > :min_price
-      AND IsActive = 1
-      AND COALESCE(IsTestRecord, 0) = 0
-""")
-df = pd.read_sql(query, engine, params={"min_price": 100.00})
-print(df.head())
+# Connect to the database (example: SQLite)
+# Replace 'ecommerce.db' with your actual database file
+connection = sqlite3.connect("ecommerce.db")
+cursor = connection.cursor()
+
+# Simple search query:
+# List all active products with price greater than $100
+query = """
+SELECT product_name, price
+FROM Products
+WHERE status = 'Active'
+  AND price > 100;
+"""
+
+cursor.execute(query)
+
+# Fetch and display results
+results = cursor.fetchall()
+for product_name, price in results:
+    print(f"Product: {product_name}, Price: ${price}")
+
+# Close connection
+connection.close()
+
 ```
 
 ✅ **4. MySQL (RDS Optimized)**  
 ```sql
--- ✅ Enable strict mode (required for PCI-DSS)
-SET sql_mode = 'STRICT_TRANS_TABLES,ONLY_FULL_GROUP_BY';
 
-SELECT ProductID, Name, Price
+import mysql.connector
+
+# Connect to MySQL database
+connection = mysql.connector.connect(
+    host="localhost",
+    user="your_username",
+    password="your_password",
+    database="ecommerce_db"
+)
+
+cursor = connection.cursor()
+
+# Simple search query:
+# List all active products with price greater than $100
+query = """
+SELECT product_name, price
 FROM Products
-WHERE Price > 100.00
-  AND IsActive = 1
-  AND IFNULL(IsTestRecord, 0) = 0;
+WHERE status = 'Active'
+  AND price > 100;
+"""
+
+cursor.execute(query)
+
+# Fetch and display results
+for product_name, price in cursor.fetchall():
+    print(f"Product: {product_name}, Price: ${price}")
+
+# Close connection
+cursor.close()
+connection.close()
+
 ```
 
 ---
