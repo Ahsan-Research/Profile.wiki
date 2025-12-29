@@ -2,12 +2,7 @@
 *Master Core Concepts with Implementations in T-SQL, PL/SQL, Python, and MySQL*
 
 
----
-
 ## **Table of Contents**
-
-
-
 ---
 
 ### [Chapter 1: Introduction to SQL and Relational Databases](#chapter-1-introduction-to-sql-and-relational-databases)  
@@ -360,7 +355,7 @@ GO
 -- Switch to the new database
 USE ECommerceDB;
 GO
-
+```
 ### ✅ 2. PL/SQL (Oracle)
 
 ```sql
@@ -371,6 +366,7 @@ GRANT CREATE SESSION, CREATE TABLE TO ecommerce;
 
 -- Connect as user `ecommerce` and begin working
 -- Connect as user `ecommerce` and begin working
+```
 
 ### ✅ 3. Python (with SQLAlchemy Core)
 
@@ -383,6 +379,7 @@ engine = create_engine(
 )
 
 engine.execute("CREATE DATABASE ECommerceDB")
+```
 
 ### ✅ 4. MySQL
 
@@ -394,7 +391,7 @@ COLLATE utf8mb4_unicode_ci;
 
 -- Switch to the database
 USE ECommerceDB;
-
+```
 
 --- ED000
 
