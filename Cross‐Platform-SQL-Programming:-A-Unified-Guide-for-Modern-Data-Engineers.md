@@ -509,7 +509,8 @@ Designing databases is like architecting a skyscraper – get the foundation wro
 
 Good database design is the foundation of reliable, efficient, and scalable applications. It transforms chaotic data into structured information that systems can use effectively. Below is an expanded breakdown of why design choices matter, with deeper explanations and real-world implications.
 
-#### **Theoretical Concept**  
+
+### **Theoretical Concept**  
 A database is a named container for related data objects (tables, views, procedures). Creating a database allocates physical storage and sets initial configuration (collation, filegroups, character set). While all RDBMS support this operation, syntax and options differ.
 
 ## **Core Principles of Good Database Design**
