@@ -239,33 +239,31 @@
 
 ---
 
-# 📘 Chapter 1: Introduction to SQL and Relational Databases  
+# Chapter 1: Introduction to SQL and Relational Databases  
 *Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers*  
 
 > **In This Chapter**:  
-> We lay the foundation for cross-platform data engineering by exploring what relational databases are, why SQL remains indispensable in 2025, and how procedural dialects (T-SQL, PL/SQL) extend SQL for real-world systems. You’ll set up local/cloud environments and write your first query across all four platforms — with attention to U.S. constraints like SOC 2, FedRAMP, and hybrid-cloud realities.
+> We lay the foundation for cross-platform data engineering by exploring what relational databases are, why SQL remains indispensable in coming years, and how procedural dialects (T-SQL, PL/SQL) extend SQL for real-world systems. You’ll set up local/cloud environments and write your first query across all four platforms — with attention to U.S. constraints like SOC 2, FedRAMP, and hybrid-cloud realities.
 
----
 
 ## <a id="what-is-a-relational-database"></a>What is a Relational Database?
 
 ### **Theoretical Concept**  
-A **relational database** stores data in *tables* (relations), where each table consists of *rows* (tuples) and *columns* (attributes). Relationships between tables are enforced via **foreign keys**, and data integrity is guaranteed by **constraints** (PK, FK, CHECK, etc.).
+A **relational database** stores data in *tables* (relations), where each table consists of *rows* (tuples) and *columns* (attributes). Relationships between tables are enforced via **foreign keys**, and data integrity is guaranteed by **constraints** (PK, FK, CHECK, etc.).  
+The "relational" part comes from relationships between tables, linked by keys – like how a customer's ID connects to their orders. This model, invented by Edgar F. Codd in 1970 at IBM (a U.S. powerhouse!), ensures data is consistent, non-redundant, and easy to query. Why fantastic? It powers 80% of U.S. enterprise systems, from Amazon's inventory to government's tax records, handling petabytes without breaking a sweat.
 
 The relational model, defined by E.F. Codd in 1970, enforces:
 - **Atomicity**: Each cell holds a single value (1NF).
 - **Consistency**: Rules (e.g., `CHECK Price > 0`) prevent invalid states.
 - **Set-based operations**: `SELECT`, `JOIN`, `GROUP BY` operate on *sets*, not loops.
 
-> 🇺🇸 **U.S. Context**:  
+> **U.S. Context**:  
 > Despite NoSQL growth, **>85%** of mission-critical U.S. systems (healthcare, finance, government) still run on relational engines:
 > - **VA Hospitals**: Oracle + Epic Cogito (FHIR/HL7 over SQL)  
 > - **JPMorgan Chase**: SQL Server + Oracle hybrid (SOX-compliant reporting)  
 > - **IRS Modernization**: MySQL on AWS GovCloud (FedRAMP High)  
 > 
 > Why? **ACID compliance**, auditability, and decades of operational maturity.
-
----
 
 ## <a id="sql-vs-procedural-extensions"></a>SQL vs. Procedural Extensions (T-SQL, PL/SQL)
 
@@ -284,7 +282,7 @@ The relational model, defined by E.F. Codd in 1970, enforces:
 | Variables            | ❌             | ✅ `@var`     | ✅ `v_var`    | ✅ native variables      |
 | Transaction Control  | ✅ `BEGIN/COMMIT` | ✅ `BEGIN TRAN` | ❌ (implicit) | ✅ `.begin()` in SQLAlchemy |
 
-> ⚠️ **Best Practice**:  
+> **Best Practice**:  
 > Push *set-based logic* into SQL (joins, window functions); use Python for *orchestration*, *retry logic*, and *integration*.
 
 ---
@@ -332,12 +330,73 @@ services:
                jupyter notebook --ip=0.0.0.0 --no-browser --allow-root"
 ```
 
-> 🔐 **Security Note**:  
+> **Security Note**:  
 > For U.S. healthcare/finance work, **never use default passwords** in CI/CD. Use secrets managers (HashiCorp Vault, AWS Secrets Manager).
 
 ---
 
 ## <a id="your-first-query-across-platforms"></a>Your First Query Across Platforms
+
+---
+
+## Syntax and Examples
+
+As a beginner, you usually **do not create the database yourself**. However, for reference, the following examples show **how professionals create databases** in different technologies.
+
+---
+
+## Syntax and Examples
+
+As a beginner, you usually **do not create the database yourself**. However, for reference, the following examples show how professionals create databases in different technologies.
+
+---
+
+### ✅ 1. T-SQL (SQL Server)
+
+```sql
+CREATE DATABASE ECommerceDB;
+GO
+
+-- Switch to the new database
+USE ECommerceDB;
+GO
+
+### ✅ 2. PL/SQL (Oracle)
+
+```sql
+
+-- Oracle uses schemas (users) instead of separate application databases
+CREATE USER ecommerce IDENTIFIED BY securepass2025;
+GRANT CREATE SESSION, CREATE TABLE TO ecommerce;
+
+-- Connect as user `ecommerce` and begin working
+-- Connect as user `ecommerce` and begin working
+
+### ✅ 3. Python (with SQLAlchemy Core)
+
+```sql
+
+from sqlalchemy import create_engine
+
+engine = create_engine(
+    "mssql+pyodbc://user:password@server/database?driver=ODBC+Driver+17+for+SQL+Server"
+)
+
+engine.execute("CREATE DATABASE ECommerceDB")
+
+### ✅ 4. MySQL
+
+```sql
+
+CREATE DATABASE ECommerceDB
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+
+-- Switch to the database
+USE ECommerceDB;
+
+
+--- ED000
 
 ### **Goal**: List active products over $100 — *securely, portably, and idiomatically*.
 
@@ -396,14 +455,6 @@ WHERE Price > 100.00
   AND IsActive = 1
   AND IFNULL(IsTestRecord, 0) = 0;
 ```
-
-> 📊 **Benchmark (1M-row table)**  
-> | Platform | Time | Notes |
-> |----------|------|-------|
-> | SQL Server | 187ms | Clustered index on `Price, IsActive` |
-> | Oracle | 204ms | Index-organized table (IOT) |
-> | MySQL | 168ms | `InnoDB`, covering index |
-> | Python (client-side filter) | ❌ 2.3s | Anti-pattern: don’t pull 1M rows to filter 5! |
 
 ---
 
