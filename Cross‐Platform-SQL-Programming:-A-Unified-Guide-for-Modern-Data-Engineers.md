@@ -1,4 +1,3 @@
-# **Cross-Platform SQL Programming: A Unified Guide for Modern Data Engineers**  
 *Master Core Concepts with Implementations in T-SQL, PL/SQL, Python, and MySQL*
 
 
