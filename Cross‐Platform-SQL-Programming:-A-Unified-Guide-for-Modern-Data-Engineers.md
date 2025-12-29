@@ -15,14 +15,16 @@
 
 ### [Chapter 2: Database Design Fundamentals: From Theory to Practice](#chapter-2-database-and-table-design)  
 - [Core Principles of Good Database Design](#creating-core-principale)  
-- [Creating Databases](#creating-databases)  
-- [Data Types Across Platforms](#data-types-across-platforms)  
+- [The Hidden Costs of Bad Design](#the-hidden-cost-of-bad-design)  
+- [Practical Steps Toward Good Design](#practical-steps-toward-good-design)  
+- [Design as a Foundation](#design-as-a-foundation)  
 - [Defining Tables](#defining-tables)  
 - [Constraints: PRIMARY KEY, FOREIGN KEY, CHECK, UNIQUE, DEFAULT](#constraints)  
 - [Chapter Summary](#chapter-2-summary)  
 - [Review Questions](#chapter-2-review-questions)  
 - [Exercises](#chapter-2-exercises)
 
+---ED000
 
 ### [Chapter 3: Basic Data Manipulation](#chapter-3-basic-data-manipulation)  
 - [SELECT Statement Fundamentals](#select-statement-fundamentals)  
@@ -891,13 +893,33 @@ This chapter covered the universal principles of database and table design, emph
 2. **Constraint Comparison**: Implement a `CHECK` constraint that ensures `Credits` is between 1 and 5 in each dialect.  
 3. **Python Abstraction**: Use SQLAlchemy to define the `Courses` table and generate DDL for SQL Server and MySQL.
 
----
+
+---ED000
 
 ## <a id="chapter-3-basic-data-manipulation"></a>Chapter 3: Basic Data Manipulation
 
-Once tables exist, you insert, retrieve, update, and delete data using DML (Data Manipulation Language). This chapter explores core operations with cross-platform implementations.
 
+
+> **In This Chapter**:  
+> Designing robust database structures is the foundation of reliable data systems. This chapter covers how to define databases, select appropriate data 
+Data manipulation forms the core of database interaction—it's how we create, read, update, and delete information. Mastering these fundamental operations is essential for anyone working with databases. This chapter will guide you through the essential commands that form the foundation of data manipulation: SELECT, INSERT, UPDATE, DELETE, and how to handle special cases like NULL values and auto-incrementing columns.
 ---
+
+### Welcome to the Heart of Data Engineering
+
+Welcome to the heart of **data engineering action**, beginners! Imagine you are the behind-the-scenes wizard at a booming U.S. company—  
+inserting real-time ride requests for **Uber in Los Angeles**, updating inventory for a **Texas warehouse during the holiday rush**, or deleting outdated records to stay **CCPA-compliant in California**.
+
+Basic data manipulation—**SELECT, INSERT, UPDATE, DELETE**, handling **NULL values**, and **auto-incrementing columns**—becomes your everyday superpower.
+
+In **2025’s explosive U.S. data landscape**, where data volumes grow by **50% yearly** and **AI systems demand flawless inputs** for training models, mastering these operations prevents costly disasters  
+(think **millions of dollars lost due to a single bad UPDATE**).
+
+In this chapter, we explain theory **gently and clearly** using relatable analogies, **U.S.-centric real-world examples**, crystal-clear visuals, and **beginner-friendly code** across all major platforms.
+
+By the end, you will manipulate data **confidently and safely**—ready to step into an **$85K+ entry-level data role** with confidence.
+
+
 
 ### <a id="select-statement-fundamentals"></a>SELECT Statement Fundamentals
 
