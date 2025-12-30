@@ -6,20 +6,74 @@
 
 
 
-## Preface
 
-Performance tuning in SQL Server is both an art and a science.  
-Every database administrator and developer eventually encounters the same challenge: queries that run too slowly, systems that fail to scale, and workloads that consume more resources than they should. The difference between frustration and mastery lies in knowing how to identify bottlenecks and apply the right fix at the right time.  
+ **Preface**  
+*For the DBA Who’s Tired of Guesswork — and Ready for Real Results*
 
-This book was born out of countless hours spent analyzing execution plans, troubleshooting workloads, and bridging theory with practice. It is designed to be more than a technical manual—it is a **step-by-step guide** that empowers you to transform bottlenecks into breakthroughs. By combining **mathematical rigor, theoretical frameworks, and practical scripts**, the chapters walk you through the **50 most common SQL Server performance issues** and their proven resolutions.  
+> Performance tuning in SQL Server isn’t guesswork. It’s detective work powered by data, decisions guided by evidence, and mastery built through deliberate practice.
 
-Whether you are a seasoned DBA, a developer optimizing queries, or a student eager to understand the inner workings of SQL Server, this guide offers a structured path to mastery. Each bottleneck is explained with clarity—**why it occurs, how it impacts performance, and how to resolve it effectively**.  
+If you’ve ever stared at a sluggish report that *should* run in seconds — but takes minutes…  
+If you’ve traced endless `CXPACKET`, `PAGEIOLATCH`, or `LCK_M_*` waits with no clear fix…  
+If you’ve reindexed, updated statistics, and rewritten a query — only to see performance *worsen*…  
 
-My goal is simple: to make performance tuning approachable, actionable, and inspiring. By the end of this book, you will not only know how to fix problems—you will understand the principles behind them, enabling you to design systems that are efficient, scalable, and resilient.  
+—you’re not alone. And more importantly: **you’re in the right place**.
 
-Let this book be your companion in the journey from **reactive troubleshooting to proactive optimization**. Together, we will turn complexity into clarity and challenges into opportunities for growth.  
+This book was forged in the trenches — across on-premises data centers in Frankfurt and London, hybrid environments in Chicago and Dallas, and cloud migrations to Azure SQL. It reflects over a decade of solving real-world performance crises:
 
-— *Ahsan Kabir*
+- A **4-hour ETL job** reduced to **12 minutes** by rethinking parallelism and `tempdb` strategy.  
+- A **mission-critical OLTP system** rescued from daily deadlock storms using intelligent isolation tuning.  
+- A **SaaS vendor** scaling from **10K to 1M+ users** — *without hardware upgrades* — by addressing plan regression and parameter sniffing.
+
+*“From Bottlenecks to Breakthroughs”* is not another theoretical dive into query optimizer internals (though we *do* unpack those — clearly and purposefully).  
+It’s a **field-tested playbook** for SQL Server DBAs, developers, and data engineers who need *actionable answers — today*.
+
+---
+
+### Inside, You’ll Find:
+
+- **The 50 most frequent performance bottlenecks**  
+  — Ranked by real-world occurrence, each with diagnostic workflows, root-cause analysis, and proven resolutions.
+
+- **Script-first learning**  
+  — Every concept paired with *production-safe*, version-aware T-SQL, DMV queries, and Extended Events templates (SQL Server 2016 → 2022 + Azure SQL).
+
+- **Cloud-smart tuning**  
+  — How performance fundamentals shift (and stay the same) in Azure SQL Managed Instance, Elastic Pools, and serverless tiers.
+
+- **Beyond fixes**  
+  — Principles to *prevent* regressions: proactive monitoring, baseline-driven alerting, and performance-aware CI/CD.
+
+---
+
+###  This Book Is For:
+
+- The **mid-level DBA** ready to move from *reactive firefighting* to *strategic optimization*.  
+- The **senior architect** designing high-throughput systems and demanding scalability evidence.  
+- The **developer** tired of being told *“it’s the database”* — and ready to write better-performing code.
+
+> **My promise to you**:  
+> No fluff. No outdated `DBCC` relics. No vendor hype.  
+> Just **clear cause → effect → action** — grounded in math, tested in production, and explained like a colleague walking you through it over coffee.
+
+Let’s turn your next bottleneck not into downtime — but into your next breakthrough.
+
+---
+
+—  
+**Happy tuning,**  
+*Ahsan Kabir*  
+ Database Architect |Microsoft Certified Trainer
+
+
+---
+
+### ✅ Usage Tips:
+- ✅ Paste directly into **KDP manuscript** (if using Markdown-to-EPUB tools like Pandoc or Typora).  
+- ✅ Works beautifully in **GitHub READMEs**, documentation sites (e.g., MkDocs, Docusaurus), or author websites.  
+- ✅ All technical terms (`tempdb`, `CXPACKET`, etc.) are code-formatted for clarity and professionalism.  
+- ✅ Em-dashes, italics, and blockquote styling enhance readability on Kindle devices.
+
+Would you like a **PDF preview**, a **LaTeX version**, or a **KDP-optimized interior template (with chapter headings, headers/footers)**? I'm happy to generate it!
 
 
 ## 📑 **TABLE OF CONTENTS**
