@@ -102,6 +102,8 @@
   - [10.8 Future Directions: Where Alignment Is Headed](#108-future-directions-where-alignment-is-headed)
   - [10.9 Final Thoughts: The Path Forward](#109-final-thoughts-the-path-forward)
 
+
+
 ## **Chapter 1: Introduction to Reinforcement Learning**
 
 ### **1.1 What Is Reinforcement Learning? Learning Through Experience**
