@@ -1,3 +1,6 @@
+
+
+
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><p>Absolutely — here is your <strong>front‑matter content rewritten in clean, GitHub‑friendly Markdown (MD)</strong> format.<br>
@@ -69,7 +72,7 @@ G_t | Return (sum of discounted rewards)
 <hr>
 <h1>Reinforcement Learning Roadmap (Full‑Page Visual)</h1>
 <p>A text‑based roadmap that renders cleanly in GitHub Wiki:</p>
-<pre><code>                    ┌──────────────────────────┐
+<pre><code>         ┌──────────────────────────┐
                     │   PART I: FOUNDATIONS    │
                     └──────────────────────────┘
                          ↓ MDPs
@@ -176,6 +179,52 @@ But the following basics help:</p>
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+
+# Reinforcement Learning Book — Table of Contents
+
+## Front Matter
+- Preface
+- How to Use This Book
+- Mathematical Notation Quick Reference
+- Reinforcement Learning Roadmap (Full‑Page Visual)
+- Prerequisites & Study Tips
+
+---
+
+## Part I — Foundations of Reinforcement Learning
+1. **Chapter 1 — Introduction to Reinforcement Learning**
+2. **Chapter 2 — Multi‑Armed Bandits**
+3. **Chapter 3 — Markov Decision Processes (MDPs)**
+4. **Chapter 4 — Dynamic Programming**
+5. **Chapter 5 — Monte Carlo Methods**
+
+---
+
+## Part II — Core Learning Methods
+6. **Chapter 6 — Temporal Difference Learning**
+7. **Chapter 7 — Function Approximation**
+8. **Chapter 8 — Policy Gradient Methods**
+9. **Chapter 9 — Deep Q‑Learning (DQN)**
+10. **Chapter 10 — Advanced Actor–Critic Methods (A2C, A3C, PPO, TRPO)**
+
+---
+
+## Part III — Advanced & Modern RL
+11. **Chapter 11 — Model‑Based Reinforcement Learning**
+12. **Chapter 12 — Exploration Strategies**
+13. **Chapter 13 — Continuous Control (DDPG, TD3, SAC)**
+14. **Chapter 14 — Multi‑Agent Reinforcement Learning**
+15. **Chapter 15 — Reward Design & Reward Shaping**
+
+---
+
+## Part IV — Practical RL, Safety & Future Directions
+16. **Chapter 16 — Training Stability & Practical Tricks**
+17. **Chapter 17 — Real‑World RL Applications**
+18. **Chapter 18 — Safety, Ethics & Responsible RL**
+19. **Chapter 19 — Future Directions in RL**
+20. **Chapter 20 — Final Summary & Roadmap for Learners**
 
 
 # ⭐ PART I — FOUNDATIONS
