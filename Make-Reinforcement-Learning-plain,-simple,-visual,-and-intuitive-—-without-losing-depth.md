@@ -2431,7 +2431,7 @@ The journey ahead is full of discovery. **Go build something amazing.**
 
 ---------------------
 
-```
+
 # Appendices
 
 ---
@@ -2759,7 +2759,7 @@ Hit wall: -0.01
 ---
 
 # End of Appendices
-```
+
 
 ---
 
