@@ -1,9 +1,8 @@
 
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><p>Absolutely — here is your <strong>front‑matter content rewritten in clean, GitHub‑friendly Markdown (MD)</strong> format.<br>
-Everything is formatted to render perfectly in <strong>GitHub Wiki</strong>, including headings, lists, tables, and code blocks.</p>
-<p>You can <strong>copy‑paste directly</strong> into your GitHub Wiki page.</p>
+<!--StartFragment--><html><head></head><body><p></strong> <br>
+
 <hr>
 <h1>Preface</h1>
 <p>Reinforcement Learning (RL) is one of the most exciting areas of modern artificial intelligence. It sits at the intersection of learning, decision‑making, control, and exploration. Yet for many learners, RL can feel intimidating — full of equations, algorithms, and abstract concepts.</p>
@@ -39,22 +38,38 @@ Everything is formatted to render perfectly in <strong>GitHub Wiki</strong>, inc
 <h3>7. Experiment as you learn</h3>
 <p>Try implementing small algorithms as you progress.</p>
 <hr>
-<h1>Mathematical Notation Quick Reference</h1>
 
-Symbol | Meaning
--- | --
-s | State
-a | Action
-r | Reward
-γ | Discount factor
-`π(a | s)` | Policy (probability of taking action a in state s)
-V(s) | State‑value function
-Q(s,a) | Action‑value function
-G_t | Return (sum of discounted rewards)
-`P(s' | s,a)` | Transition probability
-θ | Neural network parameters
-α | Learning rate
-δ | TD error
+
+# Mathematical Notation Quick Reference
+
+This section summarizes the core mathematical symbols used throughout the book.  
+Each symbol includes a short, clear explanation to help beginners understand RL notation quickly.
+
+---
+
+## Core Symbols and Their Meanings
+
+| Symbol | Meaning | Explanation |
+|--------|---------|-------------|
+| s | State | A description of the current situation the agent is in. |
+| a | Action | A choice the agent can take when in a state. |
+| r | Reward | Feedback signal received after taking an action. |
+| γ | Discount factor | Determines how much future rewards matter (0 = only immediate reward, close to 1 = long-term planning). |
+| π(a\|s) | Policy | The probability of taking action **a** when in state **s**. Defines the agent’s behavior. |
+| V(s) | State-value function | Expected return (future rewards) starting from state **s** and following policy π. |
+| Q(s,a) | Action-value function | Expected return starting from state **s**, taking action **a**, then following policy π. |
+| G_t | Return | The total discounted reward from time step **t** onward. |
+| P(s' \| s,a) | Transition probability | Probability of moving to next state **s'** when taking action **a** in state **s**. |
+| θ | Neural network parameters | The weights of a function approximator (e.g., a neural network). |
+| α | Learning rate | Controls how big each update step is during learning. |
+| δ | TD error | Difference between predicted value and updated estimate (used in TD learning). |
+
+---
+
+## Key Equations
+
+### Return (Total Discounted Reward)
+
 
 
 <h3>Key Equations</h3>
@@ -67,6 +82,189 @@ G_t | Return (sum of discounted rewards)
 <p><strong>TD Error</strong></p>
 <pre><code>δ = r + γ V(s') - V(s)
 </code></pre>
+
+
+---
+
+# Reinforcement Learning Visual Cheat Sheet (ASCII Edition)
+
+This cheat sheet gives you quick, visual, text‑based diagrams for the most important RL concepts.  
+All diagrams are ASCII‑friendly and render cleanly in GitHub Wiki.
+
+---
+
+# 1. RL Interaction Loop
+
+      +--------------+
+      | Environment  |
+      +------+-------+
+             | state s_t
+             v
+       +-----------+
+       |   Agent   |
+       +-----+-----+
+             | action a_t
+             v
+      +--------------+
+      | Environment  |
+      +------+-------+
+             | reward r_t, next state s_{t+1}
+             v
+
+---
+
+# 2. Policy vs Value Functions
+
+## Policy π(a|s)
+        State s
+           |
+           v
+     +-------------+
+     |  Policy π   |
+     +------+------+ 
+            |
+            v
+        Action a
+
+## Value Function V(s)
+        State s
+           |
+           v
+     +-------------+
+     |  V(s)       |
+     +-------------+
+
+## Q-Function Q(s,a)
+        (s, a)
+           |
+           v
+     +-------------+
+     |  Q(s,a)     |
+     +-------------+
+
+---
+
+# 3. Bellman Equations (Visual)
+
+## State-Value Bellman Backup
+        +----------------+
+        |  V(s)          |
+        +--------+-------+
+                 |
+                 v
+       sum over actions a
+                 |
+                 v
+       sum over next states s'
+                 |
+                 v
+   r(s,a) + γ * V(s')
+
+## Action-Value Bellman Backup
+        +----------------+
+        |   Q(s,a)       |
+        +--------+-------+
+                 |
+                 v
+       sum over next states s'
+                 |
+                 v
+   r(s,a) + γ * V(s')
+
+---
+
+# 4. Policy Iteration (Flow Diagram)
+
+     +---------------------+
+     |  Policy Evaluation  |
+     +----------+----------+
+                |
+                v
+     +---------------------+
+     |  Policy Improvement |
+     +----------+----------+
+                |
+                +----------------------+
+                |                      |
+                +------ repeat --------+
+
+---
+
+# 5. Value Iteration (Flow Diagram)
+
+     +---------------------+
+     |  Value Update       |
+     |  V(s) = max_a(...)  |
+     +----------+----------+
+                |
+                v
+     +---------------------+
+     |  Convergence Check  |
+     +----------+----------+
+                |
+                +---- repeat ----+
+
+---
+
+# 6. Actor–Critic Architecture
+
+        +-----------+
+        |  State s  |
+        +-----+-----+
+              |
+     +--------+--------+
+     |                 |
++----------+     +-----------+
+|  Actor   |     |  Critic   |
+| π(a|s)   |     |  V(s)     |
++----+-----+     +-----+-----+
+     | action a         | value estimate
+     v                  v
+
+---
+
+# 7. DQN Architecture (Deep Q-Network)
+
+        State s
+           |
+           v
+     +-------------------+
+     |  Neural Network   |
+     +-------------------+
+           |
+           v
+   +-----------------------------+
+   | Q(s,a1), Q(s,a2), ..., Q(s,an) |
+   +-----------------------------+
+
+---
+
+# 8. Experience Replay Buffer
+
+     +---------------------------+
+     |   Replay Buffer D         |
+     +---------------------------+
+     | (s, a, r, s')             |
+     | (s, a, r, s')             |
+     | (s, a, r, s')             |
+     | ...                       |
+     +---------------------------+
+
+---
+
+# 9. Multi-Agent RL (CTDE)
+
+          +----------------------+
+          |  Centralized Critic  |
+          |  sees all states     |
+          |  and all actions     |
+          +----------+-----------+
+                     |
+   +-----------------+-----------------+
+   |                 |                 |
++------+         +------+         +------+
+|Agent1|         |Agent2|   ...   |Agent
+
 <hr>
 <h1>Reinforcement Learning Roadmap (Full‑Page Visual)</h1>
 <p>A text‑based roadmap that renders cleanly in GitHub Wiki:</p>
