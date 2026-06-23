@@ -3,7 +3,7 @@
 
 
 
-# Claude: A Beginner's Guide to Your AI Assistant
+# AGENTIC ENGINEERING WITH CLAUDE
 
 
 
