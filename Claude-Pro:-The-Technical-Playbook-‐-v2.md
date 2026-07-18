@@ -2805,6 +2805,8 @@ def safe_claude_call(prompt: str, max_retries=3):
 Prompt Injection Defense & Re-hydration Timing
 The most critical requirement for high-security applications (such as HIPAA-compliant medical parsers) is the separation of sanitization layers
 
+```
+
 graph LR
     A[Raw Input] --> B[Sanitization Proxy]
     B --> |Strips PII| C{Redaction Engine}
@@ -2818,6 +2820,7 @@ graph LR
     D -.-> I
     I --> |Restore PII| K[Secure Enterprise App]
 
+```
 
 The Rule of Sequential Re-hydration: Dynamic customer tracking IDs or personal profile parameters must never be passed to the LLM core. They are stripped at the edge by the proxy layer, mapped locally to secure placeholder identifiers (e.g., [CLIENT_REF_001]), and re-hydrated only after the final output generation has successfully passed post-extraction validation checks.
 
