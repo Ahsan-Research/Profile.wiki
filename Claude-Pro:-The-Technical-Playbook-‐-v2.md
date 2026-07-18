@@ -428,6 +428,8 @@ D) Log and send.
 ### 2. Core Concepts
 
 **The Messages API is Stateless:** You must pass entire history each turn. For GDPR, history may contain personal data - manage lifecycle.
+The Anthropic API revolves around the Messages API, which is fundamentally stateless. You must pass the entire conversation history with every request. In high-throughput enterprise systems, connection pooling and structured logging are mandatory operational requirements.  Every request requires the x-api-key and the anthropic-version header. The SDKs handle this automatically, but production environments must explicitly expand the underlying client connection pool limits to handle high concurrency without socket exhaustion. Furthermore, standard text logging must be replaced with structured JSON logs containing trace IDs and token metrics to allow seamless ingestion into observability dashboards like Datadog or AWS CloudWatch.
+
 
 **Direct API vs Bedrock - Critical Decision for US/EU:**
 
@@ -1270,6 +1272,8 @@ run();
 
 Standard RAG relies on vector databases to retrieve relevant text chunks for a query. However, Claude's massive context window often makes traditional chunking obsolete. We define **"Large-Context RAG"** as injecting the entire document stack into the prompt (with cache headers) to achieve superior semantic synthesis compared to losing nuance in fragmented chunks.
 
+Standard RAG relies on vector databases to split documents into static fragments. However, this fragmentation breaks cross-page dependencies and context references. Claude's large context window coupled with prompt caching allows architects to choose between Vector Chunks and Full-Context Injection based on systemic tradeoffs.  Hybrid RAG vs. Chunking BenchmarksWhen data layers fall below 150,000 tokens, traditional chunking limits performance. Claude's ephemeral cache allows reading pre-compiled data at a 90% discount ($0.30 per million tokens) compared to base ingestion rates.
+
 **When to use which:**
 *   **Pure Vector RAG (Top 5 chunks):** When corpus is 10M+ tokens and cost is critical.
 *   **Large-Context RAG (Full doc cached):** When corpus is <150k tokens and accuracy is critical. Retains cross-page references.
@@ -2051,6 +2055,21 @@ Ready for PDF/Docx conversion or direct import to your publishing pipeline.
 ### 2. Core Concepts
 
 Generative models are trained on the statistical average of all human writing, which means default output is often a cliché. Professional creator use requires **negative constraints** — explicit instructions on what model is forbidden to do.
+Large language models are inherently biased toward safe, statistically average phrasing—resulting in clichéd creative scripts. To break free from these structural patterns, creator workflows must rely on Negative Constraints and explicit Storyboarding Direction.
+
+Storyboarding & Visual Generation Workflows
+Claude is an exceptional architectural prompt generator for diffusion engines (e.g., Midjourney or DALL-E). By constructing a multi-track generation prompt, Claude maps out structural visual details (camera tracking paths, lens selection, lighting directions) paired directly alongside spoken audio timelines
+
+<system_constraints>
+You are a cinematic storyboard director. Convert the input concept into a production shot list.
+For each shot, you must provide a highly descriptive image prompt optimized for a diffusion model.
+Banned abstract adjectives: beautiful, futuristic, innovative, amazing.
+Required focus: Use concrete spatial positioning, volumetric lighting, and camera lens specifications.
+</system_constraints>
+
+<input_concept>
+A high-contrast, atmospheric shot of a brutalist concrete tower rising out of dense fog.
+</input_concept>
 
 **The SCAMPER Ideation Engine:**
 Creators use SCAMPER (Substitute, Combine, Adapt, Modify, Put to another use, Eliminate, Reverse) to iterate stale ideas. Instruct Claude to apply SCAMPER to a seed idea to generate 10 variations with different structural angles.
@@ -2782,6 +2801,23 @@ def safe_claude_call(prompt: str, max_retries=3):
 ### 2. Core Concepts
 
 **Constitutional AI:** Two-phase training (SL + RLAIF) where Claude evaluates own outputs against constitution (UN Declaration of Human Rights, etc.). Unlike pure RLHF, more resistant to jailbreaks and more predictable refusal behavior.
+
+Prompt Injection Defense & Re-hydration Timing
+The most critical requirement for high-security applications (such as HIPAA-compliant medical parsers) is the separation of sanitization layers
+
+graph LR
+    A[Raw Input] --> B[Sanitization Proxy]
+    B --> |Strips PII| C{Redaction Engine}
+    C --> D[Encrypted Ledger]
+    C --> E[Anonymized Prompt]
+    E --> F[Validator Gate / Haiku]
+    F -- Pass --> G((Claude Sonnet 5))
+    F -- Fail (Injection) --> J[Alert Security]
+    G --> H[Anonymized JSON Output]
+    H --> I[Re-hydration Proxy]
+    D -.-> I
+    I --> |Restore PII| K[Secure Enterprise App]
+
 
 **Why Enterprises Prefer Claude for Regulated Industries:**
 *   Built-in safety as secondary guardrail behind your regex
