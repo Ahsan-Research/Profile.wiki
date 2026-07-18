@@ -2,8 +2,8 @@
 ### From API to Enterprise Deployment
 
 ---
+<img width="1393" height="2209" alt="image" src="https://github.com/user-attachments/assets/1dd29547-467f-4f08-bc19-d59a86e0c9c3" />
 
-### TITLE PAGE
 
 # Claude Pro: The Technical Playbook
 ## From API to Enterprise Deployment
@@ -71,6 +71,11 @@ Technical Review by: Enterprise AI Architecture Board
 
 ### Professional Summary
 
+Ahsan Kabir is an Assistant Professor, AI entrepreneur, and enterprise architect with over 20 years of experience building production-grade systems for global enterprises.
+
+He serves as Assistant Professor at Bangladesh University of Business and Technology (BUBT) and as Chief Technology Officer at Country Formation Inc., where he leads the software solutions team driving enterprise AI adoption.
+
+A ten-time Microsoft Most Valuable Professional (MVP), his work sits at the intersection of Generative AI, Data Platforms, and Enterprise Cloud. Author of research on autonomous LLM alignment including SPAN-CM and AROP, and mentor to 500+ engineers and students advancing AI literacy in emerging economies, his focus is practical: RAG, agentic workflows, Model Context Protocol, and the governance required to build real-world AI systems that ship, scale, and stay compliant.
 
 
 ---
