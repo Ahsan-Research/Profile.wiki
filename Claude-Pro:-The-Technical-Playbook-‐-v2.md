@@ -2819,6 +2819,9 @@ graph LR
     I --> |Restore PII| K[Secure Enterprise App]
 
 
+The Rule of Sequential Re-hydration: Dynamic customer tracking IDs or personal profile parameters must never be passed to the LLM core. They are stripped at the edge by the proxy layer, mapped locally to secure placeholder identifiers (e.g., [CLIENT_REF_001]), and re-hydrated only after the final output generation has successfully passed post-extraction validation checks.
+
+
 **Why Enterprises Prefer Claude for Regulated Industries:**
 *   Built-in safety as secondary guardrail behind your regex
 *   SOC2 Type II, HIPAA via BAA available on Scale/Enterprise tiers
