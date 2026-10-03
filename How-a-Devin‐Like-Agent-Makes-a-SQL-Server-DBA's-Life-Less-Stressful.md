@@ -1,5 +1,6 @@
 # Less Firefighting, More Coffee
 
+<img width="572" height="1024" alt="image" src="https://github.com/user-attachments/assets/61c1d479-18f4-448a-a4b1-ca25ebfb82e3" />
 
 **By Ahsan Kabir**
 Principal Consultant IT at Country Formation Inc
