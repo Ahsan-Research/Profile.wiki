@@ -29,19 +29,21 @@ Database administration involves significant risk. Always test scripts, automati
   - [The Evolution: From Clippy to a Full Ecosystem](#the-evolution-from-clippy-to-a-full-ecosystem)
   - [Three Ways an Agent Makes Your Life Less Stressful](#three-ways-a-devin-like-agent-makes-your-life-way-less-stressful)
   - [The New Architecture: We Need Rules, Not Magic](#the-new-architecture-we-need-rules-not-magic)
-- [Chapter 1: 🚀 Kickstart Your AI Superpowers](#chapter-1--kickstart-your-ai-superpowers--securely-connect-devin-to-sql-server-via-mcp)
-- [Chapter 2: ✍️ From Messy to Masterpiece](#chapter-2--from-messy-to-masterpiece--ai-powered-t-sql-generation--legacy-code-refactoring)
-- [Chapter 3: 🔥 Crush Performance Bottlenecks](#chapter-3--crush-performance-bottlenecks--real-time-diagnostics--query-tuning-with-devin)
-- [Chapter 4: ⚙️ Automate Everything](#chapter-4--automate-everything--powershell-scripts-fleet-health-checks--maintenance-with-devin)
-- [Chapter 5: 🛡️ Always On Mastery](#chapter-5--always-on-mastery--availability-groups-failover-runbooks--dr-automation)
-- [Chapter 6: 🔒 Lock Down Security](#chapter-6--lock-down-security--permission-audits-least-privilege-fixes--compliance-scripting)
-- [Chapter 7: 🚀 Scale Like a Pro](#chapter-7--scale-like-a-pro--schema-migrations-parallel-agents--reusable-dba-playbooks)
+- [Day 1: 🚀 Kickstart Your AI Superpowers](#day-1--kickstart-your-ai-superpowers--securely-connect-devin-to-sql-server-via-mcp)
+- [Day 2: ✍️ From Messy to Masterpiece](#day-2--from-messy-to-masterpiece--ai-powered-t-sql-generation--legacy-code-refactoring)
+- [Day 3: 🔥 Crush Performance Bottlenecks](#day-3--crush-performance-bottlenecks--real-time-diagnostics--query-tuning-with-devin)
+- [Day 4: ⚙️ Automate Everything](#day-4--automate-everything--powershell-scripts-fleet-health-checks--maintenance-with-devin)
+- [Day 5: 🛡️ Always On Mastery](#day-5--always-on-mastery--availability-groups-failover-runbooks--dr-automation)
+- [Day 6: 🔒 Lock Down Security](#day-6--lock-down-security--permission-audits-least-privilege-fixes--compliance-scripting)
+- [Day 7: 🚀 Scale Like a Pro](#day-7--scale-like-a-pro--schema-migrations-parallel-agents--reusable-dba-playbooks)
 - [Conclusion & Pro Tips](#conclusion--pro-tips)
 
 ---
 
 
-# Chapter 1: 🚀 Kickstart Your AI Superpowers — Securely Connecting Devin AI to SQL Server via MCP & Building Your DBA Knowledge Base
+# Day 1: 🚀 Kickstart Your AI Superpowers — Securely Connecting Devin AI to SQL Server via MCP & Building Your DBA Knowledge Base
+
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/c15f7692-8046-479d-b12c-d89b5ad96fb9" />
 
 ---
 
@@ -185,7 +187,7 @@ Devin will connect via the MCP bridge, query system catalog views (`sys.database
 
 ---
 
-# Chapter 2: ✍️ From Messy to Masterpiece — AI-Powered T-SQL Generation, Review & Legacy Stored Procedure Refactoring with Devin
+# Day 2: ✍️ From Messy to Masterpiece — AI-Powered T-SQL Generation, Review & Legacy Stored Procedure Refactoring with Devin
 
 ---
 
@@ -426,7 +428,7 @@ WHERE Legacy.DiscountAmount <> Modern.DiscountAmount;
 
 ---
 
-# Chapter 3: 🔥 Crush Performance Bottlenecks — Real-Time Diagnostics from Wait Stats to Deadlock Graphs Using Devin AI
+# Day 3: 🔥 Crush Performance Bottlenecks — Real-Time Diagnostics from Wait Stats to Deadlock Graphs Using Devin AI
 
 ---
 
@@ -587,7 +589,7 @@ If connected to your instance via the Model Context Protocol (MCP), ask Devin to
 
 ---
 
-# Chapter 4: ⚙️ Automate Everything — Build Rock-Solid PowerShell Scripts, Fleet Health Checks & Maintenance Jobs Using Devin AI
+# Day 4: ⚙️ Automate Everything — Build Rock-Solid PowerShell Scripts, Fleet Health Checks & Maintenance Jobs Using Devin AI
 
 ---
 
@@ -826,7 +828,7 @@ In Devin, select **Save as Playbook** and title the workflow: **"Daily Fleet Hea
 
 ---
 
-# Chapter 5: 🛡️ Always On Mastery — Map AGs, Generate Failover Runbooks & Automate Disaster Recovery with Devin AI
+# Day 5: 🛡️ Always On Mastery — Map AGs, Generate Failover Runbooks & Automate Disaster Recovery with Devin AI
 
 ---
 
@@ -1067,7 +1069,7 @@ In Devin, select **Save as Playbook** and title the workflow: **"AG Failover Run
 
 ---
 
-# Chapter 6: 🔒 Lock the Doors — Automated Security Audits, Least-Privilege Remediation & Orphaned User Cleanup with Devin AI
+# Day 6: 🔒 Lock the Doors — Automated Security Audits, Least-Privilege Remediation & Orphaned User Cleanup with Devin AI
 
 ---
 
@@ -1264,7 +1266,7 @@ GO
 
 ---
 
-# Chapter 7: 🚀 Scale Like a Pro — Large-Scale Schema Migrations, Parallel Devin Agents & Building Team Playbooks for SQL Server DBAs
+# Day 7: 🚀 Scale Like a Pro — Large-Scale Schema Migrations, Parallel Devin Agents & Building Team Playbooks for SQL Server DBAs
 
 ---
 
