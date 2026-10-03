@@ -190,6 +190,8 @@ Devin will connect via the MCP bridge, query system catalog views (`sys.database
 # Day 2: ✍️ From Messy to Masterpiece — AI-Powered T-SQL Generation, Review & Legacy Stored Procedure Refactoring with Devin
 
 ---
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/4ba33f0b-53c2-4fdc-b01d-d4103fd1e4b5" />
+
 
 ## 2.1 Executive Overview & Core Objectives
 
@@ -431,6 +433,8 @@ WHERE Legacy.DiscountAmount <> Modern.DiscountAmount;
 # Day 3: 🔥 Crush Performance Bottlenecks — Real-Time Diagnostics from Wait Stats to Deadlock Graphs Using Devin AI
 
 ---
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/c76f1e90-f9a3-4398-abf5-db3734e744f0" />
+
 
 ## 3.1 Executive Overview & Core Objectives
 
@@ -592,6 +596,9 @@ If connected to your instance via the Model Context Protocol (MCP), ask Devin to
 # Day 4: ⚙️ Automate Everything — Build Rock-Solid PowerShell Scripts, Fleet Health Checks & Maintenance Jobs Using Devin AI
 
 ---
+
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/3e432c8e-59d7-4cbb-8750-0e35670b49ac" />
+
 
 ## 4.1 Executive Overview & Core Objectives
 
@@ -831,6 +838,9 @@ In Devin, select **Save as Playbook** and title the workflow: **"Daily Fleet Hea
 # Day 5: 🛡️ Always On Mastery — Map AGs, Generate Failover Runbooks & Automate Disaster Recovery with Devin AI
 
 ---
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/d9793477-7396-4df4-b50f-8b5eb660918f" />
+
+
 
 ## 5.1 Executive Overview & Core Objectives
 
@@ -1072,6 +1082,9 @@ In Devin, select **Save as Playbook** and title the workflow: **"AG Failover Run
 # Day 6: 🔒 Lock the Doors — Automated Security Audits, Least-Privilege Remediation & Orphaned User Cleanup with Devin AI
 
 ---
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/59b3c3af-14f5-4a79-a99c-8e4538decdcb" />
+
+
 
 ## 6.1 Executive Overview & Core Objectives
 
@@ -1269,6 +1282,9 @@ GO
 # Day 7: 🚀 Scale Like a Pro — Large-Scale Schema Migrations, Parallel Devin Agents & Building Team Playbooks for SQL Server DBAs
 
 ---
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/8312b16f-a534-49f0-afce-6e487ebca0c6" />
+
+
 
 ## 7.1 Executive Overview & Core Objectives
 
@@ -1467,6 +1483,9 @@ GO
 # Chapter 8: 🏆 The Golden Era of the AI-Empowered DBA — Retrospective, ROI & The Future of Database Engineering
 
 ---
+
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/478081d9-27d1-418b-b5a2-0db4c9a6ca0a" />
+
 
 ## 8.1 Executive Overview & The Mindset Shift
 
