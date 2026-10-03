@@ -1,4 +1,3 @@
-# How a Devin-Like Agent Makes a SQL Server DBA's Life Less Stressful
 # Less Firefighting, More Coffee
 
 
