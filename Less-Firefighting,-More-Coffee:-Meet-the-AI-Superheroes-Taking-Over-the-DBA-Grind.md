@@ -1,3 +1,6 @@
+
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/8d3e2c83-2d9e-40af-811d-e1937c8355de" />
+
 Let me paint a picture for you. It’s 2:00 AM on a Tuesday. Your pager blares with that specific, heart-dropping vibration. The production web application has slowed to a crawl, users are taking to social media with digital pitchforks, and your CTO just joined the emergency Slack channel.
 
 You frantically log in, bleary-eyed, only to find a terrifying 2,000-line SQL query holding the server hostage. It was written by a developer named Dave who left the company three years ago. It has four nested cursors, an implicit join, and a `WHERE` clause that forces a full table scan on 50 million rows. You’re exhausted, your eyes are burning, and you’re suddenly wondering why you didn't just become a park ranger.
@@ -52,6 +55,9 @@ You *could*, but here is why specialized AI DBAs are a completely different beas
 
 ## 🦸‍♂️ The Complete Superhero Lineup
 
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/69a49370-0e71-4e59-a4e0-a556d417affe" />
+
+
 Let's do a quick roll call of the heavy hitters before we dive into the fun stuff.
 
 | Product | Primary Playground | The Standout Superpower |
@@ -67,6 +73,8 @@ Let's do a quick roll call of the heavy hitters before we dive into the fun stuf
 ---
 
 ## 🤼‍♂️ Spotlight: Microsoft Copilot inside SSMS vs. The World
+
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/0ce3f63c-0909-49ba-ab2a-188395d7d2b6" />
 
 Let’s talk about a real-life scenario. You are working in **SQL Server Management Studio (SSMS)**—the classic, slightly clunky, but beloved home for SQL Server DBAs. You open a stored procedure and it looks like a bowl of spaghetti.
 
@@ -86,6 +94,8 @@ You highlight the terrifying query. You type: *"Explain this monstrosity."* Copi
 
 ## 💸 The Bill: How Much Do These AI Sidekicks Cost?
 
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/a16cd4bd-442e-4f95-a934-a99a3de82243" />
+
 We can't talk about enterprise software without the "show me the money" conversation. How do you actually pay for these digital interns? It usually falls into three buckets:
 
 ### 1. The "Included in the Buffet" Model
@@ -102,6 +112,8 @@ We can't talk about enterprise software without the "show me the money" conversa
 ---
 
 ## 🚀 The Career Shift: From Ticket-Closer to AI Orchestrator
+
+<img width="1024" height="559" alt="image" src="https://github.com/user-attachments/assets/860d912b-a7d4-4b21-b27f-564e0bcd1cea" />
 
 Here is the most insightful takeaway for your career: **Adopting these tools changes your job title in all but name.**
 
