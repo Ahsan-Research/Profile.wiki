@@ -1,5 +1,3 @@
-# The 30-Day AI-Augmented DBA Roadmap: Master Copilot, T-SQL Orchestration, and Autonomous Database Governance
-
 ## Strategic Objectives & Executive Summary
 
 The database administration landscape across US enterprise technology is experiencing a fundamental structural shift. The traditional SQL Server DBA role—historically defined by manual index defragmentation, XML execution plan analysis, and custom PowerShell maintenance scripting—is rapidly transitioning toward autonomous data platform architecture.
@@ -42,6 +40,9 @@ The US technology landscape severely penalizes infrastructure specialists who re
 | **Phase 2: Performance & Tuning** | Days 8–15 | Execution Plans & Concurrency | Staring at XML graphs, manual index creation | Instant plan parsing, set-based CTE refactoring |
 | **Phase 3: Administrative Automation** | Days 16–22 | PowerShell & Maintenance Scaffolding | Copy-pasting legacy scripts, editing variables | Conversational script generation via `dbatools` |
 | **Phase 4: Architecture & Multi-Agent** | Days 23–30 | Governance, HAMS, & Guardrails | Single-handed ticket execution | Orchestrating Writer/Auditor Multi-Agent teams |
+
+<img width="765" height="1024" alt="image" src="https://github.com/user-attachments/assets/92165c6b-f7ac-4141-b27b-e7c067069538" />
+
 
 ---
 
