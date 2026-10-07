@@ -1,6 +1,6 @@
 # Professional Training Guide: AI-Augmented SQL Server DBA
 
-## Day 2: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning
+## LAB 2: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
 **Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
