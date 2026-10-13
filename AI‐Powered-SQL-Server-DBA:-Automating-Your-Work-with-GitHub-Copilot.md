@@ -2,6 +2,250 @@
 
 # The 30-Day AI-Augmented DBA Roadmap: Master Copilot, T-SQL Orchestration, and Autonomous Database Governance
 
+--
+# The AI-Augmented SQL Server DBA  
+### Mastering GitHub Copilot Agents for Enterprise Database Professionals  
+**(Second Edition – 2026)**
+
+---
+
+## Copyright & Disclaimer
+
+**The AI-Augmented SQL Server DBA**  
+*Mastering GitHub Copilot Agents for Enterprise Database Professionals*  
+**(Second Edition – 2026)**
+
+Copyright © 2026 by Ahsan Kabir. All rights reserved.
+
+No part of this publication may be reproduced, distributed, or transmitted in any form or by any means, including photocopying, recording, or other electronic or mechanical methods, without the prior written permission of the publisher, except in the case of brief quotations embodied in critical reviews and certain other noncommercial uses permitted by copyright law.
+
+For permission requests, contact the author via the official GitHub repository or professional channels.
+
+---
+
+### ⚠️ Critical Technical & AI Disclaimer
+
+This book discusses the integration of Artificial Intelligence tools—primarily **GitHub Copilot** (including Agent Mode), the Microsoft MSSQL extension for Visual Studio Code, and related Large Language Model capabilities—into professional SQL Server database administration.
+
+**AI models are probabilistic, not deterministic.**  
+They can (and do) hallucinate. They can generate syntactically valid but logically catastrophic T-SQL. They can propose destructive commands, suggest inappropriate indexes, invent non-existent columns, and deliver confident explanations that are simply wrong.
+
+The techniques, prompts, scripts, workflows, and laboratory exercises described in this book are intended for **educational and professional development purposes only**.  
+
+**Always, without exception:**
+- Test every AI-generated statement in a non-production, development, or sandbox environment first.
+- Review every proposed tool call before approving it.
+- Validate results against actual SQL Server engine behavior, execution plans, and business requirements.
+- Follow your organization’s change-control, security, and data-classification policies.
+
+The author and publisher assume **no responsibility** for data loss, system downtime, security breaches, compliance violations, financial impact, or career consequences resulting from the blind execution of AI-generated code or recommendations.
+
+**You are the engineer. The AI is the tool. You own the blast radius.**
+
+---
+
+## Dedication
+
+To the SQL Server DBAs still answering the phone at 2:17 a.m.
+
+To the ones who have stared at a blocking chain until their eyes burned,  
+who have restored a database from a backup they hoped was good,  
+who have explained for the tenth time why “just kill the session” is not a strategy,  
+and who quietly keep the business running while everyone else sleeps.
+
+The tools are changing.  
+The coffee is still necessary.  
+The mission remains the same:  
+**Keep the data safe. Keep the systems running. Keep the humans in charge.**
+
+---
+
+## Foreword
+
+I still remember the exact moment I realized the job had fundamentally changed.
+
+It was a Tuesday afternoon. I was mentoring a sharp junior DBA who had been wrestling for two days with a 2,800-line stored procedure full of nested cursors, WHILE loops, and implicit conversions. He looked defeated.
+
+I opened Visual Studio Code, connected to a development copy of the database, switched GitHub Copilot into Agent Mode, and gave it a tightly bounded prompt that enforced our set-based standards, error-handling rules, and the requirement to show every proposed action before execution.
+
+Forty-three seconds later the agent had:
+- Mapped the dependencies it could actually see  
+- Converted the cursors into CTEs and set-based logic  
+- Added structured TRY/CATCH blocks  
+- Produced a clear explanation of what it changed and why  
+
+My junior DBA stared at the screen, then looked at me and asked quietly:  
+“If it can do that in under a minute… what am I here for?”
+
+I smiled and said:  
+“You’re here to make sure it doesn’t drop the production table.  
+You’re here to understand the business rules the model cannot see.  
+You’re here to decide what is safe to run.  
+You’re here to be the engineer who owns the outcome.”
+
+That conversation is the reason this book exists.
+
+We are no longer in the era of the “Query Monkey”—the professional whose primary value was memorizing syntax and typing boilerplate. We are in the era of the **AI-Orchestrating DBA**.
+
+Ahsan Kabir has written a practical, safety-first guide for exactly this transition. This is not a collection of clever prompts. It is a battle-tested training framework for enterprise SQL Server DBAs who must operate under real change control, real regulatory pressure (HIPAA, GDPR, SOX), and real 2 a.m. accountability.
+
+If you are ready to stop fearing the tool and start governing it, turn the page.
+
+— Ahsan Kabir  
+SQL Server DBA & AI-Augmented Database Professional  
+October 2026
+
+---
+
+## Preface: Why This Book Exists
+
+For more than a decade I have worked as a hands-on SQL Server DBA and consultant across United States and European enterprises. I have lived the classic on-call life: blocking chains at 2 a.m., failed backups, performance cliffs after a deployment, and the quiet satisfaction of keeping systems alive when no one else is watching.
+
+In 2024–2026 the conversations with clients and colleagues changed.
+
+Instead of only asking about TempDB, Availability Groups, or index strategies, senior DBAs and IT leaders began asking different questions:
+
+- “My developers are pasting production schema into public AI tools. How do we stop the data leakage?”
+- “GitHub Copilot suggested an index that destroyed write performance. How do we put guardrails around this?”
+- “Is AI going to replace my DBA team, or do I need to retrain them into prompt engineers?”
+- “How do we use Agent Mode safely under enterprise change control and compliance requirements?”
+
+The internet was full of basic “write a SELECT with Copilot” tutorials. Almost nothing addressed the real enterprise concerns: least privilege, tool-approval workflows, audit trails, regulated data, hybrid environments, and the professional judgment that still belongs to the human DBA.
+
+I wrote this book to fill that gap.
+
+Every lab, every prompt pattern, every cautionary story, and every checklist in these pages comes from real work with SQL Server environments in the United States and Europe. This is the guide I wish I had when GitHub Copilot Agent Mode and the Microsoft MSSQL extension first became capable enough to change daily DBA practice.
+
+This Second Edition reflects the current state of the tools (late 2026), including Agent Mode behavior, approval models, and the growing importance of enterprise governance.
+
+---
+
+## Introduction: How to Use This Book
+
+Welcome.
+
+Whether you are a seasoned SQL Server DBA who has managed on-premises clusters for years, a database developer moving deeper into operations, or a team lead trying to introduce AI tools responsibly, this book is designed to be practical, opinionated, and safe.
+
+### Who This Book Is For
+
+- **The experienced SQL Server DBA**  
+  You already know indexing, locking, recovery models, and incident response. You want to understand how to use GitHub Copilot Agent Mode without surrendering professional control.
+
+- **The database developer or data engineer**  
+  You write solid T-SQL and want to leverage schema-aware AI assistance productively while staying inside enterprise boundaries.
+
+- **The team lead or platform owner**  
+  You need a clear picture of the risks, the required guardrails, and a realistic training path for your DBA team.
+
+- **The IT or security leader**  
+  You must evaluate GitHub Copilot Business/Enterprise usage against data-handling, compliance, and change-control requirements (including GDPR, HIPAA, and SOX considerations).
+
+### Prerequisites
+
+This is not a beginner SQL Server book. I assume you already have:
+
+- Solid working knowledge of T-SQL, basic indexing, and execution plans  
+- Familiarity with SQL Server security concepts (logins, users, permissions)  
+- Experience with Visual Studio Code or willingness to install it  
+- Access to a development or sandbox SQL Server instance (2019 or later preferred)  
+- A GitHub account with Copilot access (Business or Enterprise strongly preferred for real enterprise use)
+
+### How This Book Is Organized
+
+The material follows the same structure used in the instructor-led webinar version:
+
+1. Mindset and expectations  
+2. Tool installation and verification  
+3. Safe connection and context verification  
+4. Ask Mode and schema-aware assistance  
+5. Agent Mode with human approval gates  
+6. Practical diagnostic workflows  
+7. Enterprise security, risk, and governance  
+8. Real-world case studies and readiness checklists  
+
+Every major section contains:
+- Clear instructor-style explanation  
+- Guided demonstration notes  
+- Hands-on micro-challenges or labs  
+- Explicit safety checkpoints  
+
+### The Golden Rule of This Book
+
+**AI generates.  
+The SQL Server engine validates.  
+The human DBA governs.**
+
+Never trust a suggestion blindly.  
+Always verify the target server and database.  
+Always read the SQL before it runs.  
+Always keep production behind real change control.
+
+Grab your coffee. Open Visual Studio Code. Let’s begin.
+
+---
+
+## Acknowledgments
+
+No professional guide is written alone.
+
+I want to thank the global SQL Server and data platform community—the MVPs, user-group leaders, bloggers, and practitioners who continue to share knowledge freely and raise the standard of the profession.
+
+Thank you to the clients and colleagues across the United States and Europe who allowed me into their environments, their incident channels, and their real constraints. The war stories and cautionary examples in this book exist because of your willingness to learn in public and improve together.
+
+Thank you to the teams at Microsoft and GitHub who continue to evolve the MSSQL extension and GitHub Copilot. The capabilities are powerful; the responsibility for using them wisely remains ours.
+
+Finally, thank you to every DBA who has ever taken the 2 a.m. call, fixed the problem, documented it properly, and then helped the next person avoid the same pain. This book is written in that spirit.
+
+— Ahsan Kabir  
+October 2026
+
+---
+
+## Table of Contents
+
+**Front Matter**  
+- Copyright & Disclaimer  
+- Critical Technical & AI Disclaimer  
+- Dedication  
+- Foreword  
+- Preface: Why This Book Exists  
+- Introduction: How to Use This Book  
+- Acknowledgments  
+
+**Main Content**
+
+1. Welcome & Why AI Belongs in a DBA Training Session  
+2. Learning Objectives  
+3. What Is GitHub Copilot Agent Mode?  
+4. Choosing the Right Copilot Surface (Ask, Agent, Plan, Inline)  
+5. Prerequisites and Environment Preparation  
+6. Lab 1 – Install and Verify the Tools  
+7. Lab 2 – Connect to a Development Database and Prove the Target  
+8. Lab 3 – Ask Schema-Aware Questions with `@mssql`  
+9. Lab 4 – Use Agent Mode for a Controlled DBA Workflow  
+10. Lab 5 – Build a Basic Read-Only Diagnostic Query  
+11. A Repeatable Prompt Pattern for Professional DBA Work  
+12. Security and Risk of AI Agents (Enterprise Focus)  
+13. Real-World USA DBA Case Study  
+14. Common Mistakes and How to Avoid Them  
+15. Troubleshooting the Training Lab  
+16. Final Hands-On Exercise – The Responsible DBA Assistant  
+17. DBA Readiness Checklist  
+18. Official References and Further Reading  
+
+**Closing**  
+- Closing Message – Keep the Human in the Loop  
+- About the Author (optional)  
+- Version History / What Changed in the Second Edition  
+
+---
+
+*End of Front Matter*  
+*The AI-Augmented SQL Server DBA – Second Edition (2026)*
+
+
+--
+
 ## Strategic Objectives & Executive Summary
 
 The database administration landscape across US enterprise technology is experiencing a fundamental structural shift. The traditional SQL Server DBA role—historically defined by manual index defragmentation, XML execution plan analysis, and custom PowerShell maintenance scripting—is rapidly transitioning toward autonomous data platform architecture.
