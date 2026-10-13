@@ -27,244 +27,88 @@ For permission requests, contact the author via the official GitHub repository o
 - [Introduction: How to Use This Book](#introduction-how-to-use-this-book)
 - [Acknowledgments](#acknowledgments)
 
-### Day-by-Day Hands-On Roadmap & LAB Guide
+### Part I: Strategic Roadmap for the AI-Augmented DBA
 - [Strategic Objectives & Executive Summary](#strategic-objectives--executive-summary)
-- [US Career Guidelines & Market Compensation Trends](#us-career-guidelines--market-compensation-trends)
-- [The 4-Phase Skill Migration Matrix](#the-4-phase-skill-migration-matrix)
+- [U.S. Career Guidelines & Market Compensation Trends for AI-Fluent Database Professionals](#us-career-guidelines--market-compensation-trends)
+- [The 4-Phase Skill Migration Matrix: From Traditional Operator to 10x AI Orchestrator](#the-4-phase-skill-migration-matrix)
 
-#### PHASE 1: Foundations, Workspace Setup, & Prompt Engineering (Days 1–7)
+### PHASE 1: Foundations, Workspace Setup & Prompt Engineering (Days 1–7)
 - [Day 1: Setting Up the AI Workbench](#day-1-setting-up-the-ai-workbench)
-  - Theory: Understand how GitHub Copilot, Copilot Chat, and LLMs interact with IDEs (Azure Data Studio, VS Code, and SSMS extensions). Understand token limits and context windows.
-  - Copilot Focus: Setting up workspace extensions, inline completions, and workspace context variables (#file, @workspace).
-  - [LAB 1](#lab-1)
-    1. Install GitHub Copilot in Azure Data Studio or VS Code.
-    2. Create a .copilotignore file to ensure sensitive configuration files and connection strings with explicit passwords are excluded from AI telemetry.
-    3. Verify inline completion in a .sql buffer by typing a prompt comment: `-- Write a T-SQL query to list top 10 databases by data file size on disk`
+  - Theory: How GitHub Copilot, Copilot Chat, and large language models interact with modern IDEs (Azure Data Studio, VS Code, and SSMS)
+  - Copilot Focus: Workspace extensions, inline completions, and context variables (#file, @workspace)
+  - [LAB 1: Secure environment setup, .copilotignore configuration, and first high-value completions](#lab-1)
 - [Day 2: System Prompting & Enterprise Guidelines](#day-2-system-prompting--enterprise-guidelines)
-  - Theory: AI without guardrails generates generic code that violates corporate standards. Learn system prompting to enforce strict coding style guides (explicit schema prefixes, NOCOUNT ON, camelCase, standardized error handling).
-  - Copilot Focus: Crafting reusable system prompt templates for enterprise database development.
-  - [LAB 2](#lab-2)
-    1. Build a custom prompt file named DBA_Rules.md in your workspace repository.
-    2. Define rules: Always use ANSI_NULLS ON, enforce camelCase column names, require explicit JOIN syntax, and always include schema names (dbo.).
-    3. Prompt Copilot Chat using the rules file to generate a multi-table schema for an order-processing engine.
-- [Day 3: Schema RAG (Retrieval-Augmented Generation) & Context Injection](#day-3-schema-rag-retrieval-augmented-generation--context-injection)
-  - Theory: LLMs do not know your internal database schema unless provided with metadata. Learn how to extract schema-only DDL without exposing user PII or sensitive payload data.
-  - Copilot Focus: Feeding DDL context files into Copilot Chat for precise query generation.
-  - [LAB 3](#lab-3)
-    1. Generate a schema-only DDL export of 3 related tables from a sample database (AdventureWorks or custom).
-    2. Save the metadata as schema_context.sql.
-    3. Open Copilot Chat and type: "Referencing #file:schema_context.sql, write a high-performance query joining Orders and Customers that calculates total spend per customer in 2026."
+  - Theory: Why unconstrained AI produces non-compliant code — and how system prompts enforce corporate standards
+  - Copilot Focus: Building reusable enterprise system prompt templates
+  - [LAB 2: Creating and applying DBA_Rules.md for consistent, standards-driven code generation](#lab-2)
+- [Day 3: Schema RAG & Context Injection](#day-3-schema-rag-retrieval-augmented-generation--context-injection)
+  - Theory: Retrieval-Augmented Generation for accurate, schema-aware T-SQL
+  - Copilot Focus: Injecting clean DDL metadata without exposing sensitive data
+  - [LAB 3: Schema-only export + high-precision multi-table query generation](#lab-3)
 - [Day 4: Converting Business Requirements into Data Models](#day-4-converting-business-requirements-into-data-models)
-  - Theory: Conceptual to logical data modeling. Moving from high-level user stories to normalized physical relational models (3NF / Star Schema).
-  - Copilot Focus: Generating DDL statements, primary keys, foreign keys, and constraint checks from business descriptions.
-  - [LAB 4](#lab-4)
-    1. Feed Copilot a raw enterprise requirement: "We need a multi-tenant subscription billing system supporting tiered pricing, mid-month upgrades, and refund audits."
-    2. Ask Copilot to produce normalized CREATE TABLE scripts with foreign key cascades and check constraints.
-    3. Validate table relationships using an ERD tool or Azure Data Studio schema designer.
+  - Theory: From user stories to production-ready 3NF and star-schema designs
+  - Copilot Focus: Generating complete DDL with keys, constraints, and relationships
+  - [LAB 4: Building a multi-tenant billing model from a raw business requirement](#lab-4)
 - [Day 5: Understanding Index Mechanics with AI](#day-5-understanding-index-mechanics-with-ai)
-  - Theory: Clustered vs. Non-clustered indexes, Heap structures, B-Trees, and Fill Factor mechanics.
-  - Copilot Focus: Asking Copilot to analyze table access patterns and recommend index strategy (Filtered, Included columns, Partitioning).
-  - [LAB 5](#lab-5)
-    1. Provide a table DDL containing 15 columns to Copilot.
-    2. Provide a workload query pattern involving range filters on CreatedDate and equality filters on StatusID.
-    3. Ask Copilot to design the optimal Non-Clustered Index with INCLUDE columns to cover the query completely.
+  - Theory: Clustered vs. nonclustered indexes, heaps, B-trees, and fill factor
+  - Copilot Focus: Workload-driven index recommendations (INCLUDE, filtered, partitioned)
+  - [LAB 5: Designing covering indexes from real access patterns](#lab-5)
 - [Day 6: Unit Testing T-SQL Code](#day-6-unit-testing-t-sql-code)
-  - Theory: Test-Driven Development (TDD) in database engineering using tSQLt or isolated testing scripts.
-  - Copilot Focus: Generating mock data insertion scripts and validation assertions.
-  - [LAB 6](#lab-6)
-    1. Pick a stored procedure that calculates customer discount tiers.
-    2. Ask Copilot Chat: "Generate a test harness using isolated temporary tables to test boundary conditions (0% discount, 100% discount, negative purchase amounts) for this procedure."
-    3. Execute the tests and confirm edge-case handling.
+  - Theory: Test-driven development for database objects using tSQLt and isolated harnesses
+  - Copilot Focus: Generating mock data and boundary-condition test scripts
+  - [LAB 6: Building a complete test suite for discount-tier logic](#lab-6)
 - [Day 7: Weekly Review & Retrospective](#day-7-weekly-review--retrospective)
-  - Theory: Evaluating AI response accuracy, identifying hallucinations, and measuring operational time savings.
-  - Copilot Focus: Refining prompt engineering strategies based on Week 1 learnings.
-  - [LAB 7](#lab-7)
-    1. Review all code generated during Days 1–6 against internal DBA security baselines.
-    2. Create a personal "Prompt Bank" Markdown file storing the top 5 most effective prompts discovered during the week.
+  - Theory: Measuring AI accuracy, detecting hallucinations, and quantifying time savings
+  - Copilot Focus: Codifying winning prompts into a personal Prompt Bank
+  - [LAB 7: Security baseline review and creation of your top-5 Prompt Bank](#lab-7)
 
-#### PHASE 2: Performance Tuning, Execution Plans, & Concurrency (Days 8–15)
+### PHASE 2: Performance Tuning, Execution Plans & Concurrency (Days 8–15)
 - [Day 8: Non-SARGable Query Refactoring](#day-8-non-sargable-query-refactoring)
-  - Theory: Understanding SARGability (Search Argument Able). How implicit conversions, functions on indexed columns, and wildcard LIKE operators trigger full table scans.
-  - Copilot Focus: Refactoring bad T-SQL predicates into SARGable equivalents.
-  - [LAB 8](#lab-8)
-    1. Create a table with 100,000 rows and an index on OrderDate (datetime).
-    2. Write a non-SARGable query: `SELECT * FROM Orders WHERE YEAR(OrderDate) = 2026`.
-    3. Pass the query to Copilot Chat: "Rewrite this query to be SARGable so SQL Server can perform an Index Seek on OrderDate."
-    4. Compare IO statistics before and after using `SET STATISTICS IO ON`.
 - [Day 9: Cursor Removal & Set-Based Refactoring](#day-9-cursor-removal--set-based-refactoring)
-  - Theory: Procedural loops (Cursors, WHILE loops) vs. Declarative Set-Based T-SQL operations. Why cursors cause high tempdb allocations and resource contention.
-  - Copilot Focus: Converting nested cursors into Set-Based queries, CTEs, or Window functions.
-  - [LAB 9](#lab-9)
-    1. Create a script containing a nested cursor that updates row-by-row account balances.
-    2. Prompt Copilot: "Convert this nested cursor into a single set-based UPDATE statement using a Common Table Expression (CTE) and window functions (SUM() OVER)."
-    3. Measure execution speed improvement on a large test dataset.
 - [Day 10: Parsing Execution Plan XMLs](#day-10-parsing-execution-plan-xmls)
-  - Theory: Identifying cost bottlenecks in Graphical and XML Execution Plans (Key Lookups, Hash Matches, Sort Warnings, Missing Index Spools).
-  - Copilot Focus: Feeding execution plan XML fragments to Copilot for diagnostic explanation.
-  - [LAB 10](#lab-10)
-    1. Run a complex query and export the Actual Execution Plan XML (Ctrl + M in SSMS).
-    2. Copy the XML node containing `<Warnings>` or `<IndexScan>` and paste it into Copilot Chat.
-    3. Prompt: "Explain why SQL Server chose a Hash Match Join over a Nested Loop Join in this plan node and how to fix it."
 - [Day 11: Deciphering Deadlock XML Graphs](#day-11-deciphering-deadlock-xml-graphs)
-  - Theory: Locking hierarchies, lock modes (Shared, Exclusive, Update), Victim selection, and concurrency management.
-  - Copilot Focus: Extracting deadlock XMLs from Extended Events and parsing them with AI.
-  - [LAB 11](#lab-11)
-    1. Simulate a deadlock using two concurrent SSMS sessions updating swapped tables.
-    2. Query `sys.fn_xe_file_target_read_file` to retrieve the `xml_deadlock_report`.
-    3. Paste the XML report into Copilot with the prompt: "Identify the victim process, winning process, locked resources, and provide the T-SQL indexing script to prevent this deadlock."
 - [Day 12: TempDB Contention & Allocation Bottlenecks](#day-12-tempdb-contention--allocation-bottlenecks)
-  - Theory: PFS (Page Free Space) and GAM/SGAM page contention in TempDB; worktables, workfiles, and spilled sorts.
-  - Copilot Focus: Diagnosing `sys.dm_os_waiting_tasks` output for TempDB page waits (2:1:1, 2:1:2).
-  - [LAB 12](#lab-12)
-    1. Generate tempdb contention using multiple concurrent temporary table creations.
-    2. Feed raw DMV output from `sys.dm_db_task_space_usage` into Copilot.
-    3. Ask Copilot to write a diagnostic T-SQL script that isolates which session is hogging tempdb space and generates a mitigation script using memory-optimized temp tables or inline table variables.
 - [Day 13: Parameter Sniffing & Query Store Analysis](#day-13-parameter-sniffing--query-store-analysis)
-  - Theory: Compiled plans vs. Execution plans, variable sniffing, `OPTION(RECOMPILE)`, `OPTIMIZE FOR`, and Query Store hints.
-  - Copilot Focus: Analyzing Query Store DMVs (`sys.query_store_runtime_stats`) with AI.
-  - [LAB 13](#lab-13)
-    1. Simulate parameter sniffing on a stored procedure with skewed data distribution.
-    2. Provide the procedure definition and query store performance divergence data to Copilot.
-    3. Ask Copilot to compare `OPTIMIZE FOR UNKNOWN` vs. local variable reassignment and provide recommendations.
 - [Day 14: Dynamic Management View (DMV) Deep Dive](#day-14-dynamic-management-view-dmv-deep-dive)
-  - Theory: Extracting server health metrics from `sys.dm_exec_requests`, `sys.dm_os_wait_stats`, and `sys.dm_db_index_usage_stats`.
-  - Copilot Focus: Writing complex DMV aggregate queries using natural language.
-  - [LAB 14](#lab-14)
-    1. Ask Copilot Chat: "Write a comprehensive DMV query that correlates top 5 signal wait types with high-CPU sessions, showing full query text, wait time in ms, and blocking session ID."
-    2. Test and execute the generated diagnostic query against your test instance.
 - [Day 15: Performance Tuning Milestone & Benchmark](#day-15-performance-tuning-milestone--benchmark)
-  - Theory: Establishing performance baselines before deploying fixes to production.
-  - Copilot Focus: Generating benchmark comparison logs and executive performance summaries.
-  - [LAB 15](#lab-15)
-    1. Aggregate all performance tuning fixes implemented during Days 8–14.
-    2. Ask Copilot to generate a Markdown report summarizing total CPU, IO, and duration reductions across all tuned queries.
 
-#### PHASE 3: Administrative Automation & Scripting (Days 16–22)
+### PHASE 3: Administrative Automation & Scripting (Days 16–22)
 - [Day 16: Automated Index Maintenance Scaffolding](#day-16-automated-index-maintenance-scaffolding)
-  - Theory: Fragmentation thresholds (REORGANIZE at 5–30%, REBUILD > 30%), page counts, and online vs. offline index operations.
-  - Copilot Focus: Generating dynamic, intelligent index maintenance scripts.
-  - [LAB 16](#lab-16)
-    1. Prompt Copilot: "Write a dynamic T-SQL script using sys.dm_db_index_physical_stats that loops through all user tables, checks fragmentation, skips indexes with under 1000 pages, and executes ALTER INDEX ... REBUILD WITH (ONLINE = ON) during off-peak hours."
-    2. Review the script for safe exception handling and execute in a sandbox environment.
 - [Day 17: PowerShell & dbatools Integration](#day-17-powershell--dbatools-integration)
-  - Theory: Modern SQL Server administration using PowerShell and the community-standard dbatools module.
-  - Copilot Focus: Writing modular PowerShell scripts for multi-instance management.
-  - [LAB 17](#lab-17)
-    1. Open VS Code with PowerShell extension and GitHub Copilot enabled.
-    2. Prompt Copilot: "Write a PowerShell script using dbatools to query a list of SQL Servers from a CMS (Central Management Server), check for databases without a full backup in the last 24 hours, and output the result to a styled HTML report."
-    3. Run the script in a test domain/environment.
 - [Day 18: Automated Disaster Recovery (DR) Readiness Checks](#day-18-automated-disaster-recovery-dr-readiness-checks)
-  - Theory: Recovery Point Objective (RPO) and Recovery Time Objective (RTO) validation across backups and HADR environments.
-  - Copilot Focus: Building automated test scripts to verify backup headers and restore integrity.
-  - [LAB 18](#lab-18)
-    1. Ask Copilot to write a PowerShell script that takes the latest .bak file for a specified database, executes a RESTORE HEADERONLY and RESTORE VERIFYONLY, and logs the outcome to a centralized SQL audit table.
-    2. Test the script against a simulated corrupt backup file to verify error capture.
 - [Day 19: Security Auditing & Permission Automation](#day-19-security-auditing--permission-automation)
-  - Theory: Principle of Least Privilege (PoLP), orphan users, elevated server role auditing, and dynamic permission granting.
-  - Copilot Focus: Generating security audit scripts and user permission mapping.
-  - [LAB 19](#lab-19)
-    1. Prompt Copilot: "Write a T-SQL script to audit all users with sysadmin, db_owner, or CONTROL SERVER rights across all databases, excluding system accounts."
-    2. Ask Copilot to generate the remediation script that revokes unnecessary explicit rights and replaces them with custom database roles.
 - [Day 20: Automated Partitioning & Data Archiving](#day-20-automated-partitioning--data-archiving)
-  - Theory: Table partitioning, sliding window scenarios, boundary switching, and staging tables.
-  - Copilot Focus: Scaffolding partition maintenance routines.
-  - [LAB 20](#lab-20)
-    1. Provide Copilot with a schema for an audit log table partitioned by month.
-    2. Prompt Copilot: "Write a T-SQL stored procedure to perform a sliding window partition switch, moving the oldest month to an archive table and merging the empty boundary point."
-    3. Validate the partition function and scheme states before and after execution.
 - [Day 21: Always On Availability Groups (AG) Health Monitoring](#day-21-always-on-availability-groups-ag-health-monitoring)
-  - Theory: Synchronous vs. Asynchronous commit modes, log send queue, redo queue, and HADR health DMVs (`sys.dm_hadr_database_replica_states`).
-  - Copilot Focus: Writing AG health checking scripts with alerting capability.
-  - [LAB 21](#lab-21)
-    1. Ask Copilot to write a PowerShell script that queries Availability Group metrics, calculates sync lag in seconds, and triggers an alert if log send queue size exceeds 500 MB.
-    2. Test the script against local or simulated AG metadata.
 - [Day 22: SQL Server Agent Job Automation](#day-22-sql-server-agent-job-automation)
-  - Theory: Job scheduling, job steps, operator notifications, and failure recovery.
-  - Copilot Focus: Generating programmatic T-SQL scripts (`sp_add_job`, `sp_add_jobstep`) to deploy automated tasks.
-  - [LAB 22](#lab-22)
-    1. Take the PowerShell/T-SQL automation scripts built in Days 16–21.
-    2. Ask Copilot to generate a single idempotent T-SQL deployment script using `msdb.dbo.sp_add_job` that creates the SQL Agent job, attaches steps, sets retry attempts to 3, and sends notification emails on failure.
 
-#### PHASE 4: Enterprise Architecture, Multi-Agent Systems, & Production Guardrails (Days 23–30)
+### PHASE 4: Enterprise Architecture, Multi-Agent Systems & Production Guardrails (Days 23–30)
 - [Day 23: Introduction to Multi-Agent Architectures (HAMS)](#day-23-introduction-to-multi-agent-architectures-hams)
-  - Theory: Moving beyond single prompts to Hierarchical and Auditable Multi-Agent Systems (HAMS). Separating code creation (Writer Agent) from safety auditing (Auditor Agent).
-  - Copilot Focus: Designing agent role descriptions and interaction protocols.
-  - [LAB 23](#lab-23)
-    1. Define two persona system prompts:
-       - Writer Agent: Focused on generating modern T-SQL code.
-       - Auditor Agent: Focused strictly on security, standards compliance, and performance risks.
-    2. Pass a legacy T-SQL procedure through the Writer Agent to modernize it.
-    3. Pass the resulting code to the Auditor Agent and observe how it catches missing safeguards or timing issues.
 - [Day 24: Least-Privilege AI Authentication Architectures](#day-24-least-privilege-ai-authentication-architectures)
-  - Theory: Securing AI access to database servers. Securing service accounts using read-only metadata views (`VIEW SERVER STATE`, `VIEW ANY DEFINITION`).
-  - Copilot Focus: Constructing security roles that restrict AI execution rights while permitting diagnostic visibility.
-  - [LAB 24](#lab-24)
-    1. Write a T-SQL script to create a restricted server role `[AIRecoverabilityAuditor]`.
-    2. Grant explicit metadata permissions without SELECT rights on user tables (preventing data exfiltration/PII access).
-    3. Test Copilot Chat queries running under this restricted context to verify it can read server health without viewing sensitive customer records.
 - [Day 25: Automated Pre-Deployment CI/CD Guardrails](#day-25-automated-pre-deployment-cicd-guardrails)
-  - Theory: Integrating static code analysis and AI validation into CI/CD deployment pipelines (GitHub Actions / Azure DevOps).
-  - Copilot Focus: Creating workflow scripts that analyze database pull requests.
-  - [LAB 25](#lab-25)
-    1. Create a GitHub Action workflow file (`.github/workflows/sql_audit.yml`).
-    2. Configure a step that uses an LLM/Copilot CLI action to scan any incoming .sql file in a Pull Request for prohibited statements (`DROP TABLE`, `TRUNCATE TABLE`, `ALTER AUTHORIZATION`).
-    3. Test the workflow by submitting a PR with a forbidden keyword and verifying that the build automatically fails.
 - [Day 26: Building an Automated Migration Pipeline](#day-26-building-an-automated-migration-pipeline)
-  - Theory: Orchestrating large-scale schema or stored procedure migrations across multiple environments.
-  - Copilot Focus: Batch processing legacy T-SQL files using multi-agent scripting.
-  - [LAB 26](#lab-26)
-    1. Store 5 legacy stored procedures in a local project folder `/legacy`.
-    2. Write a Python or PowerShell automation script that iterates through the folder, sends each procedure to Copilot API / Agent pipeline, checks the output with the Auditor Agent, and saves the refactored code to `/modernized`.
-    3. Inspect the modernized files and verify structural consistency.
 - [Day 27: Self-Healing Incident Management](#day-27-self-healing-incident-management)
-  - Theory: Event-driven automation: using SQL Server Alerts + Extended Events + Automated Remediation Scripts to handle transient failures.
-  - Copilot Focus: Generating self-healing remediation routines for common alerts (e.g., Error 1105 - Filegroup full).
-  - [LAB 27](#lab-27)
-    1. Create a scenario where a database data file reaches capacity in a test environment.
-    2. Use Copilot to write an automated PowerShell response script attached to a SQL Alert that checks available disk space, expands the file by a controlled increment, and alerts the team on Slack/Teams.
 - [Day 28: FinOps & Cloud Compute Cost Optimization](#day-28-finops--cloud-compute-cost-optimization)
-  - Theory: Database FinOps: Right-sizing Azure SQL Databases / Managed Instances / AWS RDS instances based on DTU/vCore utilization patterns.
-  - Copilot Focus: Analyzing metric logs to identify over-provisioned database instances.
-  - [LAB 28](#lab-28)
-    1. Feed 30 days of CPU, Memory, and IO utilization logs (CSV format) into Copilot.
-    2. Ask Copilot to identify instances where peak utilization never exceeded 20% and calculate the estimated monthly cost savings of scaling down by one tier.
-    3. Generate the automated `ALTER DATABASE` sizing scripts.
 - [Day 29: Taking the Backlog to Zero](#day-29-taking-the-backlog-to-zero)
-  - Theory: Systematically prioritizing and clearing chronic technical debt using AI-assisted analysis.
-  - Copilot Focus: Processing backlog tickets in bulk (Deadlocks, Missing Indexes, Slow SSRS Reports).
-  - [LAB 29](#lab-29)
-    1. Gather 3 real or simulated backlog tickets from your queue (e.g., 1 slow report procedure, 1 deadlock XML, 1 missing index request).
-    2. Apply the full AI Orchestrator workflow: Context Injection -> Writer Agent -> Auditor Agent -> Human Review.
-    3. Track time elapsed per ticket and record performance/cost improvements.
 - [Day 30: Final Capstone Project & Certification](#day-30-final-capstone-project--certification)
-  - Theory: Demonstrating complete transformation from Query Operator to AI Data Architect.
-  - Copilot Focus: Orchestrating an end-to-end multi-agent deployment with zero manual code typing.
-  - [LAB 30](#lab-30)
-    1. The Challenge: Receive a complex business requirement requiring 3 new tables, 2 stored procedures, 1 PowerShell health check script, and a GitHub CI/CD validation pipeline.
-    2. The Execution: Use Copilot and Agent architectures exclusively to design, scaffold, audit, and generate the solution.
-    3. Human Role: Act strictly as the Data Architect—defining parameters, reviewing AI Chain of Thought logs, testing in sandbox, and issuing final deployment approval.
-    4. Outcome: Complete an entire system deployment in under 2 hours with zero manual syntax errors and 100% compliance with security guardrails.
 
-### Hands-on LAB Phase
-- [PHASE 5: Publication Plan: The 7-Part Hands-On Lab Series](#phase-5-publication-plan-the-7-part-hands-on-lab-series)
-  - [LAB 1: The Foundation – Setting Up Your AI Co-Pilot in SSMS & Azure Data Studio](#lab-1-the-foundation--setting-up-your-ai-co-pilot-in-ssms--azure-data-studio)
-  - [LAB 2: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning](#lab-2-the-query-whisperer--real-time-execution-plan-analysis--tuning)
-  - [LAB 3: The Legacy Surgeon – Refactoring 1,000-Line Cursor Nightmares](#lab-3-the-legacy-surgeon--refactoring-1000-line-cursor-nightmares)
-  - [LAB 4: The Automation Architect – Generating Production-Ready PowerShell & dbatools](#lab-4-the-automation-architect--generating-production-ready-powershell--dbatools)
-  - [LAB 5: The HA/DR Commander – Always On AG Troubleshooting & Runbooks](#lab-5-the-hadr-commander--always-on-ag-troubleshooting--runbooks)
-  - [LAB 6: The Security Sentinel – Automating Audits & Least-Privilege Remediation](#lab-6-the-security-sentinel--automating-audits--least-privilege-remediation)
-  - [LAB 7: The 10x Orchestrator – Large Scale Migrations & Multi-Agent Workflows](#lab-7-the-10x-orchestrator--large-scale-migrations--multi-agent-workflows)
+### PHASE 5: Publication Plan — The 7-Part Hands-On Lab Series (Standalone, Production-Grade Labs)
+- [LAB 1: The Foundation — Setting Up Your AI Co-Pilot in SSMS & Azure Data Studio](#lab-1-the-foundation--setting-up-your-ai-co-pilot-in-ssms--azure-data-studio)
+- [LAB 2: The Query Whisperer — Real-Time Execution Plan Analysis & Tuning](#lab-2-the-query-whisperer--real-time-execution-plan-analysis--tuning)
+- [LAB 3: The Legacy Surgeon — Refactoring 1,000-Line Cursor Nightmares](#lab-3-the-legacy-surgeon--refactoring-1000-line-cursor-nightmares)
+- [LAB 4: The Automation Architect — Generating Production-Ready PowerShell & dbatools Scripts](#lab-4-the-automation-architect--generating-production-ready-powershell--dbatools)
+- [LAB 5: The HA/DR Commander — Always On AG Troubleshooting & Runbooks](#lab-5-the-hadr-commander--always-on-ag-troubleshooting--runbooks)
+- [LAB 6: The Security Sentinel — Automating Audits & Least-Privilege Remediation](#lab-6-the-security-sentinel--automating-audits--least-privilege-remediation)
+- [LAB 7: The 10x Orchestrator — Large-Scale Migrations & Multi-Agent Workflows](#lab-7-the-10x-orchestrator--large-scale-migrations--multi-agent-workflows)
 
-### Additional Sections
+### Additional Professional Resources
 - [Standardized Authoring Framework for Individual Articles](#standardized-authoring-framework-for-individual-articles)
 - [The AI DBA Guardrail Checklist (Production Safety Standard)](#the-ai-dba-guardrail-checklist-production-safety-standard)
-- [Conclusion](#conclusion)
+- [Conclusion: From Operator to Orchestrator](#conclusion)
 
 ### Appendix
 - [A. Glossary of AI + SQL Server Terms](#a-glossary-of-ai--sql-server-terms)
 - [B. GitHub Copilot Prompt Cheat Sheet for DBAs](#b-github-copilot-prompt-cheat-sheet-for-dbas)
 - [C. References and Further Reading](#c-references-and-further-reading)
-- [D. About the Author - Ahsan Kabir](#d-about-the-author---ahsan-kabir)
 
 ---
 
