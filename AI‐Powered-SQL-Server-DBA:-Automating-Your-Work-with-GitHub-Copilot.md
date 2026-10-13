@@ -1,4 +1,4 @@
-# Professional Training Guide: AI-Augmented SQL Server DBA
+
 
 # The 30-Day AI-Augmented DBA Roadmap: Master Copilot, T-SQL Orchestration, and Autonomous Database Governance
 
