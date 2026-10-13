@@ -1,10 +1,3 @@
-
-
-# The 30-Day AI-Augmented DBA Roadmap: Master Copilot, T-SQL Orchestration, and Autonomous Database Governance
-
---
-# The AI-Augmented SQL Server DBA  
-### Mastering GitHub Copilot Agents for Enterprise Database Professionals  
 **(Second Edition – 2026)**
 
 ---
