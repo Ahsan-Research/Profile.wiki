@@ -7803,12 +7803,6 @@ Ensure you have completed and understood the following before logging off today:
 
 ---
 
-## 🔮 What's Next: Day 8 Preview
-
-Tomorrow, we dive into **AI-Assisted Capacity Planning and Cloud Sizing**. We will feed historical PerfMon logs and query telemetry into Copilot to accurately predict future storage growth and recommend the exact Azure SQL or AWS RDS tier required, eliminating the guesswork from cloud budgeting.
-
-*Homework:* Export a CSV of CPU, Memory, and Disk I/O metrics from one of your sandbox instances covering the last 7 days.
-
 ---
 
 *© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
