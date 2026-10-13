@@ -1,6 +1,6 @@
 # AI-Powered SQL Server DBA  
 ### Automating Work with GitHub Copilot  
-**(Enterprise Edition – Comprehensive Second Edition, 2026)**
+**(Enterprise Edition – Comprehensive Third Edition, 2026)**
 
 **Audience:** USA & Europe Enterprise SQL Server DBAs, Database Developers, Data Engineers, Team Leads, and Platform / Security Stakeholders  
 **Primary Tools:** GitHub Copilot Business / Enterprise • Microsoft MSSQL extension for Visual Studio Code • SQL Server 2019–2025 & Azure SQL  
