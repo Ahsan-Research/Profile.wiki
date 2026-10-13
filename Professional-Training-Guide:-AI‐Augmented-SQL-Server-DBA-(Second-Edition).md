@@ -4702,3 +4702,345 @@ Congratulations! You have completed Day 23, stepping into the advanced paradigm 
 You now possess a complete, professional, 23-day curriculum spanning foundational AI setup, advanced performance tuning, infrastructure automation, security auditing, and multi-agent governance. Take these workflows, customize your prompt banks, and lead the AI-driven transformation of your database infrastructure!
 
 *© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Day 24: Least-Privilege AI Authentication Architectures
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
+
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
+
+**Audience:** Experienced SQL Server DBAs (US & Europe)
+
+**Prerequisites:** Completion of Days 1–23, foundational understanding of SQL Server security principals, logins, users, and permissions.
+
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Secure AI-assisted database workflows and automated diagnostic pipelines by establishing a strict Least-Privilege Authentication Architecture, ensuring AI tools can inspect server health metadata while remaining mathematically barred from accessing sensitive user tables or PII.
+
+By the end of this module, you will be able to:
+
+1. **Articulate** the security and compliance risks associated with granting broad or elevated permissions (`sysadmin`, `db_owner`) to AI diagnostic integrations.
+
+2. **Construct** specialized, read-only metadata service accounts leveraging server-level operational permissions (`VIEW SERVER STATE`, `VIEW ANY DEFINITION`).
+
+3. **Enforce** data minimization by explicitly denying `SELECT` privileges on application schemas to prevent accidental PII exfiltration.
+
+4. **Diagnose** security boundary enforcement by testing query execution under restricted AI service principals.
+
+5. **Validate** production-readiness of AI diagnostic architectures against regulatory frameworks (GDPR, HIPAA, SOC 2).
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Details | 
+ | ----- | ----- | 
+| **IDE** | Azure Data Studio (v1.48+) or SQL Server Management Studio (SSMS v19+) | 
+| **Subscriptions** | GitHub Copilot | 
+| **SQL Server Engine** | SQL Server 2016+ or Azure SQL Database with a test database containing mock user data | 
+| **Network** | Outbound HTTPS to `api.github.com` | 
+| **OS** | Windows, macOS, or Linux | 
+
+> 🇪🇺 **European Compliance Callout (GDPR):** Under GDPR Article 32, organizations must implement appropriate technical measures to ensure a level of security appropriate to the risk. Granting AI diagnostic tools direct access to database tables containing PII violates data protection by design. Enforcing metadata-only service accounts satisfies this architectural safeguard.
+>
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Auditors evaluate how third-party plugins and AI helpers interact with your data tier. Using a dedicated low-privilege login (`AI_DiagnosticService`) provides clear separation of duties and an immutable audit trail, ensuring compliance with strict IT General Controls (ITGC).
+
+## 📖 Section 1: Theory – Securing AI Access & Preventing PII Exfiltration
+
+Welcome back, everyone. Today we address a critical security frontier: **Least-Privilege AI Authentication**.
+
+When you use AI assistants to troubleshoot query performance, analyze execution plan XMLs, or inspect DMV wait stats, the AI often suggests running diagnostic queries. If you execute those queries under your own `sysadmin` credentials or a blanket `db_owner` service account, you risk exposing confidential tables or allowing an unconstrained tool to ingest raw PII into external caching layers.
+
+To safely leverage AI, we must implement a **Metadata-Only Security Model**:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ LEAST-PRIVILEGE AI DIAGNOSTIC ARCHITECTURE                  │
+│                                                             │
+│  [AI Diagnostic Assistant / Copilot Workspace]             │
+│                           │                                 │
+│                           ▼                                 │
+│  [Service Principal: AI_DiagnosticService]                 │
+│    ├── ALLOWED: VIEW SERVER STATE, VIEW ANY DEFINITION      │
+│    └── ALLOWED: sys.dm_os_waiting_tasks, sys.dm_exec_...    │
+│    └── EXPLICIT DENY: SELECT ON SCHEMA::dbo (BLOCKED PII)   │
+│                           │                                 │
+│                           ▼                                 │
+│  [SQL Server Enterprise Instance]                           │
+└─────────────────────────────────────────────────────────────┘
+```
+
+* **Separation of Concerns:** Diagnostic routines require access to engine telemetry, not row payloads.
+* **Zero-Trust Metadata:** By granting server-level operational visibility without table data rights, we give the AI the scalpel it needs without handing over the keys to the kingdom.
+
+> 🎙 **Instructor Field Note:** Early in the enterprise AI wave, a team connected an automated troubleshooting bot to their primary database using an `sa` connection string so it "wouldn't run into permission errors." Within two weeks, a diagnostic dump accidentally packaged customer email columns into a public debugging log. Never compromise your security perimeter for convenience. Build the guardrails first.
+
+## 🎯 Section 2: Copilot Focus – Least-Privilege Scaffolding
+
+When prompting Copilot to write diagnostic scripts or security setups, you must explicitly demand fine-grained permission assignments rather than broad roles.
+
+| Feature | Syntax / Usage | DBA Practical Use Case | 
+ | ----- | ----- | ----- | 
+| **Granular Grants** | `"Grant explicit metadata permissions only"` | Directing the AI to avoid `ALTER SERVER ROLE sysadmin` templates. | 
+| **Explicit Denials** | `"Deny SELECT on user table schemas"` | Forcing security checks that ensure data exfiltration paths are mathematically sealed. | 
+| **Context Validation** | `"Test execution under restricted login"` | Writing validation scripts using `EXECUTE AS LOGIN` to test boundary enforcement. | 
+
+## 🔬 Section 3: LAB 24 – Constructing the Restricted Security Role
+
+In today's lab, we will build a dedicated, low-privilege login for our AI diagnostic workflow, assign it read-only metadata rights, and verify that it can read server health metrics while being completely blocked from reading customer PII tables.
+
+**Lab Overview Table**
+
+| Item | Detail | 
+ | ----- | ----- | 
+| **Goal** | Create a restricted AI audit login, assign metadata permissions, and test PII exfiltration prevention. | 
+| **Target Instance** | Local Developer Edition with a test database | 
+| **Duration** | 90 Minutes | 
+| **Deliverables** | A verified least-privilege security provisioning and testing script. | 
+
+### Step 1: Create the Dedicated Login and User Context
+
+Execute the following T-SQL script in your SSMS management session as a `sysadmin` to establish the dedicated service principal:
+
+```sql
+USE master;
+GO
+
+-- 1. Create a dedicated SQL login for AI diagnostic tools and audit scripts
+CREATE LOGIN [AI_DiagnosticService] 
+WITH PASSWORD = 'ComplexPassword_ChangeMe_2026!', 
+CHECK_EXPIRATION = ON, 
+CHECK_POLICY = ON;
+GO
+
+-- 2. Create user in your target user database for metadata scope
+USE [EnterpriseDB];
+GO
+CREATE USER [AI_DiagnosticService] FOR LOGIN [AI_DiagnosticService];
+GO
+```
+
+### Step 2: Grant Read-Only Metadata Permissions
+
+Execute this block to apply the Principle of Least Privilege:
+
+```sql
+-- Grant server-level operational and definition visibility
+GRANT VIEW SERVER STATE TO [AI_DiagnosticService];
+GRANT VIEW ANY DEFINITION TO [AI_DiagnosticService];
+GO
+
+-- Grant database-level metadata permissions without table SELECT rights
+USE [EnterpriseDB];
+GO
+GRANT VIEW DEFINITION TO [AI_DiagnosticService];
+-- Explicitly seal the perimeter against data exfiltration
+DENY SELECT ON SCHEMA::dbo TO [AI_DiagnosticService];
+GO
+```
+
+### Step 3: Test Security Boundaries
+
+Switch your connection context to verify the restrictions in real time:
+
+```sql
+-- Test 1: Verify DMV diagnostic query execution (Should Succeed)
+EXECUTE AS LOGIN = 'AI_DiagnosticService';
+SELECT session_id, wait_type, wait_duration_ms 
+FROM sys.dm_os_waiting_tasks;
+REVERT;
+GO
+
+-- Test 2: Verify PII / Table Data Exfiltration Prevention (Should Fail)
+EXECUTE AS LOGIN = 'AI_DiagnosticService';
+SELECT CustomerID, EmailAddress, CreditCardNumber 
+FROM dbo.Customers;
+REVERT;
+GO
+```
+
+> 🔍 **Pause & Inspect Checkpoint:**
+> * Did Test 1 return telemetry data successfully?
+> * Did Test 2 throw an explicit `The SELECT permission was denied on the object 'Customers'` error?
+> * *Raise your hand if your security boundaries are fully operational!*
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Securing AI service integrations requires vigilance against common permission creep patterns.
+
+| Issue / Error Message | Root Cause | Field-Tested Fix | 
+ | ----- | ----- | ----- | 
+| **Query Store inspection fails** | Lack of database state visibility for query store telemetry. | Grant specific database state rights: `GRANT VIEW DATABASE STATE TO [AI_DiagnosticService];`. | 
+| **Copilot suggests `db_datareader`** | LLMs default to standard read roles when asked to give access to a database. | Correct the prompt: *"Do not use db_datareader. We require metadata-only access with explicit DENY SELECT on schemas."* | 
+| **`EXECUTE AS LOGIN` fails** | The current user lacks permission to impersonate logins. | Ensure you are executing the test block under a `sysadmin` account context. | 
+
+## ✅ Section 5: Day 24 Verification Checklist
+
+Confirm your least-privilege AI security architecture is secure:
+
+* \[ \] I created a dedicated low-privilege SQL login (`AI_DiagnosticService`).
+
+* \[ \] I assigned explicit server metadata permissions (`VIEW SERVER STATE`, `VIEW ANY DEFINITION`).
+
+* \[ \] I enforced data minimization by applying an explicit `DENY SELECT` on user table schemas.
+
+* \[ \] I tested and verified that operational DMVs remain queryable while PII table access is blocked.
+
+* \[ \] I understand how this architecture protects data compliance under GDPR and SOC 2 frameworks.
+
+## 🔮 What's Next: Course Conclusion & Summary
+
+Congratulations on completing Day 24: *Least-Privilege AI Authentication Architectures*. 
+
+You have now completed the entire extended curriculum of the **AI-Augmented SQL Server DBA** training program. You are equipped with enterprise-grade prompt engineering, advanced performance tuning, multi-agent governance, fleet automation, and hardened security models. 
+
+Deploy your secure audit roles, enforce your `.copilotignore` boundaries, and enjoy a faster, safer DBA workflow!
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Day 25: Automated Pre-Deployment CI/CD Guardrails
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Working knowledge of Git, GitHub, fundamental CI/CD concepts, and T-SQL DDL/DML.  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+**Module Objective:** Equip senior database professionals with the skills to embed AI-driven semantic analysis and static code guardrails directly into CI/CD pipelines, automatically intercepting and blocking destructive T-SQL operations before they reach production.
+
+By the end of this module, you will be able to:
+1. **Construct** a GitHub Actions workflow YAML file authored and optimized using GitHub Copilot.
+2. **Enforce** strict pre-deployment database guardrails that dynamically scan Pull Request payloads for prohibited DDL commands.
+3. **Diagnose** automated build failures caused by malicious or accidental destructive queries (`DROP`, `TRUNCATE`, `ALTER`).
+4. **Validate** AI-generated analysis of T-SQL scripts, recognizing the boundary between semantic LLM evaluation and deterministic Regex checks.
+5. **Articulate** the token limitations and context-window risks associated with sending large migration scripts to external AI endpoints during automated builds.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Specification | Notes for DBAs |
+| :--- | :--- | :--- |
+| **IDE** | VS Code (v1.85+) or Azure Data Studio (v1.47+) | Must have GitHub Copilot Chat extension installed and active. |
+| **Source Control** | GitHub Account (Free, Pro, or Enterprise) | Required for Pull Requests and GitHub Actions execution. |
+| **LLM Endpoint** | Azure OpenAI or standard OpenAI API Key | Will be stored securely as a GitHub Repository Secret for the runner. |
+| **Target Engine** | SQL Server 2022 / Azure SQL Database | Local Developer edition is fine for testing the rejected scripts. |
+| **OS / Runner** | Ubuntu-latest (GitHub Hosted Runner) | Standard Linux runner environment for our CI/CD pipeline steps. |
+
+> 🇪🇺 **European Compliance Callout (GDPR):** 
+> If you are deploying this in a European enterprise, ensure your data processor agreements cover the specific LLM endpoint used in your CI/CD pipeline. Do **not** send `.sql` files containing raw data `INSERT` statements with PII to the AI API. Restrict your CI/CD AI scanner strictly to DDL (schema) scripts to maintain your privacy boundary.
+
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** 
+> For SOX and SOC2 compliance, the automated rejection of a PR by an AI must be treated as an audit event. Ensure your GitHub Actions logs are retained. We will use repository secrets for API keys; never hardcode enterprise credentials or IP indemnification tokens into the `sql_audit.yml` file.
+
+---
+
+## 📖 Section 1: Theory – AI Validation in CI/CD Pipelines
+
+Welcome to Day 25, everyone. Grab your coffee and take a seat. 
+
+We've all been there. It's 4:30 PM on a Friday. A junior developer submits a "minor hotfix" PR. It gets a rubber-stamp approval, merges into the main branch, and the deployment pipeline kicks off. Ten minutes later, your monitoring dashboard lights up like a Christmas tree because a rogue `TRUNCATE TABLE` just wiped out your active sessions table. 
+
+Historically, we've used static code analysis—Regex checks and tools like SQLFluff—to catch these. But static checks are dumb. A developer can bypass a `DROP TABLE` regex check with dynamic SQL: `EXEC('DR' + 'OP TABLE Users')`. 
+
+This is where AI enters the pipeline. We can use an LLM not just to look for text patterns, but to evaluate the *semantic intent* of the SQL script during the CI/CD build process.
+
+Let's look at the architecture of what we are building today:
+
+```text
++-------------------+       +-----------------------+       +-------------------------+
+|  Developer IDE    | ----> |  GitHub Pull Request  | ----> | GitHub Actions Runner   |
+| (Creates PR with  |       | (Triggers workflow)   |       | (Executes sql_audit.yml)|
+|  destructive SQL) |       +-----------------------+       +-----------+-------------+
++-------------------+                                                   |
+                                                                        v
+                                                            +-------------------------+
+                                                            |  AI Validation Step     |
+                                                            | (Extracts .sql files)   |
+                                                            +-----------+-------------+
+                                                                        |
+                                                                        v
++-------------------+       +-----------------------+       +-------------------------+
+|   Action FAILS    | <---- | Context Window (Diff) | <---- |  Azure OpenAI / LLM     |
+| (PR Blocked!)     |       | "Does this contain    |       | (Analyzes semantic      |
++-------------------+       |  a DROP or TRUNCATE?" |       |  intent & syntax)       |
+                            +-----------------------+       +-------------------------+
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Day 26: Building an Automated Migration Pipeline
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Familiarity with Python/PowerShell scripting, legacy T-SQL constructs (cursors, NOLOCK), and REST API fundamentals.  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Empower senior database architects to construct an automated, multi-agent AI pipeline capable of batch-processing, refactoring, and auditing legacy T-SQL schema and stored procedures at scale, while strictly enforcing enterprise compliance and deterministic code safety.
+
+By the end of this module, you will be able to:
+1. **Articulate** the architectural differences between single-file IDE Copilot assistance and automated, multi-agent REST API processing for large-scale database migrations.
+2. **Construct** a programmatic automation loop (Python/PowerShell) that ingests legacy stored procedures and pipelines them through distinct "Worker" and "Auditor" AI agents.
+3. **Enforce** strict enterprise boundary constraints by isolating the migration pipeline from production databases and applying contextual token limits.
+4. **Diagnose** hallucinated refactoring outputs where the AI misinterprets legacy business logic (like implicit cursor behaviors or deprecated outer joins).
+5. **Validate** the structural consistency and safety of modernized T-SQL using automated programmatic gating and peer review processes.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Specification | Notes for DBAs |
+| :--- | :--- | :--- |
+| **IDE** | VS Code (v1.85+) or Azure Data Studio | Required for script authoring and folder manipulation. |
+| **Subscriptions** | Azure OpenAI API or GitHub Copilot API | Active API key required. We will use environment variables, *never* hardcode keys. |
+| **SQL Engine** | SQL Server 2022+ or Azure SQL | Used as the standard syntax target for modernization. |
+| **Network / Ports** | Outbound TCP 443 (HTTPS) | Ensure corporate firewalls allow outbound API calls to `api.openai.com` or `*.openai.azure.com`. |
+| **OS / Runtime** | Windows 11 / Linux with Python 3.10+ | We will use Python for the orchestrator script today. |
+
+> 🇪🇺 **European Compliance Callout (GDPR):** 
+> When batch-processing legacy stored procedures, you must ensure your migration payload contains absolutely no hardcoded PII, test customer records, or production data fragments. Ensure your Data Processing Agreement (DPA) with Microsoft covers the Azure OpenAI endpoints you are hitting. Enable the "No Training on Enterprise Data" toggle for your subscription to maintain a strict privacy boundary.
+
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** 
+> If these legacy procedures dictate financial reporting logic (SOX) or touch PHI (HIPAA), automated refactoring carries immense audit weight. Ensure your pipeline scripts output comprehensive execution logs. Store your API keys in Azure Key Vault or local credential managers to ensure IP indemnification and maintain credential containment.
+
+---
+
+## 📖 Section 1: Theory – Orchestrating Large-Scale Schema Migrations
+
+Welcome back, everyone. Take your seats. Yesterday we built CI/CD guardrails to keep bad code out. Today, we are going on the offensive. 
+
+Raise your hand if your enterprise has a `Utils` database full of stored procedures written in 2008 by a developer who thought cursors and `NOLOCK` hints were the pinnacle of engineering. Keep your hand raised if management just told you to migrate all 500 of those procedures to Azure SQL by the end of Q3. 
+
+Doing that manually is a fast track to burnout. Doing that by pasting 500 files one by one into GitHub Copilot Chat will make you lose your mind.
+
+For large-scale migrations, we need to graduate from the IDE to an **Automated Multi-Agent Pipeline**. We use automation (Python/PowerShell) to loop through our files, pass them to a "Worker Agent" tasked with modernization (e.g., swapping cursors for set-based logic, removing deprecated syntax), and then pass the output to an "Auditor Agent" tasked purely with finding flaws in the Worker's code.
+
+Let’s look at the ASCII architecture of what we are building today:
+
+```text
++---------------------+      +------------------------+      +-------------------------+
+| Local Disk          |      | Python Orchestrator    |      | LLM Endpoint (Azure/GH) |
+| /legacy             |      | (Batch Processing Loop)|      |                         |
+| - proc_01.sql       | ===> | [1] Read File          | ===> | [Worker Agent Prompt]   |
+| - proc_02.sql       |      |                        | <=== | Modernized T-SQL        |
+| - proc_03.sql       |      | [2] Hold in Memory     |      |                         |
++---------------------+      |                        | ===> | [Auditor Agent Prompt]  |
+                             | [3] Evaluate Result    | <=== | "PASS" or "FAIL+Reason" |
++---------------------+      |                        |      +-------------------------+
+| Local Disk          |      | [4] If PASS, save to:  |
+| /modernized         | <=== |     /modernized/       |
+| - proc_01_v2.sql    |      |     else, Log Error.   |
++---------------------+      +------------------------+
+
+
