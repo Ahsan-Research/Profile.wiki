@@ -2177,3 +2177,970 @@ In **Day 11: Wait Statistics & Blocking Analysis**, we are going to use AI to an
 
 *© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
 
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Phase 2: Day 11: Deciphering Deadlock XML Graphs
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
+**Audience:** Experienced SQL Server DBAs (US & Europe)
+**Prerequisites:** Completion of Days 1-10, solid understanding of transactions (BEGIN TRAN/COMMIT) and isolation levels.
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Demystify SQL Server concurrency issues by extracting Deadlock XML graphs from Extended Events and leveraging AI to instantly translate the locking cycle, identify the victim, and generate resolution scripts.
+
+By the end of this module, you will be able to:
+
+1. **Articulate** the principles of locking hierarchies and lock modes (Shared, Exclusive, Update), and explain how SQL Server selects a deadlock victim based on rollback cost.
+2. **Construct** a deterministic deadlock scenario using parallel SSMS sessions and explicit transaction blocks.
+3. **Extract** the `xml_deadlock_report` payload natively from the SQL Server `system_health` Extended Event session using T-SQL.
+4. **Diagnose** the root cause of a locking cycle by feeding the raw Deadlock XML into Copilot Chat for structural analysis.
+5. **Enforce** concurrency best practices by evaluating the AI's suggested fixes (e.g., covering indexes, standardizing access order, or isolation level changes).
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Details |
+|---|---|
+| **IDE** | SSMS v19+ (Required for easy dual-session simulation) or Azure Data Studio |
+| **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
+| **SQL Server Engine** | SQL Server 2012+ (Requires Extended Events support) |
+| **Network** | Outbound HTTPS to `api.github.com` |
+| **OS** | Windows, macOS, or Linux |
+
+> 🇪🇺 **European Compliance Callout (GDPR):** Deadlock XML reports often capture the literal batch text executing at the time of the collision. If a user was executing a query like `UPDATE Users SET PasswordHash = '...' WHERE UserEmail = '...'`, that PII is embedded in the XML. You must scrub the `<inputbuf>` node before sending it to Copilot.
+> 
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Deadlocks are not inherently errors; they are the engine protecting data consistency. However, high deadlock rates in financial systems trigger SLA violations. When applying AI-generated fixes, ensure you document whether the fix alters transaction boundaries (which impacts auditability) or just physical structures (like indexes).
+
+## 📖 Section 1: Theory – The Mechanics of a Deadlock
+
+Welcome back, everyone. Today we tackle the scariest error message a developer can receive: *Transaction (Process ID X) was deadlocked on lock resources with another process and has been chosen as the deadlock victim.*
+
+A deadlock is not a bug in SQL Server. It is the engine doing its job. It is a logical stalemate. Process A holds a lock on Table 1 and needs Table 2. Process B holds a lock on Table 2 and needs Table 1. Neither can move forward. 
+
+SQL Server detects this cycle, calculates which transaction is cheaper to roll back (based on log bytes written), kills it (the Victim), and lets the other proceed (the Winner).
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ THE CLASSIC DEADLOCK CYCLE                                  │
+│                                                             │
+│                    [Holds Exclusive Lock]                   │
+│      ┌────────────▶ Resource: Table A ────┐                 │
+│      │                                    │                 │
+│  Process 60                           [Waiting for Lock]    │
+│  (Winner)                             Process 62            │
+│      │                                (Victim)              │
+│      │                                    │                 │
+│ [Waiting for Lock]                  [Holds Exclusive Lock]  │
+│      └───────────── Resource: Table B ◀───┘                 │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+```
+
+Historically, DBAs parsed Trace Flag 1222 output or tried to read the graphical deadlock graph in SSMS, tracing the red "X" to see what happened. But the XML contains the exact locking modes (e.g., U, X, S, IX) and the exact T-SQL batches. 
+
+> 🎙 **Instructor Field Note:** I once consulted for a logistics company where developers tried to "fix" deadlocks by plastering `WITH (NOLOCK)` on every single query in the application. Sure, the deadlocks stopped, but their inventory reports started showing ghost shipments that had been rolled back. We removed the `NOLOCK` hints, pulled the Deadlock XMLs, and fed them to an LLM. It turned out they just needed a single non-clustered covering index to prevent an escalating Page Lock from turning into a Table Lock. Never compromise data integrity to fix a deadlock!
+
+## 🎯 Section 2: Copilot Focus – Deadlock XML Translation
+
+The XML deadlock report is dense and intimidating. Copilot excels at reading these graphs and summarizing the conflict in plain English.
+
+| Feature | Syntax / Usage | DBA Practical Use Case |
+|---|---|---|
+| **Role Prompting** | `"Act as an escalation DBA..."` | Sets the AI's persona so it gives architectural fixes (access order, indexing) rather than just "rerun the query." |
+| **Node Analysis** | `"Analyze this xml_deadlock_report"` | Feeding the specific XML payload extracted from Extended Events. |
+| **Resolution Focus** | `"Provide the exact T-SQL to fix..."` | Forcing Copilot to output actionable `CREATE INDEX` or rewritten `BEGIN TRAN` blocks. |
+
+### Enterprise DBA Workspace Organization
+
+```text
+Concurrency-Workspace/
+├── Data_Setup/
+│   └── 01_Deadlock_Tables.sql     <-- Table creation
+├── Simulation/
+│   ├── 02_Session_A.sql           <-- The Winner
+│   └── 03_Session_B.sql           <-- The Victim
+└── Triage/
+    └── 04_Deadlock_Report.xml     <-- Extracted XE XML for Copilot
+```
+
+## 🔬 Section 3: LAB 11 – Hands-on Laboratory
+
+Today, we are going to intentionally break our database. We will open two separate query windows, force a deadlock, extract the evidence from the system health extended event, and let AI tell us how we messed up.
+
+**Lab Overview Table**
+
+| Item | Detail |
+|---|---|
+| **Goal** | Force a deadlock, extract the XML from the Ring Buffer/File Target, and have Copilot translate it and provide a fix. |
+| **Target Instance** | Local Developer Edition (Do NOT run this in Prod!) |
+| **Duration** | 90 Minutes |
+| **Deliverables** | A clear AI summary of the deadlock cycle and a T-SQL remediation script. |
+
+### Step 1: Create the Test Environment
+
+Execute this in a new query window to set up our tables.
+
+```sql
+CREATE DATABASE DeadlockLab;
+GO
+USE DeadlockLab;
+GO
+
+CREATE TABLE dbo.Supplier (SupplierID INT PRIMARY KEY, SupplierName VARCHAR(50));
+CREATE TABLE dbo.Part (PartID INT PRIMARY KEY, PartName VARCHAR(50));
+
+INSERT INTO dbo.Supplier VALUES (1, 'Acme Corp');
+INSERT INTO dbo.Part VALUES (1, 'Widget');
+GO
+```
+
+### Step 2: Simulate the Deadlock
+
+You must use **TWO separate Query Windows** (Session A and Session B) in SSMS or ADS.
+
+**In Session A (Window 1), run this and WAIT:**
+```sql
+USE DeadlockLab;
+BEGIN TRAN;
+  UPDATE dbo.Supplier SET SupplierName = 'Acme Corp Updated' WHERE SupplierID = 1;
+  -- DO NOT COMMIT YET. LEAVE WINDOW OPEN.
+```
+
+**In Session B (Window 2), run this and WAIT:**
+```sql
+USE DeadlockLab;
+BEGIN TRAN;
+  UPDATE dbo.Part SET PartName = 'Widget Updated' WHERE PartID = 1;
+  -- DO NOT COMMIT YET. LEAVE WINDOW OPEN.
+```
+
+**Back in Session A (Window 1), run this:**
+```sql
+  -- This will block, waiting for Session B
+  UPDATE dbo.Part SET PartName = 'Session A wants this part' WHERE PartID = 1;
+```
+
+**Back in Session B (Window 2), run this:**
+```sql
+  -- This completes the cycle. SQL Server will kill one of them.
+  UPDATE dbo.Supplier SET SupplierName = 'Session B wants this supplier' WHERE SupplierID = 1;
+```
+
+> 🔍 **Pause & Inspect Checkpoint:**
+> Look at the messages tab in one of your windows. You should see Error 1205: *Transaction (Process ID X) was deadlocked...* 
+> *Raise your hand if you successfully triggered the deadlock!* Be sure to issue a `ROLLBACK` in the surviving window to clear the lock.
+
+### Step 3: Extract the Deadlock XML
+
+Let's pull the report from the default `system_health` Extended Event session (which captures deadlocks automatically). Run this query:
+
+```sql
+WITH SystemHealth
+AS (
+    SELECT CAST(target_data as xml) AS TargetData
+    FROM sys.dm_xe_session_targets st
+    JOIN sys.dm_xe_sessions s ON s.address = st.event_session_address
+    WHERE name = 'system_health' AND st.target_name = 'ring_buffer'
+)
+SELECT TOP 1 
+    XEventData.XEvent.query('(data/value/deadlock)[1]') AS DeadlockGraph
+FROM SystemHealth
+CROSS APPLY TargetData.nodes('//RingBufferTarget/event[@name="xml_deadlock_report"]') AS XEventData(XEvent)
+ORDER BY XEventData.XEvent.value('(@timestamp)[1]', 'datetime') DESC;
+```
+
+Click the hyperlinked XML in the results grid to open the raw XML. Copy the entire XML string.
+
+### Step 4: Prompt Copilot Chat
+
+Open Copilot Chat (`Ctrl+Alt+I`). Paste your Deadlock XML fragment, and add this prompt above it:
+
+> *"Acting as a Principal SQL Server Database Architect, analyze the following xml_deadlock_report. Please explicitly identify: 1) The SPID of the victim process. 2) The SPID of the winning process. 3) The specific resources (tables/indexes) that were involved in the lock cycle. 4) The lock modes requested (e.g., X, U). Finally, explain the root cause (access order violation) and provide the logical fix to prevent this specific deadlock."*
+
+### Step 5: Review the AI Analysis
+
+Copilot should correctly identify that Process A grabbed `Supplier` then `Part`, while Process B grabbed `Part` then `Supplier`. 
+
+The AI's suggested fix should not be an index in this specific case (since it's a cross-table update cycle), but rather an **architectural correction**: *Transactions must always access objects in the exact same order.*
+
+> ⚡ **Lab Micro-Challenge:** What happens if a deadlock is caused by a `SELECT` blocking an `UPDATE`? Ask Copilot Chat: *"If a deadlock occurs between a reader (Shared lock) and a writer (Exclusive lock), how does turning on READ COMMITTED SNAPSHOT ISOLATION (RCSI) fix the problem?"*
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Extracting and parsing deadlocks can be tricky. Watch out for these snags:
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+|---|---|---|
+| **Query returns NULL for XML** | The `system_health` session flushed the ring buffer, or XE is disabled. | Use the file target instead: `sys.fn_xe_file_target_read_file('system_health*.xel', null, null, null)` |
+| **Copilot gives generic advice** | The XML was truncated due to length limits when pasting into Chat. | Only paste the core `<deadlock> ... </deadlock>` nodes, omitting extraneous environment metadata. |
+| **AI suggests `WITH (NOLOCK)`** | LLMs sometimes suggest "easy" fixes that compromise data integrity. | Reject the suggestion in chat: *"I cannot use NOLOCK as it permits dirty reads. Suggest a covering index or isolation level fix instead."* |
+| **Can't trigger the deadlock** | Your scripts executed too fast, or you put them all in one window. | You must use two separate physical SPIDs (windows) and pause manually before crossing the updates. |
+
+## ✅ Section 5: Day 11 Verification Checklist
+
+Confirm your concurrency diagnostic skills are locked in:
+
+- [ ] I successfully used multiple sessions and explicit transactions to force a deadlock.
+- [ ] I extracted the `xml_deadlock_report` using Extended Events (`system_health`).
+- [ ] I sanitized the XML's `<inputbuf>` node to protect PII before using AI.
+- [ ] I used Copilot to translate the XML into plain English, identifying the Victim and Winner.
+- [ ] I understand that standardizing object access order is the primary defense against cross-table deadlocks.
+
+## 🔮 What's Next: Day 12 Preview
+
+We have optimized the queries and resolved the deadlocks. Now it is time to write code that writes code.
+
+In **Day 12: AI for Dynamic SQL & Meta-Programming**, we will use Copilot to generate robust, injection-safe Dynamic SQL. You will learn how to automate maintenance tasks by querying `sys.tables` and generating mass `ALTER INDEX` scripts dynamically, while letting the AI handle the nightmare of escaping single quotes!
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Phase 2: Day 12: TempDB Contention & Allocation Bottlenecks
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
+**Audience:** Experienced SQL Server DBAs (US & Europe)
+**Prerequisites:** Completion of Days 1-11, solid understanding of temporary tables (`#table`) vs table variables (`@table`).
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Equip DBAs to diagnose and remediate instance-wide TempDB bottlenecks (PFS/GAM contention and sort spills) by using AI to analyze complex DMV output and automatically generate memory-optimized mitigation scripts.
+
+By the end of this module, you will be able to:
+
+1. **Articulate** the physical architecture of TempDB allocation pages (PFS, GAM, SGAM) and why rapid temporary object creation causes system-wide latch contention.
+2. **Construct** diagnostic queries against `sys.dm_os_waiting_tasks` and `sys.dm_db_task_space_usage` to capture TempDB resource hogs in real-time.
+3. **Diagnose** cryptic wait resource codes (e.g., `2:1:1`, `2:1:3`) by feeding DMV data into Copilot for instant translation.
+4. **Enforce** best practices by prompting AI to refactor disk-bound `#temp` tables into Memory-Optimized temp tables or inline table variables.
+5. **Validate** the reduction in `PAGEIOLATCH_UP` and `PAGELATCH_EX` waits following the deployment of AI-suggested TempDB optimizations.
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Details |
+|---|---|
+| **IDE** | Azure Data Studio (v1.48+) or SSMS v19+ |
+| **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
+| **SQL Server Engine** | SQL Server 2019+ (Required for Memory-Optimized TempDB metadata features) |
+| **Network** | Outbound HTTPS to `api.github.com` |
+| **OS** | Windows, macOS, or Linux |
+
+> 🇪🇺 **European Compliance Callout (GDPR):** When using `sys.dm_exec_sql_text` to find which queries are hogging TempDB, the raw T-SQL text will be exposed. If a user is performing a massive `ORDER BY` on customer data causing a TempDB spill, the literal PII values may be in the query text. Always scrub `sql_text` before pasting into Copilot Chat.
+> 
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** TempDB is a shared instance-level resource. A bad query from an ad-hoc reporting user can crash TempDB, bringing down a SOX-compliant financial application running on the same instance. Resolving TempDB contention is a critical availability control.
+
+## 📖 Section 1: Theory – The TempDB Bottleneck
+
+Welcome back, everyone. Today we are talking about the public restroom of SQL Server: **TempDB**. Everyone uses it, no one cleans up after themselves, and there is always a line for the door.
+
+When you create a temporary table (`#MyTempTable`), SQL Server must allocate pages on disk. It checks the PFS (Page Free Space) page, the GAM (Global Allocation Map), and the SGAM (Shared Global Allocation Map). 
+
+If you have 500 concurrent connections all creating and dropping `#temp` tables thousands of times a second, they all have to update page `2:1:1` (Database 2, File 1, Page 1). This is a physical hotspot on disk. 
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ PFS / GAM LATCH CONTENTION (The TempDB Funnel)              │
+│                                                             │
+│ SPID 55 (Create #T) ──┐                                     │
+│ SPID 56 (Create #T) ──┼─▶ [ LATCH WAIT: PAGELATCH_EX ]      │
+│ SPID 57 (Drop #T)   ──┤     File: 2:1:1 (PFS Page)          │
+│ SPID 58 (Create #T) ──┘                                     │
+│                                                             │
+│ Result: The CPUs are idle, but the application is frozen    │
+│ because everyone is waiting in line to write to one page.   │
+└─────────────────────────────────────────────────────────────┘
+```
+
+> 🎙 **Instructor Field Note:** I once got a Sev-1 call at 3 AM. The entire production database was unresponsive. CPU was at 2%, disk IO was low, but no queries were completing. We checked `sys.dm_os_waiting_tasks` and saw 800 sessions waiting on `PAGELATCH_EX` on resource `2:1:3` (the SGAM page). A developer had deployed an ORM update that fired a massive query with a wildly inaccurate `ORDER BY`, causing gigabytes of data to "spill" to TempDB. The allocation bottleneck froze the instance. We killed the SPID and the server instantly recovered. Today, we use AI to identify and fix these before they cause an outage.
+
+## 🎯 Section 2: Copilot Focus – Deciphering DMVs
+
+DMV output is just raw tabular data. Copilot is excellent at interpreting this data, identifying the offending SPID, and writing the T-SQL to mitigate the architectural flaw.
+
+| Feature | Syntax / Usage | DBA Practical Use Case |
+|---|---|---|
+| **DMV Translation** | `"Analyze this waiting_tasks output."` | Having Copilot decode what `2:1:1` or `2:1:3` means without Googling it. |
+| **Mitigation Scripting** | `"Rewrite this to avoid TempDB spills."` | Generating the exact T-SQL to convert standard `#temp` tables to Memory-Optimized structures. |
+| **Diagnostic Gen** | `"Write a DMV query to find TempDB hogs."` | Asking Copilot to write the complex joins between `sys.dm_db_task_space_usage` and `sys.dm_exec_requests`. |
+
+### Enterprise DBA Workspace Organization
+
+```text
+TempDB-Tuning-Workspace/
+├── Diagnostics/
+│   ├── 01_Simulate_Contention.sql <-- The stress test
+│   └── 02_Capture_DMVs.sql        <-- AI-generated diagnostic queries
+└── Mitigation/
+    └── 03_Memory_Optimized_Fix.sql <-- The architectural fix
+```
+
+## 🔬 Section 3: LAB 12 – Hands-on Laboratory
+
+Let's generate some pain. We are going to simulate heavy TempDB usage, capture the raw DMV data, feed it to Copilot, and have it generate a modern memory-optimized solution.
+
+**Lab Overview Table**
+| Item | Detail |
+|---|---|
+| **Goal** | Simulate TempDB allocation contention, capture DMV state, and use Copilot to generate a Memory-Optimized table variable rewrite. |
+| **Target Instance** | Local Developer Edition (SQL 2019+) |
+| **Duration** | 90 Minutes |
+| **Deliverables** | Diagnostic DMV script and a refactored T-SQL block using `MEMORY_OPTIMIZED = ON`. |
+
+### Step 1: Prompt AI for the Diagnostic Query
+
+Instead of giving you the diagnostic query, let's ask Copilot to write it. Open Copilot Chat (`Ctrl+Alt+I`) and type:
+
+> *"Acting as a Senior SQL Server DBA, write a diagnostic T-SQL query that joins `sys.dm_db_task_space_usage`, `sys.dm_exec_requests`, and `sys.dm_exec_sql_text`. I need to identify which active SPID is currently consuming the most space (internal_objects_alloc_page_count) in TempDB."*
+
+Copy the resulting query into a new file named `02_Capture_DMVs.sql`.
+
+### Step 2: Simulate TempDB Contention
+
+Open a **new query window** and paste this code. This simulates a poorly written procedure that uses massive temporary tables in a loop. **Do not run it yet.**
+
+```sql
+SET NOCOUNT ON;
+DECLARE @i INT = 0;
+
+WHILE @i < 10000
+BEGIN
+    -- Heavy TempDB allocation
+    CREATE TABLE #TempHog (ID INT, DummyData CHAR(8000));
+    
+    INSERT INTO #TempHog (ID, DummyData)
+    SELECT TOP 100 ROW_NUMBER() OVER (ORDER BY (SELECT NULL)), 'FILLER'
+    FROM sys.all_objects;
+    
+    DROP TABLE #TempHog;
+    SET @i = @i + 1;
+END
+```
+
+Execute this script. While it is running (it will take a few seconds/minutes depending on your machine), quickly switch to your `02_Capture_DMVs.sql` window and execute the AI-generated diagnostic query.
+
+> 🔍 **Pause & Inspect Checkpoint:** 
+> Look at the results of your diagnostic query. 
+> 1. Did it capture the SPID running the `WHILE` loop? 
+> 2. Look at the `alloc_page_count`. You should see thousands of pages being assigned to that session.
+> *Raise your hand if you successfully caught the query red-handed!*
+
+### Step 3: Analyze and Mitigate with Copilot
+
+Highlight the `WHILE` loop script from Step 2. Open Copilot Chat and prompt:
+
+> *"This T-SQL code is causing massive PFS contention in TempDB due to high-frequency creation and dropping of disk-bound temporary tables. Rewrite this script. Replace the #TempHog table with a modern SQL Server Memory-Optimized Table Type (assuming SQL Server 2019+) or an inline table variable to entirely bypass physical TempDB allocation."*
+
+### Step 4: Execute the Mitigation
+
+Copilot will likely suggest creating a User-Defined Table Type with `MEMORY_OPTIMIZED = ON`, or swapping the `#TempHog` for a `@TempHog` table variable. 
+
+Paste the AI's rewritten code into a new window and execute it. 
+
+> 🔍 **Pause & Inspect Checkpoint:**
+> Execute the new script. Notice the speed difference. Run your diagnostic DMV query again. The TempDB `alloc_page_count` for this new SPID should be zero (or drastically lower), because memory-optimized temp objects do not write to the physical TempDB data files!
+
+> ⚡ **Lab Micro-Challenge:** SQL Server 2019 introduced a game-changing feature for this exact problem. Ask Copilot Chat: *"What is SQL Server 2019 Memory-Optimized TempDB Metadata? Provide the ALTER SERVER CONFIGURATION command to enable it, and explain how it solves PFS contention without rewriting application code."*
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Dealing with TempDB is dealing with the core of the engine. AI sometimes misses the nuance of instance-level configurations.
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+|---|---|---|
+| **AI suggests adding data files** | True, adding TempDB data files (up to the # of logical cores) helps PFS contention. But you can't do this via a single query rewrite. | Prompt: *"I cannot change server configuration. Rewrite the T-SQL query itself to avoid TempDB."* |
+| **"Memory Optimized Filegroup not found"** | If the AI suggests `MEMORY_OPTIMIZED = ON` for a table variable, your database must have a memory-optimized filegroup. | Prompt Copilot to: *"Provide the prerequisite DDL to add a memory-optimized filegroup to the current database."* |
+| **Table Variable Spills** | AI swaps `#table` for `@table`, but table variables don't have column statistics, causing terrible query plans later. | Prompt: *"If the dataset is larger than 100 rows, ensure you include OPTION (RECOMPILE) so the optimizer doesn't guess 1 row for the table variable."* |
+
+## ✅ Section 5: Day 12 Verification Checklist
+
+Check these off before we close out for the day:
+
+- [ ] I successfully used Copilot to write a complex DMV join for TempDB analysis.
+- [ ] I simulated a TempDB allocation bottleneck using a rapid `#temp` table loop.
+- [ ] I caught the offending session in real-time using my diagnostic script.
+- [ ] I used AI to refactor the procedural loop into a Memory-Optimized Table Type or Table Variable.
+- [ ] I understand the physical difference between a disk-bound temp table and a memory-optimized one.
+
+## 🔮 What's Next: Day 13 Preview
+
+We have conquered schemas, indexes, deadlocks, and now TempDB. But what if the data itself is the problem? 
+
+In **Day 13: Data Type Optimization & Page Compression**, we will use Copilot to analyze table footprints. We will hunt down bloated `NVARCHAR(MAX)` columns, unnecessary `BIGINT`s, and ask AI to calculate the exact storage savings of applying Row and Page Compression. Bring your largest tables!
+
+---
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Phase 2: Day 13: Parameter Sniffing & Query Store Analysis
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Completion of Days 1-12, understanding of execution plans and plan caching.  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Master the diagnosis and remediation of Parameter Sniffing by leveraging SQL Server Query Store DMVs and Copilot Chat to analyze performance divergence, evaluate mitigation strategies, and safely refactor volatile stored procedures.
+
+By the end of this module, you will be able to:
+1. **Articulate** the mechanical difference between a compiled execution plan and runtime execution, and why SQL Server "sniffs" parameters.
+2. **Construct** diagnostic queries against `sys.query_store_runtime_stats` to identify queries suffering from extreme execution variance.
+3. **Diagnose** parameter sniffing by feeding raw Query Store divergence data and stored procedure definitions into Copilot.
+4. **Enforce** the correct architectural mitigation by having AI compare `OPTION (RECOMPILE)`, `OPTIMIZE FOR UNKNOWN`, and Local Variable Masking.
+5. **Validate** the applied fix by analyzing the stabilization of logical reads and execution duration within Query Store.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Details |
+|---|---|
+| **IDE** | Azure Data Studio (v1.48+) or SSMS v19+ |
+| **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
+| **SQL Server Engine** | SQL Server 2016+ or Azure SQL Database (Query Store must be enabled) |
+| **Network** | Outbound HTTPS to `api.github.com` |
+| **OS** | Windows, macOS, or Linux |
+
+> 🇪🇺 **European Compliance Callout (GDPR):** Query Store tracks the exact parameter values passed during execution (unless explicitly configured otherwise). When extracting data from `sys.query_store_plan` or runtime stats, ensure you do not copy actual user search terms or IDs into the LLM. Replace PII parameter values with generic tokens like `@Param1 = 'HighVolumeCategory'`.
+> 
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Remediating parameter sniffing often involves forcing plans via Query Store or altering core stored procedures. For SOX-regulated financial databases, these changes must be traceable. Always use Copilot to generate a commented script explaining *why* a specific hint or plan-force was applied, linking it back to the incident ticket.
+
+---
+
+## 📖 Section 1: Theory – The "Runs Fast on My Machine" Syndrome
+
+Welcome back, everyone. Grab your coffee, because today we are tackling the ghost in the machine: **Parameter Sniffing**.
+
+Raise your hand if you have ever heard a developer say: *"The stored procedure takes 10 minutes to run in the application, but when I run it in SSMS with the same parameters, it takes 1 second!"* 
+
+That is parameter sniffing. When a stored procedure is compiled for the very first time, SQL Server looks (sniffs) at the parameters passed to it. It builds an execution plan perfectly tailored to *those specific parameters* and caches it. 
+
+If the first execution is for a customer with 2 records, it caches an Index Seek with a Key Lookup. If the next execution is for a customer with 5 million records, SQL Server blindly reuses that cached plan. The engine attempts 5 million Key Lookups, and your CPUs catch on fire.
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ THE PARAMETER SNIFFING TRAP                                 │
+│                                                             │
+│ Execution 1: EXEC GetOrders @Cust = 'SmallClient' (5 rows)  │
+│ └── Optimizer builds Plan A (Index Seek + Nested Loop)      │
+│ └── PLAN A IS CACHED.                                       │
+│                                                             │
+│ Execution 2: EXEC GetOrders @Cust = 'BigClient' (5M rows)   │
+│ └── Optimizer blindly reuses CACHED PLAN A                  │
+│ └── Result: 5,000,000 Nested Loop Iterations. (Outage)      │
+└─────────────────────────────────────────────────────────────┘
+```
+
+> 🎙 **Instructor Field Note:** I once dealt with a logistics database where a route calculation procedure usually took 20 milliseconds. One morning, it started taking 45 seconds, bringing the warehouse to a standstill. Why? Maintenance ran overnight and cleared the plan cache. The very first person to use the system in the morning ran a bizarre, edge-case query that pulled data for an entire continent. SQL Server cached that massive "Scan Everything" plan, and every normal user after them suffered. Query Store is our time machine to catch these divergences.
+
+---
+
+## 🎯 Section 2: Copilot Focus – Query Store Triage
+
+Query Store holds the historical runtime statistics of our queries. By feeding this variance data into Copilot alongside the T-SQL, we can bypass hours of manual plan analysis.
+
+| Feature | Syntax / Usage | DBA Practical Use Case |
+|---|---|---|
+| **Divergence Analysis** | Paste DMV output into Chat | "Look at this Query Store output. Why does Plan A have an avg_duration of 10ms and a max_duration of 5000ms?" |
+| **Mitigation Comparison** | "Compare RECOMPILE vs Local Variables" | Asking AI to evaluate the tradeoffs of parameter masking versus compile-time CPU hits. |
+| **Hint Generation** | "Generate Query Store Hint" | Having Copilot write the `sp_query_store_set_hints` syntax to force a specific behavior. |
+
+### Enterprise DBA Workspace Organization
+
+```text
+Param-Sniffing-Workspace/
+├── 01_Data_Skew_Setup.sql         <-- The skewed data generator
+├── 02_QueryStore_Extract.sql      <-- DMV queries for Copilot
+└── 03_AI_Mitigation_Options.sql   <-- Refactored SPs and Hints
+```
+
+---
+
+## 🔬 Section 3: LAB 13 – Hands-on Laboratory
+
+Today, we are going to intentionally build a table with heavily skewed data, create a stored procedure, trigger parameter sniffing, and then use Copilot to solve the riddle.
+
+**Lab Overview Table**
+| Item | Detail |
+|---|---|
+| **Goal** | Simulate parameter sniffing, extract the performance divergence, and evaluate mitigation strategies with AI. |
+| **Target Instance** | Local Developer Edition (SQL 2016+) with Query Store Enabled. |
+| **Duration** | 90 Minutes |
+| **Deliverables** | A detailed AI comparison of fixes and a remediated stored procedure. |
+
+### Step 1: Create the Skewed Data & Procedure
+
+In a new query window, execute this script to build our skewed table and enable Query Store.
+
+```sql
+ALTER DATABASE CURRENT SET QUERY_STORE = ON (OPERATION_MODE = READ_WRITE);
+GO
+
+CREATE TABLE dbo.Transactions_Skewed (
+    TxID INT IDENTITY(1,1) PRIMARY KEY,
+    TenantID INT NOT NULL,
+    Amount DECIMAL(10,2) NOT NULL,
+    Filler CHAR(100) DEFAULT 'X'
+);
+GO
+CREATE NONCLUSTERED INDEX IX_Tenant ON dbo.Transactions_Skewed(TenantID);
+GO
+
+-- Insert 1 "Rare" record (Tenant 1)
+INSERT INTO dbo.Transactions_Skewed (TenantID, Amount) VALUES (1, 100.00);
+
+-- Insert 99,999 "Common" records (Tenant 99)
+WITH CTE AS (SELECT TOP 99999 ROW_NUMBER() OVER (ORDER BY (SELECT NULL)) AS n FROM sys.all_objects a CROSS JOIN sys.all_objects b CROSS JOIN sys.all_objects c)
+INSERT INTO dbo.Transactions_Skewed (TenantID, Amount) SELECT 99, 50.00 FROM CTE;
+GO
+
+CREATE OR ALTER PROCEDURE dbo.usp_GetTenantTransactions
+    @TenantID INT
+AS
+BEGIN
+    SELECT TxID, TenantID, Amount, Filler 
+    FROM dbo.Transactions_Skewed 
+    WHERE TenantID = @TenantID;
+END;
+GO
+```
+
+### Step 2: Simulate the Sniffing
+
+Run the following block. We clear the cache, run it for the "Rare" tenant (caching a Seek), and then run it for the "Common" tenant (forcing a terrible plan).
+
+```sql
+-- Clear procedure cache to force a fresh compile
+DBCC FREEPROCCACHE;
+GO
+
+SET STATISTICS IO ON;
+-- Execution 1: Sniffs Tenant 1 (1 row). Caches a perfect Seek + Key Lookup.
+EXEC dbo.usp_GetTenantTransactions @TenantID = 1;
+
+-- Execution 2: Uses the cached plan for Tenant 99 (99,999 rows).
+-- It will perform 99,999 Key Lookups instead of a simple Clustered Index Scan!
+EXEC dbo.usp_GetTenantTransactions @TenantID = 99;
+SET STATISTICS IO OFF;
+```
+
+> 🔍 **Pause & Inspect Checkpoint:** 
+> Look at your Messages tab. The first execution had maybe 3-5 logical reads. The second execution likely had **over 100,000 logical reads**! You have successfully reproduced Parameter Sniffing.
+
+### Step 3: Extract the Diagnostic Data
+
+Let's pretend we found this in Query Store. We have a procedure that sometimes reads 3 pages, and sometimes reads 100,000. 
+
+Highlight the `CREATE OR ALTER PROCEDURE` code from Step 1. Open Copilot Chat.
+
+### Step 4: Prompt Copilot for Triage
+
+Type the following prompt into Copilot Chat:
+
+> *"Acting as a Senior Database Performance Tuner, review the T-SQL stored procedure in my #selection. According to Query Store runtime stats, this procedure suffers from severe Parameter Sniffing due to skewed data distribution (TenantID 1 has 1 row, TenantID 99 has 99,000 rows). Compare the architectural tradeoffs of fixing this using: 1) OPTION (RECOMPILE), 2) OPTIMIZE FOR UNKNOWN, and 3) Local Variable Reassignment (Parameter Masking). Recommend the best approach for a high-frequency OLTP environment."*
+
+### Step 5: Evaluate the AI's Response
+
+Read the AI's comparison carefully. 
+*   **RECOMPILE:** Perfect plans every time, but burns CPU compiling the plan on every single execution. Bad for high-frequency OLTP.
+*   **OPTIMIZE FOR UNKNOWN:** Uses statistical averages. Good compromise, but might yield a mediocre plan for *everyone*.
+*   **Local Variables:** Hides the parameter from the optimizer at compile time, forcing it to use density vectors (similar to UNKNOWN).
+
+> ⚡ **Lab Micro-Challenge:** Copilot likely recommended `OPTIMIZE FOR UNKNOWN` or `OPTIMIZE FOR (@TenantID = 99)` as the safest OLTP bet. Ask Copilot: *"Rewrite the stored procedure using the OPTIMIZE FOR UNKNOWN query hint."* Deploy the AI's rewritten procedure, clear the cache, and re-run the tests from Step 2. Notice how the execution plan stabilizes into a Scan for *both*, eliminating the 100,000-read disaster.
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Fixing parameter sniffing is an art. Don't let AI use a sledgehammer when a scalpel is needed.
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+|---|---|---|
+| **AI suggests `OPTION (RECOMPILE)` everywhere** | LLMs know this solves sniffing, but they ignore the CPU compilation tax. | Challenge the AI: *"This proc executes 500 times a second. Recompile will cause CPU starvation. Suggest an alternative."* |
+| **Local Variables kill Cardinality Estimates** | Masking parameters (`DECLARE @LocalID = @ParamID`) blinds the optimizer, causing it to guess row counts. | Prompt AI: *"Explain the impact of local variable masking on Cardinality Estimation in SQL Server 2014+."* |
+| **Query Store Plan Forcing Fails** | You try to force Plan A, but the schema changed, making the plan invalid. | Ensure your prompt includes: *"Check if the forced plan is still valid after the recent index changes."* |
+
+---
+
+## ✅ Section 5: Day 13 Verification Checklist
+
+Verify your mastery of parameter sniffing:
+- [ ] I successfully generated a dataset with heavy cardinality skew.
+- [ ] I demonstrated parameter sniffing by caching an inappropriate execution plan.
+- [ ] I observed the massive logical read inflation (`STATISTICS IO`) caused by the bad plan.
+- [ ] I utilized Copilot to contrast three different parameter sniffing mitigation techniques.
+- [ ] I successfully applied a Query Hint (`OPTIMIZE FOR` or `RECOMPILE`) generated by AI to stabilize the execution.
+
+---
+
+## 🔮 What's Next: Day 14 Preview
+
+We have optimized the queries, fixed the deadlocks, and tamed the optimizer. But how do we deploy all this code safely?
+
+In **Day 14: Infrastructure as Code (IaC) & Database Migrations**, we will use Copilot to bridge the gap between DBAs and DevOps. You will learn how to generate `dbatools` PowerShell scripts, automate schema deployments, and write YAML pipelines to take our optimized code from Dev, to Staging, and safely into Production.
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Phase 2: Day 14: Dynamic Management View (DMV) Deep Dive
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
+**Audience:** Experienced SQL Server DBAs (US & Europe)
+**Prerequisites:** Completion of Days 1-13, familiarity with SQL Server wait statistics.
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Empower DBAs to instantly generate complex, multi-layered diagnostic queries against SQL Server's Dynamic Management Views (DMVs) using natural language, enabling rapid triage of CPU, memory, and blocking bottlenecks.
+
+By the end of this module, you will be able to:
+1. **Articulate** the difference between instance-wide aggregate DMVs (`sys.dm_os_wait_stats`) and point-in-time session DMVs (`sys.dm_exec_requests`).
+2. **Construct** sophisticated natural language prompts that force Copilot to correctly link relational DMVs using `CROSS APPLY` and DMFs (Dynamic Management Functions).
+3. **Enforce** diagnostic best practices by instructing AI to automatically filter out benign system background processes (SPID < 50) and benign wait types.
+4. **Diagnose** AI structural hallucinations, such as attempting to directly join incompatible DMV granularities.
+5. **Validate** the generated diagnostic script against a live server to identify active high-CPU sessions and their associated blocking chains.
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Details |
+|---|---|
+| **IDE** | Azure Data Studio (v1.48+) or SSMS v19+ |
+| **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
+| **SQL Server Engine** | SQL Server 2012+ or Azure SQL Database |
+| **Network** | Outbound HTTPS to `api.github.com` |
+| **OS** | Windows, macOS, or Linux |
+
+> 🇪🇺 **European Compliance Callout (GDPR):** When using DMVs like `sys.dm_exec_sql_text` to troubleshoot active queries, the output will contain the literal T-SQL text executed by users. This text often contains raw PII in the `WHERE` or `VALUES` clauses. **Never copy raw DMV output containing user data into an LLM prompt.** We only ask the AI to write the *diagnostic query*, we do not feed the *live user data* back to it.
+> 
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** For incident response in highly regulated environments, diagnostic scripts should be standardized, peer-reviewed, and stored in source control. Today, we will use AI to draft these scripts, which you must then validate and commit to your enterprise repo. Ad-hoc "guessing" during a Sev-1 outage violates availability and change control standards.
+
+## 📖 Section 1: Theory – The Database EKG
+
+Welcome back, everyone. Take your seats. Today, we are learning how to read the vital signs of SQL Server using Dynamic Management Views (DMVs).
+
+DMVs are in-memory views that expose the internal state of the SQL Server engine. They are our primary weapon during a Sev-1 outage. But there is a catch: the data is highly normalized. To get a clear picture of an active query, you have to join a session view, to a request view, to a SQL text function, to an execution plan function.
+
+Memorizing these massive `CROSS APPLY` queries is tedious. This is exactly where AI shines. 
+
+However, we must understand the *grain* of the data to catch the AI when it makes a mistake.
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ THE DMV HIERARCHY (What Copilot needs to navigate)          │
+│                                                             │
+│  [Who is connected?]                                        │
+│  sys.dm_exec_sessions (SPID, Login, Status)                 │
+│         │                                                   │
+│         ▼ INNER JOIN                                        │
+│  [What are they doing RIGHT NOW?]                           │
+│  sys.dm_exec_requests (CPU_time, Wait_Type, sql_handle)     │
+│         │                                                   │
+│         ▼ CROSS APPLY                                       │
+│  [What is the code?]                                        │
+│  sys.dm_exec_sql_text(sql_handle)                           │
+│         │                                                   │
+│         ▼ CROSS APPLY                                       │
+│  [What is the execution plan?]                              │
+│  sys.dm_exec_query_plan(plan_handle)                        │
+└─────────────────────────────────────────────────────────────┘
+```
+
+> 🎙 **Instructor Field Note:** Years ago, a junior DBA was investigating high CPU on our primary trading database. He wrote a quick DMV query, saw a session with massive wait times, and killed it. The problem? He didn't filter out system sessions. He killed the Log Writer thread. The entire database engine immediately shut down to protect data integrity. We were down for 45 minutes during peak trading. **Rule #1 of DMVs: Always filter `session_id > 50`!** Let's make sure our AI knows this rule.
+
+## 🎯 Section 2: Copilot Focus – Natural Language to T-SQL Diagnostics
+
+Generating DMV scripts with Copilot requires precise nouns. If you just ask, "Write a query to find slow things," it will write garbage. You must explicitly name the domains you want: "Sessions, Requests, SQL Text, and Wait Types."
+
+| Feature | Syntax / Usage | DBA Practical Use Case |
+|---|---|---|
+| **DMF Invocation** | `"Extract the sql_text using the handle"` | Forcing Copilot to use `CROSS APPLY sys.dm_exec_sql_text` instead of just returning the binary handle. |
+| **System Filtering** | `"Exclude background processes"` | Ensures the AI adds `WHERE session_id > 50`. |
+| **Wait Type Exclusions** | `"Filter out benign waits like SLEEP_TASK"` | Prevents the diagnostic output from being flooded with idle connections. |
+
+### Enterprise DBA Workspace Organization
+
+```text
+Diagnostics-Workspace/
+├── Baselines/
+│   └── 01_Index_Usage_Stats.sql   <-- AI-generated index audit
+└── Active_Troubleshooting/
+    ├── 02_Live_Blocking_Chain.sql <-- Real-time blocking analysis
+    └── 03_High_CPU_Waits.sql      <-- Our Lab 14 script
+```
+
+## 🔬 Section 3: LAB 14 – Hands-on Laboratory
+
+A massive spike in CPU has just triggered an alert on your monitoring dashboard. You need a script *immediately* to find out who is burning CPU, what their code is, and if they are blocking anyone else.
+
+**Lab Overview Table**
+| Item | Detail |
+|---|---|
+| **Goal** | Use Copilot Chat to generate a highly complex, multi-layered DMV diagnostic query that correlates CPU usage, wait types, and blocking sessions. |
+| **Target Instance** | Local Developer Edition or Azure SQL |
+| **Duration** | 90 Minutes |
+| **Deliverables** | A deployable, enterprise-grade T-SQL diagnostic script. |
+
+### Step 1: The Panic Prompt
+
+Open Copilot Chat (`Ctrl+Alt+I`). You are in a rush, so you feed it the exact business requirement. Type this exact prompt:
+
+> *"Acting as a Senior SQL Server Escalation DBA, write a comprehensive DMV query that correlates active high-CPU sessions with their current wait types. The output MUST show: session_id, full query text, wait type, wait time in ms, total CPU time, and blocking session ID. Ignore sleeping sessions and system sessions (SPID <= 50). Sort by CPU time descending."*
+
+### Step 2: Review the AI's Output
+
+Copilot will generate a script. Do not execute it yet! Look closely at the code in the chat window.
+
+> 🔍 **Pause & Inspect Checkpoint:**
+> 1. Look at the `FROM` clause. Did it join `sys.dm_exec_requests` to `sys.dm_exec_sessions`? 
+> 2. Look at how it retrieved the query text. Did it use `CROSS APPLY sys.dm_exec_sql_text(req.sql_handle)`? 
+> 3. *The Hallucination Test:* Did the AI try to join `sys.dm_os_wait_stats`? If it did, it failed! `dm_os_wait_stats` is an instance-wide historical aggregate; you cannot join it directly to a live session ID. The live wait type is found directly inside `sys.dm_exec_requests.wait_type`. 
+> 4. *Raise your hand if your AI hallucinated an invalid join.* (If it did, correct it in chat: *"Do not join to dm_os_wait_stats. Use the wait_type column inside dm_exec_requests."*)
+
+### Step 3: Execute and Test the Script
+
+Create a new file called `03_High_CPU_Waits.sql` and paste your validated code. It should look somewhat similar to this:
+
+```sql
+SELECT 
+    r.session_id,
+    s.login_name,
+    r.status,
+    t.text AS full_query_text,
+    r.wait_type,
+    r.wait_time,
+    r.cpu_time,
+    r.blocking_session_id
+FROM sys.dm_exec_requests r
+INNER JOIN sys.dm_exec_sessions s ON r.session_id = s.session_id
+CROSS APPLY sys.dm_exec_sql_text(r.sql_handle) t
+WHERE s.is_user_process = 1 -- Filters out system SPIDs (usually > 50)
+  AND r.status <> 'sleeping'
+ORDER BY r.cpu_time DESC;
+```
+
+Execute this against your test instance. Unless you have an active workload running, it might only return your current SPID. 
+
+> ⚡ **Lab Micro-Challenge:** Let's upgrade this script. When a query is running, `sys.dm_exec_sql_text` returns the *entire* stored procedure, which might be 2,000 lines long. We only want the *exact statement* executing right now. Ask Copilot: *"Update this script to calculate and extract the exact statement executing using statement_start_offset and statement_end_offset from dm_exec_requests."* Watch the complex math it generates!
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Generating diagnostic scripts with AI is fast, but it requires deep architectural knowledge to verify.
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+|---|---|---|
+| **AI joins `dm_os_wait_stats` to `dm_exec_requests`** | AI confuses historical instance waits with live session waits. | Correct the AI: *"Extract wait_type directly from dm_exec_requests, do not join to historical wait stats."* |
+| **Output shows irrelevant background tasks** | AI forgot to filter system SPIDs. | Prompt: *"Ensure the script explicitly filters for is_user_process = 1 or session_id > 50."* |
+| **Missing Blocking Context** | AI didn't include `blocking_session_id`. | Prompt: *"Ensure blocking_session_id is selected from dm_exec_requests to identify lead blockers."* |
+| **Result is entirely NULL text** | Missing the DMF invocation. | Prompt: *"You must use CROSS APPLY sys.dm_exec_sql_text to resolve the sql_handle into plain text."* |
+
+## ✅ Section 5: Day 14 Verification Checklist
+
+Verify your mastery of AI-assisted DMV querying:
+
+- [ ] I successfully prompted Copilot to generate a multi-DMV `SELECT` statement.
+- [ ] I verified the AI correctly used `CROSS APPLY` for `sys.dm_exec_sql_text`.
+- [ ] I ensured the script filtered out system background processes (`is_user_process = 1`).
+- [ ] I identified whether the AI attempted to incorrectly join aggregate wait stats to live session requests.
+- [ ] I successfully executed the diagnostic query on a live instance without syntax errors.
+
+## 🔮 What's Next: Day 15 Preview
+
+Tomorrow is the final day of Phase 2! We are going to tie everything we've learned about performance tuning, deadlocks, and DMVs together.
+
+In **Day 15: Concurrency and Isolation Levels**, we will use Copilot to analyze our workload and recommend isolation level changes. We will safely refactor applications to use `READ COMMITTED SNAPSHOT ISOLATION (RCSI)` and learn how to have the AI write the rollback validation scripts.
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Phase 2: Day 15: Performance Tuning Milestone & Benchmark
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
+**Audience:** Experienced SQL Server DBAs (US & Europe)
+**Prerequisites:** Completion of Phase 2 (Days 8–14), collected IO/CPU metrics from previous labs.
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Transition from technical execution to executive communication by utilizing AI to aggregate, calculate, and format complex performance baselines into professional, C-suite-ready Markdown reports demonstrating measurable operational ROI.
+
+By the end of this module, you will be able to:
+
+1. **Articulate** the critical importance of establishing deterministic performance baselines (CPU, Duration, Logical Reads) prior to deploying AI-generated code.
+2. **Construct** structured prompts that instruct Copilot to ingest raw performance data and calculate percentage improvements accurately.
+3. **Enforce** corporate reporting standards by guiding AI to generate executive summaries, technical breakdowns, and markdown tables.
+4. **Diagnose** AI mathematical hallucinations, specifically verifying that the LLM correctly calculates reductions rather than inventing data points.
+5. **Validate** the overall impact of Phase 2 tuning efforts by producing a comprehensive milestone report suitable for IT change advisory boards (CAB).
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Details |
+|---|---|
+| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
+| **Workspace** | Your saved metrics and scripts from Days 8 through 14 |
+| **Network** | Outbound HTTPS to `api.github.com` |
+| **OS** | Windows, macOS, or Linux |
+
+> 🇪🇺 **European Compliance Callout (GDPR):** Executive performance reports often get emailed widely across the organization. You must ensure that the query examples included in these summaries are strictly structural (DDL/DML schemas) and absolutely stripped of any customer data. 
+> 
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Before any performance fix enters a SOX-compliant production environment, the Change Advisory Board (CAB) requires evidence of the test. An AI-generated performance baseline report satisfies the "Evidence of Testing" control, proving the change is safe and beneficial before deployment.
+
+---
+
+## 📖 Section 1: Theory – Proving Your Value
+
+Welcome to the end of Phase 2, everyone. Take a breath. Over the last week, we have eliminated cursors, bypassed parameter sniffing, fixed SARGability, and diagnosed deadlocks. You have saved your servers millions of CPU cycles. 
+
+But here is a harsh reality of database administration: **If you do not document the baseline and the improvement, the business assumes the server fixed itself.**
+
+Performance tuning without benchmarking is just guessing. When we make a change, we must prove the ROI (Return on Investment). However, writing executive summaries, formatting tables, and calculating percentage decreases in logical reads takes time that DBAs rarely have. 
+
+This is where Large Language Models act as your personal Technical Writer. 
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ THE BASELINE TO BOARDROOM WORKFLOW                          │
+│                                                             │
+│  [Raw DBA Notes]                                            │
+│  "Day 8 query: was 250,000 reads. Now 5 reads."             │
+│  "Day 9 cursor: was 15,000ms. Now 40ms."                    │
+│         │                                                   │
+│         ▼ Feed raw metrics into Copilot Chat                │
+│                                                             │
+│  [AI Processing: Math & Formatting]                         │
+│  Copilot calculates: (250000 - 5) / 250000 = 99.99%         │
+│         │                                                   │
+│         ▼ Output                                            │
+│                                                             │
+│  [Executive Markdown Report]                                │
+│  Beautifully formatted tables, bold ROI statements,         │
+│  ready for the Change Advisory Board (CAB) Jira ticket.     │
+└─────────────────────────────────────────────────────────────┘
+```
+
+> 🎙 **Instructor Field Note:** I once spent three days rewriting a horrific, nested cursor used in a billing system. I dropped the execution time from 6 hours to 4 minutes. I quietly deployed it. A week later, the CTO asked why we were paying me if the cloud bill was going down on its own. From that day on, I never deployed a fix without an executive summary showing the "Before" and "After" CPU and IO costs. Today, we will use AI to write those summaries in 30 seconds.
+
+---
+
+## 🎯 Section 2: Copilot Focus – Data Formatting and Math
+
+Copilot is excellent at structuring unstructured data. By providing raw, messy notes, we can command the AI to organize it into professional markdown tables and calculate the deltas.
+
+| Feature | Syntax / Usage | DBA Practical Use Case |
+|---|---|---|
+| **Data Structuring** | `"Format this raw data into a Markdown table"` | Turning hasty DBA notes into a clean, readable format. |
+| **Mathematical Deltas** | `"Calculate the percentage decrease for each metric"` | Forcing the AI to do the math to prove the performance gain. |
+| **Persona Shifting** | `"Write an executive summary for a non-technical CTO"` | Translating deep T-SQL tuning concepts into business value (time and compute saved). |
+
+### Enterprise DBA Workspace Organization
+
+```text
+Reporting-Workspace/
+├── Raw_Metrics/
+│   └── 01_Tuning_Notes.txt        <-- Your messy notes from the week
+└── Final_Reports/
+    └── 02_Phase2_Executive_Summary.md <-- The AI-generated masterpiece
+```
+
+---
+
+## 🔬 Section 3: LAB 15 – Hands-on Laboratory
+
+Today, we are putting down the T-SQL and picking up the pen. We will take our raw benchmark data from the previous 7 days and use Copilot to generate a stunning Phase 2 tuning report.
+
+**Lab Overview Table**
+| Item | Detail |
+|---|---|
+| **Goal** | Aggregate performance metrics and generate a C-suite ready Markdown report utilizing Copilot. |
+| **Target Instance** | IDE / Copilot Chat |
+| **Duration** | 90 Minutes |
+| **Deliverables** | A polished `.md` report calculating total logical reads and CPU time saved. |
+
+### Step 1: The Raw Data Gathering
+Create a file named `01_Tuning_Notes.txt` and paste the following raw, messy notes. (This represents the data we collected during our `SET STATISTICS IO, TIME ON` tests).
+
+```text
+Day 8 SARGability: Bad query had 154,000 logical reads. Took 4500ms. AI rewrite has 12 logical reads, takes 15ms.
+Day 9 Cursor Removal: Ledger update took 12,500ms. Set-based CTE took 120ms.
+Day 12 TempDB: Loop allocated 45,000 pages in tempdb. Memory optimized table allocated 0 physical pages.
+Day 13 Sniffing: Bad plan did 5,400,000 reads. OPTIMIZE FOR UNKNOWN stabilized it to 850 reads per execution.
+```
+
+### Step 2: The Executive Prompt
+Highlight all the text in your notes file. Open Copilot Chat (`Ctrl+Alt+I`) and type this exact prompt:
+
+> *"Act as a Technical Writer for an Enterprise Database Team. Take the raw performance tuning notes in my #selection and generate a professional 'Phase 2 Performance Tuning Milestone Report' in Markdown format. 
+> 
+> Include the following sections:
+> 1. An Executive Summary explaining the overall stability and compute savings achieved.
+> 2. A Markdown table detailing the 'Before' and 'After' metrics for each tuning event, including a calculated column for 'Percentage Improvement'.
+> 3. A Technical Conclusion on why Set-Based logic and SARGability are critical for our database standards going forward."*
+
+### Step 3: Review and Verify the Math
+Look closely at the Markdown generated in the chat window.
+
+> 🔍 **Pause & Inspect Checkpoint:**
+> 1. Did the AI format the table correctly?
+> 2. **Check the math.** AI models are notoriously bad at arithmetic. Did it calculate the SARGability read reduction correctly? `(154,000 - 12) / 154,000 = ~99.99%`. 
+> 3. *Raise your hand if your AI hallucinated a wrong percentage.* If it did, correct it in chat: *"Recalculate the percentage improvement for Day 13. Ensure the math is exact."*
+
+### Step 4: Export the Report
+Click the **"Insert into New File"** button (or copy/paste) to move the generated Markdown into a new file named `02_Phase2_Executive_Summary.md`. 
+
+Use your IDE's Markdown preview feature (`Ctrl+Shift+V` in VS Code/ADS) to view the rendered report.
+
+> ⚡ **Lab Micro-Challenge:** Management loves financial numbers. In the Copilot Chat thread, add this prompt: *"Assume our Azure SQL Database costs $0.05 per 1,000 logical reads. Add a column to the table estimating the financial savings per 1 million executions of the Day 13 Parameter Sniffing query."* Watch how it translates logical performance into actual dollars!
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Using AI for reporting is powerful, but it requires diligent proofreading.
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+|---|---|---|
+| **AI Math Hallucinations** | LLMs predict text, they don't use calculators. Complex percentages are often guessed. | Always manually spot-check the AI's math, or explicitly tell it the formula to use in the prompt. |
+| **Overly Technical Jargon** | The AI might leave too much DBA slang in the Executive Summary. | Prompt: *"Rewrite the Executive Summary to be understood by a non-technical VP of Finance."* |
+| **Markdown Formatting Breaks** | Incomplete table pipes `|` cause the markdown to render poorly. | Prompt: *"Fix the Markdown table formatting, ensuring all columns are properly aligned."* |
+
+---
+
+## ✅ Section 5: Day 15 Verification Checklist
+
+Ensure you have closed out Phase 2 properly:
+
+- [ ] I aggregated the raw performance metrics from my tuning labs.
+- [ ] I successfully prompted Copilot to generate a structured Markdown report.
+- [ ] I verified that the AI-calculated percentage improvements were mathematically accurate.
+- [ ] I translated technical tuning efforts (logical reads) into business value (time/compute savings).
+- [ ] I understand the necessity of establishing a baseline *before* deploying an AI-generated fix.
+
+---
+
+## 🔮 What's Next: Phase 3 Preview
+
+Congratulations on completing Phase 2: *Performance Tuning & Concurrency.* You are now equipped to tune any query that crosses your desk.
+
+Starting tomorrow, we enter **Phase 3: Automation, DevOps, and Infrastructure as Code (Days 16–21)**. 
+We will step out of T-SQL and into PowerShell. You will learn how to use Copilot to write `dbatools` automation scripts, build automated index maintenance routines, and generate CI/CD YAML pipelines for zero-downtime database deployments. 
+
+Prepare your terminals, class dismissed!
+
+---
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
