@@ -4129,3 +4129,576 @@ In **Day 21: CI/CD Pipeline Generation & Source Control**, we will leverage Copi
 
 *© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
 
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Phase 3: Day 21: Always On Availability Groups (AG) Health Monitoring
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
+**Audience:** Experienced SQL Server DBAs (US & Europe)
+**Prerequisites:** Completion of Days 1–20, fundamental understanding of High Availability (HA) and Disaster Recovery (DR) architectures.
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Master the real-time operational health monitoring of SQL Server Always On Availability Groups by utilizing AI to write sophisticated PowerShell and DMV-driven alerting scripts that track synchronization lag and queue bloat before they turn into RPO breaches.
+
+By the end of this module, you will be able to:
+1. **Articulate** the fundamental trade-offs between Synchronous and Asynchronous commit modes regarding transaction latency and Recovery Point Objective (RPO).
+2. **Construct** precise DMV diagnostic queries against `sys.dm_hadr_database_replica_states` to isolate lagging secondary replicas.
+3. **Enforce** proactive infrastructure monitoring by prompting Copilot to build automated PowerShell scripts that calculate sync lag in seconds.
+4. **Diagnose** performance roadblocks in AG architectures, specifically distinguishing between network-bound Log Send Queues and CPU/disk-bound Redo Queues.
+5. **Validate** alerting routines against simulated Availability Group telemetry to ensure proper threshold breach detection (e.g., Log Send Queue > $500\text{ MB}$).
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Details |
+|---|---|
+| **IDE** | Visual Studio Code (v1.85+) with PowerShell extension |
+| **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
+| **SQL Server Engine** | SQL Server 2016+ (Standard or Enterprise Edition with Always On enabled, or local simulation) |
+| **PowerShell** | PowerShell 5.1 or 7+, with `dbatools` or SQL Server modules |
+| **Network** | TCP Port 1433 and Endpoint Port (e.g., 5022) open between replicas |
+| **OS** | Windows Server / Windows 10/11 |
+
+> 🇪🇺 **European Compliance Callout (GDPR):** Monitoring AG health status involves querying system metadata (`sys.dm_hadr...`), which does not expose individual user payloads or PII. However, ensure that any alerting webhook or email distribution list configured in your PowerShell script complies with corporate data minimization rules.
+> 
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** High Availability is a foundational availability control under SOC2 Type II. Auditors require proof that secondary replicas are monitored continuously and that RPO SLAs are actively enforced. The automated alerting script we build today satisfies this critical compliance logging requirement.
+
+---
+
+## 📖 Section 1: Theory – The High Availability Heartbeat
+
+Welcome back, class. Today we enter the world of mission-critical uptime: **Always On Availability Groups (AG)**.
+
+When you manage production environments in North America or Europe, a single instance failure is unacceptable. We deploy Availability Groups to replicate databases across multiple nodes. But an AG is only as good as its synchronization health.
+
+When a transaction commits on the Primary replica, the transaction log record must be sent across the network to the Secondary replica. 
+* **Synchronous Commit:** The Primary waits for the Secondary to acknowledge that the log has hardened on disk. Guarantees zero data loss ($RPO = 0$), but if the network lags, transaction latency spikes for your users.
+* **Asynchronous Commit:** The Primary fires the log records and commits immediately. High performance, but if the primary dies unexpectedly, you risk data loss ($RPO > 0$).
+
+To monitor this health, we look at the internal engine DMVs—specifically `sys.dm_hadr_database_replica_states`.
+
+```text
+┌─────────────────────────────────────────────────────────────┐
+│ ALWAYS ON REPLICA DATA FLOW & BOTTLENECKS                   │
+│                                                             │
+│  [Primary Replica]                                          │
+│  Transactions written to Log Buffer ──┐                     │
+│         │                             │                     │
+│         ▼                             ▼                     │
+│  [Log Send Queue] ──(Network)──▶ [Secondary Replica]        │
+│         (If network is slow,     Log received in FIFO queue │
+│          queue size grows MBs)        │                     │
+│                                       ▼                     │
+│                                  [Redo Queue]               │
+│                                  (If secondary disk/CPU     │
+│                                   is slow, redo lags)       │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Key Metrics to Watch
+1. **Log Send Queue Size (`log_send_queue_size`):** Measured in Kilobytes. Represents how much log data has accumulated on the primary waiting to be sent to the secondary. If this climbs over $500\text{ MB}$, your network link is saturated or the secondary is unresponsive.
+2. **Redo Queue Size (`redo_queue_size`):** Measured in Kilobytes. Represents log data received by the secondary that hasn't yet been hardened/replayed into the database files. If this climbs, your secondary node's hardware (disk/CPU) is choking.
+
+> 🎙 **Instructor Field Note:** I once received an emergency alert at 1:00 AM because an asynchronous disaster recovery replica in Frankfurt fell 400 GB behind the primary in Dublin. Why? Someone ran a massive index rebuild on the primary during business hours. The network couldn't push the log fast enough. Because it was async, the primary didn't care—until the local drive on the primary ran out of space because it couldn't truncate the transaction log (since the AG log send queue was holding the VLF pins open)! Monitoring the log send queue is the only way to catch this before storage exhaustion strikes.
+
+---
+
+## 🎯 Section 2: Copilot Focus – Fleet-Wide AG Monitoring via PowerShell
+
+Writing multi-replica health checks in raw T-SQL requires querying instance-local DMVs. Writing it in PowerShell allows you to query a central dashboard or poll all AG nodes dynamically.
+
+| Feature | Syntax / Usage | DBA Practical Use Case |
+|---|---|---|
+| **DMV Query Generation** | `"Query sys.dm_hadr_database_replica_states..."` | Forcing Copilot to write precise JOINs against AG cluster metadata. |
+| **Threshold Calculations** | `"Calculate sync lag in seconds"` | Translating raw byte sizes into human-readable business impact metrics. |
+| **Alert Triggering** | `"If log send queue exceeds 500MB, trigger..."` | Writing conditional execution blocks that fire webhooks or emails. |
+
+### Enterprise DBA Workspace Organization
+```text
+HA-Monitoring-Workspace/
+├── Scripts/
+│   └── Check-AGHealth.ps1         <-- The AI-generated monitoring engine
+└── Logs/
+    └── AG_Alert_History.log       <-- Output audit trail
+```
+
+---
+
+## 🔬 Section 3: LAB 1️⃣7️⃣ (Lab 21) – Hands-on Laboratory
+
+Today, we are going to act as systems engineers. We will use Copilot to write a comprehensive PowerShell script that monitors AG synchronization lag and triggers an automated warning if thresholds are breached.
+
+**Lab Overview Table**
+| Item | Detail |
+|---|---|
+| **Goal** | Build a PowerShell script to monitor AG queues, calculate sync lag, and alert on threshold breaches. |
+| **Target Instance** | Local SQL Server (with or without a live AG; we will include simulation blocks). |
+| **Duration** | 90 Minutes |
+| **Deliverables** | A parameterized `.ps1` monitoring script with threshold alerts. |
+
+### Step 1: The Copilot Prompt
+Open VS Code, create a new file named `Check-AGHealth.ps1`, and open Copilot Chat (`Ctrl+Alt+I`). Type this exact prompt:
+
+> *"Act as an Enterprise SQL Server Automation Engineer. Write a PowerShell script that checks the health of SQL Server Always On Availability Groups.*
+> *Requirements:*
+> *1. Query `sys.dm_hadr_database_replica_states` and related AG DMVs to retrieve database names, replica roles, synchronization state, log send queue size (KB), and redo queue size (KB).*
+> *2. Calculate the estimated synchronization lag in seconds.*
+> *3. Implement a conditional check: If the `log_send_queue_size` exceeds 500 MB ($512,000\text{ KB}$), write a critical warning to the console and log it to a local text file.*
+> *4. Include robust `Try/Catch` error handling in case the instance is not part of an Availability Group."*
+
+### Step 2: Review and Inspect the Code
+Examine the script generated by Copilot in your editor window.
+
+> 🔍 **Pause & Inspect Checkpoint:**
+> 1. Did Copilot use `Invoke-Sqlcmd` or `dbatools` (`Get-DbaAgReplica`) to fetch the metrics?
+> 2. Look at how it handled the $500\text{ MB}$ calculation. Did it correctly convert Megabytes to Kilobytes ($500 \times 1024 = 512,000\text{ KB}$)?
+> 3. *The Simulation Test:* If your local sandbox instance doesn't have an active AG configured, the DMV query will return zero rows. Ask Copilot: *"Add a mock fallback dataset for testing purposes if no active AG metadata is found on the local instance."*
+
+### Step 3: Run and Test the Script
+Save your script. Open your PowerShell terminal in VS Code and execute it:
+```powershell
+.\Check-AGHealth.ps1 -SqlInstance "localhost"
+```
+
+> ⚡ **Lab Micro-Challenge:** Let's take this alerting capability to the next level. In Copilot Chat, prompt: *"Modify the script so that when the 500 MB threshold is breached, it automatically sends a payload to a Microsoft Teams or Slack webhook URL using `Invoke-RestMethod`."* See how clean modern notification plumbing is written in PowerShell!
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Monitoring high availability structures requires careful handling of cluster states.
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+|---|---|---|
+| **DMV returns zero rows** | The local instance is a standalone server, not part of an active AG. | Ensure you test against a multi-node AG cluster or implement the mock fallback dataset suggested in Step 2. |
+| **`Invalid object name 'sys.dm_hadr...'`** | Always On Availability Groups feature is not enabled on this SQL Server edition/instance. | Enable Always On via SQL Server Configuration Manager or use Enterprise/Standard editions. |
+| **Queue size reporting negative or wild numbers** | Integer overflow in PowerShell when multiplying large byte values. | Ensure queue sizes from DMVs are cast explicitly as `[long]` (64-bit integers) in PowerShell. |
+| **False positive alerts during heavy index rebuilds** | Temporary large log send queues during maintenance windows are normal. | Build a scheduled maintenance window exclusion window into your monitoring script logic. |
+
+---
+
+## ✅ Section 5: Day 21 Verification Checklist
+
+Confirm your high availability monitoring skills are active:
+
+- [ ] I understand the core mechanical differences between Synchronous and Asynchronous commit modes.
+- [ ] I can identify the functional difference between `log_send_queue_size` and `redo_queue_size`.
+- [ ] I successfully prompted Copilot to generate a PowerShell script targeting AG health DMVs.
+- [ ] I verified that the script correctly evaluates the $500\text{ MB}$ log send queue threshold.
+- [ ] I tested the script's error handling (`Try/Catch`) against standalone or simulated instance metadata.
+
+---
+
+## 🔮 What's Next: Day 22 Preview
+
+You have mastered fleet-wide PowerShell automation, security auditing, data partitioning, and high-availability health checks. 
+
+Tomorrow is our final session in Phase 3: **Day 22: CI/CD Pipeline Generation & Database Source Control**. We will tie the entire course together by using GitHub Copilot to write automated YAML deployment pipelines for GitHub Actions, turning all our tuning scripts, DDL models, and security policies into a seamless, automated deployment engine.
+
+Rest up, and I will see you tomorrow!
+
+---
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Phase 3: Day 22: SQL Server Agent Job Automation
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
+
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
+
+**Audience:** Experienced SQL Server DBAs (US & Europe)
+
+**Prerequisites:** Completion of Days 16–21, strong familiarity with T-SQL automation scripts and stored procedures.
+
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Transform manual script execution into fully autonomous enterprise maintenance by using GitHub Copilot to generate programmatic, idempotent T-SQL deployment scripts (`sp_add_job`, `sp_add_jobstep`) that codify our Phase 3 automation routines into resilient SQL Server Agent jobs complete with retry logic and failure notifications.
+
+By the end of this module, you will be able to:
+
+1. **Articulate** the architecture of the `msdb` system database and explain why programmatic stored procedures (`sp_add_job`) are superior to manual SSMS GUI creation in enterprise CI/CD pipelines.
+
+2. **Construct** precise AI prompts that generate fully idempotent T-SQL deployment scripts, ensuring repeated executions safely check for existing jobs before creating them.
+
+3. **Enforce** resilience by embedding advanced job step parameters, such as configurable retry attempts ($3$ retries), retry intervals, and explicit failure flow routing.
+
+4. **Diagnose** silent automation failures by configuring SQL Server Operators and wiring up automated email notifications on job failure.
+
+5. **Validate** the compiled SQL Agent job by inspecting its properties, validating step execution orders, and testing failure handling in a sandbox environment.
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Database / IDE Details | 
+| ----- | ----- | 
+| **IDE** | Azure Data Studio (v1.48+) or SQL Server Management Studio (SSMS v19+) | 
+| **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) | 
+| **SQL Server Engine** | SQL Server 2016+ or Azure SQL Managed Instance (Agent service must be running) | 
+| **Assets** | Completed automation scripts from Days 16 through 21 | 
+| **OS** | Windows, macOS, or Linux | 
+
+> 🇪🇺 **European Compliance Callout (GDPR):** When configuring operator email notifications for failed maintenance jobs, ensure that alert emails are routed to a secure internal distribution list (`dbas@company.eu`) rather than individual personal mailboxes, satisfying data privacy and internal governance standards.
+>
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Automated jobs performing maintenance, index rebuilds, or backup verifications must be documented, version-controlled, and programmatically deployable. Hardcoding jobs through the SSMS GUI violates infrastructure-as-code principles. Using T-SQL deployment scripts stored in Git satisfies SOC2 audit requirements for change control.
+
+## 📖 Section 1: Theory – Programmatic Automation in `msdb`
+
+Welcome back, class. This is our final administrative session of Phase 3. Over the past week, we have written brilliant PowerShell scripts for fleet backups, security audits, partitioning, and AG health checks. 
+
+But a script sitting on your local desktop or a Git repo isn't protecting your database yet. It needs a heartbeat. It needs to run on a schedule, handle transient network hiccups gracefully, and page you if things go wrong. That heartbeat is the **SQL Server Agent**.
+
+While most DBAs right-click in SSMS and use the Job Wizard to create jobs, enterprise architects do not. If you manage 50 servers, you cannot click through the UI 50 times. You write **Idempotent Deployment Scripts** using stored procedures inside the `msdb` system database.
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ THE IDEMPOTENT AGENT DEPLOYMENT PIPELINE                    │
+│                                                             │
+│  1. CHECK: Does Job 'DBA_Weekly_Maintenance' exist in msdb? │
+│     ├─ YES ──▶ Drop or Update existing job steps            │
+│     └─ NO  ──▶ Create new via msdb.dbo.sp_add_job           │
+│                                                             │
+│  2. ATTACH: Bind Script as Step 1 (Retry: 3, Interval: 5m)  │
+│                                                             │
+│  3. CONFIGURE: Attach Schedule & Operator Notifications     │
+└─────────────────────────────────────────────────────────────┘
+
+```
+
+### Key Stored Procedures in `msdb`
+
+* `msdb.dbo.sp_add_job`: Creates the core job shell (name, owner, enabled state, description).
+* `msdb.dbo.sp_add_jobstep`: Attaches executable T-SQL or PowerShell blocks, controlling retry counts and failure actions.
+* `msdb.dbo.sp_add_jobschedule`: Defines when the job runs (daily, weekly, recurrence).
+* `msdb.dbo.sp_add_jobserver`: Binds the job to the local target server instance.
+
+> 🎙 **Instructor Field Note:** Years ago, a brilliant junior DBA spent three days tuning our index maintenance script. He deployed it via the SSMS GUI on our primary production server. Two weeks later, during a major migration, we had to spin up a secondary DR cluster. Guess what was missing? The index maintenance job. Because it wasn't scripted in code, it was left behind. Always codify your infrastructure. If it isn't in code, it doesn't exist.
+
+## 🎯 Section 2: Copilot Focus – Generating Idempotent Deployment Scripts
+
+Writing `sp_add_job` scripts manually is agonizing. You have to capture return codes, declare `@job_id UNIQUEIDENTIFIER` variables, and pass massive strings of T-SQL into `@command`. Copilot handles this boilerplate text effortlessly.
+
+| Feature | Syntax / Usage | DBA Practical Use Case | 
+| ----- | ----- | ----- | 
+| **Idempotency Guard** | `IF EXISTS (SELECT...` | Ensuring the script can be run 100 times without throwing "Job already exists" errors. | 
+| **Retry Configuration** | `@retry_attempts = 3` | Forcing the agent to retry transient failures before giving up and failing. | 
+| **Step Chaining** | `@on_fail_action = 2` | Directing the job step to quit with failure and trigger alerts if an error occurs. | 
+
+### Enterprise DBA Workspace Organization
+
+```
+Agent-Automation-Workspace/
+├── Scripts/
+│   └── 01_Index_Maintenance.sql     <-- Our Day 16 script payload
+└── Deployment/
+    └── 02_Deploy_Maintenance_Job.sql <-- The AI-generated msdb wrapper
+```
+
+## 🔬 Section 3: LAB 22 – Hands-on Laboratory
+
+Today, we are taking one of our powerful automation scripts from earlier in the week (such as our index maintenance script from Day 16) and wrapping it into a robust, idempotent T-SQL deployment script using `msdb.dbo.sp_add_job`.
+
+**Lab Overview Table**
+
+| Item | Detail | 
+| ----- | ----- | 
+| **Goal** | Generate an idempotent T-SQL deployment script to programmatically create a SQL Agent job with retry logic and failure notifications. | 
+| **Target Instance** | Local Developer Edition (`msdb` database) | 
+| **Duration** | 90 Minutes | 
+| **Deliverables** | A deployable `.sql` script that safely creates or updates an enterprise SQL Agent job. | 
+
+### Step 1: Prepare the Payload
+
+Imagine our payload is the optimized index maintenance script we wrote on Day 16. For this lab, we will represent it as a placeholder string inside our prompt.
+
+### Step 2: The Copilot Prompt
+
+Open Azure Data Studio or SSMS. Open Copilot Chat (`Ctrl+Alt+I`) and type this exact prompt:
+
+> *"Acting as an Enterprise SQL Server DevOps Engineer, write an idempotent T-SQL deployment script that creates a SQL Agent job named 'DBA-Automated-Maintenance'.*
+> *Requirements:*
+> *1. Check if the job already exists in `msdb.dbo.sysjobs`. If it does, delete it cleanly using `sp_delete_job` so we can perform a clean redeployment.*
+> *2. Create the job using `msdb.dbo.sp_add_job` with a descriptive description and enabled = 1.*
+> *3. Add a job step using `msdb.dbo.sp_add_jobstep` that executes a sample maintenance command (e.g., a simple PRINT statement representing our index routine).*
+> *4. Configure the job step with `@retry_attempts = 3` and `@retry_interval = 5` (minutes).*
+> *5. Configure failure notifications to email an operator named 'DBA-Team' if the job fails.*
+> *6. Add the local server target using `msdb.dbo.sp_add_jobserver`.*
+> *Output only the executable T-SQL code."*
+
+### Step 3: Review and Inspect the Code
+
+Examine the script generated by Copilot in your chat window.
+
+> 🔍 **Pause & Inspect Checkpoint:**
+>
+> 1. Did Copilot check for the job's existence and include clean-up logic (`sp_delete_job`)?
+>
+> 2. Look at the `sp_add_jobstep` parameters. Did it correctly pass `@retry_attempts = 3` and `@retry_interval = 5`?
+>
+> 3. *The Operator Check:* If your test instance doesn't have an operator named 'DBA-Team' configured, the script might fail when binding notifications. Ask Copilot: *"Add a safe pre-check to create the 'DBA-Team' operator if it does not already exist using `msdb.dbo.sp_add_operator`."*
+
+### Step 4: Execute the Deployment Script
+
+Copy the validated T-SQL script into a new query window and execute it against your sandbox instance (`F5`).
+
+You should see a series of `Command(s) completed successfully` messages.
+
+### Step 5: Verify in Object Explorer
+
+1. In SSMS or Azure Data Studio, expand **SQL Server Agent** -> **Jobs**.
+
+2. Refresh the folder. You should see **DBA-Automated-Maintenance** listed!
+
+3. Right-click the job, select **Properties**, and verify:
+   * **General:** Enabled, correct description.
+   * **Steps:** Step 1 is present with retry counts configured.
+   * **Notifications:** Email notification set to trigger on failure.
+
+> ⚡ **Lab Micro-Challenge:** Let's test the execution. Right-click your new job in Object Explorer and select **"Start Job at Step..."**. Watch it run successfully. Next, modify the job step command via T-SQL to intentionally throw an error (e.g., `RAISERROR('Simulated Failure', 16, 1);`), run it again, and check your Job History to see the 3 automatic retries in action!
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Programmatic agent deployment requires strict adherence to system stored procedure parameters.
+
+| Issue / Error Message | Root Cause | Field-Tested Fix | 
+| ----- | ----- | ----- | 
+| **`The job name... already exists.`** | The script lacked idempotency logic to check and drop or modify the existing job. | Ensure your prompt explicitly demands an `IF EXISTS` check and a call to `sp_delete_job` or `sp_update_job`. | 
+| **`The specified @enabled value is invalid`** | Incorrect datatype passed to a system procedure parameter (e.g., passing a string instead of a bit/tinyint). | Review the parameter definitions for `sp_add_job` (e.g., `@enabled INT`). Let Copilot correct the datatypes. | 
+| **Job fails immediately upon run** | The user context running the job step lacks permissions on target objects. | Ensure `@database_name` parameter in `sp_add_jobstep` explicitly targets the correct context (e.g., `master` or your user database). | 
+| **Notifications fail to send** | Database Mail is not configured on the SQL Server instance. | Ensure Database Mail (`sysmail_help_account_sp`) is enabled and configured before attaching email alerts to Agent jobs. | 
+
+## ✅ Section 5: Day 22 Verification Checklist
+
+Confirm your SQL Server Agent automation skills are deployment-ready:
+
+* \[ \] I understand the purpose of managing SQL Server Agent jobs programmatically via `msdb` system procedures.
+
+* \[ \] I successfully prompted Copilot to generate an idempotent deployment script (`sp_add_job`, `sp_delete_job`).
+
+* \[ \] I verified that job steps were correctly configured with retry attempts ($3$ retries) and interval intervals ($5$ minutes).
+
+* \[ \] I included operator notifications for automated failure alerting.
+
+* \[ \] I executed the deployment script and successfully verified the job's presence and configuration in SQL Server Agent.
+
+## 🔮 What's Next: Phase 3 Conclusion & Course Wrap-up
+
+Congratulations! You have completed Phase 3: *Administrative Automation & Scripting*, and with it, the core technical curriculum of the **AI-Augmented SQL Server DBA** training program.
+
+Over these 22 days, you have transformed your workflow:
+* **Phase 1** taught you how to build secure schemas, indexes, and unit tests using AI.
+* **Phase 2** gave you mastery over performance tuning, SARGability, execution plans, and deadlock analysis.
+* **Phase 3** equipped you with enterprise-grade automation, fleet-wide PowerShell scripts, data partitioning, always-on monitoring, and programmatic SQL Agent deployments.
+
+Take everything you have built—your Prompt Bank, your scripts, and your automated deployment models—and apply them to your daily operations. You are now fully equipped to lead the AI-driven modernization of your database infrastructure. 
+
+Thank you for your dedication, and happy tuning!
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Phase 3: Day 23: Introduction to Multi-Agent Architectures (HAMS)
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
+
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
+
+**Audience:** Experienced SQL Server DBAs (US & Europe)
+
+**Prerequisites:** Completion of Days 1–22, strong foundational knowledge of T-SQL, automation, and basic AI prompt engineering.
+
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Transition from single-prompt AI interactions to Hierarchical and Auditable Multi-Agent Systems (HAMS) by establishing specialized agent personas—separating code creation (Writer Agent) from rigorous safety and performance auditing (Auditor Agent).
+
+By the end of this module, you will be able to:
+
+1. **Articulate** the inherent risks and limitations of single-prompt AI generation when building complex enterprise T-SQL or PowerShell scripts.
+
+2. **Construct** specialized system prompts and persona configurations for dedicated operational roles (Writer vs. Auditor).
+
+3. **Enforce** internal DBA security baselines by routing AI-generated code through a multi-stage validation handoff pipeline.
+
+4. **Diagnose** subtle architectural anti-patterns (such as RBAR loops, implicit conversions, and unindexed queries) using adversarial persona auditing.
+
+5. **Validate** production-ready scripts through automated multi-agent peer review before deployment to staging or production repositories.
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Details | 
+ | ----- | ----- | 
+| **IDE** | Visual Studio Code (v1.85+) or Azure Data Studio with GitHub Copilot extension | 
+| **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) | 
+| **Workspace** | Dedicated VS Code workspace with active `.copilotignore` file | 
+| **Network** | Outbound HTTPS to `api.github.com` | 
+| **OS** | Windows, macOS, or Linux | 
+
+> 🇪🇺 **European Compliance Callout (GDPR):** Multi-agent workflows often require sharing raw schema snippets or legacy procedural code across agent handoffs. Ensure your `.copilotignore` file is active and that no real consumer PII or unmasked database dumps are pasted into persona system prompts.
+>
+> 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Enterprise control frameworks require separation of duties (SoD)—the developer who writes code cannot be the sole approver. HAMS models this control digitally by forcing an independent "Auditor Agent" to inspect scripts for security and concurrency vulnerabilities prior to human review.
+
+## 📖 Section 1: Theory – Moving Beyond Single Prompts
+
+Welcome back, everyone. Take your seats. Today we explore the bleeding edge of AI-augmented systems administration: **Hierarchical and Auditable Multi-Agent Systems (HAMS)**.
+
+Up until now, you have been acting as a single-agent controller. You write a prompt, Copilot generates a script, and you review it. But as DBAs managing high-throughput systems, relying on a single pass creates blind spots. Copilot tries to balance syntax generation, performance optimization, security checks, and error handling all at once—often resulting in subtle regressions.
+
+HAMS solves this by applying the engineering principle of **Separation of Concerns** to AI personas:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ THE MULTI-AGENT HAMS WORKFLOW                               │
+│                                                             │
+│  [Legacy Code / User Request]                               │
+│               │                                             │
+│               ▼                                             │
+│  ┌────────────────────────┐                                 │
+│  │     WRITER AGENT       │──┐                              │
+│  │ (Focused on Modern T-SQL) │                              │
+│  └────────────────────────┘  │                              │
+│                              │                              │
+│                              ▼                              │
+│               [Generated Code Artifact]                     │
+│                              │                              │
+│                              ▼                              │
+│  ┌────────────────────────┐                                 │
+│  │     AUDITOR AGENT      │                                 │
+│  │ (Adversarial Security  │                                 │
+│  │  & Performance Review) │                                 │
+│  └───────────┬────────────┘                                 │
+│              │                                              │
+│              ├──▶ [Critical Defect Found] ──▶ Return to Writer│
+│              └──▶ [Approved]             ──▶ Deploy to Staging│
+└─────────────────────────────────────────────────────────────┘
+
+```
+
+* **The Writer Agent:** Tuned for fluency, speed, and modern T-SQL constructs (window functions, set-based operations, CTEs). It operates with high creative latitude.
+
+* **The Auditor Agent:** Tuned with adversarial instructions. It reads the Writer's code with extreme skepticism, hunting specifically for cursors, missing transaction blocks, non-SARGable operators, and privilege escalations.
+
+> 🎙 **Instructor Field Note:** In traditional software engineering, you never merge your own pull request without a code review. Why do we treat AI-generated SQL any differently? Establishing a multi-agent review loop prevents 90% of the runtime errors that slip past tired DBAs working late-night shifts.
+
+## 🎯 Section 2: Copilot Focus – Configuring Agent Personas
+
+To build a multi-agent workflow in your IDE, you define clear role constraints using Markdown system prompt headers or distinct chat threads.
+
+| Feature | Syntax / Usage | DBA Practical Use Case | 
+ | ----- | ----- | ----- | 
+| **Persona Framing** | `"Act as a Senior T-SQL Developer..."` | Directing the AI to prioritize modern declarative syntax over procedural code. | 
+| **Adversarial Scrutiny** | `"Act as an adversarial security auditor..."` | Forcing the AI to look exclusively for flaws, risks, and missing error handling. | 
+| **Structured Output** | `"Provide a Severity Level (Critical/Warning)"` | Standardizing the Auditor's feedback into actionable remediation items. | 
+
+### Enterprise DBA Workspace Organization
+
+```
+Multi-Agent-Workspace/
+├── Personas/
+│   ├── Writer_Agent_Prompt.md     <-- Modernization & DDL rules
+│   └── Auditor_Agent_Prompt.md    <-- Security & SARGability rules
+└── Workflow_Staging/
+    ├── 01_Legacy_Input.sql        
+    ├── 02_Writer_Output.sql       
+    └── 03_Auditor_Report.md       
+
+```
+
+## 🔬 Section 3: LAB 23 – Hands-on Laboratory
+
+Today, we will configure our first dual-agent pipeline in VS Code. We will pass a legacy, inefficient stored procedure through our Writer Agent, and then subject the result to our Auditor Agent.
+
+**Lab Overview Table**
+
+| Item | Detail | 
+ | ----- | ----- | 
+| **Goal** | Establish Writer and Auditor agent personas and execute a multi-agent code review cycle. | 
+| **Target Instance** | IDE / Copilot Chat workspace | 
+| **Duration** | 90 Minutes | 
+| **Deliverables** | Configured agent prompt templates and an audited, modernized T-SQL script. | 
+
+### Step 1: Define the Writer Agent Persona
+
+Create a file in your workspace named `Writer_Agent_Prompt.md` and populate it with this system instruction:
+
+```
+# Role: Senior T-SQL Developer & Modernization Specialist
+**Directive:** Write high-performance, modern T-SQL code using set-based operations, CTEs, window functions (`SUM() OVER()`), and ANSI-standard syntax. Always include explicit schema prefixes (e.g., `dbo.`) and parameterized queries to prevent SQL injection. Bypass all procedural loops (WHILE loops, cursors) unless explicitly requested.
+
+```
+
+### Step 2: Define the Auditor Agent Persona
+
+Create a second file named `Auditor_Agent_Prompt.md` and populate it with this system instruction:
+
+```
+# Role: Principal Database Security & Performance Auditor
+**Directive:** Review provided T-SQL scripts with extreme skepticism. Check for:
+1. Non-SARGable expressions (scalar functions on indexed columns, implicit conversions).
+2. RBAR (Row-By-Agonizing-Row) patterns, cursors, or unindexed joins.
+3. Missing explicit transaction management (`BEGIN TRAN`, `COMMIT`, `ROLLBACK`, `XACT_ABORT`).
+4. Security vulnerabilities (dynamic SQL without `sp_executesql` parameterization, over-privileged grants).
+Output a structured Markdown report detailing severity levels (Critical, Warning, Info) and provide the exact corrected remediation code.
+
+```
+
+### Step 3: Execute the Multi-Agent Pipeline
+
+1. **The Legacy Input:** Create a file named `01_Legacy_Input.sql` containing a poorly written query or stored procedure that uses a scalar function in the `WHERE` clause (`WHERE YEAR(OrderDate) = 2026`) or a cursor.
+
+2. **Phase 1 (The Writer):** Open Copilot Chat. Reference `#file:Writer_Agent_Prompt.md` and `#file:01_Legacy_Input.sql`. Prompt Copilot:
+
+   > *"Using the persona defined in the prompt file, modernize the legacy code in the input file into high-performance T-SQL."*
+   > Save the output to `02_Writer_Output.sql`.
+
+3. **Phase 2 (The Auditor):** Open a fresh Copilot Chat thread. Reference `#file:Auditor_Agent_Prompt.md` and `#file:02_Writer_Output.sql`. Prompt Copilot:
+
+   > *"Audit the T-SQL script in the output file against our enterprise database security and performance standards. Provide your severity assessment and finalized code."*
+
+> 🔍 **Pause & Inspect Checkpoint:**
+> Did the Auditor Agent catch any minor performance traps or missing error handling that the Writer Agent glossed over? This separation of duties is the core value of HAMS.
+
+> ⚡ **Lab Micro-Challenge:** Ask the Auditor Agent: *"Does this script safely handle deadlocks or transaction rollbacks if an exception occurs mid-execution?"* Observe how the Auditor suggests adding `SET XACT_ABORT ON;` to enforce clean error handling.
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Multi-agent setups require strict adherence to context boundaries.
+
+| Issue / Error Message | Root Cause | Field-Tested Fix | 
+ | ----- | ----- | ----- | 
+| **Auditor agrees with everything** | The Auditor prompt is too passive and lacks adversarial framing. | Update the Auditor prompt to be explicitly critical: *"Assume the provided code contains hidden performance bugs and security flaws until proven otherwise."* | 
+| **Context Window Bleed** | Passing too many large files into a single chat thread causes the LLM to lose focus. | Keep agent files modular. Clear chat history between the Writer phase and the Auditor phase. | 
+| **Hallucinated Schema Objects** | The Writer invents tables or columns not present in your base architecture. | Always provide the base DDL schema file alongside the legacy code prompt. | 
+
+## ✅ Section 5: Day 23 Verification Checklist
+
+Confirm your multi-agent architecture skills are established:
+
+* \[ \] I created distinct system prompt files for both the Writer and Auditor agent personas.
+
+* \[ \] I successfully executed a modernization pass using the Writer Agent.
+
+* \[ \] I subjected the generated code to adversarial review using the Auditor Agent.
+
+* \[ \] I analyzed the returned severity report and applied the recommended performance and safety fixes.
+
+* \[ \] I understand how separation of duties in AI workflows reduces production bugs.
+
+## 🔮 What's Next: Course Conclusion
+
+Congratulations! You have completed Day 23, stepping into the advanced paradigm of Multi-Agent Architectures (HAMS).
+
+You now possess a complete, professional, 23-day curriculum spanning foundational AI setup, advanced performance tuning, infrastructure automation, security auditing, and multi-agent governance. Take these workflows, customize your prompt banks, and lead the AI-driven transformation of your database infrastructure!
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
