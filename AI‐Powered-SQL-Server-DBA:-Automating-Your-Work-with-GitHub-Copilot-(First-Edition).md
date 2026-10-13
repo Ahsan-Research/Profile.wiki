@@ -6494,3 +6494,1321 @@ Congratulations. You have completed the 30-day transformation. You are no longer
 ---
 
 *© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## LAB 1: The Foundation – Setting Up Your AI Co-Pilot in SSMS & Azure Data Studio
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Basic familiarity with SQL Server Management Studio (SSMS), Azure Data Studio (ADS), and dynamic management views (DMVs).  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Establish a secure, enterprise-compliant AI development environment within SSMS and Azure Data Studio, mastering context injection to force the LLM to generate highly specific, metadata-aware T-SQL rather than generic textbook syntax.
+
+By the end of this session, you will be able to:
+- **Articulate** the architectural difference between public AI chatbots and secure IDE-integrated AI assistants.
+- **Construct** an enterprise-grade AI workspace within Azure Data Studio and SSMS 20+.
+- **Enforce** strict context boundaries using `#file` and `@workspace` markers to prevent PII/metadata leakage.
+- **Diagnose** hallucinated T-SQL by scrutinizing AI-generated dynamic management view (DMV) joins.
+- **Validate** your setup by successfully prompting Copilot to generate a complex, schema-aware database discovery report.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Specification |
+| :--- | :--- |
+| **IDE** | SSMS 20.x (latest build) OR Azure Data Studio (ADS) 1.48+ |
+| **Subscriptions** | Active GitHub Copilot License (Business or Enterprise preferred for telemetry block) |
+| **SQL Server Engine** | SQL Server 2019/2022 Developer Edition or local container |
+| **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com` and Microsoft auth endpoints |
+| **OS** | Windows 10/11 / Server 2022 (macOS/Linux applicable for ADS only) |
+
+🇪🇺 **European Compliance Callout (GDPR):** The biggest risk of AI in the database layer is accidental context leakage. You must verify that your Copilot Business/Enterprise tier has the "Snippet Telemetry" option disabled in the GitHub organization portal. This ensures Microsoft does not use your proprietary table schemas or DDL to train future models.
+
+🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** When feeding metadata into the AI context window, do not include sample data or column definitions that contain PHI (Protected Health Information). Mask your local `.sql` files to replace columns like `SSN` or `PatientDOB` with generic identifiers before using the `#file` context marker.
+
+---
+
+## 📖 Section 1: Theory – Secure AI Integration & Context Injection
+
+Welcome to Day 1, everyone. Grab a coffee, grab a seat. We are starting a 30-day journey to fundamentally change how you interact with the SQL Server engine.
+
+The biggest pain point I hear from senior DBAs is: *"AI is a toy. I ask it for a query, and it gives me generic `SELECT * FROM Table1` garbage."* 
+
+They are right. Out-of-the-box, an LLM doesn't know if you are running a 5MB blog database or a 50TB partitioned financial ledger. If you don't feed it your enterprise context, it will feed you textbook answers. Our goal today is to bridge your specific database metadata with the LLM's reasoning engine securely.
+
+Here is the deterministic architecture of how Copilot Chat interacts with your IDE:
+
+```text
+[ IDE (SSMS 20+ / ADS) ] 
+       |
+       |-- (User highlights script or specifies #file)
+       v
+[ Copilot Extension Context Manager ] -> Filters out ignored files (.gitignore)
+       |
+       |-- (Packages prompt + active code + relevant schema into tokens)
+       v
+[ TLS 1.2/1.3 Encrypted Tunnel ]
+       |
+       v
+[ GitHub Copilot LLM Endpoint ] -> (Evaluates query, generates T-SQL)
+       |
+       v
+[ Copilot UI ] -> DBA Reviews, Audits, and Executes
+```
+
+> 🎙️ **Instructor Field Note**  
+> I had a DBA at a healthcare client get fired last year. Why? They copied an entire 4,000-line stored procedure into a public, free-tier ChatGPT window to ask for performance tuning. That procedure contained hardcoded linked server passwords and patient PII schema definitions. **Public web chatbots are poison for enterprise DBAs.** You must do this inside a locked-down IDE with an enterprise Copilot license where your data is isolated. 
+
+---
+
+## 🎯 Section 2: Copilot Focus – Context Injection Mechanics
+
+Stop typing long paragraphs explaining your database to the AI. Use IDE context markers to inject exact schema definitions.
+
+### Copilot Context Markers & Keywords
+
+| Feature / Marker | Syntax / Usage | DBA Practical Use Case |
+| :--- | :--- | :--- |
+| **Workspace Context** | `@workspace` | Forces Copilot to read the files in your currently open folder (e.g., your database source control repo) to understand naming conventions. |
+| **File Injection** | `#file:MySchema.sql` | The single most powerful tool for DBAs. Binds a specific DDL file to the prompt so Copilot writes queries against *your* exact tables. |
+| **Selection Focus** | `#selection` | Tells Copilot to only analyze the lines of T-SQL you have highlighted, ignoring the rest of the 2,000-line script. |
+
+### Enterprise-Grade Setup Blueprint
+For this series, organize your local machine like this to maintain context:
+```text
+📂 DBA-Copilot-Sandbox
+ ┣ 📂 metadata
+ ┃ ┗ 📜 schema_export.sql (Cleaned of PII)
+ ┣ 📂 scratchpad
+ ┃ ┗ 📜 daily_queries.sql
+ ┗ 📂 outputs
+```
+
+---
+
+## 🔬 Section 3: LAB 1 – Hands-on Laboratory
+
+Let's get this running. Open Azure Data Studio (or SSMS 20+). Follow my screen closely. Raise your hand if you hit an authentication loop.
+
+**Lab Overview Table**
+| Goal | Target Instance | Duration | Deliverables |
+| :--- | :--- | :--- | :--- |
+| Connect Copilot & Generate Admin Script | `localhost` / Sandbox | 60 Minutes | IDE Configured, 1 Discovery Script |
+
+### Step 1: Install & Configure GitHub Copilot Chat
+1. In Azure Data Studio, click the **Extensions** icon (Ctrl+Shift+X).
+2. Search for `GitHub Copilot` and `GitHub Copilot Chat`. Install both.
+3. You will be prompted to sign in to GitHub. Use the account tied to your Enterprise/Business license.
+4. Verify the Copilot Chat icon appears in your left-hand activity bar.
+
+### Step 2: Extract & Clean Metadata (Context Prep)
+We need to give Copilot something to chew on. Connect to a test database (e.g., `AdventureWorks` or any sandbox DB). Right-click a few tables, script them as `CREATE TO`, and save the file as `schema_export.sql` in your workspace.
+
+### Step 3: Prompting for the Discovery Report
+Open a new `.sql` file. Open the Copilot Chat pane. 
+**Do not ask:** *"Write a query to find missing clustered indexes."*
+**Ask this:**
+
+> **Prompt:** `@workspace Read #file:schema_export.sql. Write a comprehensive T-SQL script compatible with SQL Server 2022 that finds all tables referenced in this schema file that are missing a clustered index (heap tables). Join against `sys.dm_db_index_physical_stats` to calculate the current fragmentation percentage and page count for these heaps. Exclude system tables and format the output for easy reading. Include a TRY/CATCH block.`
+
+Before you click "Insert at Cursor", read the output. Pause for 5 seconds.
+
+🔍 **Pause & Inspect Checkpoint**
+Look closely at the `JOIN` conditions generated by the AI:
+- Did it correctly cross apply `sys.indexes` with `sys.dm_db_index_physical_stats`?
+- Did it pass `DB_ID()` as the first parameter to the DMV, or did it hallucinate a hardcoded database ID? 
+- Are there filters for `is_ms_shipped = 0` to exclude system tables?
+
+### Step 4: Execute & Validate
+Insert the code into your IDE, highlight it, and execute it against your test database. 
+
+⚡ **Lab Micro-Challenge**
+Finished early? Ask Copilot to modify the script so that instead of just reporting the fragmented heaps, it dynamically generates (using `PRINT` statements) the `CREATE CLUSTERED INDEX` syntax for each one, using a standardized naming convention like `CIX_[TableName]_ID`.
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+| :--- | :--- | :--- |
+| **Copilot extension fails to authenticate** | Corporate proxy blocking `api.github.com`. | Request networking to whitelist GitHub Copilot endpoints or configure IDE HTTP proxy settings. |
+| **"I cannot access files outside the workspace"** | You used `#file` but the file isn't in your open folder. | Use `File > Open Folder` in ADS to open your `DBA-Copilot-Sandbox` directory first. |
+| **AI uses deprecated syntax or DMVs** | The LLM defaulted to an older SQL Server version. | Explicitly state "Compatible with SQL Server 2022" in your system prompt. |
+| **SSMS 20 Copilot features missing** | Preview features are not enabled. | Ensure you are on the latest SSMS 20 build and check Tools > Options for Copilot integration toggles. |
+| **Token Limit Truncation** | Your `schema_export.sql` is 50,000 lines long. | Only export the schemas for the specific tables/modules you are tuning today, not the entire ERP system. |
+
+---
+
+## ✅ Section 5: Day 1 Verification Checklist
+
+Ensure you have completed and understood the following before logging off today:
+- [ ] I have successfully authenticated GitHub Copilot inside Azure Data Studio or SSMS 20+.
+- [ ] I understand why pasting raw enterprise code into a public web browser AI is a security violation.
+- [ ] I successfully used the `#file` marker to force Copilot to read my local T-SQL schema.
+- [ ] I reviewed the AI's DMV joins for accuracy before executing the discovery report.
+- [ ] I understand how to bypass the "generic query" problem by providing explicit schema context.
+
+---
+
+## 🔮 What's Next: Day 2 Preview
+
+Tomorrow, we move from administration to optimization. In **Day 2: AI-Assisted Query Refactoring & Anti-Pattern Detection**, we will learn how to feed 2,000-line legacy "spaghetti code" stored procedures into Copilot and instruct it to hunt for implicit conversions, cursor loops, and deprecated JOIN syntax without altering the underlying business logic. 
+
+*Homework:* Find a notoriously slow, massive stored procedure in your non-production environment. Sanitize it of any PII, and bring it to class tomorrow.
+
+---
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## LAB 2: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Completion of Day 1, working knowledge of SQL Server Execution Plans, SARGability, and Index structures.  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Transform your AI Co-Pilot into an on-demand senior performance tuning mentor capable of parsing dense Execution Plan XMLs in seconds to pinpoint missing indexes, implicit conversions, and non-SARGable predicates.
+
+By the end of this session, you will be able to:
+- **Articulate** how an LLM parses and interprets XML execution plan nodes compared to a traditional graphical plan viewer.
+- **Construct** precise prompts that force Copilot to extract the top three performance bottlenecks from a raw `.sqlplan` file.
+- **Enforce** strict SARGability rules by directing the AI to rewrite legacy query predicates without altering the underlying business logic.
+- **Diagnose** implicit conversion warnings hidden deep within complex plan XMLs that traditional DMVs might obscure.
+- **Validate** AI-generated `CREATE INDEX` recommendations against existing table metadata to prevent index duplication and insert-contention.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Specification |
+| :--- | :--- |
+| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **Subscriptions** | Active GitHub Copilot License (Business or Enterprise). |
+| **SQL Server Engine** | SQL Server 2019/2022 Developer Edition or Azure SQL Sandbox. |
+| **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`. |
+| **OS** | Windows 10/11 / Server 2022 (macOS/Linux applicable for ADS only). |
+
+🇪🇺 **European Compliance Callout (GDPR):** Execution plans capture the *actual* parameter values passed during query execution. If a developer searches for `@Email = 'ceo@company.com'`, that email is baked into the XML. You must use a script to sanitize/scrub parameter values from your `.sqlplan` files before feeding them into the AI context window.
+
+🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Tuning queries on production systems based on AI recommendations carries risk. The AI does not know your storage IOPS limits. Ensure any `CREATE INDEX` statement generated by Copilot is deployed first to a staging environment mimicking production data volume to validate the impact on transaction log generation.
+
+---
+
+## 📖 Section 1: Theory – The XML Parsing Advantage
+
+Welcome back, everyone. Take your seats. Yesterday, we got the engine running. Today, we put it to work. 
+
+Raise your hand if you've ever stared at a 50-step execution plan in SSMS for an hour, scrolling left, right, up, and down, trying to find where the estimated rows diverged from the actual rows. It is like reading a wiring diagram for a skyscraper. The graphical view is great for humans, but under the hood, it is just dense, structured XML. 
+
+And you know what LLMs are exceptionally good at? Parsing structured text. 
+
+When you feed an execution plan XML into Copilot, it doesn't get distracted by the visual layout. It reads the raw `<RelOp>` nodes, the `<MissingIndexes>` elements, and the `<Warnings>` attributes. It can instantly highlight that a `VARCHAR` to `NVARCHAR` implicit conversion on Step 42 is causing a massive Index Scan. 
+
+Here is the analytical flow we are executing today:
+
+```text
+[ Slow Application Query ] -> SSMS / ADS
+       |
+       v
+[ Engine Generates XML ] -> Save as "bad_query.sqlplan"
+       |
+       v
+[ VS Code / ADS Workspace ] <== #file:bad_query.sqlplan
+       |
+       v
+[ Copilot Analysis Prompt ] 
+   1. Identifies Top 3 Cost Nodes
+   2. Detects Non-SARGable Predicates
+   3. Generates Remediation T-SQL
+       |
+       v
+[ DBA Validates & Deploys ] -> Refactored Query & Indexes
+```
+
+> 🎙️ **Instructor Field Note**  
+> Let me give you a warning from the trenches. I fed a massive execution plan to an AI, and it enthusiastically recommended a 5-column composite covering index. It looked brilliant on paper. It eliminated the Key Lookup entirely. But the table was our core transactional `Orders` table taking 5,000 inserts a second. The new index was so wide it caused massive page splits and `PAGEIOLATCH_EX` waits, bringing the app to its knees. **The AI only sees the read query you feed it; it is blind to your write workload.** Always validate the physical cost of a new index!
+
+---
+
+## 🎯 Section 2: Copilot Focus – Real-Time Analysis Prompts
+
+To get the AI to act as a senior tuning mentor, you must constrain its focus. Do not just paste the XML and say "fix this." 
+
+### Copilot Context Markers & Keywords
+
+| Feature / Marker | Syntax / Usage | DBA Practical Use Case |
+| :--- | :--- | :--- |
+| **Direct File Injection** | `#file:query.sqlplan` | Safely passes the raw XML of the execution plan into the context window for deep parsing. |
+| **System Rules** | `Ignore missing index warnings...` | You can tell the AI to ignore the "low hanging fruit" (like the standard green text missing index) and force it to look for implicit conversions or residual predicates. |
+| **Refactoring Request** | `Rewrite this for SARGability` | Commands the AI to fix queries that wrap columns in functions (e.g., `WHERE YEAR(Date) = 2023`). |
+
+### Enterprise-Grade Workspace Structure
+Set up your folder for today's lab so Copilot has the right context.
+```text
+📂 dba-tuning-lab
+ ┣ 📂 plans
+ ┃ ┗ 📜 slow_report.sqlplan
+ ┣ 📂 schema
+ ┃ ┗ 📜 table_metadata.sql
+ ┗ 📂 scripts
+   ┗ 📜 refactored_code.sql
+```
+
+---
+
+## 🔬 Section 3: LAB 2 – Hands-on Laboratory
+
+Alright, open your IDEs. Let's feed the machine some bad code. 
+
+**Lab Overview Table**
+| Goal | Target Instance | Duration | Deliverables |
+| :--- | :--- | :--- | :--- |
+| Parse XML & Refactor Query | Sandbox Instance | 90 Minutes | 1 Analysis Report, 1 Refactored Script, 1 Index Script |
+
+### Step 1: Capture the Execution Plan XML
+First, we need a bad query. Run this in your sandbox to generate a terrible plan (assuming a standard `Orders` table with a `DATETIME` column):
+
+```sql
+-- Turn on Actual Execution Plan (Ctrl+M in SSMS)
+SELECT OrderID, CustomerID, TotalAmount
+FROM Orders
+WHERE CONVERT(VARCHAR(10), OrderDate, 120) = '2023-10-01'
+  AND CustomerID LIKE '%123%';
+```
+Right-click the graphical plan, select **"Save Execution Plan As..."** and save it into your workspace as `slow_report.sqlplan`.
+
+### Step 2: Prompt Copilot for Bottleneck Analysis
+Open Copilot Chat. We are going to treat it like a senior DBA looking over our shoulder.
+
+> **Prompt:** `@workspace Read #file:slow_report.sqlplan. Act as an expert SQL Server Performance Tuner. Analyze this execution plan XML. Identify the top 3 bottlenecks in the plan (look specifically for scans, implicit conversions, or residual IO). Do not just give me the missing index warning. After identifying the bottlenecks, suggest the exact T-SQL CREATE INDEX statements needed, ensuring they do not conflict with best practices.`
+
+Before you copy-paste the output, stop and read it.
+
+🔍 **Pause & Inspect Checkpoint**
+Look closely at the AI's response:
+- Did it catch that `CONVERT(VARCHAR...)` on the `OrderDate` column is destroying the ability to use an index seek?
+- Did it notice the leading wildcard in the `LIKE` clause?
+- If it suggested an index, is it a clustered or non-clustered index? Did it include `INCLUDE` columns? 
+
+### Step 3: Refactoring for SARGability
+The index alone won't fix this because the query is non-SARGable (Search Argumentable). Let's have Copilot fix the code.
+
+> **Prompt:** `Based on your analysis, refactor the original T-SQL query to ensure strict SARGability. Remove the function wrapped around the OrderDate column and rewrite it using a proper date range. Explain why this rewrite allows the SQL Server Optimizer to perform an Index Seek.`
+
+Your expected AI output should look something like:
+```sql
+SELECT OrderID, CustomerID, TotalAmount
+FROM Orders
+WHERE OrderDate >= '2023-10-01 00:00:00' 
+  AND OrderDate < '2023-10-02 00:00:00'
+  AND CustomerID LIKE '%123%'; -- Note: Leading wildcards still force a scan, but the date is now SARGable.
+```
+
+⚡ **Lab Micro-Challenge**
+Finished early? Take the `CREATE INDEX` script Copilot generated. Open a new chat prompt and ask Copilot: *"Write a T-SQL script using `sys.dm_db_partition_stats` to estimate how many megabytes this new index will consume based on the current row count of the table."* 
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Watch out for these issues when analyzing execution plans with AI:
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+| :--- | :--- | :--- |
+| **"Token Limit Exceeded"** | The `.sqlplan` file is for a 5,000-line ERP query and the XML is 20MB. | Isolate the exact sub-query or statement node causing the issue. Only pass that specific XML block to Copilot. |
+| **AI suggests `NOLOCK` to fix blocking** | The LLM learned bad habits from old StackOverflow posts. | Strictly add to your prompt: `Do not suggest changing the isolation level or using NOLOCK hints.` |
+| **AI recommends duplicate indexes** | The AI doesn't know what indexes already exist on the table. | Always inject a `#file:table_indexes.sql` containing your existing index DDL so it can consolidate them. |
+| **XML parsing hallucination** | Copilot invents node names or costs that don't exist. | Force precision: `Quote the exact XML node and StatementId where you found this bottleneck.` |
+| **Refactored query returns different data** | SARGable rewrite mishandled timezone or time boundaries (e.g., missed milliseconds). | Verify the `>` vs `>=` logic in date range rewrites carefully. |
+
+---
+
+## ✅ Section 5: Day 2 Verification Checklist
+
+Ensure you have completed and understood the following before logging off:
+
+- [ ] I understand how wrapping a column in a function destroys SARGability and causes Index Scans.
+- [ ] I successfully loaded a `.sqlplan` file into the AI context window.
+- [ ] I prompted the AI to find implicit conversions and residual predicates rather than just basic missing indexes.
+- [ ] I forced the AI to rewrite a bad query without changing the business logic.
+- [ ] I know to always validate an AI-generated index against my write-workload (Inserts/Updates/Deletes).
+
+---
+
+## 🔮 What's Next: Day 3 Preview
+
+Tomorrow, we move from reactive tuning to proactive maintenance. In **Day 3: Automated Baseline Generation & Anomaly Detection**, we will use Copilot to write complex Extended Events (XE) sessions and parse the resulting `.xel` files to establish a performance baseline, automatically detecting when a new deployment degrades your server's health. 
+
+*Homework:* Make sure your local SQL Agent is running, and brush up on your Extended Events syntax. You will need it.
+
+---
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## LAB 3: The Legacy Surgeon – Refactoring Cursor Nightmares
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Completion of Days 1 & 2. Deep understanding of SQL Server `STATISTICS IO`, execution plans, Window Functions, and Common Table Expressions (CTEs).  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Empower senior DBAs to utilize AI to safely deconstruct, comprehend, and refactor monolithic, undocumented procedural T-SQL (cursors/loops) into highly optimized, set-based architectures.
+
+By the end of this session, you will be able to:
+- **Articulate** the performance penalties of RBAR (Row-By-Agonizing-Row) processing and how LLMs map procedural logic to declarative sets.
+- **Construct** iterative Copilot prompts that first decipher legacy business logic in plain English before attempting code transformation.
+- **Enforce** strict syntax standards by directing the AI to implement `TRY/CATCH` blocks, Window Functions, and CTEs.
+- **Diagnose** functional regressions in AI-generated code by tracking data state changes step-by-step.
+- **Validate** the physical engine benefits of the refactored code by benchmarking logical reads and CPU time using `SET STATISTICS IO, TIME ON`.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Specification |
+| :--- | :--- |
+| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **Subscriptions** | Active GitHub Copilot License (Business or Enterprise). |
+| **SQL Server Engine** | SQL Server 2019/2022 (Developer Edition) or Azure SQL Database. |
+| **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`. |
+| **OS** | Windows 10/11 / Server 2022, or macOS/Linux for cross-platform DBAs. |
+
+🇪🇺 **European Compliance Callout (GDPR):** Legacy stored procedures often contain hardcoded references to PII logic (e.g., `IF @EmployeeName = 'John Doe'`). Scrub your legacy procedures of hardcoded identities or specific financial thresholds before highlighting the code and sending it to the Copilot context window via `#selection`.
+
+🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Refactoring a SOX-in-scope financial calculation procedure changes the architectural execution, even if the math remains the same. You must retain the original Copilot chat transcripts ("Chain of Thought") as artifacts for your Change Advisory Board (CAB) to prove the transformation logic did not alter the intended financial output.
+
+---
+
+## 📖 Section 1: Theory – RBAR vs. Set-Based Reality
+
+Welcome back to the classroom, everyone. Grab a seat. Today, we put on our surgical gloves. 
+
+Raise your hand if you've ever inherited an undocumented, 1,000-line stored procedure written ten years ago by a developer who thought SQL was just C# with tables. You open it up and immediately see `DECLARE my_cursor CURSOR...` followed by 300 lines of `FETCH NEXT`, nested loops, and temporary table thrashing. 
+
+We call this RBAR: Row-By-Agonizing-Row. The relational engine hates it. It saturates `tempdb`, spikes the CPU, and kills concurrency. But we are terrified to touch it because we don't understand the undocumented business logic buried inside the loop. 
+
+This is where your AI Co-Pilot transitions from a "code generator" to an "architectural editor." We are going to use the AI to translate the loop into plain English, and then rewrite it into declarative, set-based T-SQL.
+
+Here is the workflow:
+
+```text
+[ Legacy 1,000-Line Procedure ] -> Loaded in IDE
+       |
+       v
+[ AI Context: #selection ] -> Highlight the Cursor Block
+       |
+       v
+[ Prompt 1: /explain ] -> AI outputs business rules in plain English
+       |
+       v
+[ Prompt 2: Refactor ] -> AI generates set-based CTE / Window Function
+       |
+       v
+[ SSMS / ADS Execution ] -> Benchmark old vs new with STATISTICS IO
+```
+
+> 🎙️ **Instructor Field Note**  
+> Three years ago, we had an "end-of-month billing calculation" that took 14 hours to run. It was a massive nested cursor. We fed it to an LLM, asked for a set-based rewrite, and it gave us a beautiful query utilizing `SUM() OVER(PARTITION BY...)`. The runtime dropped from 14 hours to 12 seconds. We felt like gods. Then accounting called. The AI had subtly mishandled a `NULL` coalescence rule deep in an `IF` statement inside the old cursor. We under-billed clients by $40,000. **Never, ever trust the AI's translation of business rules without rigorous A/B testing on boundary data.**
+
+---
+
+## 🎯 Section 2: Copilot Focus – Deconstruction & Translation
+
+When dealing with massive legacy scripts, you cannot ask the AI to rewrite the whole file at once. You will hit token limits, and the AI will hallucinate. You must use the `#selection` marker.
+
+### Copilot Context Markers & Keywords
+
+| Feature / Marker | Syntax / Usage | DBA Practical Use Case |
+| :--- | :--- | :--- |
+| **Focus Highlight** | `#selection` | Forces Copilot to read only the highlighted 200 lines of the cursor, ignoring the 800 lines of parameters and logging around it. |
+| **Code Comprehension** | `/explain` | Translates messy procedural T-SQL into a bulleted list of business requirements. |
+| **Architectural Directives** | `Rewrite using Window Functions` | Explicitly bans the AI from writing a `WHILE` loop and forces modern T-SQL constructs. |
+
+### Enterprise-Grade Workspace Structure
+
+```text
+📂 dba-legacy-refactor
+ ┣ 📂 original_code
+ ┃ ┗ 📜 sp_CalculateMonthlyTotals_Legacy.sql
+ ┣ 📂 ai_translations
+ ┃ ┗ 📜 logic_explanation.md
+ ┗ 📂 refactored_code
+   ┗ 📜 sp_CalculateMonthlyTotals_V2.sql
+```
+
+---
+
+## 🔬 Section 3: LAB 3 – Hands-on Laboratory
+
+Alright, open Azure Data Studio or VS Code. We are going to surgically remove a cursor. 
+
+**Lab Overview Table**
+| Goal | Target Instance | Duration | Deliverables |
+| :--- | :--- | :--- | :--- |
+| Deconstruct & Refactor Cursor | Sandbox Instance | 90 Minutes | 1 Plain-English Spec, 1 Set-Based Script, 1 I/O Benchmark |
+
+### Step 1: Stage the Legacy Nightmare
+Run this script in your sandbox to create our "legacy" table and populate it with dummy data. Then, review the awful cursor code below it.
+
+```sql
+-- The Setup (Run this)
+CREATE TABLE AccountTransactions (
+    TxID INT IDENTITY(1,1) PRIMARY KEY,
+    AccountID INT,
+    TxDate DATETIME,
+    Amount DECIMAL(10,2)
+);
+GO
+INSERT INTO AccountTransactions (AccountID, TxDate, Amount)
+SELECT TOP (10000) 
+    ABS(CHECKSUM(NEWID())) % 50, GETDATE() - (ABS(CHECKSUM(NEWID())) % 1000), (ABS(CHECKSUM(NEWID())) % 1000) - 500
+FROM sys.all_columns c1 CROSS JOIN sys.all_columns c2;
+GO
+
+-- The Legacy Cursor (Save as legacy_cursor.sql)
+-- GOAL: Calculate running total per account.
+DECLARE @AccID INT, @TxAmt DECIMAL(10,2), @RunTotal DECIMAL(10,2)
+DECLARE @CurrentAcc INT = -1
+CREATE TABLE #TempTotals (AccountID INT, TxAmount DECIMAL(10,2), RunningTotal DECIMAL(10,2))
+
+DECLARE cur CURSOR LOCAL FAST_FORWARD FOR 
+SELECT AccountID, Amount FROM AccountTransactions ORDER BY AccountID, TxDate
+OPEN cur
+FETCH NEXT FROM cur INTO @AccID, @TxAmt
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    IF @CurrentAcc <> @AccID
+    BEGIN
+        SET @RunTotal = 0
+        SET @CurrentAcc = @AccID
+    END
+    SET @RunTotal = @RunTotal + @TxAmt
+    INSERT INTO #TempTotals VALUES (@AccID, @TxAmt, @RunTotal)
+    FETCH NEXT FROM cur INTO @AccID, @TxAmt
+END
+CLOSE cur; DEALLOCATE cur;
+SELECT * FROM #TempTotals;
+DROP TABLE #TempTotals;
+```
+
+### Step 2: Extract the Business Logic
+Highlight the entire cursor block in your IDE. Open Copilot Chat.
+
+> **Prompt:** `@workspace Read the #selection. Explain the exact business logic this procedural T-SQL is attempting to accomplish in plain English. Break it down step-by-step so a non-technical project manager can understand it.`
+
+Read the output. It should correctly identify that this is calculating a "running total partitioned by AccountID, ordered by Transaction Date."
+
+### Step 3: The Surgical Rewrite
+Now, keep the text highlighted and give the architectural directive.
+
+> **Prompt:** `Based on the business logic you just identified, rewrite this #selection as a single, set-based T-SQL query. You must use modern Window Functions (e.g., SUM OVER). Do not use cursors, WHILE loops, or temporary tables. Wrap the final query in a standard TRY/CATCH block.`
+
+🔍 **Pause & Inspect Checkpoint**
+Before you hit Tab, pause for 5 seconds. Look at the code.
+- Did the AI use `SUM(Amount) OVER (PARTITION BY AccountID ORDER BY TxDate)`?
+- Did it remove the `#TempTotals` table completely?
+- Did it wrap it cleanly in `BEGIN TRY...END TRY`?
+
+### Step 4: Benchmark the Reality
+Now, let's prove the AI is right. Open a new SSMS window. 
+
+Run `SET STATISTICS IO, TIME ON;` at the top.
+Execute the old cursor script. Look at the Messages tab. You will see thousands of logical reads.
+Now, execute the AI's set-based rewrite:
+
+```sql
+BEGIN TRY
+    SELECT 
+        AccountID, 
+        Amount AS TxAmount, 
+        SUM(Amount) OVER (PARTITION BY AccountID ORDER BY TxDate ROWS UNBOUNDED PRECEDING) AS RunningTotal
+    FROM AccountTransactions;
+END TRY
+BEGIN CATCH
+    PRINT ERROR_MESSAGE();
+END CATCH
+```
+Look at the Messages tab again. One scan, vastly fewer logical reads, and zero `tempdb` thrashing.
+
+⚡ **Lab Micro-Challenge**
+Finished early? Ask Copilot to refactor its own set-based query to use a Common Table Expression (CTE) to filter the results, showing *only* accounts where the final running total is negative.
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+| :--- | :--- | :--- |
+| **AI rewrite drops complex IF/ELSE logic** | Token truncation or deep nesting inside the cursor confused the LLM. | Ask Copilot to explicitly list all `IF` conditions from the cursor and map them to a `CASE` expression. |
+| **"Windowed functions do not support..."** | AI hallucinated invalid syntax for `ORDER BY` inside an aggregate. | Remind the AI to strictly adhere to SQL Server 2022 Window Function compatibility guidelines. |
+| **Massive tempdb bloat during rewrite execution** | The set-based query lacks supporting indexes for the `PARTITION BY` and `ORDER BY` clauses. | Prompt AI: "Generate the optimal supporting index for this window function query." |
+| **Logic translation is completely wrong** | You highlighted 1,500 lines at once. | Break the procedure into smaller logical chunks. Use `/explain` on one block at a time. |
+| **A/B Testing shows mismatched row counts** | The legacy cursor filtered `NULL` values silently; the set-based query includes them. | Always use `EXCEPT` clauses to compare old cursor outputs vs. new set-based outputs during testing. |
+
+---
+
+## ✅ Section 5: Day 3 Verification Checklist
+
+- [ ] I can explain why Window Functions are architecturally superior to cursors for calculating running totals.
+- [ ] I successfully used the `#selection` marker to focus Copilot on a specific block of bad code.
+- [ ] I utilized the `/explain` command to verify business logic before attempting a code rewrite.
+- [ ] I validated the performance improvements of the AI's code using `SET STATISTICS IO ON`.
+- [ ] I understand the absolute necessity of boundary and A/B testing when replacing legacy business logic.
+
+---
+
+## 🔮 What's Next: Day 4 Preview
+
+Tomorrow, we pivot to Disaster Recovery. In **Day 4: AI-Driven Corruption Analysis & Page Restores**, we will use Copilot to parse dense `DBCC CHECKDB` error logs, identify exactly which pages are torn, and auto-generate the exact, surgical page-level restore commands required to bring the database back online without a full file restore.
+
+*Homework:* Familiarize yourself with the syntax for page-level restores in T-SQL, and ensure you have a full backup file ready in your sandbox.
+
+---
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## LAB 4: The Automation Architect – Generating Production-Ready PowerShell & dbatools
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Completion of Days 1-3. Proficiency in fundamental PowerShell concepts and familiarity with the `dbatools` module.  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Transition DBAs from writing manual syntax to defining architectural intent, leveraging AI to scaffold production-ready PowerShell scripts, `dbatools` integrations, and Pester unit tests in seconds.
+
+By the end of this session, you will be able to:
+- **Articulate** the shift from procedural script writing to intent-based AI scaffolding for enterprise database automation.
+- **Construct** top-level intent comments and precise Copilot prompts to generate complex `dbatools` fleet health checks.
+- **Enforce** defensive programming standards by instructing the AI to natively include `Try/Catch` blocks, logging, and `-ErrorAction Stop` logic.
+- **Diagnose** AI hallucinations where the LLM invents non-existent PowerShell cmdlets or incorrect `dbatools` parameters.
+- **Validate** AI-generated automation scripts by prompting Copilot to build automated Pester unit tests before execution.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Specification |
+| :--- | :--- |
+| **IDE** | VS Code (latest) with PowerShell and GitHub Copilot extensions installed. |
+| **Subscriptions** | Active GitHub Copilot License (Business or Enterprise). |
+| **SQL Server Engine** | SQL Server 2019/2022 (Developer Edition) registered in a local CMS (Central Management Server) or sandbox. |
+| **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com` and PowerShell Gallery (for dbatools/Pester). |
+| **OS** | Windows 10/11 / Server 2022 (for native Active Directory authentication). |
+
+🇪🇺 **European Compliance Callout (GDPR):** Fleet health checks often output HTML reports containing server names, IP addresses, and database names (which might contain customer identifiers). Ensure the AI-generated scripts do not broadcast this data via unencrypted SMTP. Instruct Copilot to save reports to a secured, RBAC-controlled internal network share.
+
+🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** AI-generated scripts are incredibly efficient, but they must adhere to the principle of least privilege. Any PowerShell script hitting your Central Management Server (CMS) to evaluate SOX-in-scope databases must run under a Group Managed Service Account (gMSA). Never allow the AI to hardcode or prompt for interactive credential objects (`Get-Credential`) in an automated pipeline.
+
+---
+
+## 📖 Section 1: Theory – Intent-Based Automation
+
+Alright everyone, find your seats. Today is going to save you hundreds of hours this year.
+
+For the last decade, if we wanted to build a fleet-wide health check, we started with a blank PowerShell screen. We spent 20% of our time writing the core `dbatools` logic, and 80% of our time fighting HTML formatting, writing `Try/Catch` blocks, handling connection timeouts, and fixing syntax errors. 
+
+Today, you become an **Automation Architect**. You no longer write the boilerplate. You define the intent. The AI writes the syntax.
+
+However, we must understand the LLM's weakness: **Cmdlet Hallucination.** AI knows what PowerShell *should* look like. If it doesn't know the exact `dbatools` command for backup ages, it will confidently invent `Get-DbaBackupAge` (which doesn't exist; the command is `Get-DbaLastBackup`). You must guide it and verify its output.
+
+Here is the deterministic flow we are building today:
+
+```text
+[ DBA Defines Intent ] -> # Write a script using dbatools to check backups...
+       |
+       v
+[ Copilot Context Engine ] -> Evaluates Intent & Workspace
+       |
+       v
+[ AI Code Generation ] 
+   1. Scaffolds Params & CmdletBinding
+   2. Writes dbatools logic (Get-DbaLastBackup)
+   3. Wraps in Try/Catch with Logging
+   4. Formats to HTML
+       |
+       v
+[ AI Test Generation ] -> Copilot writes Pester tests to validate logic
+       |
+       v
+[ DBA Reviews & Deploys ] -> Production-Ready Automation Pipeline
+```
+
+> 🎙️ **Instructor Field Note**  
+> Early in my automation career, I wrote a PowerShell script to drop empty tables. I missed a standard `-ErrorAction Stop` inside the loop. When the network blipped, the script lost its context variable, defaulted to `$null`, and proceeded to blindly drop every table it could reach. **Never deploy an AI-generated PowerShell script that lacks strict error handling.** Today, we will force Copilot to code defensively by default.
+
+---
+
+## 🎯 Section 2: Copilot Focus – Top-Level Intent & Testing
+
+To get Copilot to generate complete scripts rather than mere snippets, we use Top-Level Intent Comments.
+
+### Copilot Context Markers & Keywords
+
+| Feature / Syntax | DBA Practical Use Case |
+| :--- | :--- |
+| **Top-Level Intent** | `# script: ...` at the top of an empty `.ps1` file to guide inline autocomplete. |
+| **Pester Generation** | `@workspace /tests` in Chat to automatically build a `Describe` block for your active script. |
+| **System Constraints** | `Use strictly dbatools cmdlets, enforce strict mode, and add standard logging.` |
+
+### Enterprise-Grade Automation Workspace
+
+Set up your folder so Copilot understands this is a modular project:
+```text
+📂 dba-automation-fleet
+ ┣ 📂 scripts
+ ┃ ┗ 📜 Get-FleetBackupHealth.ps1
+ ┣ 📂 tests
+ ┃ ┗ 📜 Get-FleetBackupHealth.Tests.ps1
+ ┗ 📂 output
+   ┗ 📜 (HTML reports go here)
+```
+
+---
+
+## 🔬 Section 3: LAB 4 – Hands-on Laboratory
+
+Open VS Code. Verify your PowerShell extension is active. Let's build a reporting tool that would normally take three hours, in about ten minutes.
+
+**Lab Overview Table**
+| Goal | Target Instance | Duration | Deliverables |
+| :--- | :--- | :--- | :--- |
+| Generate CMS Backup Report & Tests | Local CMS / Sandbox | 90 Minutes | 1 PS Script, 1 HTML Report, 1 Pester File |
+
+### Step 1: The Top-Level Intent
+
+Open a new file named `Get-FleetBackupHealth.ps1`. Do not open the chat yet. At the very top of the file, type this exact comment block and press `Enter`:
+
+```powershell
+<#
+.SYNOPSIS
+    Checks backup health across a Central Management Server (CMS) using dbatools.
+.DESCRIPTION
+    This script connects to a CMS, retrieves all registered SQL Servers, and uses Get-DbaLastBackup 
+    to find databases without a full backup in the last 24 hours. 
+    It outputs a styled HTML report to the C:\temp directory.
+    Requirements:
+    - Use strict error handling (Try/Catch).
+    - Use dbatools module exclusively for SQL interactions.
+    - Exclude system databases (master, model, msdb, tempdb).
+#>
+```
+
+Wait 3-5 seconds. Copilot's inline ghost text (gray text) should start scaffolding the `CmdletBinding()` and `param()` block. Press `Tab` to accept it piece by piece. 
+
+### Step 2: Refining with Copilot Chat
+
+If the inline generation stalls or hallucinates, switch to the Copilot Chat window.
+
+> **Prompt:** `@workspace Based on the intent comment in #file:Get-FleetBackupHealth.ps1, generate the complete PowerShell script. Ensure you use Get-DbaRegServer to query the CMS and Get-DbaLastBackup for the backup checks. Format the HTML output using ConvertTo-Html with a basic CSS string so it highlights missing backups in red.`
+
+🔍 **Pause & Inspect Checkpoint**
+Before you run this code, scrutinize the `Get-DbaLastBackup` call:
+- Did Copilot remember to filter out system databases as requested in the intent?
+- Did it handle connection failures to offline servers gracefully, or will the script crash? 
+- *Trust, but `Get-Command`.* Verify any suspicious cmdlets actually exist in the `dbatools` module.
+
+### Step 3: Generating Pester Unit Tests
+
+A script isn't production-ready until it's tested. Open a new file named `Get-FleetBackupHealth.Tests.ps1`.
+
+> **Prompt:** `@workspace Write a Pester v5 test script for #file:Get-FleetBackupHealth.ps1. Mock the Get-DbaRegServer and Get-DbaLastBackup commands so the test can run without a live SQL Server connection. Test that the script correctly identifies a database with a backup older than 24 hours.`
+
+⚡ **Lab Micro-Challenge**
+Finished early? The AI gave you a basic HTML report. Ask Copilot Chat to modify the script to inject a charting library (like Chart.js) via CDN into the HTML header, turning your simple table into a visual dashboard showing compliant vs. non-compliant databases.
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+| :--- | :--- | :--- |
+| **"The term 'Get-DbaBackupStatus' is not recognized"** | LLM hallucinated a cmdlet that sounds real but isn't in `dbatools`. | Correct the AI in chat: "The correct cmdlet is Get-DbaLastBackup. Rewrite it." |
+| **Script hangs indefinitely** | An offline server in the CMS caused WMI/SQL connection timeouts. | Prompt AI to add `-ConnectionTimeout 5` to the `dbatools` commands. |
+| **Pester tests fail immediately** | Copilot generated Pester v4 syntax, but you have Pester v5 installed. | Explicitly specify "Generate Pester v5 syntax using BeforeAll and It blocks" in your prompt. |
+| **HTML output is unreadable raw text** | The AI piped complex objects into `ConvertTo-Html` without selecting properties. | Instruct the AI to `Select-Object Server, Database, LastFullBackup` before piping to HTML. |
+| **Hardcoded SA credentials in script** | AI defaulted to standard SQL auth examples. | Reject the code. Prompt: "Rewrite to strictly use Windows Authentication / Integrated Security." |
+
+---
+
+## ✅ Section 5: Day 4 Verification Checklist
+
+- [ ] I can explain the difference between typing syntax and defining architectural intent in PowerShell.
+- [ ] I successfully used top-level comment blocks to guide Copilot's inline generation.
+- [ ] I verified that the AI utilized genuine `dbatools` cmdlets instead of hallucinating functions.
+- [ ] I enforced defensive coding practices (Try/Catch, strict modes) via my AI prompts.
+- [ ] I successfully generated a mocked Pester unit test to validate the script logic safely.
+
+---
+
+## 🔮 What's Next: Day 5 Preview
+
+Tomorrow, we combine everything we've learned about architecture and security. In **Day 5: Security Auditing & Automated RBAC Generation**, we will use Copilot to parse complex Active Directory group structures and automatically generate idempotent T-SQL Role-Based Access Control (RBAC) scripts to enforce the Principle of Least Privilege across your entire database fleet.
+
+*Homework:* Review the concepts of Contained Database Users and Server Roles. Have a sandbox database ready with a few dummy schemas created.
+
+---
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Day 5: The HA/DR Commander – Always On AG Troubleshooting & Runbooks
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Completion of Days 1-4. Solid understanding of Always On Availability Groups, Windows Server Failover Clustering (WSFC), and system DMVs.  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Equip senior DBAs to instantly generate context-aware T-SQL diagnostic scripts and customized emergency operational runbooks during High Availability/Disaster Recovery (HA/DR) incidents, drastically reducing Mean Time to Recovery (MTTR).
+
+By the end of this session, you will be able to:
+- **Articulate** the strategy for injecting cluster topology metadata into the LLM context window without exposing sensitive infrastructure details.
+- **Construct** Copilot prompts that generate dynamic T-SQL scripts specifically tailored to query `sys.dm_hadr_database_replica_states` and build remediation commands.
+- **Enforce** deterministic outcomes in AI-generated runbooks by providing strict scaffolding and requiring step-by-step validation checks.
+- **Diagnose** suspended replication states dynamically, moving away from static wiki pages to on-the-fly, environment-specific script generation.
+- **Validate** AI-generated HA/DR commands (like `ALTER DATABASE ... SET HADR RESUME`) in a sandbox environment before emergency execution.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Specification |
+| :--- | :--- |
+| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **Subscriptions** | Active GitHub Copilot License (Business or Enterprise). |
+| **SQL Server Engine** | SQL Server 2019/2022 (Developer Edition) configured with a simulated or real Availability Group. |
+| **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`. |
+| **OS** | Windows Server 2022 (Cluster environment preferred) or standard Windows 10/11 sandbox. |
+
+🇪🇺 **European Compliance Callout (GDPR):** Server names, database names, and IP addresses in your cluster topology might contain client-specific prefixes (e.g., `FR_ClientName_SQL01`). When asking the AI to generate a runbook, alias these names (e.g., `PrimaryNode`, `SecondaryNode`) to prevent proprietary infrastructure mapping from entering the AI's training telemetry, even with Enterprise protections enabled.
+
+🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Emergency failovers on SOX-in-scope databases must be meticulously documented. Instruct the AI to explicitly include steps in your runbook for capturing pre-failover LSNs (Log Sequence Numbers) and ticketing system updates. AI scripts that dynamically execute `RESUME` or `FAILOVER` commands must be heavily scrutinized for least-privilege execution.
+
+---
+
+## 📖 Section 1: Theory – Dynamic Diagnostics & The 2 AM Incident
+
+Welcome back, everyone. Take your seats. Today, we are dealing with the most stressful part of our job: the 2 AM page.
+
+Raise your hand if you've been woken up because an Always On Availability Group database suspended replication. You log in, blurry-eyed. You know you need to query the DMVs, but you can't remember the exact join between `sys.dm_hadr_database_replica_states` and `sys.availability_replicas`. You spend 15 critical minutes searching your company's disorganized Confluence wiki for the diagnostic script, while the transaction log drive on the primary replica rapidly fills up.
+
+This is a failure of tooling, not a failure of knowledge. 
+
+Today, we change the paradigm. We will use Copilot as our **HA/DR Commander**. Instead of hunting for static scripts, we will teach the AI our cluster topology and ask it to dynamically generate the exact diagnostic queries and remediation commands we need, instantly. Furthermore, we will have it write the step-by-step markdown runbook for the junior DBAs on shift.
+
+Here is the deterministic architectural flow for today's lab:
+
+```text
+[ 2:00 AM: PagerDuty Alert ] -> AG Suspended
+       |
+       v
+[ VS Code Workspace ] -> Contains #file:cluster_topology.json (Obfuscated)
+       |
+       v
+[ Prompt 1: Diagnostics ] -> AI writes T-SQL to find suspended DBs and generate RESUME commands.
+       |
+       v
+[ Prompt 2: Runbook ] -> AI generates a Markdown failover guide specific to this cluster.
+       |
+       v
+[ DBA Executes ] -> Issue resolved in 3 minutes instead of 30.
+```
+
+> 🎙️ **Instructor Field Note**  
+> Early in my career, during a catastrophic SAN failure, we had to fail over our primary AG. The "Official Runbook" on our SharePoint site was three years out of date. It referenced servers that had been decommissioned, and the manual T-SQL commands threw syntax errors. We lost two hours of RTO just trying to figure out the current state of the cluster. **Static runbooks rot. Dynamic, AI-generated runbooks—fed with real-time metadata—are the future of incident response.**
+
+---
+
+## 🎯 Section 2: Copilot Focus – Contextual Runbook Generation
+
+To get the AI to generate accurate infrastructure scripts, we must feed it the topology without exposing sensitive data.
+
+### Copilot Context Markers & Keywords
+
+| Feature / Syntax | DBA Practical Use Case |
+| :--- | :--- |
+| **Topology Injection** | `#file:topology.json` | Give the AI the names of your AGs, Replicas, and Listeners so it writes copy-paste-ready commands. |
+| **Dynamic SQL Prompting** | `Generate dynamic T-SQL that prints the ALTER commands...` | Forces the AI to write a script that writes a script, a core DBA technique. |
+| **Formatting Directives** | `Format as a Markdown incident runbook` | Instructs the AI to structure the output with headers, code blocks, and checkboxes. |
+
+### Enterprise-Grade Workspace Structure
+
+```text
+📂 dba-hadr-response
+ ┣ 📂 config
+ ┃ ┗ 📜 cluster_topology.json
+ ┣ 📂 scripts
+ ┃ ┗ 📜 Get-SuspendedAGs.sql
+ ┗ 📂 runbooks
+   ┗ 📜 Emergency_Failover_Guide.md
+```
+
+---
+
+## 🔬 Section 3: LAB 5 – Hands-on Laboratory
+
+Open your IDEs. Let's simulate a suspended AG scenario and generate our response tools.
+
+**Lab Overview Table**
+| Goal | Target Instance | Duration | Deliverables |
+| :--- | :--- | :--- | :--- |
+| Generate AG Diagnostics & Runbook | Sandbox Workspace | 90 Minutes | 1 Topology JSON, 1 Dynamic T-SQL Script, 1 Markdown Runbook |
+
+### Step 1: Stage the Cluster Topology
+
+Create a file named `cluster_topology.json` in your workspace. We use this so the AI knows our environment.
+```json
+{
+  "AvailabilityGroupName": "AG_Finance_Prod",
+  "PrimaryReplica": "SQL-NODE-01",
+  "SecondaryReplicas": ["SQL-NODE-02", "SQL-NODE-DR"],
+  "ListenerName": "LST-FIN-PROD",
+  "Databases": ["LedgerDB", "PayrollDB"]
+}
+```
+
+### Step 2: Prompt Copilot for Dynamic Diagnostics
+
+Open Copilot Chat. We need a script that finds the problem and writes the fix.
+
+> **Prompt:** `@workspace Read #file:cluster_topology.json. I need a T-SQL script compatible with SQL Server 2022 to troubleshoot this Availability Group. Write a query against sys.dm_hadr_database_replica_states joined to sys.availability_databases_cluster to find any databases that are in a 'SUSPENDED' state. The script must dynamically generate and PRINT the exact ALTER DATABASE [DBName] SET HADR RESUME commands so I can easily copy and execute them.`
+
+🔍 **Pause & Inspect Checkpoint**
+Look at the generated T-SQL before you save it:
+- Did it correctly join on `group_database_id` or `database_id`?
+- Did it check `suspend_reason_desc` so you know *why* it suspended?
+- *Always verify dynamic SQL strings for correct spacing and quote escaping.*
+
+### Step 3: Generate the Emergency Runbook
+
+Now, let's create the documentation for the NOC team.
+
+> **Prompt:** `@workspace Based on #file:cluster_topology.json, write a comprehensive Markdown runbook for performing a manual emergency failover of this AG. Include prerequisites, the exact T-SQL commands to execute on the target secondary replica to force failover (allowing data loss if necessary), and post-failover validation queries using DMVs. Use bold warnings for the data loss steps.`
+
+⚡ **Lab Micro-Challenge**
+Finished early? Ask Copilot to write a PowerShell script using the `dbatools` module (e.g., `Resume-DbaAgDatabase`) that achieves the exact same result as your T-SQL script in Step 2, complete with `Try/Catch` logging.
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+Watch out for these issues when generating HA/DR scripts with AI:
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+| :--- | :--- | :--- |
+| **Generated script targets sys.databases instead of AG DMVs** | Prompt was too vague about HA/DR context. | Explicitly list `sys.dm_hadr_database_replica_states` in your prompt instructions. |
+| **Runbook suggests clustering GUI instead of T-SQL** | AI defaults to SSMS GUI tutorials for beginners. | Add constraint: "Strictly use T-SQL commands; do not reference WSFC or SSMS GUI." |
+| **Dynamic SQL lacks schema brackets** | AI wrote `ALTER DATABASE LedgerDB` instead of `[LedgerDB]`. | Prompt: "Ensure all database names in the dynamic SQL are wrapped in QUOTENAME()." |
+| **Failover command is for standard mirror, not AG** | AI confused Database Mirroring with Always On. | Verify the runbook uses `ALTER AVAILABILITY GROUP ... FAILOVER`. |
+| **Topology data leakage** | You pasted real IP addresses into the chat. | Always use sanitized `cluster_topology.json` files with aliased names. |
+
+---
+
+## ✅ Section 5: Day 5 Verification Checklist
+
+Ensure you have completed and understood the following before logging off:
+
+- [ ] I understand how to inject infrastructure metadata (JSON/YAML) into Copilot to ground its responses.
+- [ ] I successfully generated a T-SQL script that produces dynamic `RESUME` commands.
+- [ ] I verified the join conditions between the HA/DR dynamic management views in the AI's output.
+- [ ] I generated a customized Markdown runbook tailored specifically to my simulated cluster topology.
+- [ ] I recognize the danger of executing AI-generated HA/DR commands without peer review during a live outage.
+
+---
+
+## 🔮 What's Next: Day 6 Preview
+
+Tomorrow, we dive into **Security Auditing & Automated RBAC Generation**. We will use Copilot to parse complex Active Directory group structures and automatically generate idempotent T-SQL Role-Based Access Control (RBAC) scripts to enforce the Principle of Least Privilege across your entire database fleet.
+
+*Homework:* Review the concepts of Contained Database Users and Server Roles. Have a sandbox database ready with a few dummy schemas created.
+
+---
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## LAB 6: The Security Sentinel – Automating Audits & Least-Privilege Remediation
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Completion of Days 1-5. Understanding of SQL Server security principals, Server/Database roles, and SQL Server Audit features.  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Transform grueling, multi-day compliance audits (SOC2, HIPAA, ISO) into 15-minute, AI-assisted reviews by dynamically generating security discovery reports, automated least-privilege remediation scripts, and robust SQL Server Audit specifications.
+
+By the end of this session, you will be able to:
+- **Articulate** the difference between static security checklists and dynamic, AI-generated privilege remediation workflows.
+- **Construct** Copilot prompts that securely query system catalogs to identify orphaned users, `sysadmin` sprawl, and excessive `db_owner` mappings.
+- **Enforce** the Principle of Least Privilege (PoLP) by instructing the AI to generate custom database roles and migration scripts.
+- **Diagnose** compliance gaps by reviewing AI-generated output for inherited or nested permissions that standard DMVs often obscure.
+- **Validate** future security boundaries by deploying an AI-generated SQL Server Audit Specification to track all elevated privilege assignments in real-time.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Specification |
+| :--- | :--- |
+| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **Subscriptions** | Active GitHub Copilot License (Business or Enterprise). |
+| **SQL Server Engine** | SQL Server 2019/2022 (Developer/Enterprise) or Azure SQL Database (Note: Audit specs differ slightly in Azure SQL). |
+| **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`. |
+| **OS** | Windows 10/11 / Server 2022 (for local file system audit logging). |
+
+🇪🇺 **European Compliance Callout (GDPR):** Security audit scripts frequently pull `sys.server_principals`, which may contain employee names (e.g., `DOMAIN\Jane.Doe`). Ensure that when passing output back into the AI for remediation planning, you obfuscate these names. Your goal is to pass the *roles* and *object types*, not the human identities, into the LLM context.
+
+🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Auditors for SOX and SOC2 require proof that access is regularly reviewed and right-sized. Do not just run the AI-generated remediation scripts blindly. The output of Copilot's "Discovery Phase" must be saved as a read-only artifact (CSV/TXT) and attached to your ticketing system as proof of the audit state *before* the automated remediation is applied.
+
+---
+
+## 📖 Section 1: Theory – Surviving the Auditor
+
+Welcome back, everyone. Take your seats. Today, we are dealing with the auditors.
+
+Raise your hand if you look forward to a SOC2 or ISO 27001 audit. Exactly. Nobody does. The process usually involves spending three days running separate scripts to find orphaned users, checking who has `sysadmin`, mapping out `db_owner` group members, and pasting it all into a massive Excel spreadsheet for compliance officers.
+
+Why are we doing this manually? SQL Server's security catalog is highly structured. AI thrives on structured data. We can use Copilot as our **Security Sentinel** to not only find the vulnerabilities but to write the exact T-SQL required to lock the doors we left open.
+
+However, be warned about probabilistic AI behavior: if you tell an AI to "fix orphaned users," its first instinct is often to write a `DROP USER` command. In the enterprise, dropping a user without checking dependencies breaks legacy applications. We must command the AI to *report* and *remediate gracefully*, not destroy.
+
+Here is the deterministic architectural flow for today's automated audit:
+
+```text
+[ SQL Server Security Catalog ] 
+       |
+       v
+[ AI Discovery Script Execution ] -> Queries sys.server_principals / sys.database_principals
+       |
+       v
+[ Raw Audit Output ] -> (Human DBA Reviews Findings)
+       |
+       v
+[ AI Remediation Prompt ] -> "Move these users to a custom db_executor role."
+       |
+       v
+[ SQL Server Audit Engine ] <== AI writes Server Audit Spec to track future changes
+       |
+       v
+[ Windows Security Log / File ] -> Real-time tracking of Privilege Escalation
+```
+
+> 🎙️ **Instructor Field Note**  
+> I once took over an environment for a major retailer. To prep for an audit, I used a quick script and found 45 accounts mapped to `db_owner`. I told a junior DBA to clean it up. He used an AI prompt that just dropped and recreated the users with `db_datareader`. It turned out one of those "users" was the service account for the payment gateway, which needed `EXECUTE` permissions. We took down e-commerce for 20 minutes. **Never let AI apply security remediations directly to production without a staging test.** Least privilege means giving them exactly what they need, which requires application context the AI doesn't inherently possess.
+
+---
+
+## 🎯 Section 2: Copilot Focus – Discovery & Remediation Prompts
+
+To turn multi-day audits into 15-minute tasks, you must chain your prompts logically. Discovery first, Remediation second, Monitoring third.
+
+### Copilot Context Markers & Keywords
+
+| Feature / Marker | Syntax / Usage | DBA Practical Use Case |
+| :--- | :--- | :--- |
+| **System Rules** | `Use strictly standard catalog views` | Prevents the AI from using deprecated system tables (like `sysusers` or `syslogins`). |
+| **Output Formatting** | `Format the output as dynamic SQL` | Forces Copilot to not just give you the list, but write the script that fixes the list. |
+| **Security Context** | `Implement the Principle of Least Privilege` | Guides the LLM to default to `GRANT EXECUTE` and `GRANT SELECT` rather than `db_owner`. |
+
+### Enterprise-Grade Workspace Structure
+
+Set up your folder for today's lab to keep your audit artifacts organized:
+
+```text
+📂 dba-security-audit
+ ┣ 📂 01_discovery
+ ┃ ┗ 📜 Find_Elevated_Access.sql
+ ┣ 📂 02_remediation
+ ┃ ┗ 📜 Build_Custom_Roles.sql
+ ┗ 📂 03_monitoring
+   ┗ 📜 Setup_Audit_Spec.sql
+```
+
+---
+
+## 🔬 Section 3: LAB 6 – Hands-on Laboratory
+
+Open your IDEs. Let's run a security audit on your local instance.
+
+**Lab Overview Table**
+| Goal | Target Instance | Duration | Deliverables |
+| :--- | :--- | :--- | :--- |
+| End-to-End Compliance Audit | Sandbox Instance | 90 Minutes | 1 Discovery Script, 1 Remediation Script, 1 Audit Spec |
+
+### Step 1: The Discovery Prompt
+
+Open Copilot Chat. We need to build our diagnostic tool. 
+
+> **Prompt:** `Write a comprehensive T-SQL script compatible with SQL Server 2022 to identify security risks. The script must return three separate result sets: 1) All logins holding the 'sysadmin' server role (excluding standard MS/System accounts). 2) All users in the current database mapped to the 'db_owner' role (excluding dbo). 3) All orphaned users in the current database (users without corresponding server logins). Use standard sys.server_principals and sys.database_principals catalog views.`
+
+Before you hit execute, let's look at the damage.
+
+🔍 **Pause & Inspect Checkpoint**
+Look closely at the code the AI generated:
+- Did it use `sp_change_users_login` for the orphaned users? That's deprecated! If it did, correct the AI and force it to use `sys.database_principals` joined with `sys.server_principals`.
+- Did it properly filter out `sa`, `NT SERVICE\`, and `NT AUTHORITY\` accounts to reduce noise?
+
+### Step 2: The Remediation Script
+
+Now that you have your list of offenders, let's build the fix. Assuming you found users that shouldn't be `db_owner`, let's prompt the AI to build a custom least-privilege role.
+
+> **Prompt:** `Write a T-SQL remediation script that creates a new custom database role named 'db_executor_reader'. Grant this role SELECT permissions on all schemas, and EXECUTE permissions on all stored procedures. Then, write dynamic SQL that will loop through all non-system users currently in 'db_owner', drop them from 'db_owner', and add them to this new 'db_executor_reader' role.`
+
+Execute this in a sandbox. You just right-sized your database security in 30 seconds.
+
+### Step 3: The Persistent Audit Specification
+
+Fixing it is only half the battle. Auditing requires tracking *future* changes. 
+
+> **Prompt:** `Write a T-SQL script to create a SQL Server Audit named 'PrivilegeEscalationAudit' that writes to the file system at 'C:\SQLAudit\'. Then, create a Server Audit Specification that tracks the SERVER_ROLE_MEMBER_CHANGE_GROUP. Enable both the audit and the specification.`
+
+⚡ **Lab Micro-Challenge**
+Finished early? Ask Copilot to write a PowerShell script that parses the `.sqlaudit` files generated in Step 3, looks for anyone granting `sysadmin`, and formats the output into a Slack/Teams webhook alert.
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+| :--- | :--- | :--- |
+| **Deprecated System Procs** | AI relies on outdated internet tutorials for orphaned users. | explicitly ban `sp_change_users_login` in your prompt and require `ALTER USER ... WITH LOGIN`. |
+| **"Cannot alter the role 'db_owner', because it does not exist..."** | AI hallucinated dynamic SQL syntax for role member removal. | Ensure the AI uses the modern `ALTER ROLE [role] DROP MEMBER [user]` syntax (SQL 2012+). |
+| **Audit fails to start** | SQL Server Service account lacks NTFS permissions to `C:\SQLAudit\`. | Pre-create the directory and grant `Full Control` to the SQL Engine service account. |
+| **Remediation breaks applications** | Moving a user from `db_owner` to `db_executor_reader` missed `INSERT`/`UPDATE` rights. | Always ask the AI to map the new custom role to specific application needs, not just generic read/exec. |
+| **Azure SQL Compatibility** | Server Audits write to Blob Storage or Log Analytics in Azure, not the C: drive. | Tell Copilot: "Modify the Audit script for Azure SQL Database targeting an Azure Storage URL." |
+
+---
+
+## ✅ Section 5: Day 6 Verification Checklist
+
+Ensure you have completed and understood the following before logging off today:
+- [ ] I understand how to use AI to rapidly query system catalogs for compliance reporting.
+- [ ] I successfully forced Copilot to avoid deprecated T-SQL commands during discovery.
+- [ ] I generated an automated remediation script that applies the Principle of Least Privilege without relying on destructive `DROP` commands.
+- [ ] I deployed a SQL Server Audit Specification to proactively track privilege escalation.
+- [ ] I realize that AI-generated security remediations must always be reviewed alongside application context to prevent downtime.
+
+---
+
+## 🔮 What's Next: Day 7 Preview
+
+Tomorrow, we are moving into the realm of data engineering. In **Day 7: AI-Assisted ETL & Data Pipeline Refactoring**, we will use Copilot to analyze clunky, row-by-row SSIS packages and legacy bulk inserts, transforming them into highly parallelized, set-based Azure Data Factory pipelines or modern T-SQL `OPENROWSET` architectures. 
+
+*Homework:* Try to locate a slow-running ETL script or a data import process that takes longer than it should. Obfuscate any proprietary data in the script.
+
+---
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
+
+# Professional Training Guide: AI-Augmented SQL Server DBA
+
+## Day 7: The 10x Orchestrator – Large Scale Migrations & Multi-Agent Workflows
+
+**Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.  
+**Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist  
+**Audience:** Experienced SQL Server DBAs (US & Europe)  
+**Prerequisites:** Completion of Days 1-6. Familiarity with cloud migrations, Git branch management, and basic command-line interface (CLI) operations.  
+**Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)  
+
+---
+
+## 📋 Module & Learning Objectives
+
+**Module Objective:** Reframe your career trajectory by shifting from manual, line-by-line migration scripting to orchestrating autonomous AI agents that analyze, refactor, and package hundreds of database objects for cloud deployment.
+
+By the end of this session, you will be able to:
+- **Articulate** the architectural difference between a single-prompt AI interaction and a multi-agent orchestrated pipeline.
+- **Construct** systemic prompts capable of bulk-processing dozens of SQL scripts simultaneously for schema refactoring.
+- **Enforce** modern cloud data standards by instructing agents to automatically convert deprecated types (e.g., `TEXT` to `VARCHAR(MAX)`) across an entire codebase.
+- **Diagnose** dependency mapping failures by analyzing the phased deployment manifests generated by your AI agents.
+- **Validate** AI-generated Pull Requests (PRs) by assuming the role of the "Auditor Agent" prior to deployment approval.
+
+---
+
+## 🔑 Prerequisites & Lab Environment
+
+| Requirement | Specification |
+| :--- | :--- |
+| **IDE** | VS Code (latest) with GitHub Copilot, Copilot Chat, and GitHub Pull Requests extensions. |
+| **Subscriptions** | Active GitHub Copilot License (Business/Enterprise). |
+| **SQL Server Engine** | Azure SQL Database or AWS RDS (Target Cloud Environment). |
+| **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com` and your Git repository. |
+| **OS** | Windows 10/11, Server 2022, or macOS/Linux. |
+
+🇪🇺 **European Compliance Callout (GDPR):** When migrating hundreds of legacy scripts, it is highly likely that developer comments, old sample `INSERT` statements, or view definitions contain hardcoded PII. Before unleashing an agent on a folder of 50 scripts, run a local RegEx scrubbing tool to strip out sample data to ensure PII does not leak into the LLM context window.
+
+🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Autonomous code generation requires extreme separation of duties. The AI acts as the "Developer." You must act as the "Reviewer." Under no circumstances should a multi-agent pipeline have the authorization to automatically merge and execute its own deployment manifest against a production or SOX-in-scope database.
+
+---
+
+## 📖 Section 1: Theory – The Multi-Agent Paradigm
+
+Welcome back, everyone. Take your seats. Today is the day we graduate from mechanics to factory managers.
+
+Raise your hand if you’ve ever been handed a "Lift and Shift" cloud migration project. You are given 500 legacy stored procedures, tables, and views. You spend three weeks manually mapping foreign key dependencies so they deploy in the right order. You spend another two weeks doing Find/Replace for deprecated data types. It is soul-crushing, error-prone work.
+
+This is where the 10x Orchestrator mentality comes in. You don't write the scripts. You write the *instructions for the agents* that write the scripts. We use a multi-agent workflow where one AI prompt feeds into the next. 
+
+Here is the deterministic flow of a multi-agent migration:
+
+```text
+[ Legacy SQL Folder (50 Files) ] -> In VS Code Workspace
+       |
+       v
+[ Agent 1: The Mapper ] -> "Analyze these files. Output a JSON array of FK dependencies."
+       |
+       v
+[ Agent 2: The Refactorer ] -> "Read Agent 1's output. Refactor TEXT to VARCHAR(MAX). Add TRY/CATCH."
+       |
+       v
+[ Agent 3: The Packager ] -> "Generate a YAML deployment manifest in dependency order."
+       |
+       v
+[ Human DBA: The Auditor ] -> Reviews the Pull Request -> Approves for Deployment
+```
+
+> 🎙️ **Instructor Field Note**  
+> We had a massive migration to Azure SQL last year. The legacy system heavily used cross-database queries (which Azure SQL DB doesn't support natively without Elastic Queries). Instead of finding them manually, we built an AI agent to scan 2,000 files, flag every three-part naming convention, and rewrite them to use external tables. What would have taken four months took three days. But remember: the AI generated a circular dependency on two views that broke the initial deployment. **The AI does the heavy lifting; you do the dependency validation.**
+
+---
+
+## 🎯 Section 2: Copilot Focus – Systemic Prompts
+
+To process files in bulk, you must use systemic prompts that establish strict operational boundaries.
+
+### Copilot Context Markers & Keywords
+
+| Feature / Marker | Syntax / Usage | DBA Practical Use Case |
+| :--- | :--- | :--- |
+| **Workspace Context** | `@workspace` | Essential for large migrations. Forces the AI to look at the entire folder of legacy scripts, not just the active file. |
+| **Terminal/CLI Agent** | `@terminal` | Ask Copilot to write the Git commands to branch, stage, commit, and push the bulk-refactored code. |
+| **Systemic Rule** | `Output a phased deployment manifest` | Forces the AI to logically order the scripts (Tables first, Views second, Procs third). |
+
+### Enterprise-Grade Workspace Structure
+
+```text
+📂 dba-cloud-migration
+ ┣ 📂 01_legacy_source
+ ┃ ┣ 📜 table_customers.sql
+ ┃ ┣ 📜 proc_get_orders.sql
+ ┃ ┗ 📜 ... (48 more files)
+ ┣ 📂 02_refactored_target
+ ┣ 📂 03_deployment
+ ┃ ┗ 📜 manifest.yml
+```
+
+---
+
+## 🔬 Section 3: LAB 7 – Hands-on Laboratory
+
+Open your IDEs. Let's execute a bulk migration refactoring.
+
+**Lab Overview Table**
+| Goal | Target Instance | Duration | Deliverables |
+| :--- | :--- | :--- | :--- |
+| Bulk Refactor & Package | Azure SQL Sandbox | 90 Minutes | 50 Refactored Scripts, 1 Manifest, 1 Pull Request |
+
+### Step 1: Stage the Legacy Code
+If you don't have 50 scripts handy, create a folder named `01_legacy_source` and generate 3-4 dummy `.sql` files that contain deprecated `TEXT` data types, missing `TRY/CATCH` blocks, and a few foreign keys.
+
+### Step 2: The Systemic Prompt (The Agents)
+Open Copilot Chat. We are going to orchestrate a massive pipeline in one prompt.
+
+> **Prompt:** `@workspace Analyze all SQL scripts in the /01_legacy_source/ folder. Act as a multi-agent migration pipeline. 
+Step 1: Map all foreign key dependencies between the tables. 
+Step 2: Refactor all instances of the deprecated 'TEXT' and 'NTEXT' data types to 'VARCHAR(MAX)' and 'NVARCHAR(MAX)'. 
+Step 3: Wrap all stored procedure bodies in standard TRY/CATCH blocks. 
+Step 4: Output the refactored code to the /02_refactored_target/ folder. 
+Step 5: Generate a deployment manifest file detailing the exact execution order (Tables first, Views second, Procs last) to avoid dependency errors.`
+
+Before you let it run wild, evaluate its plan.
+
+🔍 **Pause & Inspect Checkpoint**
+Look at the proposed deployment order in the manifest.
+- Did it catch the foreign key between `Orders` and `Customers` and put `Customers` first?
+- Did it correctly identify `TEXT` types in variable declarations as well as table definitions?
+- *If the AI tries to write all 50 files into the chat window, tell it to save them directly to the file system using Python or bash scripts if Copilot workspace edits stall.*
+
+### Step 3: Act as the Auditor Agent (PR Review)
+Now, use the `@terminal` agent to package this up.
+
+> **Prompt:** `@terminal Write the git commands to create a new branch named 'migration-refactor', stage the /02_refactored_target/ folder, commit with a descriptive message, and push to origin.`
+
+Go to GitHub/Azure DevOps. Open the Pull Request. **Put on your Architect hat.** Do not merge blindly. Review the AI's diffs. Did it break any legacy business logic when adding the `TRY/CATCH` blocks?
+
+⚡ **Lab Micro-Challenge**
+Finished early? Write a prompt that commands Copilot to generate a `dbatools` PowerShell script that will read the AI-generated deployment manifest and sequentially execute the 50 refactored scripts against your sandbox instance.
+
+---
+
+## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+
+| Issue / Error Message | Root Cause | Field-Tested Fix |
+| :--- | :--- | :--- |
+| **Context Window Exceeded** | 50 scripts contained 100,000 lines of code. | Batch the migration. Prompt the AI to process Tables first, clear context, then process Procs. |
+| **Circular Dependency Error** | Manifest deployed a view before the underlying table. | Ask Copilot to explicitly draw a dependency graph before generating the manifest. |
+| **TRY/CATCH swallowed errors** | AI generated empty CATCH blocks. | Enforce a strict rule: `All CATCH blocks must use THROW or log to an error table.` |
+| **Git Push fails** | Terminal command generated by AI assumes wrong remote name. | Verify your Git remotes using `git remote -v` before executing AI terminal commands. |
+
+---
+
+## ✅ Section 5: Day 7 Verification Checklist
+
+Ensure you have completed and understood the following before logging off today:
+- [ ] I understand the mindset shift from writing manual code to orchestrating AI agents.
+- [ ] I successfully used systemic prompts to bulk-refactor deprecated data types across multiple files.
+- [ ] I generated a logically ordered deployment manifest that respects foreign key dependencies.
+- [ ] I used the terminal agent to automate the Git branching and commit process.
+- [ ] I successfully performed an "Auditor" review of the AI's Pull Request.
+
+---
+
+## 🔮 What's Next: Day 8 Preview
+
+Tomorrow, we dive into **AI-Assisted Capacity Planning and Cloud Sizing**. We will feed historical PerfMon logs and query telemetry into Copilot to accurately predict future storage growth and recommend the exact Azure SQL or AWS RDS tier required, eliminating the guesswork from cloud budgeting.
+
+*Homework:* Export a CSV of CPU, Memory, and Disk I/O metrics from one of your sandbox instances covering the last 7 days.
+
+---
+
+*© 2026 Ahsan Kabir, Country Formation Inc. All rights reserved. This training material is intended for professional development purposes. Always test AI-generated code in non-production environments before deployment.*
