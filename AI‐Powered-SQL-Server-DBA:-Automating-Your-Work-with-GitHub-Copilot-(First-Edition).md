@@ -1,4 +1,4 @@
-**(Second Edition – 2026)**
+**(First Edition – 2026)**
 
 ---
 
