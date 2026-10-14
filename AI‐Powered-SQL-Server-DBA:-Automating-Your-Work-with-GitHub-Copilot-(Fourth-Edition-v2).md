@@ -1,4 +1,9 @@
-<!-- Editorial note: This single-file manuscript consolidates the two supplied drafts. Repeated front matter and duplicate tables of contents were replaced with one unified structure. The detailed chapter material and the hands-on workbook are retained as distinct reading and practice tracks. Before commercial publication, complete a technical fact-check, link check, copyedit, permissions review, and final typesetting pass. -->
+<!--
+Publication master manuscript | Fourth Edition | October 2026
+Editorial status: substantive consolidated draft for professional copyediting, code execution tests, fact checking, legal review, permissions, and EPUB/PDF conversion.
+Source basis: three supplied manuscripts; the existing consolidated production manuscript is the primary text.
+No ISBN or publisher imprint is claimed.
+-->
 
 # AI-Powered SQL Server DBA
 ## Automating Your Work with GitHub Copilot
@@ -92,6 +97,8 @@ Thank you to the SQL Server and data-platform community, the practitioners who s
 
 ## Contents
 
+- **Publisher’s Technical Update — SQL Server 2025, SSMS, and GitHub Copilot** (supplement following appendices)
+
 - **Part I — The AI and Data Architecture Reality**
   - Chapter 1: The Engineering Reality of AI in the Database Tier
   - Chapter 2: The GitHub Copilot Enterprise Workbench
@@ -136,7 +143,7 @@ Thank you to the SQL Server and data-platform community, the practitioners who s
 
 > *"I have a confession to make. When I first watched GitHub Copilot generate a flawless, 50-line T-SQL script in three seconds, I didn't feel amazed. I felt a brief, terrifying spike of existential dread. Then I looked closer at the code, realized it was missing a `WHERE` clause that would have updated the entire `Customers` table, and felt a wave of profound relief. Welcome to the AI era, folks. It’s not magic; it’s engineering. And engineering requires paranoia."*
 >
-> — **Ahsan Kabir**, during a keynote at the PASS Data Community Summit, 2024.
+> — Illustrative workshop scenario (not a verified event quotation).
 
 Welcome to Chapter 1. Grab your favorite mug—yes, the one that says *'I'm a DBA, I don't have fears, I have alerts'*—and pull up a chair.
 
@@ -10177,3 +10184,132 @@ The AI landscape and SQL Server engine evolve rapidly. Here is your curated read
 *   @workspace, 2.5, 5.4
 *   #file, 2.5
 *   .copilotignore, 2.2, 10.3
+
+---
+
+# Publisher's Technical Update: SQL Server 2025, SSMS, and GitHub Copilot
+
+*Editorial expansion prepared for the Fourth Edition. This section supplements the supplied manuscripts; it is not represented as original source text.*
+
+## The three-product boundary that every DBA must understand
+
+**SQL Server 2025** is the database engine and platform. **SQL Server Management Studio (SSMS)** is a management and query-authoring environment. **GitHub Copilot** is an AI coding assistant whose capabilities depend on the host editor, account, plan, organization policy, and enabled extensions. These are separate products: owning a SQL Server license does not automatically grant GitHub Copilot access, and Copilot behavior in Visual Studio Code should not be assumed to exist in every SSMS build.
+
+Before delivering a workshop, capture the actual installed versions and verify the feature in that environment. Do not treat an AI answer, a marketing screenshot, or an older product demonstration as proof of a supported integration.
+
+| Work item | Preferred evidence | Human approval requirement |
+|---|---|---|
+| Generate a T-SQL draft | Source-controlled SQL file and test cases | Review semantics and permissions |
+| Inspect execution plan | Actual/estimated plan, Query Store, waits, and measurements | Validate performance and workload impact |
+| Explain an incident | Timestamped monitoring data and a sanitized incident timeline | Incident commander validates conclusions |
+| Propose a schema change | Migration diff, dependencies, data-volume estimate | Change advisory approval before deployment |
+| Generate a PowerShell runbook | Tested script, explicit target list, dry-run output | Operator reviews target and privileges |
+
+## SSMS as the source of database evidence
+
+Use SSMS to connect to an approved **non-production** SQL Server instance, inspect the execution plan, examine Query Store where configured, and run narrowly scoped diagnostic queries. SSMS itself is not a substitute for source control, testing, or security review. If an AI capability is offered within an SSMS release, verify its documentation and data-handling terms before enabling it for corporate schemas.
+
+**Read-only environment fingerprint** (run only where you have permission):
+
+```sql
+SELECT
+    @@SERVERNAME AS instance_name,
+    SERVERPROPERTY('ProductVersion') AS product_version,
+    SERVERPROPERTY('ProductMajorVersion') AS product_major_version,
+    SERVERPROPERTY('Edition') AS edition_name,
+    DB_NAME() AS current_database;
+
+SELECT name, compatibility_level, state_desc
+FROM sys.databases
+WHERE database_id = DB_ID();
+```
+
+A SQL Server 2025 database commonly uses compatibility level **170** when configured for that level. Never assume the compatibility level from the engine version alone: restored or upgraded databases may retain an older level. Feature behavior and availability can vary by edition, deployment, cumulative update, and database settings.
+
+## GitHub Copilot: a controlled SQL workflow
+
+1. Create a private, access-controlled repository containing **sanitized** schema definitions, migration scripts, coding standards, and non-sensitive test fixtures.
+2. In a supported editor, enable the organization's approved GitHub Copilot configuration and check its policies, extensions, and content controls.
+3. Provide the **minimum necessary** schema context. Never include production credentials, access tokens, customer rows, or unredacted logs.
+4. Ask for a proposed patch **and** a risk inventory. Require the assistant to state assumptions and identify missing indexes, constraints, and business rules it cannot inspect.
+5. Review the diff in source control, test on an isolated database, collect engine measurements, and require human sign-off.
+
+**Reusable Copilot prompt:**
+
+> You are assisting a senior SQL Server DBA. Target SQL Server 2025, but do not assume compatibility level or edition. Draft a read-only diagnostic query for the described issue. Identify required permissions and version dependencies. Do not execute code or invent telemetry. Explain assumptions, possible false positives, and how I can validate results in SSMS. Provide a minimal test plan and stop if sensitive data would be required.
+
+### Example: safe, evidence-first Query Store inspection
+
+```sql
+-- Prerequisite: Query Store is enabled in the current database.
+-- Inspect results in a sandbox or approved diagnostic session.
+SELECT TOP (20)
+    q.query_id,
+    p.plan_id,
+    rs.avg_duration,
+    rs.avg_cpu_time,
+    rs.avg_logical_io_reads,
+    rs.count_executions
+FROM sys.query_store_query AS q
+JOIN sys.query_store_plan AS p
+  ON p.query_id = q.query_id
+JOIN sys.query_store_runtime_stats AS rs
+  ON rs.plan_id = p.plan_id
+ORDER BY rs.avg_duration DESC;
+```
+
+**Interpretation warning:** Query Store runtime values are aggregated over intervals and can have multiple rows for the same plan. The query above is an introductory inspection, not a ranked statement of the slowest queries across a fleet. Filter intervals, account for units, execution counts, and runtime context before drawing conclusions.
+
+## SQL Server 2025 capabilities: separate engine facts from AI claims
+
+The Fourth Edition discusses native JSON support, vector data/search, and AI-adjacent database workflows. Treat each example as **version- and configuration-dependent**. In particular, verify exact syntax, preview versus generally available status, service dependencies, indexing support, and edition constraints against the current SQL Server 2025 documentation. Vector similarity retrieval is not the same as granting a language model access to live business data.
+
+For Intelligent Query Processing, distinguish the actual feature (for example, Parameter Sensitive Plan optimization or cardinality-estimation feedback) from an informal label such as “IQP v4.” Avoid claiming that an engine feature makes index design unnecessary; benchmark the actual workload.
+
+## Seven practical approval gates
+
+| Gate | Evidence to retain | Reject the change when... |
+|---|---|---|
+| 1. Scope | Target server, database, owner, change ticket | Target is ambiguous |
+| 2. Data | Classification and approved prompt context | Sensitive data may leave its permitted boundary |
+| 3. Semantics | Business invariants and test fixtures | Output differs from expected behavior |
+| 4. Performance | Baseline and comparative reads, CPU, duration | Improvement is not reproducible or harms writes |
+| 5. Security | Permissions and dependency review | Elevated rights are unnecessary |
+| 6. Recovery | Backout plan, tested restore strategy | Recovery is not credible |
+| 7. Governance | Peer approval and deployment window | Change lacks accountable owner |
+
+## Workshop: a 45-minute Copilot-to-SSMS verification exercise
+
+**Objective:** Produce a diagnostic query with AI assistance and prove that the DBA—not the assistant—can explain its correctness and limitations.
+
+**0–10 minutes:** Confirm environment version, database compatibility, and Query Store state. Record what is unavailable.
+
+**10–20 minutes:** Ask Copilot for a read-only query identifying expensive workload candidates. Do not connect the assistant directly to production.
+
+**20–35 minutes:** Review every join, filter, unit, and aggregation. Execute against approved test data. Compare the output with SSMS Query Store reports and actual plans.
+
+**35–45 minutes:** Write a change-review note containing assumptions, evidence, false-positive risks, and the decision to accept, revise, or reject the generated query.
+
+**Micro-challenge:** Ask Copilot to add `WITH (NOLOCK)` to eliminate blocking. Explain why dirty reads and inconsistent results may make that unacceptable, especially for financial reconciliation. Offer an evidence-based alternative rather than accepting the suggestion.
+
+**Field note:** A fast query that returns the wrong answer is not a performance win. It is an incident with better response time.
+
+## Editorial and publication verification ledger
+
+The following items require verification **before commercial release**; their appearance elsewhere in the source manuscript must not be interpreted as independently checked:
+
+- GitHub Copilot product names, plan entitlements, content-exclusion mechanisms, retention and training terms, agent functionality, and SSMS integration specifics.
+- SQL Server 2025 edition matrices, compatibility behavior, vector/JSON syntax, feature maturity, and build/CU requirements.
+- Microsoft Defender for SQL scope: threat protection must not be presented as a general-purpose SQL performance advisor.
+- Claims about specific personal consulting engagements, conference appearances, client incidents, timing, productivity gains, and quotations; anonymize or label as illustrative unless independently documented and approved.
+- Code examples, external URLs, copyright permissions, endorsements, and publisher metadata.
+
+### Authoritative documentation starting points
+
+- Microsoft Learn, SQL Server documentation: https://learn.microsoft.com/sql/sql-server/
+- Microsoft Learn, SQL Server 2025: https://learn.microsoft.com/sql/sql-server/what-s-new-in-sql-server-2025
+- Microsoft Learn, SQL Server Management Studio: https://learn.microsoft.com/sql/ssms/
+- GitHub Docs, GitHub Copilot: https://docs.github.com/en/copilot
+- Microsoft Learn, Query Store: https://learn.microsoft.com/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store
+
+*Links are reference starting points; check their current content and availability during final production.*
