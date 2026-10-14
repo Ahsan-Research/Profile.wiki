@@ -12,15 +12,17 @@ subject:
   - "GitHub Copilot"
   - "SQL Server Management Studio"
   - "Enterprise AI governance"
+  - "Azure SQL Database"
+  - "Azure SQL Managed Instance"
 toc: true
 toc-depth: 2
 numbersections: false
 ---
 
 <!-- EDITION CONTROL
-Fourth Edition • technical/editorial review 14 October 2026
-Primary content: three user-supplied manuscript drafts.
-Supplemental material: explicitly marked and anchored to official vendor documentation.
+Fourth Edition • expanded Azure SQL and 30-day lab editorial review 14 October 2026
+Primary content: user-supplied reviewed manuscript and underlying original drafts.
+Supplemental material: Azure SQL managed-service sections, Appendix I, and guided daily lab companions; anchored to official vendor documentation.
 This Markdown is a conversion-ready master source for EPUB and print workflows,
 NOT an already typeset, proofed EPUB/PDF nor a claim that SQL Server code was executed.
 No ISBN, external endorsement, or publisher imprint is asserted.
@@ -120,35 +122,101 @@ Thank you to the SQL Server and data-platform community, the practitioners who s
 
 ## Contents
 
-**Orientation:** [Publication and Technical Verification Record](#publication-and-technical-verification-record) · [SQL Server 2025 and Copilot Product Corrections](#technical-update-verified-microsoft-and-github-claims) · [Code Testing and Limitations](#code-validation-report-and-execution-gates)
-
 **Core technical chapters**
 
-- [Part I — AI and Data Architecture](#part-i-the-2025-ai--data-architecture-reality): [Chapter 1 — Engineering Reality](#chapter-1-the-engineering-reality-of-ai-in-the-database-tier); [Chapter 2 — Copilot Enterprise Workbench](#chapter-2-the-github-copilot-enterprise-workbench)
-- [Part II — AI-Assisted SQL Development](#part-ii-the-ai-augmented-sql-server-2025-developer): [Chapter 3 — Modern T-SQL](#chapter-3-accelerating-modern-t-sql-development); [Chapter 4 — IQP and Query Tuning](#chapter-4-ai-assisted-query-optimization--intelligent-query-processing-iqp); [Chapter 5 — Tests and Documentation](#chapter-5-automated-testing-debugging-and-documentation)
-- [Part III — DBA Operations](#part-iii-the-ai-augmented-sql-server-2025-dba): [Chapter 6 — Troubleshooting](#chapter-6-intelligent-performance-troubleshooting-in-sql-server-2025); [Chapter 7 — Indexing](#chapter-7-strategic-indexing-statistics-and-memory-optimization); [Chapter 8 — Concurrency](#chapter-8-concurrency-blocking-and-deadlock-resolution); [Chapter 9 — Fleet Management](#chapter-9-hybrid-fleet-management-and-automated-maintenance)
-- [Part IV — Security and Governance](#part-iv-enterprise-governance-security-and-ai-guardrails): [Chapter 10 — Privacy](#chapter-10-data-privacy-gdpr-and-the-security-perimeter); [Chapter 11 — Agents](#chapter-11-autonomous-agents-and-custom-copilot-extensions); [Chapter 12 — Incident Accountability](#chapter-12-incident-response-and-the-accountability-mandate)
-- [Part V — Career and Roadmap](#part-v-career-evolution-and-the-2025-roadmap): [Chapter 13 — Career Path](#chapter-13-from-syntax-to-strategy-the-four-career-paths); [Chapter 14 — 90-Day Plan](#chapter-14-the-90-day-ai-integration-roadmap-for-enterprises); [Chapter 15 — Future](#chapter-15-the-future-of-data-engineering)
-- [Part VI — Enterprise Agents and Seven-Step Verification](#part-vi-enterprise-agent-architecture-and-verification)
-- [Part VII — Complete 30-Day Professional Workbook](#part-vii-the-30-day-hands-on-training-workbook), including [Day 28: FinOps](#day-28-finops--cloud-compute-cost-optimization), [Day 29: Backlog](#day-29-taking-the-backlog-to-zero), and [Day 30: Final Capstone](#day-30-final-capstone-project--skills-assessment)
-- [Part VIII — Seven Capstone Labs](#part-viii-seven-hands-on-capstone-labs)
+- **[Part I — AI and Data Architecture](#part-1)**
+  - [Chapter 1 — Engineering Reality](#chapter-1)
+  - [Chapter 2 — Copilot Enterprise Workbench](#chapter-2)
+- **[Part II — AI-Assisted SQL Development](#part-2)**
+  - [Chapter 3 — Modern T-SQL](#chapter-3)
+  - [Chapter 4 — IQP and Query Tuning](#chapter-4)
+  - [Chapter 5 — Tests and Documentation](#chapter-5)
+- **[Part III — DBA Operations](#part-3)**
+  - [Chapter 6 — Troubleshooting](#chapter-6)
+  - [Chapter 7 — Indexing](#chapter-7)
+  - [Chapter 8 — Concurrency](#chapter-8)
+  - [Chapter 9 — Fleet Management](#chapter-9)
+  - [Azure SQL performance, Query Store, and automatic tuning (new)](#azure-sql-performance)
+  - [Azure SQL deployment models and fleet operations (new)](#azure-sql-platform)
+- **[Part IV — Security and Governance](#part-4)**
+  - [Chapter 10 — Privacy](#chapter-10)
+  - [Chapter 11 — Agents](#chapter-11)
+  - [Chapter 12 — Incident Accountability](#chapter-12)
+  - [Azure SQL security and governance (new)](#azure-sql-security)
+- **[Part V — Career and Roadmap](#part-5)**
+  - [Chapter 13 — Career Path](#chapter-13)
+  - [Chapter 14 — 90-Day Plan](#chapter-14)
+  - [Chapter 15 — Future](#chapter-15)
+- **[Part VI — Enterprise Agents and Seven-Step Verification](#part-6)**
+- **[Part VII — Complete 30-Day Professional Workbook](#part-7)**
+  - [Expanded instructor-guided Labs 1–30](#expanded-daily-labs)
+  - [Day 01 — Guided lab](#workbook-day-01)
+  - [Day 02 — Guided lab](#workbook-day-02)
+  - [Day 03 — Guided lab](#workbook-day-03)
+  - [Day 04 — Guided lab](#workbook-day-04)
+  - [Day 05 — Guided lab](#workbook-day-05)
+  - [Day 06 — Guided lab](#workbook-day-06)
+  - [Day 07 — Guided lab](#workbook-day-07)
+  - [Day 08 — Guided lab](#workbook-day-08)
+  - [Day 09 — Guided lab](#workbook-day-09)
+  - [Day 10 — Guided lab](#workbook-day-10)
+  - [Day 11 — Guided lab](#workbook-day-11)
+  - [Day 12 — Guided lab](#workbook-day-12)
+  - [Day 13 — Guided lab](#workbook-day-13)
+  - [Day 14 — Guided lab](#workbook-day-14)
+  - [Day 15 — Guided lab](#workbook-day-15)
+  - [Day 16 — Guided lab](#workbook-day-16)
+  - [Day 17 — Guided lab](#workbook-day-17)
+  - [Day 18 — Guided lab](#workbook-day-18)
+  - [Day 19 — Guided lab](#workbook-day-19)
+  - [Day 20 — Guided lab](#workbook-day-20)
+  - [Day 21 — Guided lab](#workbook-day-21)
+  - [Day 22 — Guided lab](#workbook-day-22)
+  - [Day 23 — Guided lab](#workbook-day-23)
+  - [Day 24 — Guided lab](#workbook-day-24)
+  - [Day 25 — Guided lab](#workbook-day-25)
+  - [Day 26 — Guided lab](#workbook-day-26)
+  - [Day 27 — Guided lab](#workbook-day-27)
+  - [Day 28 — Guided lab](#workbook-day-28)
+  - [Day 29 — Guided lab](#workbook-day-29)
+  - [Day 30 — Guided lab](#workbook-day-30)
+- **[Part VIII — Seven Capstone Labs](#part-8)**
+  - [Azure SQL applied migration and disaster recovery workshop](#azure-sql-workshop)
 
-**Reference material and publication controls**
+**Appendices and publishing references**
 
-- [Additional Professional Resources](#additional-professional-resources)
-- [Appendix A — Enterprise Prompt Library](#appendix-a-the-ultimate-enterprise-prompt-library-for-sql-server-2025--copilot)
-- [Appendix B — CISO Security Checklist](#appendix-b-the-cisos-checklist-deploying-github-copilot-enterprise-securely)
-- [Appendix C — IQP and JSON Reference](#appendix-c-sql-server-2025-iqp-and-native-json-quick-reference-for-ai-prompting)
-- [Appendix D — Recommended Reading](#appendix-d-recommended-reading-and-continuous-learning-resources)
-- [Appendix E — Validated Lab Supplements: Days 28–30](#appendix-e-validated-lab-supplements-for-days-28-29-and-30)
-- [Appendix F — SQL and Script Verification Playbook](#appendix-f-code-review-and-execution-test-playbook)
-- [Appendix G — Enterprise Release and Change-Control Templates](#appendix-g-enterprise-release-and-change-control-templates)
-- [Appendix H — Editorial and Publishing Production Checklist](#appendix-h-editorial-and-publishing-production-checklist)
+- [Appendix A — The Ultimate Enterprise Prompt Library for SQL Server 2025 & Copilot](#appendix-a)
+- [Appendix B — The CISO’s Checklist: Deploying GitHub Copilot Enterprise Securely](#appendix-b)
+- [Appendix C — SQL Server 2025 IQP and Native JSON Quick Reference for AI Prompting](#appendix-c)
+- [Appendix D — Recommended Reading and Continuous Learning Resources](#appendix-d)
+- [Appendix E — Validated Lab Supplements for Days 28, 29, and 30](#appendix-e)
+- [Appendix F — Code Review and Execution Test Playbook](#appendix-f)
+- [Appendix G — Enterprise Release and Change-Control Templates](#appendix-g)
+- [Appendix H — Editorial and Publishing Production Checklist](#appendix-h)
+- [Appendix I — Azure SQL DBA Field Guide](#appendix-i)
+- [Publication and Technical Verification Record](#publication-and-technical-verification-record)
+- [Azure SQL editorial verification register](#azure-sql-verification-register)
+- [Code Validation Report and Execution Gates](#code-validation-report-and-execution-gates)
 
 
 ---
 
----
+<a id="azure-sql-verification-register"></a>
+
+## Azure SQL Editorial Verification Register — October 2026
+
+The Azure SQL additions above draw on Microsoft Learn references (not on unverified engagement anecdotes). The source manuscript previously focused on boxed SQL Server 2025 and hybrid fleets; it did not supply equivalent managed-service labs. **This section is new editorial material**, not a claim that the original author had already performed these tests.
+
+| Claim reviewed | Disposition | Official source |
+| :--- | :--- | :--- |
+| GitHub Copilot in SSMS covers Azure SQL Database and MI | DOCUMENTED, subject to setup/licensing | [SSMS Copilot overview](https://learn.microsoft.com/en-us/ssms/copilot/copilot-in-ssms-overview) |
+| SQL Agent absent from Azure SQL Database; available with limits in MI | DOCUMENTED | [Automation overview](https://learn.microsoft.com/en-us/azure/azure-sql/database/job-automation-overview?view=azuresql) |
+| Elastic Jobs require job agent/job database, with their own charging and permissions | DOCUMENTED | [Elastic Jobs](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview?view=azuresql) |
+| Azure SQL Database serverless supports variable compute; auto-pause restrictions differ by tier | DOCUMENTED, tier and feature state must be reconfirmed | [Serverless overview](https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview?view=azuresql) |
+| Azure SQL Database uses managed backups and point-in-time restore | DOCUMENTED | [Automated backups](https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql) |
+| Azure SQL Database vs MI feature parity differs, including cross-DB and instance features | DOCUMENTED, matrix is authoritative | [Features comparison](https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison?view=azuresql) |
+| RBAC and SQL object permissions are separate boundaries | DOCUMENTED | [Security playbook](https://learn.microsoft.com/en-us/azure/azure-sql/database/security-best-practice?view=azuresql) |
+| Illustrative prompts, dry-run experiments, labs and hypothetical cases | EDITORIAL EXERCISES / NOT EXECUTED | Test against a disposable instance before representing them as validated |
 
 # Publication and Technical Verification Record
 
@@ -196,10 +264,12 @@ Thank you to the SQL Server and data-platform community, the practitioners who s
 
 A reproducible static scan of the SQL/PowerShell blocks, fenced-code integrity, front matter, chapters, restored Days 28–30, and navigation was performed as part of the source build. Its results are summarized in Appendix F. A conversion smoke test is also run with Pandoc when available. **No live SQL Server 2025, GitHub Copilot account, Azure subscription, or PowerShell runtime was available for executing the manuscript's database and cloud scripts.** Accordingly, SQL Server execution tests are **NOT EXECUTED** and the author/QA team must complete the test matrix in Appendix F before distributing this as a fully validated technical reference.
 
+<a id="part-1"></a>
+
 # PART I: The 2025 AI & Data Architecture Reality
+<a id="chapter-1"></a>
 
 # Chapter 1: The Engineering Reality of AI in the Database Tier
-
 > *"I have a confession to make. When I first watched GitHub Copilot generate a flawless, 50-line T-SQL script in three seconds, I didn't feel amazed. I felt a brief, terrifying spike of existential dread. Then I looked closer at the code, realized it was missing a `WHERE` clause that would have updated the entire `Customers` table, and felt a wave of profound relief. Welcome to the AI era, folks. It’s not magic; it’s engineering. And engineering requires paranoia."*
 >
 > — Illustrative workshop scenario (not a verified event quotation).
@@ -367,8 +437,9 @@ Let’s put it all together in a real-world scenario. A developer complains that
 
 ---
 
-# Chapter 2: The GitHub Copilot Enterprise Workbench
+<a id="chapter-2"></a>
 
+# Chapter 2: The GitHub Copilot Enterprise Workbench
 > *"In 2018, my workbench was a dual-monitor setup, a half-empty cup of coffee, a 400-page PDF of internal wiki documentation I was too afraid to search, and a sticky note that said 'DON'T DROP PROD'. In 2025, my workbench is the exact same physical desk, but the digital one has been completely transformed. I don't search the wiki anymore; the AI has read it. I don't just write scripts; I orchestrate agents. Welcome to the new workbench. Let’s get you set up."*
 
 Welcome to Chapter 2. If Chapter 1 was about rewiring your brain to accept the AI paradigm, Chapter 2 is about handing you the tools to actually build with it.
@@ -510,10 +581,12 @@ Include strict error handling and output the results to a centralized logging ta
 
 ---
 
+<a id="part-2"></a>
+
 # PART II: The AI-Augmented SQL Server 2025 Developer
+<a id="chapter-3"></a>
 
 # Chapter 3: Accelerating Modern T-SQL Development
-
 > *"There is a specific kind of silence that falls over a database team when a 2,000-line stored procedure finishes running in 45 minutes instead of 4 hours. It’s not the silence of relief. It’s the silence of pure, unadulterated shock. Then, someone whispers, 'Did we just get hacked by our own code?' Welcome to the joy of legacy refactoring. But this time, we have a secret weapon."*
 
 Welcome to Part II. If Part I was about rewiring your brain and building your workbench, Part II is about rolling up your sleeves and getting your hands dirty in the code.
@@ -564,9 +637,9 @@ Copilot had written syntactically valid, logically functional dynamic SQL that w
 
 ## 3.2 Mastering SQL Server 2025 Native JSON: AI-Assisted Workflows
 
-SQL Server 2022, and now 2025, brought **Native JSON** support. We now have `JSON_OBJECT()`, `JSON_ARRAY()`, and the `IS JSON` constraint.
+**SQL Server 2025** introduced the native binary `json` type (distinct from earlier textual JSON functions available in older versions). We now have `JSON_OBJECT()`, `JSON_ARRAY()`, and the `IS JSON` constraint.
 
-But here’s the problem: Native JSON syntax is brand new. The AI’s training data is heavily skewed toward the old `FOR JSON PATH` methods. If you just ask Copilot to "generate JSON," it will likely give you the old, clunky syntax.
+But here’s the problem: The native `json` type is new for SQL Server 2025, but many SQL JSON functions predate it. The AI’s training data is heavily skewed toward the old `FOR JSON PATH` methods. If you just ask Copilot to "generate JSON," it will likely give you the old, clunky syntax.
 
 ### Forcing the AI to Use Modern Syntax
 Here is the masterclass prompt we developed. When using Copilot Chat, you must explicitly set the "persona" and the "version constraint":
@@ -624,8 +697,9 @@ The AI had made a logical assumption. It assumed a refund was a single, one-to-o
 
 ---
 
-# Chapter 4: AI-Assisted Query Optimization & Intelligent Query Processing (IQP)
+<a id="chapter-4"></a>
 
+# Chapter 4: AI-Assisted Query Optimization & Intelligent Query Processing (IQP)
 > *"There are two types of database professionals in this world. Those who have spent four hours staring at a 50,000-line Execution Plan XML until their retinas burned, and those who are lying. When SQL Server 2025 introduced Intelligent Query Processing v4, the engine got its own brain. But when GitHub Copilot looks at your slow query, it’s using a completely different brain. The magic happens when you know which brain to trust, and when to make them work together."*
 
 Welcome to Chapter 4. In 2025, we have a fascinating dynamic in the database tier: **Generative AI** (GitHub Copilot) and **Engine AI** (SQL Server’s Intelligent Query Processing, or IQP). They both want to make your queries faster. But they do it in completely different ways.
@@ -709,8 +783,9 @@ Look at the **Actual Number of Rows** vs. the **Estimated Number of Rows**. If t
 3. **Beware the Workload Blindspot:** AI optimizes for the single query in a vacuum. Always evaluate the "write tax" of an AI-suggested covering index.
 4. **Validate with Telemetry, Not Trust:** Never deploy an AI-tuned query without validating it against Query Store, checking DOP Feedback, and reviewing the Actual Execution Plan.
 
-# Chapter 5: Automated Testing, Debugging, and Documentation
+<a id="chapter-5"></a>
 
+# Chapter 5: Automated Testing, Debugging, and Documentation
 > *"There is a special circle of hell reserved for database professionals who say, 'I’ll write the unit tests and update the wiki after we deploy to production.' We all know how that story ends. It ends at 3:00 AM on a Sunday, staring at a 2,000-line stored procedure written by a guy named Dave who retired in 2019, praying to the SQL Server gods that you don't break the dependency chain. But what if I told you that the very tools you use to write the code can now write the tests, debug the black boxes, and generate the documentation before your coffee gets cold?"*
 
 Welcome to Chapter 5. If the previous chapters were about writing and tuning code, this chapter is about proving that the code actually works, figuring out why it doesn't, and explaining to the next poor soul how to maintain it.
@@ -909,10 +984,12 @@ In Chapter 6, we cross the aisle. We are going to look at the world of the SQL S
 
 Grab your headset. The pager is about to ring.
 
+<a id="part-3"></a>
+
 # PART III: The AI-Augmented SQL Server 2025 DBA
+<a id="chapter-6"></a>
 
 # Chapter 6: Intelligent Performance Troubleshooting in SQL Server 2025
-
 > *"There is a specific phrase that strikes more fear into the heart of a SQL Server DBA than any other. It’s not 'The database is corrupted.' It’s not 'We lost the transaction log.' It’s the words spoken by a panicked application manager: 'The server is slow, and nothing has changed.' Spoiler alert: Something always changes. But in 2025, we don't have to hunt for it in the dark. We have the engine's telemetry, we have GitHub Copilot, and we have a framework for finding the truth."*
 
 Welcome to Part III. We are crossing the aisle.
@@ -1122,8 +1199,60 @@ In Chapter 7, we are going to look at High Availability, Disaster Recovery, and 
 
 Take a deep breath. The pager is quiet for now. But let's prepare for the storm.
 
-# Chapter 7: Strategic Indexing, Statistics, and Memory Optimization
+<a id="azure-sql-performance"></a>
 
+## Azure SQL Performance Evidence: Query Store, Resource Governance, and Automatic Tuning
+
+On SQL Server, a busy query may be constrained by the host, storage subsystem, or other instance workloads. In Azure SQL Database, the service objective and resource governance limits are part of the evidence. A database with high resource saturation may need query repair, better indexing, workload shaping, or a different compute envelope—but scaling first without measurement simply produces a more expensive mystery.
+
+### A read-only diagnostic path for Azure SQL Database
+
+Connect to **the target user database**, not `master`, using an authorized identity. The query below is a **read-only candidate** for Azure SQL Database; permissions, engine version and view availability still require a real sandbox test.
+
+```sql
+-- Azure SQL Database only: short-retention resource snapshot.
+-- Confirm target connection and metadata visibility first.
+SELECT TOP (20)
+    end_time,
+    avg_cpu_percent,
+    avg_data_io_percent,
+    avg_log_write_percent,
+    avg_memory_usage_percent
+FROM sys.dm_db_resource_stats
+ORDER BY end_time DESC;
+```
+
+Read the results as **resource-percent observations**, not a definitive root cause. These data are sampled and have limited retention. For long-term trends use Azure Monitor and database watcher where supported. Correlate the time window with Query Store query IDs, wait patterns, a deployment timeline and application request rates.
+
+### An AI-assisted evidence sequence
+
+1. Record database name, Azure SQL product, service tier and region using authorized inventory, excluding subscription secrets and customer data.
+2. Capture the recent resource utilization and record the UTC sample window.
+3. Identify candidate regressions using Query Store. Avoid comparing `avg_duration` from different intervals without weighting by `count_executions`; treat Query Store durations as microseconds.
+4. Inspect actual execution plans and query predicates using a test environment; ask Copilot to identify *hypotheses*, not issue unattended scale commands.
+5. Check whether **automatic tuning** recommendations already exist and record who authorized them; do not assume automatic tuning has the same action set on every Azure SQL service.
+6. If the database appears resource-governed, compare an index/query change against an approved scaling experiment using a cost and latency scorecard.
+7. Close the review with a rollback or reversion condition, not simply a faster average query.
+
+**Common mistake:** An AI output that advises changing `max server memory`, TempDB file layout, trace flags, or restarting the SQL Server service may be **invalid for Azure SQL Database** because those instance controls are service-managed or inaccessible. Ask for the platform applicability and link to Microsoft documentation before approving.
+
+**Instructor prompt:**
+
+```text
+I administer Azure SQL Database (not SQL Server on a VM).
+Using these sanitized Query Store and resource-saturation observations,
+produce three ranked, falsifiable performance hypotheses. Distinguish
+query optimization from service-tier changes. Do not prescribe host-level
+configuration, execute SQL, or claim to know our current Azure pricing.
+For each hypothesis give a safe validation query, required permissions,
+reversion condition, and the metric that would disprove the hypothesis.
+```
+
+**Primary documentation:** [Detect performance bottlenecks](https://learn.microsoft.com/en-us/azure/azure-sql/database/identify-query-performance-issues?view=azuresql), [Automatic tuning](https://learn.microsoft.com/en-us/azure/sql-database/sql-database-automatic-tuning-enable), [Azure SQL monitoring](https://learn.microsoft.com/en-us/azure/azure-sql/database/monitor-tune-overview?view=azuresql).
+
+<a id="chapter-7"></a>
+
+# Chapter 7: Strategic Indexing, Statistics, and Memory Optimization
 > *"There is a dangerous myth in database administration that every performance problem can be solved by adding an index. It’s the database equivalent of putting a bigger engine in a car that has square wheels. In 2025, AI can suggest an index in three seconds. But it takes a seasoned DBA to know if that index will actually save the day, or if it will just quietly suffocate your transaction log. Let’s talk about the art of storage."*
 
 Welcome to Chapter 7. If Chapter 6 was about triaging the bleeding, Chapter 7 is about reconstructive surgery.
@@ -1297,8 +1426,9 @@ Grab your helmet. It’s about to get violent.
 
 ***
 
-# Chapter 8: Concurrency, Blocking, and Deadlock Resolution
+<a id="chapter-8"></a>
 
+# Chapter 8: Concurrency, Blocking, and Deadlock Resolution
 > *"There is a sound that every SQL Server DBA knows. It’s not a sound you hear with your ears. It’s the sound of a production server completely freezing up. The applications are timing out, the helpdesk phones are ringing, and the monitoring dashboard is bleeding red. You check the wait stats, and you see it: LCK_M_X. The server isn't slow. The server is paralyzed. Welcome to the dark arts of concurrency."*
 
 Welcome to Chapter 8.
@@ -1482,8 +1612,41 @@ In Chapter 9, we are going to tackle Hybrid Fleet Management, High Availability,
 
 Stay tuned. The storm is coming.
 
-# Chapter 9: Hybrid Fleet Management and Automated Maintenance
+<a id="azure-sql-platform"></a>
 
+## Azure SQL in the Enterprise: Choose the Deployment Model Before the Prompt
+
+> **Instructor's checkpoint:** A script that works in SQL Server 2025 Enterprise is not automatically valid in Azure SQL Database. Ask first: *Which database service owns the operating system, the SQL Agent, backups, and HA?* Your automation design depends on that answer.
+
+### Model selection for DBAs
+
+| Capability / responsibility | SQL Server 2025 on premises or Azure VM | Azure SQL Managed Instance | Azure SQL Database |
+| :--- | :--- | :--- | :--- |
+| OS and SQL instance patch responsibilities | Customer administers guest OS and SQL engine | Platform-managed SQL service and infrastructure | Platform-managed SQL service and infrastructure |
+| SQL Server Agent | Supported | Supported with documented restrictions | **Not available**; consider Elastic Jobs or approved Azure orchestration |
+| Three-part cross-database queries | Supported within instance | Generally supported within instance | Not natively supported; review Elastic Query limitations or redesign |
+| Backups | DBA designs and validates backup/restore jobs | Platform automated backups, PITR and service-specific restore workflow | Platform automated backups, PITR and service-specific restore workflow |
+| AG administration | Customer configures and operates where eligible | Platform HA is managed; geo-DR is service-configured | Platform HA is managed; use service-level geo-DR mechanisms |
+| Server-level DMVs or `msdb` access | Generally available with appropriate privileges | Broader compatibility, with restrictions | Database-scoped capabilities; no conventional `msdb` Agent estate |
+| Copilot in SSMS | Supported on documented engine versions | Supported | Supported |
+
+**Operational implication.** Treat each feature in Chapters 6–9 as a *platform-scoped technique*, not a universal recipe. An on-premises SQL Server Agent job cannot be pasted into Azure SQL Database. A `BACKUP DATABASE ... TO DISK` runbook cannot replace Azure SQL Database's managed backups. A SQL Server instance login audit must be redesigned for contained users, Microsoft Entra identities, and service-level controls in Azure SQL Database.
+
+### Three example scenarios
+
+**Scenario A — New SaaS application, hundreds of tenants:** Evaluate single databases, elastic pools and automation with Elastic Jobs; consider tenant isolation, noisy-neighbor behavior, elastic job target groups and deployment blast radius. AI can draft the inventory and job specification, but governance chooses the provisioning policy.
+
+**Scenario B — Migration with SQL Agent and cross-database dependencies:** Consider Azure SQL Managed Instance if the dependencies truly require instance semantics. Inventory unsupported Agent step types and network/identity differences before choosing a destination.
+
+**Scenario C — Legacy application requiring OS-level access:** SQL Server on an Azure VM may be more appropriate where supported platform services cannot satisfy dependencies; you keep instance-level operational responsibility. Managed service and VM costs must include people, support, DR and licensing.
+
+> **Pause & Inspect:** Write down your lab deployment type and the features it cannot use. If you cannot name your target product and service tier, stop before asking Copilot for a maintenance script.
+
+**Primary documentation:** [Azure SQL engine feature comparison](https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison?view=azuresql), [Managed Instance T-SQL differences](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/transact-sql-tsql-differences-sql-server?view=azuresql), [SSMS Copilot product coverage](https://learn.microsoft.com/en-us/ssms/copilot/copilot-in-ssms-overview).
+
+<a id="chapter-9"></a>
+
+# Chapter 9: Hybrid Fleet Management and Automated Maintenance
 > *"There is a specific type of vertigo that hits you when you realize you are no longer managing a database. You are managing an ecosystem. You have SQL Server 2025 on-premises in Frankfurt, Azure SQL Managed Instances in Virginia, and SQL Server 2016 running on a dusty VM in a closet in Tokyo that nobody knows about. You aren't a DBA anymore. You're an air traffic controller. And the radar screen is blinking red."*
 
 Welcome to Chapter 9.
@@ -1687,8 +1850,9 @@ In Chapter 10, we are entering the vault. We are going to tackle Data Privacy, G
 
 Lock your doors. We are going into security mode.
 
-# PART IV: Enterprise Governance, Security, and AI Guardrails
+<a id="part-4"></a>
 
+# PART IV: Enterprise Governance, Security, and AI Guardrails
 > *"There are DBAs who have been fired for a bad deployment, and there are DBAs who have been fined millions of dollars and sent to federal prison for a bad data breach. In the world of enterprise database administration, performance tuning keeps you employed. Security and compliance keep you out of handcuffs. Welcome to the most important section of this book."*
 
 Welcome to Part IV.
@@ -1703,8 +1867,21 @@ Lock your doors. Check your badges. Let’s secure the perimeter.
 
 ---
 
-# Chapter 10: Data Privacy, GDPR, and the Security Perimeter
+## Azure SQL Automation and Disaster Recovery: Translation Rules
 
+**SQL Agent translation:** For Azure SQL Database use an approved automation option such as Elastic Jobs, Azure Automation, or an orchestrator suited to the requirement. Elastic Jobs can run scheduled T-SQL across sets of Azure SQL databases and require a separately billed job agent and job database; do not present them as a free built-in Agent replacement. For Azure SQL Managed Instance, SQL Agent exists but some job step types, proxies and Agent configuration features differ from SQL Server.
+
+**Backups:** Azure SQL Database service-managed backups support point-in-time recovery subject to configured retention and the service tier. The exact backup schedule is platform-managed; test restore operations in an authorized sandbox. Region-level recovery may require active geo-replication, failover groups or geo-restore depending on RPO/RTO. A successful backup dashboard is not a demonstrated application recovery.
+
+**High availability:** Do not create or troubleshoot an on-premises Always On availability group inside Azure SQL Database. Identify the service's managed availability architecture and separately decide whether to use active geo-replication or failover groups. Distinguish planned failover (typically minimizing loss) from forced failover (potential data loss and explicit business authorization).
+
+**Readiness exercise:** Before creating an automated job or DR runbook, require a platform matrix, permission matrix, expected recovery artifact, RPO and RTO target, evidence timestamp, and named approval owner.
+
+**Primary documentation:** [Automation overview](https://learn.microsoft.com/en-us/azure/azure-sql/database/job-automation-overview?view=azuresql), [Elastic Jobs](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview?view=azuresql), [Automated backups](https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql), [Azure SQL disaster recovery](https://learn.microsoft.com/en-us/azure/azure-sql/database/disaster-recovery-guidance?view=azuresql).
+
+<a id="chapter-10"></a>
+
+# Chapter 10: Data Privacy, GDPR, and the Security Perimeter
 > *"A junior developer once pasted a 500-line JSON payload into a public AI chatbot to ask for help parsing it. It took him three seconds to realize the payload contained the unencrypted credit card numbers and home addresses of 10,000 premium customers. It took the company three weeks and $250,000 in legal fees to mitigate the breach. Never, ever forget: The prompt box is a public billboard."*
 
 ## 10.1 The Data Residency Challenge: EU Data Sovereignty vs. US Flexibility
@@ -1829,8 +2006,33 @@ If an auditor asks, *"Did the AI agent drop the `Customers` table last Tuesday?"
 
 ---
 
-# Chapter 11: Autonomous Agents and Custom Copilot Extensions
+<a id="azure-sql-security"></a>
 
+## Azure SQL Security, Identity, and AI Guardrails
+
+Treat database access and Azure control-plane access as **two separate authorization systems**. Having Azure Resource Manager permissions to view a logical server does not automatically grant permission to read every table. Conversely, a database user should not gain resource provisioning rights. Azure SQL Database and Azure SQL Managed Instance support Microsoft Entra authentication; the correct configuration varies by application identity, tool and service.
+
+**Baseline:** Prefer organization-approved Microsoft Entra identities and managed identities for automation; use minimum necessary SQL permissions; restrict network paths through private access where required; audit privileged changes; retain secrets in an approved secret store rather than prompts or notebooks. Verify these controls in the context of GDPR, HIPAA, SOX and SOC 2 obligations; no product checkbox alone certifies compliance.
+
+### DBA-to-Copilot threat model
+
+| Risk | Illustrative failure | Guardrail |
+| :--- | :--- | :--- |
+| Sensitive context disclosure | Full customer rows, credentials, or raw deadlock XML pasted into a prompt | Classification, minimization, synthetic fixtures, approved retention terms |
+| Incorrect cross-service authority | An agent authorized for a database also receives Azure deployment permissions | Separate scoped Azure RBAC and SQL principals |
+| Network exposure | Someone enables unrestricted public connectivity so an agent can connect | Private endpoints / approved network architecture, firewall review |
+| Unreviewed action | Copilot suggests a `DROP`, scale, or failover action as a diagnostic | Read-only discovery by default; signed-off change ticket for mutation |
+| False audit confidence | An AI-produced checklist is treated as evidence of compliance | Retrieve actual audit events, policy status, approved attestation and timestamps |
+
+### Audit exercise (documentation-first, no configuration change)
+
+Have the trainee inventory: authorized admin identities; database role memberships; the service's public network access setting; private endpoint strategy; Azure SQL auditing destination and retention; Defender for SQL coverage; who can modify configuration; and how credentials are rotated. Where an item cannot be observed, mark **Not observed** rather than claiming a pass. Never place private network addresses, access tokens or sensitive audit payloads into GitHub Copilot without approval.
+
+**Primary documentation:** [Azure SQL security playbook](https://learn.microsoft.com/en-us/azure/azure-sql/database/security-best-practice?view=azuresql), [Secure Azure SQL Database](https://learn.microsoft.com/en-us/azure/azure-sql/database/secure-database?view=azuresql).
+
+<a id="chapter-11"></a>
+
+# Chapter 11: Autonomous Agents and Custom Copilot Extensions
 > *"Autocomplete finishes your sentences. Agents finish your Jira tickets. The psychological shift from 'using a tool' to 'managing a digital worker' is the most profound change in the history of software engineering. But if you give a digital worker the keys to the production server without a leash, you don't get innovation. You get an incident."*
 
 ## 11.1 From Chatbots to the GitHub Copilot Coding Agent: The Autonomy Leap
@@ -1964,8 +2166,9 @@ In Part V, we will map out your future. We will look at the four distinct career
 
 Take a deep breath. The hard technical part is done. Now, let’s talk about you.
 
-# Chapter 12: Incident Response and the Accountability Mandate
+<a id="chapter-12"></a>
 
+# Chapter 12: Incident Response and the Accountability Mandate
 > *"There is a specific type of silence that falls over a war room when a major production system goes down. It’s not a peaceful silence. It’s the heavy, suffocating silence of thirty people realizing their salaries are currently tied to how fast they can fix a broken database. In that room, you will hear a lot of theories. You will see a lot of dashboards. And if you are using AI, you will see a chatbot confidently suggesting you 'restart the service.' Here is the truth about incident response: When the building is on fire, the AI is just a very fast guy with a clipboard. You are the fire chief."*
 
 Welcome to Chapter 12.
@@ -2155,8 +2358,9 @@ In Part V, we are going to look in the mirror. We will map out the four distinct
 
 Take a deep breath. The pager is quiet. The coffee is hot. Let’s talk about your future.
 
-# PART V: Career Evolution and the 2025 Roadmap
+<a id="part-5"></a>
 
+# PART V: Career Evolution and the 2025 Roadmap
 > *"I remember the exact moment I realized my career had fundamentally changed. I was sitting in a leadership meeting, and the CIO asked how we were going to handle the upcoming migration of 400 databases to our new hybrid cloud architecture. Two years ago, I would have panicked. I would have started mentally calculating the hundreds of late nights, the manual scripting, and the inevitable burnout. But this time, I just smiled, pulled up a slide showing my AI-augmented deployment pipeline, and said, 'We’ve already automated 80% of it. The agents are just waiting for your approval to start.' The room went silent. That’s when I knew: I wasn't just surviving the AI shift. I was leading it."*
 
 Welcome to Part V.
@@ -2171,8 +2375,9 @@ Grab your coffee. Let’s talk about your future.
 
 ---
 
-# Chapter 13: From Syntax to Strategy: The Four Career Paths
+<a id="chapter-13"></a>
 
+# Chapter 13: From Syntax to Strategy: The Four Career Paths
 The era of the "generalist" DBA who just keeps the lights on is ending. In 2025, the market rewards deep specialization combined with AI fluency. You need to pick a lane and master it.
 
 Here are the four primary career paths for the modern data professional. Read them carefully. One of them is your future.
@@ -2231,8 +2436,9 @@ The AI Integration Specialist understands how to build Retrieval-Augmented Gener
 
 ---
 
-# Chapter 14: The 90-Day AI Integration Roadmap for Enterprises
+<a id="chapter-14"></a>
 
+# Chapter 14: The 90-Day AI Integration Roadmap for Enterprises
 You’ve picked your path. Now, how do you actually execute?
 
 You cannot change your entire workflow overnight. If you try to boil the ocean, you will just end up with a cup of lukewarm water and a frustrated CISO. You need a phased, structured approach.
@@ -2288,8 +2494,9 @@ You must translate your technical wins into business outcomes.
 
 ---
 
-# Chapter 15: The Future of Data Engineering
+<a id="chapter-15"></a>
 
+# Chapter 15: The Future of Data Engineering
 We have reached the end of the roadmap. But the technology isn't stopping. Let’s look over the horizon. What does the next five years look like for the data professional?
 
 ## 15.1 Beyond Text: AI for Database Design and Capacity Forecasting
@@ -2355,8 +2562,9 @@ Cheers, and may your pagers stay silent.
 
 ---
 
-# PART VI: Enterprise Agent Architecture and Verification
+<a id="part-6"></a>
 
+# PART VI: Enterprise Agent Architecture and Verification
 This part consolidates the agent-architecture walkthrough, the seven-step verification pipeline, and the SQL Server 2025 vector-search examples from the training draft. Treat the examples as design patterns that require version-specific validation.
 
 ## Enterprise Agent Architecture: From SQL Server Data to Autonomic DBA Agents
@@ -2756,12 +2964,19 @@ Treat these examples the same way you treat any other AI-generated code: run the
 
 ---
 
+<a id="part-7"></a>
+
 # PART VII: The 30-Day Hands-On Training Workbook
 
+<a id="expanded-daily-labs"></a>
+
+**How to use the expanded sessions.** Each of Days 1–30 now closes with an **Instructor-Guided Lab** that supplies learning goals, six numbered steps, prompt template, Pause & Inspect checkpoint, expected artifacts, troubleshooting, an Azure SQL transfer note, and a ten-point rubric. The original lessons and code are preserved above their companions. Days 25 and 26 now have explicit practical lab sequences.
 > **2026 edition classroom convention:** Where preserved source sessions still mention Azure Data Studio, SSMS 19/20, generic Copilot workspace tokens, or a standalone `.copilotignore` file, follow the verified product register and the modern Day 1 setup instead. Older walkthroughs are training context, not installation instructions or assurances of security.
 
 
 The workbook translates the core ideas into a progressive practice plan. Use a sandbox, capture before-and-after measurements, and maintain a lab journal. Do not use production credentials or unmasked production data in prompts.
+
+<a id="workbook-day-01"></a>
 
 ## Day 1: Setting Up the AI Workbench
 
@@ -3031,6 +3246,72 @@ In **Day 2: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning**
 ---
 
 
+<a id="guided-lab-01"></a>
+
+### Instructor-Guided Lab 01 — Establish a safe Copilot workbench
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** A disposable SQL Server 2025 Developer database or a permitted Azure SQL test database; SSMS 22+ with AI Assistance or VS Code/MSSQL extension; nonprivileged account.
+
+#### Follow-along procedure
+
+1. Open the editor, confirm its exact version, verify that GitHub Copilot is enabled by policy, and document the extension or workload versions.
+2. Connect with a read-only lab identity. Write down server/endpoint, `DB_NAME()`, database name, edition or service tier. Blur any identifiers before screenshots.
+3. Run the read-only environment query in this lab and save its result with a UTC timestamp.
+4. Ask Copilot to explain the fields and propose **read-only** inventory checks; review the SQL before executing anything.
+5. Select one suggestion, confirm all referenced system views exist on your product, run it in sandbox, and annotate any permission error.
+6. Create a Git repository with `README.md`, `lab-evidence/`, and `sql/`; commit only sanitized SQL and evidence.
+
+
+```sql
+-- Read-only connection fingerprint: do not share endpoint identifiers in a public prompt.
+SELECT
+    DB_NAME() AS connected_database,
+    SERVERPROPERTY('EngineEdition') AS engine_edition_code,
+    SERVERPROPERTY('ProductVersion') AS product_version,
+    SYSUTCDATETIME() AS observed_utc;
+```
+
+**Interpretation:** `EngineEdition` identifies an engine category, but platform details still need authoritative inventory. Confirm this query in your permitted service before relying on it in automation.
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 01 in an enterprise SQL Server training session.
+Goal: Establish a safe Copilot workbench.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** An inventory record, a safe read-only query, a brief reason for rejecting at least one Copilot suggestion, and a Git commit.
+
+**Troubleshooting and common failure:** Do not equate an SSMS Ask-mode label with database permissions; use actual read-only SQL grants. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** For Azure SQL Database record service tier and skip server-level DMVs requiring instance access.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-02"></a>
+
 ## Day 2: System Prompting & Enterprise Guidelines
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -3245,6 +3526,61 @@ In **Day 3: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning**
 * Use AI to safely refactor legacy queries to eliminate non-SARGable predicates.
 
 
+<a id="guided-lab-02"></a>
+
+### Instructor-Guided Lab 02 — Turn policy into deterministic review checks
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Sanitized DBA standards file, test repository, editor with Copilot; an intentionally noncompliant sample SQL script.
+
+#### Follow-along procedure
+
+1. Create a one-page standards document that defines schema qualification, transactions, parameterized dynamic SQL, and prohibitions on secret disclosure.
+2. Ask Copilot for an index or stored procedure with the standards file available as context; save the prompt, response, and resulting code.
+3. Deliberately add `SELECT *` and a `NOLOCK` hint to the sample; ask Copilot to audit it against your standards, without changing the file.
+4. Compare each finding to the original policy paragraph; mark false positives and missed rules.
+5. Apply one safe refactor manually, then add a plain-text reviewer checklist enforced in the pull-request template.
+6. Re-run the review without the standards file to demonstrate why contextual guidance matters but cannot replace code review.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 02 in an enterprise SQL Server training session.
+Goal: Turn policy into deterministic review checks.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Policy-to-finding traceability, two before/after snippets, PR checklist, and a rejected hallucination.
+
+**Troubleshooting and common failure:** Repository instructions and content exclusion settings are not a universal security boundary. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Replace `sysadmin` instructions with contained-database role advice for Azure SQL Database.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-03"></a>
+
 ## Day 3: Schema RAG (Retrieval-Augmented Generation) & Context Injection
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -3380,6 +3716,61 @@ In **Day 4: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning**
 * Feed the XML to Copilot Chat for instant bottleneck identification (Key Lookups, Spools, Missing Indexes).
 * Use AI to safely refactor legacy queries to eliminate non-SARGable predicates.
 
+
+<a id="guided-lab-03"></a>
+
+### Instructor-Guided Lab 03 — Build a minimized schema-context package
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Sandbox schema with no actual customers or passwords; editor/repository and explicitly approved prompt context.
+
+#### Follow-along procedure
+
+1. Generate a schema inventory containing table/column names, keys, relationships, and approximate row-class categories; avoid customer records.
+2. Classify each item as public, internal or restricted; exclude sensitive schema details per organizational policy.
+3. Create `schema-summary.md` with explicit missing facts such as cardinality, row counts and data-retention rules.
+4. Ask Copilot to propose one query from the summary while listing all assumptions; reject invented columns.
+5. Compare generated identifiers against `sys.columns` in the lab database; record every unsupported assumption.
+6. Revise the prompt to supply only the missing non-sensitive facts, regenerate, and compare the two outputs.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 03 in an enterprise SQL Server training session.
+Goal: Build a minimized schema-context package.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Sanitized schema summary, assumption ledger, corrected query, and trace of verified identifiers.
+
+**Troubleshooting and common failure:** RAG does not bypass data-classification or authorization policy. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database catalog views are scoped to the connected database; cross-database discovery differs.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-04"></a>
 
 ## Day 4: Converting Business Requirements into Data Models
 
@@ -3573,6 +3964,61 @@ Bring your worst-performing queries tomorrow. Class dismissed!
 
 ---
 
+
+<a id="guided-lab-04"></a>
+
+### Instructor-Guided Lab 04 — Translate a business requirement into constraints
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** A fictional subscription/order scenario and disposable database; no customer data.
+
+#### Follow-along procedure
+
+1. Write five plain-language invariants: unique external order ID, required customer ownership, legal status transitions, money precision, and audit timestamp.
+2. Ask Copilot for a candidate logical model; make it identify primary keys, foreign keys and nullable attributes.
+3. Review the proposed schema for over-normalization, absent unique constraints and ambiguous time zones.
+4. Implement a minimal lab-only schema using authorized DDL and a migration script; perform no destructive change on shared data.
+5. Insert synthetic good and bad records and show which constraints reject the invalid cases.
+6. Document the mapping from each written business invariant to a SQL constraint or application validation rule.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 04 in an enterprise SQL Server training session.
+Goal: Translate a business requirement into constraints.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Model diagram, constraints, five synthetic cases, and reasoned decisions for rules not expressible in DDL.
+
+**Troubleshooting and common failure:** Data-model correctness is a business requirement, not a Copilot popularity contest. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** For Azure SQL Database avoid assumptions about cross-database foreign keys or instance-wide schemas.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-05"></a>
 
 ## Day 5: Understanding Index Mechanics with AI
 
@@ -3789,6 +4235,61 @@ In **Day 6: Execution Plan Analysis & Legacy Code Refactoring**, we are going to
 ---
 
 
+<a id="guided-lab-05"></a>
+
+### Instructor-Guided Lab 05 — Evaluate an index as a workload decision
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Two synthetic test tables and a repeatable mix of read and insert workloads; execution plans enabled.
+
+#### Follow-along procedure
+
+1. Create a narrow lookup query and collect the baseline logical reads, elapsed time, plan shape and write workload throughput.
+2. Ask Copilot for two candidate indexes and for each specify key order, includes, estimated storage and write overhead.
+3. Check existing indexes and index usage with metadata; reject duplicate or redundant recommendations.
+4. Create only the most defensible candidate in sandbox; repeat both read and write tests with the same data and workload.
+5. Compare the cost of maintaining that index during inserts/updates against the query-speed improvement.
+6. Drop the experimental index in the dedicated sandbox and record the approved migration strategy rather than deploying automatically.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 05 in an enterprise SQL Server training session.
+Goal: Evaluate an index as a workload decision.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Before/after plan, read/write trade-off table, and clear keep/reject decision.
+
+**Troubleshooting and common failure:** Missing-index DMVs do not measure all write overhead and are not deployment orders. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** In Azure SQL Database check automatic tuning recommendations and resource saturation before adding a manual index.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-06"></a>
+
 ## Day 6: Unit Testing T-SQL Code
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -4002,6 +4503,61 @@ Make sure you have an active GitHub account and basic familiarity with Git commi
 ---
 
 
+<a id="guided-lab-06"></a>
+
+### Instructor-Guided Lab 06 — Write unit tests that challenge AI code
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** tSQLt if installed and approved, or test harness SQL scripts in a disposable database.
+
+#### Follow-along procedure
+
+1. Write the correct business rule independently of any stored procedure; include edge cases for NULL, duplicate, negative and boundary values.
+2. Ask Copilot to generate a testing matrix and executable test fixtures with deterministic expected outputs.
+3. Create failing tests first; explain why red tests are evidence of useful test coverage.
+4. Generate a minimum procedure implementation only after test expectations have been checked by the instructor.
+5. Run each test and classify failures as setup error, implementation bug, or invalid expectation.
+6. Modify one input to a previously untested boundary and confirm at least one meaningful assertion detects the change.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 06 in an enterprise SQL Server training session.
+Goal: Write unit tests that challenge AI code.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Test matrix, deterministic fixture data, red/green evidence, and annotated bug report.
+
+**Troubleshooting and common failure:** 100% tests passing can still prove the wrong business rule if expected values were generated from faulty code. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Use isolated Azure SQL Database-compatible test objects; do not depend on server-level CLR or `msdb`.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-07"></a>
+
 ## Day 7: Weekly Review & Retrospective
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -4179,6 +4735,61 @@ Rest up, patch your local instances, and I will see you on Monday!
 
 ---
 
+
+<a id="guided-lab-07"></a>
+
+### Instructor-Guided Lab 07 — Retrospective with an evidence-first demonstration
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Evidence and SQL scripts from Days 1–6; a partner or independent reviewer.
+
+#### Follow-along procedure
+
+1. Organize artifacts by day: prompts, proposed changes, tests, execution observations and approved final versions.
+2. Choose the riskiest rejected Copilot suggestion and explain the possible operational effect.
+3. Rerun the safest successful test from Days 4–6 without altering the prompt and compare reproducibility.
+4. Exchange a pull request with a partner, asking them to identify hidden assumptions and missing rollback conditions.
+5. Create a two-column report: minutes saved versus additional verification effort.
+6. Write three specific improvements to your next-week workflow and identify an owner for each.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 07 in an enterprise SQL Server training session.
+Goal: Retrospective with an evidence-first demonstration.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Instructor-reviewed demonstration, risk register, and retrospective action plan.
+
+**Troubleshooting and common failure:** Do not claim a productivity percentage without consistent baseline and observed timing. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Identify which artifacts would differ between Azure SQL Database and Managed Instance.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-08"></a>
 
 ## Phase 2: Day 8: Non-SARGable Query Refactoring
 
@@ -4394,6 +5005,71 @@ Today we looked at text-based I/O statistics. Tomorrow, things get visual.
 
 In **Day 9: AI and the Execution Plan**, we are going to extract raw, complex XML execution plans from SQL Server, feed the actual XML into Copilot, and have the AI identify hidden warnings, sort spills to TempDB, and Bookmark Lookups.
 
+
+<a id="guided-lab-08"></a>
+
+### Instructor-Guided Lab 08 — Rewrite predicates for index seeking
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Synthetic orders table with dated rows and an appropriate index.
+
+#### Follow-along procedure
+
+1. Prepare a query that wraps an indexed date column in `YEAR()` or an equivalent function and capture its actual plan.
+2. Ask Copilot to suggest a half-open date range and explain boundary handling for timestamps.
+3. Compare output sets using two-way `EXCEPT` or another robust equality check.
+4. Compare logical reads and actual row counts, not only elapsed time.
+5. Test month boundaries, leap day and NULL behavior using synthetic records.
+6. Document why SARGability improves options for the optimizer without guaranteeing a seek.
+
+
+```sql
+-- Example predicate rewrite; replace schema with your disposable test schema.
+-- Non-SARGable candidate: WHERE YEAR(OrderDate) = 2026
+-- Safer half-open interval for an indexed datetime column:
+WHERE OrderDate >= '20260101'
+  AND OrderDate <  '20270101'
+```
+
+The fragment is intentionally **not a standalone executable statement**; incorporate it into a SELECT that targets your synthetic Orders table.
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 08 in an enterprise SQL Server training session.
+Goal: Rewrite predicates for index seeking.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Before/after query, equivalence test, plan comparison and boundary test outputs.
+
+**Troubleshooting and common failure:** Do not force index hints to manufacture a seek. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** In Azure SQL Database include resource-governance and Query Store context.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-09"></a>
 
 ## Phase 2: Day 9: Cursor Removal & Set-Based Refactoring
 
@@ -4649,6 +5325,61 @@ You've eliminated scans and eradicated cursors. But sometimes, queries are still
 In **Day 10: XML Execution Plan AI Analysis**, we are going to extract the raw XML execution plan of a complex, struggling query. We will feed that raw XML directly into Copilot Chat and have the AI act as an automated execution plan analyzer, identifying sort warnings, implicit conversions, and missing index spools.
 
 
+<a id="guided-lab-09"></a>
+
+### Instructor-Guided Lab 09 — Refactor a cursor with mathematical parity
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Synthetic allocation/rate calculation procedures in a disposable schema.
+
+#### Follow-along procedure
+
+1. Write the old cursor behavior as a set of observable business rules, including row order assumptions and duplicate handling.
+2. Ask Copilot for a set-based alternative; demand a table identifying any changed semantics.
+3. Create data fixtures covering empty input, duplicate keys, sparse values, and boundary dates.
+4. Run old and new versions in the same transactionally isolated test snapshot.
+5. Compare both result directions with `EXCEPT` and use row counts; handle duplicates with grouped counts or row signatures.
+6. Benchmark CPU, reads and elapsed time after equivalence is established.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 09 in an enterprise SQL Server training session.
+Goal: Refactor a cursor with mathematical parity.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Parity matrix, exceptions investigated, baseline/new metrics and approved refactor PR.
+
+**Troubleshooting and common failure:** Two-way `EXCEPT` alone does not prove duplicate multiplicities match. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database can run set-based T-SQL but may disallow instance-scoped fixtures and cross-database dependencies.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-10"></a>
+
 ## Phase 2: Day 10: Parsing Execution Plan XMLs
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -4856,6 +5587,61 @@ We have optimized indexes, removed cursors, and analyzed execution plans. But wh
 
 In **Day 11: Wait Statistics & Blocking Analysis**, we are going to use AI to analyze output from `sys.dm_os_wait_stats` and `sp_WhoIsActive`. You will learn how to feed blocking chains into Copilot to identify lead blockers and suggest isolation level changes (like `READ COMMITTED SNAPSHOT`).
 
+
+<a id="guided-lab-10"></a>
+
+### Instructor-Guided Lab 10 — Read an actual plan without inventing causality
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Actual execution plan XML saved locally from a synthetic slow query.
+
+#### Follow-along procedure
+
+1. Identify the statement, query text hash, operator tree and runtime-vs-estimate fields.
+2. Strip or mask literals, object names and potentially sensitive predicates before any Copilot request.
+3. Ask Copilot to list warnings and three possible causes, each mapped to a particular XML element.
+4. Check every cited operator or attribute in the plan viewer; mark fabricated claims.
+5. Re-run the query with fixed parameter values and compare CPU/reads under equivalent conditions.
+6. Write a hypothesis table that separates observations, inferences, and required follow-up evidence.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 10 in an enterprise SQL Server training session.
+Goal: Read an actual plan without inventing causality.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Sanitized plan, operator evidence links, rejected hallucinations and prioritized experiments.
+
+**Troubleshooting and common failure:** Percent cost figures in a graphical plan are estimates, not measured elapsed-time breakdowns. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database plan collection and available DMVs vary by permissions and service.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-11"></a>
 
 ## Phase 2: Day 11: Deciphering Deadlock XML Graphs
 
@@ -5073,6 +5859,61 @@ We have optimized the queries and resolved the deadlocks. Now it is time to writ
 In **Day 12: AI for Dynamic SQL & Meta-Programming**, we will use Copilot to generate robust, injection-safe Dynamic SQL. You will learn how to automate maintenance tasks by querying `sys.tables` and generating mass `ALTER INDEX` scripts dynamically, while letting the AI handle the nightmare of escaping single quotes!
 
 
+<a id="guided-lab-11"></a>
+
+### Instructor-Guided Lab 11 — Reconstruct a deadlock as a timeline
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** A disposable test database and two independent test sessions; instructor controls concurrency.
+
+#### Follow-along procedure
+
+1. Review lock compatibility and the difference between blocking and a cyclic deadlock.
+2. Create two synthetic rows and prepare paired transactions that acquire locks in opposite orders.
+3. Execute the planned transactions only in isolated sessions; capture the error and deadlock report.
+4. Identify victim, resource types and lock order from XML; ask Copilot to draft a narrative and check each claim.
+5. Test a consistent access ordering or shorter transaction design without changing isolation policy blindly.
+6. Explain why `NOLOCK` is not a generic repair for correctness-sensitive workloads.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 11 in an enterprise SQL Server training session.
+Goal: Reconstruct a deadlock as a timeline.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Deadlock XML or sample graph, two-session timeline, reasoned mitigation and repeat test.
+
+**Troubleshooting and common failure:** Do not induce deadlocks on a shared or production server. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database supports deadlock diagnosis, but collection endpoints and permissions differ from full SQL Server.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-12"></a>
+
 ## Phase 2: Day 12: TempDB Contention & Allocation Bottlenecks
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -5247,6 +6088,61 @@ In **Day 13: Data Type Optimization & Page Compression**, we will use Copilot to
 
 ---
 
+
+<a id="guided-lab-12"></a>
+
+### Instructor-Guided Lab 12 — Separate TempDB symptoms from causes
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Disposable sandbox; prebuilt read-only wait and query-metric snapshots preferred.
+
+#### Follow-along procedure
+
+1. Distinguish allocation contention, version-store pressure, spill-heavy queries and log or memory symptoms.
+2. Collect a baseline sample of wait statistics and the highest spill or sort candidate queries.
+3. Ask Copilot for a cause/evidence table and point out that a wait type alone does not establish root cause.
+4. Run a bounded synthetic sort or temp-table workload and record changes without stressing shared storage.
+5. Compare alternative indexing, memory grant or query shape in a controlled test.
+6. Prepare a rollback and observability checklist that would be required for a production recommendation.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 12 in an enterprise SQL Server training session.
+Goal: Separate TempDB symptoms from causes.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Observed waits, bounded reproduction, evidence-ranked hypotheses and limits of the experiment.
+
+**Troubleshooting and common failure:** Do not change TempDB files, clear cache or run stress tests against production. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database exposes a managed TempDB configuration; host-level file-layout advice does not translate.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-13"></a>
 
 ## Phase 2: Day 13: Parameter Sniffing & Query Store Analysis
 
@@ -5460,6 +6356,61 @@ We have optimized the queries, fixed the deadlocks, and tamed the optimizer. But
 In **Day 14: Infrastructure as Code (IaC) & Database Migrations**, we will use Copilot to bridge the gap between DBAs and DevOps. You will learn how to generate `dbatools` PowerShell scripts, automate schema deployments, and write YAML pipelines to take our optimized code from Dev, to Staging, and safely into Production.
 
 
+<a id="guided-lab-13"></a>
+
+### Instructor-Guided Lab 13 — Diagnose parameter-sensitive plans with Query Store
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Synthetic skewed values and Query Store enabled where supported.
+
+#### Follow-along procedure
+
+1. Create or select a parameterized query with materially different selectivity groups.
+2. Capture plans and logical reads for at least two parameter values in controlled order.
+3. Collect Query Store history, including `count_executions` and relevant interval boundaries.
+4. Ask Copilot whether SQL Server 2025 PSP or other IQP features may apply; check engine and database compatibility first.
+5. Compare proposed SQL hint against native behavior; reject hints that erase useful plan variation without evidence.
+6. Write an acceptance rule for both parameter cohorts and a plan regression monitor.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 13 in an enterprise SQL Server training session.
+Goal: Diagnose parameter-sensitive plans with Query Store.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Parameter cohort table, plan IDs, Query Store evidence and a conservative fix recommendation.
+
+**Troubleshooting and common failure:** Query Store `avg_duration` is microseconds; average-over-average across unequal execution counts is misleading. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database automatic tuning and service tier may affect how you validate recommendations.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-14"></a>
+
 ## Phase 2: Day 14: Dynamic Management View (DMV) Deep Dive
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -5628,6 +6579,71 @@ Tomorrow is the final day of Phase 2! We are going to tie everything we've learn
 
 In **Day 15: Concurrency and Isolation Levels**, we will use Copilot to analyze our workload and recommend isolation level changes. We will safely refactor applications to use `READ COMMITTED SNAPSHOT ISOLATION (RCSI)` and learn how to have the AI write the rollback validation scripts.
 
+
+<a id="guided-lab-14"></a>
+
+### Instructor-Guided Lab 14 — Build a least-privilege diagnostic query pack
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Read-only permissions to a test database; documented metadata visibility.
+
+#### Follow-along procedure
+
+1. List the business questions first: active requests, waits, storage growth, top recent queries and security posture.
+2. Choose a DMV or catalog view for each question and note whether it is server-scoped or database-scoped.
+3. Ask Copilot to draft SELECT-only queries with a `TOP` and sort order appropriate for reproducibility.
+4. Review every join and filter, including DB ID scoping and units; remove unsafe instance-wide cross joins.
+5. Run queries under the minimal account and record permission failures rather than elevating automatically.
+6. Package the query pack with purpose, platform applicability, permissions and observation limits.
+
+
+```sql
+-- Azure SQL Database resource signal, only when connected to an authorized user database.
+SELECT TOP (10)
+    end_time, avg_cpu_percent, avg_data_io_percent, avg_log_write_percent
+FROM sys.dm_db_resource_stats
+ORDER BY end_time DESC;
+```
+
+If the view or rows are unavailable, document the permission or platform limitation instead of escalating privileges just to satisfy the exercise.
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 14 in an enterprise SQL Server training session.
+Goal: Build a least-privilege diagnostic query pack.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Five documented diagnostics and a platform/permission matrix.
+
+**Troubleshooting and common failure:** Snapshots are not trends; DMVs may reset on restart or failover. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** For Azure SQL Database use `sys.dm_db_resource_stats` where supported; do not assume sysadmin access.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-15"></a>
 
 ## Phase 2: Day 15: Performance Tuning Milestone & Benchmark
 
@@ -5811,6 +6827,61 @@ Prepare your terminals, class dismissed!
 ---
 
 
+<a id="guided-lab-15"></a>
+
+### Instructor-Guided Lab 15 — Demonstrate a fair performance benchmark
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Controlled workload generator, repeatable synthetic dataset and saved baselines.
+
+#### Follow-along procedure
+
+1. Define success: p95 or representative latency, logical reads, CPU, throughput and unchanged result semantics.
+2. Keep query text, input set, statistics and concurrency levels constant between runs.
+3. Perform multiple baseline runs and label warm/cold-cache conditions without clearing shared cache.
+4. Apply one chosen SQL change to sandbox, repeat equivalent runs, and capture plans.
+5. Calculate median or distribution summaries and document variance rather than cherry-picking the fastest run.
+6. Present an operational trade-off slide and explicit revert criteria.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 15 in an enterprise SQL Server training session.
+Goal: Demonstrate a fair performance benchmark.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Benchmark workbook, result-set equivalence evidence and reviewer sign-off.
+
+**Troubleshooting and common failure:** Do not declare success based on a single elapsed-time measurement. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Track Azure SQL Database resource constraints and SKU during both baseline and follow-up.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-16"></a>
+
 ## Phase 3: Day 16: Engine & Fleet Automation Scaffolding
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -5974,6 +7045,61 @@ Today you got a taste of what PowerShell and `dbatools` can do with AI assistanc
 
 Tomorrow, in **Day 17: Mass Deployments and Configuration Drift**, we push the boundaries of fleet management. You will learn how to use Copilot to write automation scripts that synchronize `sp_configure` settings across 100 servers, migrate entire instances (logins, jobs, linked servers) in a few lines of code, and validate configuration baselines.
 
+
+<a id="guided-lab-16"></a>
+
+### Instructor-Guided Lab 16 — Draft safe automation with dry-run boundaries
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Source-controlled repository, disposable SQL instance and no production service account.
+
+#### Follow-along procedure
+
+1. Write a task specification for inventory, index assessment or health collection rather than blindly rebuilding indexes.
+2. Ask Copilot to generate a read-only report plus a separate proposed action manifest.
+3. Implement configuration validation: required instance, database, allowlist and maintenance window.
+4. Use an explicit `DryRun` or analogous capability *only if the command actually supports it*.
+5. Add structured logging and a failure path that stops the workflow before any mutation.
+6. Review output in a PR and verify no undisclosed target or secret was included.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 16 in an enterprise SQL Server training session.
+Goal: Draft safe automation with dry-run boundaries.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Executable-in-sandbox read-only component, mock action plan and human approval checklist.
+
+**Troubleshooting and common failure:** `-WhatIf` is not universal; check command support rather than assuming it prevents changes. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** On Azure SQL Database switch from instance Agent jobs to service-compatible orchestration.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-17"></a>
 
 ## Day 17: PowerShell & dbatools Integration
 
@@ -6179,6 +7305,61 @@ Class dismissed!
 ---
 
 
+<a id="guided-lab-17"></a>
+
+### Instructor-Guided Lab 17 — Practice dbatools scripting with preflight checks
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** PowerShell and approved dbatools module on a test machine, plus a test SQL endpoint.
+
+#### Follow-along procedure
+
+1. Confirm module version and installed commands; do not copy module install commands into production hosts without policy review.
+2. Choose a safe discovery command and inspect its help for parameter sets, auth mechanisms and `SupportsShouldProcess`.
+3. Ask Copilot for a script that logs inputs, masks secrets and handles a timeout.
+4. Authenticate using an approved identity; if the environment is unavailable, review the script statically and mark it not executed.
+5. Validate error behavior with an invalid hostname or test-only missing object.
+6. Commit source with a documented requirements list and a list of commands with and without dry-run support.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 17 in an enterprise SQL Server training session.
+Goal: Practice dbatools scripting with preflight checks.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Script, dependency manifest, sanitized log and failure-path result.
+
+**Troubleshooting and common failure:** Do not pass plaintext passwords in prompts, arguments or checked-in config. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Not every dbatools command supports Azure SQL Database; verify the module command and target service.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-18"></a>
+
 ## Phase 3: Day 18: Automated Disaster Recovery (DR) Readiness Checks
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -6377,6 +7558,61 @@ You have mastered index maintenance and backup validation using PowerShell. But 
 In **Day 19: Availability Group Health Monitoring**, we will use Copilot to write aggressive, real-time alerting scripts. We will query the AG DMVs to calculate replica synchronization lag in seconds and automatically trigger warnings if the secondary falls too far behind the primary!
 
 
+<a id="guided-lab-18"></a>
+
+### Instructor-Guided Lab 18 — Prove recoverability rather than a green backup icon
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Disposable database and explicit authority to perform test restores; otherwise documentation-only exercise.
+
+#### Follow-along procedure
+
+1. Define workload-specific RPO and RTO plus what constitutes a functional recovery.
+2. For SQL Server/VM identify backups, log chain, encryption keys and restore destination.
+3. For Azure SQL Database identify PITR retention and restore workflow, and distinguish it from file backup commands.
+4. Plan a restore to a **different, named test database** and list every potentially billable resource.
+5. If authorized, execute a test restore with monitoring and time its application-level smoke tests; otherwise record Not Executed.
+6. Document blockers such as principals, external dependencies, permissions, DNS, application secrets and cleanup.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 18 in an enterprise SQL Server training session.
+Goal: Prove recoverability rather than a green backup icon.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** RPO/RTO worksheet, restore evidence or explicit not-executed status and clean-up plan.
+
+**Troubleshooting and common failure:** A scheduled backup is not proof of a usable restore. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Use Azure SQL Database point-in-time restore and service DR procedures, not generic `RESTORE DATABASE ... FROM DISK`.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-19"></a>
+
 ## Phase 3: Day 19: Security Auditing & Permission Automation
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -6561,6 +7797,61 @@ You have mastered local instance security. But the world is moving to the cloud.
 
 In **Day 20: Cloud Migration & Azure SQL Readiness**, we are going to use AI to assess our on-premises databases for cloud compatibility. We will use Copilot to analyze Data Migration Assistant (DMA) reports, identify blocking features (like FileStream or Cross-Database queries), and generate the refactoring code needed to make our databases Azure-ready.
 
+
+<a id="guided-lab-19"></a>
+
+### Instructor-Guided Lab 19 — Audit permissions without making surprise grants
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Least-privilege test accounts and a synthetic user/role matrix.
+
+#### Follow-along procedure
+
+1. Inventory database principals and roles under an authorized metadata-reading account.
+2. Distinguish server permissions, database permissions, ownership chains and effective app access.
+3. Ask Copilot to propose a report of permission excess and a separate remediation draft.
+4. Use test objects to verify least-privilege access and intentional denied operations.
+5. Generate rollback SQL for every proposed GRANT/REVOKE/DENY, but do not execute against a shared environment.
+6. Write a reviewer decision that explains who approves access changes and where audit evidence lives.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 19 in an enterprise SQL Server training session.
+Goal: Audit permissions without making surprise grants.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Permission report, test identities, observed access results and gated remediation ticket.
+
+**Troubleshooting and common failure:** Role membership and ownership can alter effective access; a naive query is incomplete. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database identity can use contained users and Microsoft Entra; Azure RBAC alone does not grant SQL table read permissions.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-20"></a>
 
 ## Phase 3: Day 20: Automated Partitioning & Data Archiving
 
@@ -6781,6 +8072,61 @@ We've mastered in-engine automation and data archiving. Now, it's time to bridge
 In **Day 21: CI/CD Pipeline Generation & Source Control**, we will leverage Copilot to generate YAML deployment pipelines for GitHub Actions and Azure DevOps. You will learn how to take our carefully crafted T-SQL schemas and automate their deployment across Dev, Staging, and Production environments safely!
 
 
+<a id="guided-lab-20"></a>
+
+### Instructor-Guided Lab 20 — Design partitioning and archiving as a retention workflow
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Synthetic large table with bounded rows and approved retention policy.
+
+#### Follow-along procedure
+
+1. Write a retention contract stating authoritative date column, legal holds and deletion exemptions.
+2. Ask Copilot to design partitioning or batch-archive options and list unsupported service features.
+3. Test retrieval by date range and reconcile source-to-archive row counts on synthetic records.
+4. Design idempotent batches with checkpoints, throttling, locks and resume behavior.
+5. Compare restore complexity and compliance requirements for archived records.
+6. Prepare rollback, verification and audit steps without purging any real data.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 20 in an enterprise SQL Server training session.
+Goal: Design partitioning and archiving as a retention workflow.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Retention map, dry-run archive manifest and row-reconciliation report.
+
+**Troubleshooting and common failure:** Partition switching has strict schema and index alignment requirements; never imply it is universally instant. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database storage tiers, long-term retention and archival destination costs must be assessed.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-21"></a>
+
 ## Phase 3: Day 21: Always On Availability Groups (AG) Health Monitoring
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -6880,7 +8226,7 @@ HA-Monitoring-Workspace/
 
 ---
 
-## Section 3: LAB 1️⃣7️⃣ (Lab 21) – Hands-on Laboratory
+## Section 3: LAB 21 – Hands-on Laboratory
 
 Today, we are going to act as systems engineers. We will use Copilot to write a comprehensive PowerShell script that monitors AG synchronization lag and triggers an automated warning if thresholds are breached.
 
@@ -6955,6 +8301,61 @@ Rest up, and I will see you tomorrow!
 
 ---
 
+
+<a id="guided-lab-21"></a>
+
+### Instructor-Guided Lab 21 — Monitor availability with the correct service-level model
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** One test Availability Group if available, or supplied synthetic AG data; Azure SQL needs service-native alternative.
+
+#### Follow-along procedure
+
+1. Identify whether the target is on-prem/VM Always On AG, Azure SQL Managed Instance, or Azure SQL Database.
+2. For an AG, capture replicas, sync state, send/redo queues and quorum role using authorized views.
+3. Ask Copilot to summarize topology and flag risk while citing every actual observation.
+4. Inspect failover prerequisites, RPO and RTO for each availability path.
+5. Compare a graceful planned failover runbook to a forced-failover risk statement.
+6. Prepare an operator checklist with DNS/connection-string impacts and post-failover smoke tests.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 21 in an enterprise SQL Server training session.
+Goal: Monitor availability with the correct service-level model.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Topology diagram, timestamped state, RPO/RTO risk assessment and runbook.
+
+**Troubleshooting and common failure:** Never trigger failover merely to satisfy a training exercise. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database uses managed HA and service DR options; do not run AG catalog assumptions there.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-22"></a>
 
 ## Phase 3: Day 22: SQL Server Agent Job Automation
 
@@ -7151,6 +8552,63 @@ Take everything you have built—your Prompt Bank, your scripts, and your automa
 Thank you for your dedication, and happy tuning!
 
 
+<a id="guided-lab-22"></a>
+
+### Instructor-Guided Lab 22 — Create a job with positive control and logs
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** A disposable SQL Server/Managed Instance with Agent authorization, or Azure SQL Database Elastic Jobs design exercise.
+
+#### Follow-along procedure
+
+1. Write a clearly bounded read-only maintenance/reporting task and define a safe schedule.
+2. Choose the correct scheduler: SQL Agent for SQL Server and Managed Instance; Elastic Jobs or approved orchestration for Azure SQL Database.
+3. Ask Copilot for a job definition and review identity, target scope, start conditions and retry policy.
+4. Check idempotency, execution time limits, logging and a disabled-by-default rollout.
+5. Run one manual test in the designated sandbox if the platform and approvals permit.
+6. Prove how an operator can disable future runs, inspect failed history and clean up the resource.
+
+
+**Azure SQL Database alternative:** Draft the Elastic Job as a reviewed configuration specification only. Record job agent resource name, dedicated job database, target group, identity (managed identity where supported), UTC schedule, bounded T-SQL step, retry policy, error alert and clean-up owner. Provision only after cost and security approval.
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 22 in an enterprise SQL Server training session.
+Goal: Create a job with positive control and logs.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Job spec, platform choice, test run/hypothetical run, audit and rollback plan.
+
+**Troubleshooting and common failure:** SQL Agent is absent from Azure SQL Database and MI Agent supports fewer step types than boxed SQL Server. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Elastic Jobs require an Azure resource and job database that may incur charges.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-23"></a>
+
 ## Phase 3: Day 23: Introduction to Multi-Agent Architectures (HAMS)
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -7346,6 +8804,61 @@ Congratulations! You have completed Day 23, stepping into the advanced paradigm 
 You now possess a complete, professional, 23-day curriculum spanning foundational AI setup, advanced performance tuning, infrastructure automation, security auditing, and multi-agent governance. Take these workflows, customize your prompt banks, and lead the AI-driven transformation of your database infrastructure!
 
 
+<a id="guided-lab-23"></a>
+
+### Instructor-Guided Lab 23 — Design a multi-agent pipeline without autonomous mutation
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** A mock change ticket, redacted schema description and repository; no writable production credentials.
+
+#### Follow-along procedure
+
+1. Define separate roles: investigator, code-draft agent, verifier and human approver.
+2. Declare input/output contracts for each role, including provenance and uncertainty.
+3. Create a policy that blocks tools from executing SQL mutations or provisioning resources.
+4. Walk one synthetic incident through the pipeline and record each model claim that lacks evidence.
+5. Simulate a failed verification and ensure the final output is a rejected change, not a silent retry.
+6. Write an escalation path for ambiguous business requirements or missing telemetry.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 23 in an enterprise SQL Server training session.
+Goal: Design a multi-agent pipeline without autonomous mutation.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Agent interaction diagram, tool/permission map, audit record and one rejected change.
+
+**Troubleshooting and common failure:** Agent labels do not enforce access; runtime permissions and external policy controls do. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database agents require database grants and separate Azure RBAC for provisioning actions.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-24"></a>
+
 ## Day 24: Least-Privilege AI Authentication Architectures
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -7539,6 +9052,61 @@ You have now completed the entire extended curriculum of the **AI-Augmented SQL 
 Deploy your secure audit roles, enforce tested least-privilege, agent access, and documented Copilot exclusions, and enjoy a faster, safer DBA workflow!
 
 
+<a id="guided-lab-24"></a>
+
+### Instructor-Guided Lab 24 — Prove least privilege by trying a denied operation
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Two synthetic identities and a disposable database with an instructor-approved permission setup.
+
+#### Follow-along procedure
+
+1. Define the minimum objects needed for read-only inventory and a separate approval-only deployment principal.
+2. Ask Copilot to propose GRANT statements; inspect accidental membership in powerful fixed roles.
+3. Apply privileges to disposable test users only through a human-approved setup.
+4. Connect as the read-only identity and run permitted SELECT metadata queries.
+5. Attempt a harmless unauthorized DDL operation under controlled conditions and capture expected permission denial.
+6. Remove test roles and record the difference between identity, network access and object permissions.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 24 in an enterprise SQL Server training session.
+Goal: Prove least privilege by trying a denied operation.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Permissions matrix, allowed-read evidence, denied-write evidence and clean-up record.
+
+**Troubleshooting and common failure:** Do not grant `db_owner` or `sysadmin` merely to make the exercise run. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database contained users/Entra identities and SQL permissions are distinct from Azure resource RBAC.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-25"></a>
+
 ## Day 25: Automated Pre-Deployment CI/CD Guardrails
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -7613,6 +9181,86 @@ Let's look at the architecture of what we are building today:
 ```
 
 
+<a id="guided-lab-25"></a>
+
+### Instructor-Guided Lab 25 — Build CI/CD guardrails that reject unsafe database changes
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Git repository, PR workflow, SQL lint tool or static policy rules; no production deployment tokens.
+
+#### Follow-along procedure
+
+1. Create a feature branch containing a deliberately invalid or unsafe example such as unqualified table DDL.
+2. Define policy checks for banned destructive statements, lack of database target declaration, and missing rollback notes.
+3. Ask Copilot to draft a CI YAML workflow *limited to lint and test*; review the workflow permissions.
+4. Run static checks locally or in an isolated CI repository; verify a failing example blocks merge.
+5. Correct the sample, run checks again, and attach test outputs to the PR.
+6. Describe a separate manual approval gate for any eventual deployment stage; do not store live database credentials in CI variables without secret management.
+
+
+```yaml
+# Illustrative *static-check only* CI snippet; adapt to approved repository tooling.
+name: sql-static-review
+on:
+  pull_request:
+    paths:
+      - 'sql/**'
+      - '.github/workflows/sql-review.yml'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm SQL files and review checklist exist
+        shell: bash
+        run: |
+          test -d sql
+          test -f sql/REVIEW_CHECKLIST.md
+          echo 'Static preflight completed; no database connections were made.'
+```
+
+**Limit:** This example checks file presence; it does **not** validate SQL semantics, SQL injection, migration safety or secret exposure. Add pinned and approved linters and real database tests before labeling CI as protective. The example workflow was not executed as part of manuscript creation.
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 25 in an enterprise SQL Server training session.
+Goal: Build CI/CD guardrails that reject unsafe database changes.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Pull request showing failing and passing static checks, an approval boundary and documented limitations.
+
+**Troubleshooting and common failure:** Regex-based DDL scans are coarse and may miss dynamic SQL; passing lint does not prove database correctness. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database deployment identity must have narrowly scoped database grants; pipelines require network access review.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-26"></a>
+
 ## Day 26: Building an Automated Migration Pipeline
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -7683,6 +9331,61 @@ Let’s look at the ASCII architecture of what we are building today:
 
 ```
 
+
+<a id="guided-lab-26"></a>
+
+### Instructor-Guided Lab 26 — Design a migration pipeline with evidence and rollback
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Synthetic legacy database schema, target-service feasibility matrix and a disposable staging environment.
+
+#### Follow-along procedure
+
+1. Inventory dependencies: SQL Agent, CLR, cross-database three-part names, linked servers, file access and custom collations.
+2. Classify the destination candidate as Azure SQL Database, Managed Instance or VM and explain three blockers.
+3. Ask Copilot to draft a migration plan with prerequisite checks, compatibility findings and a cutover decision log.
+4. Generate a schema change in source control and execute only in a disposable staging database.
+5. Compare pre/post row counts, constraints, representative queries and application smoke tests.
+6. Write a no-go checklist and a rollback or forward-fix procedure appropriate to the data migration and RPO.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 26 in an enterprise SQL Server training session.
+Goal: Design a migration pipeline with evidence and rollback.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Platform fit report, scripted migration, reconciliation evidence and human go/no-go record.
+
+**Troubleshooting and common failure:** Do not promise a reversible migration if the cutover contains non-replayable writes. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Managed Instance supports many instance features; Azure SQL Database requires alternatives for Agent and cross-database queries.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-27"></a>
 
 ## Day 27: Self-Healing Incident Management
 
@@ -7917,6 +9620,61 @@ Next, we tackle **FinOps and cloud compute cost optimization**. We'll learn how 
 ---
 
 
+<a id="guided-lab-27"></a>
+
+### Instructor-Guided Lab 27 — Run a self-healing simulation with hard-stop gates
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Synthetic alert events and read-only diagnostic scripts; no live remediation privilege.
+
+#### Follow-along procedure
+
+1. Define a known recoverable symptom and list conditions that make automated action unsafe.
+2. Draft a detector that emits only structured evidence and classifies severity.
+3. Have Copilot propose a recovery plan but require provenance for every suggested command.
+4. Build a policy decision: auto-log and notify, or escalate; do not automatically perform a mutation.
+5. Inject a false-positive sample and show that the policy declines remediation.
+6. Produce an incident artifact covering time, hypothesis, action owner, rollback and observed outcome.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 27 in an enterprise SQL Server training session.
+Goal: Run a self-healing simulation with hard-stop gates.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Event contract, decision trace, false-positive test and audited escalation.
+
+**Troubleshooting and common failure:** Self-healing is not synonymous with unsupervised SQL changes. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** In Azure SQL Database the service may handle infrastructure repair; application-level remediation still needs governance.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-28"></a>
+
 ## Day 28: FinOps & Cloud Compute Cost Optimization
 
 > **Edition 2026 safety addendum.** **Risk profile:** Cloud pricing and database scaling. Any `ALTER DATABASE` in the original exercise is illustrative and must not target a real production or billable resource without approved change control.
@@ -8117,6 +9875,69 @@ Next, we address **the DBA backlog, reproducible triage, and auditable AI review
 ---
 
 
+<a id="guided-lab-28"></a>
+
+### Instructor-Guided Lab 28 — Produce a defensible Azure SQL FinOps recommendation
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Read-only cost exports or instructor-provided synthetic billing/resource utilization tables; no Azure scaling permission.
+
+#### Follow-along procedure
+
+1. Collect or simulate 30 days of cost and performance observations, with currency, time zone, service tier and billing scope.
+2. Distinguish provisioned vCore, serverless, DTU purchasing and elastic-pool costs; document which choices are not interchangeable.
+3. Estimate low/high resource demand, pause eligibility and any predictable warm-up impact; do not assume serverless always auto-pauses.
+4. Ask Copilot to rank three cost levers and explicitly list unknown discount, licensing, storage and backup variables.
+5. Create a sensitivity table for utilization and rate assumptions; mark the rates as illustrative unless copied from an actual authorized quote.
+6. Write an approval memo recommending **observation only** or an approved nonproduction trial, with performance guardrails and a rollback plan.
+
+
+| Scenario | Synthetic monthly compute estimate | Notes |
+| :--- | ---: | :--- |
+| Provisioned baseline | `vCores × billed hours × approved unit rate` | Add storage and any chargeable ancillary services |
+| Serverless comparison | `billable usage × applicable compute rate` | Include minimum bill, auto-pause eligibility and resume effect |
+| Elastic pool | `pool cost + per-database extras` | Must validate correlated tenant peak loads |
+
+These are **planning equations**, not current published price quotes. Use the Azure pricing calculator and your organization's agreement to provide real rates.
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 28 in an enterprise SQL Server training session.
+Goal: Produce a defensible Azure SQL FinOps recommendation.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Monthly baseline table, three scenarios, assumptions log, potential SLO risks and approval memo.
+
+**Troubleshooting and common failure:** Do not publish synthetic prices as current Microsoft rates. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Azure SQL Database serverless General Purpose auto-pause differs from Hyperscale preview capabilities; verify tier and eligibility.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-29"></a>
+
 ## Day 29: Taking the Backlog to Zero
 
 > **Edition 2026 safety addendum.** **Risk profile:** Backlog automation and diagnostic data exposure. Use scrubbed scripts/deadlocks, avoid sending production objects to assistants, and require independent writer/auditor review.
@@ -8291,6 +10112,61 @@ Next is **Day 30: The Final Capstone — building a governed audit-log service i
 ---
 
 
+<a id="guided-lab-29"></a>
+
+### Instructor-Guided Lab 29 — Reduce the backlog by prioritization, not AI auto-closing
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** A synthetic list of 12–20 maintenance, tuning and security tickets, each with owner and evidence.
+
+#### Follow-along procedure
+
+1. Sanitize tickets and identify duplicates, blocked dependencies and items that need production telemetry.
+2. Ask Copilot to group by risk, user impact, confidence and effort; verify its classifications against the text.
+3. Select three low-risk items that can be proven in sandbox and write specific acceptance tests.
+4. Apply one documentation or read-only monitoring change, with reviewer approval and evidence.
+5. Reject or defer risky proposals where scope, data ownership or rollback is unknown.
+6. Produce a backlog board with statuses: Done with evidence, Ready for approval, Blocked, Rejected.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 29 in an enterprise SQL Server training session.
+Goal: Reduce the backlog by prioritization, not AI auto-closing.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Prioritized backlog, three actionable test plans, one reviewed change and evidence-based status report.
+
+**Troubleshooting and common failure:** Never translate “take backlog to zero” into closing tickets without completed acceptance criteria. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Classify Azure SQL platform-specific issues separately from SQL Server Agent or OS operations.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+
+<a id="workbook-day-30"></a>
+
 ## Day 30: Final Capstone Project & Skills Assessment
 
 > **Edition 2026 safety addendum.** **Risk profile:** DDL, CI/CD credentials, and deployment. Build only in a disposable sandbox; the course capstone is a **skills assessment**, not a vendor-issued certification.
@@ -8464,8 +10340,62 @@ Congratulations. You have completed the 30-day transformation. You are no longer
 
 ---
 
-# PART VIII: Seven Hands-On Capstone Labs
+<a id="part-8"></a>
 
+
+<a id="guided-lab-30"></a>
+
+### Instructor-Guided Lab 30 — Defend a capstone that integrates AI and human governance
+
+**Learning objective.** By the end of this session, you should be able to explain the problem without using AI jargon, prepare a safe environment, generate or review a candidate solution, obtain engine or workflow evidence, and defend the decision to a skeptical senior DBA. This walkthrough **supplements, not replaces**, the detailed source lab above. Use its sample scripts only after confirming they apply to your service and permissions.
+
+**Recommended session format:** 10 minutes concept review; 15 minutes environment and baseline; 25–40 minutes hands-on work; 15 minutes inspection, test and peer review; 5 minutes reflection. Adjust for your team and do not rush a destructive or cloud-billable operation.
+
+**Prerequisites and scope:** Approved disposable database, Day 1–29 artifacts, reviewer, test and source-control tooling.
+
+#### Follow-along procedure
+
+1. Choose a complete scenario: slow query, database permission drift, or DR readiness. State target platform and measurable business objective.
+2. Create a requirements and threat-model document before prompting Copilot.
+3. Use Copilot to generate a proposed design, SQL scripts, documentation and tests, then annotate each unsupported assumption.
+4. Run a selected subset of harmless tests in sandbox, with before/after evidence and a clear Not Executed label for unavailable services.
+5. Carry the change through an approval simulation with reviewer comments and a production runbook including reversion criteria.
+6. Deliver a ten-minute demonstration followed by five minutes of reviewer challenge questions, including one Azure SQL variant.
+
+
+#### Prompt to practice (copy, then tailor)
+
+```text
+You are reviewing Lab 30 in an enterprise SQL Server training session.
+Goal: Defend a capstone that integrates AI and human governance.
+Target deployment: [SQL Server 2025 Developer / Azure SQL Database /
+Azure SQL Managed Instance / SQL Server on Azure VM].
+Current evidence: [insert only sanitized and approved inputs].
+First list your assumptions and unsupported platform features.
+Then propose a read-only or dry-run sequence and explicit validation checks.
+Do not execute changes, invent benchmark results, request secrets, or
+claim that a test passed. Give a revert plan if any changes are proposed.
+```
+
+#### Pause & Inspect
+
+- **Before accepting the AI draft:** identify at least one assumption that must be verified in system metadata, documentation or business requirements.
+- **During execution:** record the connected environment, time (UTC), expected behavior and actual output. A failure with documented cause is a legitimate learning outcome.
+- **After execution:** compare observed results against an independent baseline and write one sentence explaining whether the suggestion should be accepted, rejected or escalated.
+
+**Expected evidence and deliverables:** Complete capstone bundle: problem, solution, code, tests, risk matrix, dashboard, approval and lessons learned.
+
+**Troubleshooting and common failure:** A persuasive Copilot explanation is never substitute evidence for tests and approvals. When the observed output is different, check connection target, database compatibility, role permissions, object names, and whether your sample data actually exercises the intended edge case. Never solve a permission failure by granting excessive production privileges.
+
+**Azure SQL transfer note:** Require a platform-specific appendix: Azure SQL Database, Managed Instance, or SQL Server/VM differences.
+
+**Assessment (10 points):** safe environment (2), clear prompt/assumptions (2), independent verification (3), correct platform distinction (1), documentation and rollback/escalation (2). **Pass threshold:** 8/10 with no critical security or data-integrity failure. If a required runtime is unavailable, mark execution **NOT EXECUTED** and receive only partial credit until a supervised environment is available.
+
+**Micro-challenge:** Have a colleague change one input, platform assumption or requirement. Predict the result *before* asking Copilot. Explain what evidence could falsify your prediction.
+
+
+
+# PART VIII: Seven Hands-On Capstone Labs
 The following labs are intended for workshops or team practice. Each lab should finish with reviewed artifacts, test evidence, a short risk assessment, and a documented decision about what should—or should not—move toward production.
 
 ## LAB 1: The Foundation – Setting Up Your AI Co-Pilot in SSMS 22 & VS Code
@@ -9825,6 +11755,26 @@ Writer + Auditor agent pipelines for bulk modernization and safe deployment mani
 
 ---
 
+<a id="azure-sql-workshop"></a>
+
+## Azure SQL Applied Workshop — Translate a DBA Runbook Safely
+
+This is an optional capstone bridge from Part VIII. Its purpose is not to prove that every on-premises technique runs in Azure SQL; it is to practice recognizing where the abstraction boundary changes.
+
+**Case:** A fictional retailer runs an on-premises SQL Agent job every night to collect Query Store and index signals, emails a report, and retains backups locally. Management proposes moving its application to Azure SQL Database. The prompt “convert this job to Azure SQL” is dangerously underspecified.
+
+1. **Inventory dependencies:** List Agent schedules, `msdb` objects, host PowerShell commands, SQL mail, backup-to-disk paths, server-scoped views, logins, linked databases and external network endpoints.
+2. **Classify every step:** Portable T-SQL; needs database-scope rewrite; requires Elastic Jobs/Azure orchestration; requires new service-native backup/DR strategy; or is out of scope.
+3. **Design least privilege:** A separate read-only SQL principal gathers evidence, while an explicitly approved Azure identity may configure Elastic Jobs and alerts. Neither has blanket server ownership.
+4. **Propose a service-native replacement:** A scheduled Elastic Job collects bounded read-only metrics; Azure Monitor or approved service handles alerts; Azure SQL automatically manages backups; a documented PITR restore test validates recovery.
+5. **Handle cost:** Estimate the additional Elastic Job agent and job database costs and any monitoring retention charges. Use authoritative agreement prices, not Copilot guesses.
+6. **Prove portability:** Execute only safe metadata queries in a test Azure SQL Database if one exists; otherwise mark the step NOT EXECUTED. Confirm differences with the official product feature comparison.
+7. **Review and defend:** Present a compatibility matrix, change request, security model, failure modes, expected output and evidence-based go/no-go decision.
+
+**Acceptance criteria:** All hard dependencies identified; no direct `msdb` or SQL Agent assumptions in the Azure SQL Database proposal; no secrets in prompts; deployment and execution identity separated; restore method service-native; cost acknowledged; at least one reviewer signature. Use a Managed Instance alternative if migration constraints require instance-level compatibility; note its SQL Agent limitations.
+
+**Discussion:** When would choosing a SQL Server VM be the better engineering decision? Include patching, licensing, DR, staff operations and support in the answer.
+
 # Additional Professional Resources
 
 ## Supplementary Appendix — Quick-Reference Material from the Training Draft
@@ -9935,6 +11885,8 @@ Ahsan Kabir is a Principal Consultant IT at Country Formation Inc. and a Senior 
 
 # Appendices: Enterprise Prompt Library and Reference Material
 
+<a id="appendix-a"></a>
+
 # Appendix A: The Ultimate Enterprise Prompt Library for SQL Server 2025 & Copilot
 
 Welcome to the vault. These are the exact, battle-tested prompts I use daily.
@@ -10010,6 +11962,8 @@ I am pasting the raw XML deadlock graph from SQL Server below.
 
 ---
 
+<a id="appendix-b"></a>
+
 # Appendix B: The CISO’s Checklist: Deploying GitHub Copilot Enterprise Securely
 
 Hand this checklist to your Chief Information Security Officer (CISO) or Data Protection Officer (DPO). It documents important review controls; it does not, by itself, prove that a deployment is secure or compliant.
@@ -10035,6 +11989,8 @@ Hand this checklist to your Chief Information Security Officer (CISO) or Data Pr
 - [ ] **Mandate Human-in-the-Loop:** Configure branch protection rules in GitHub so that no code generated by an AI Agent can be merged into the `main` branch without explicit approval from a human code owner.
 
 ---
+
+<a id="appendix-c"></a>
 
 # Appendix C: SQL Server 2025 IQP and Native JSON Quick Reference for AI Prompting
 
@@ -10065,6 +12021,8 @@ AI models are trained on historical data. If you don't explicitly tell them you 
 > *"Our database experiences long rollback times during transaction cancellations. Write the T-SQL to enable Accelerated Database Recovery (ADR) on this database. Include the script to monitor the Persistent Version Store (PVS) size using sys.dm_tran_persistent_version_store_stats to ensure it doesn't consume excessive disk space."*
 
 ---
+
+<a id="appendix-d"></a>
 
 # Appendix D: Recommended Reading and Continuous Learning Resources
 
@@ -10197,6 +12155,8 @@ The AI landscape and SQL Server engine evolve rapidly. Here is your curated read
 
 ---
 
+<a id="appendix-e"></a>
+
 # Appendix E: Validated Lab Supplements for Days 28, 29, and 30
 
 This section adds complete, self-contained exercises to the **original Day 28, Day 29, and Day 30 lessons above**. The lessons are not replaced. They are included in the workbook in full, and these supplements provide independent checks, deliverables, expected findings, and risk controls. **The T-SQL below is intended for SQL Server 2019+ syntax when run in a sandbox; it was statically reviewed but not executed against an engine during manuscript preparation.**
@@ -10322,6 +12282,8 @@ GO
 
 ---
 
+<a id="appendix-f"></a>
+
 # Appendix F: Code Review and Execution Test Playbook
 
 ## F.1 Test result categories
@@ -10396,6 +12358,8 @@ For print, separately typeset to the chosen U.S. trim size, set running headers 
 
 ---
 
+<a id="appendix-g"></a>
+
 # Appendix G: Enterprise Release and Change-Control Templates
 
 ## G.1 Pull request / release gate
@@ -10453,6 +12417,8 @@ Data privacy or security escalation:
 | Operability | Incident playbook, stop conditions, rollback | Operations lead |
 
 ---
+
+<a id="appendix-h"></a>
 
 # Appendix H: Editorial and Publishing Production Checklist
 
@@ -10622,3 +12588,153 @@ The following items require verification **before commercial release**; their ap
 ---
 
 *End of consolidated Fourth Edition manuscript. Editorial review completed; live engine/agent testing, permissions, author/legal approval and final EPUB/print proofing remain outstanding publication gates.*
+
+
+
+
+<a id="appendix-i"></a>
+
+# Appendix I: Azure SQL DBA Field Guide for GitHub Copilot and SSMS
+
+## I.1 What this appendix adds
+
+The main chapters teach SQL Server 2025 and AI-enhanced DBA skills; Azure SQL Database and Azure SQL Managed Instance require a service-specific interpretation. This guide distinguishes database-engine concepts from managed-service responsibilities. SQL Server on Azure Virtual Machines remains closer to traditional instance administration. **Do not imply that new SQL Server 2025 functionality is available in every Azure SQL service at the same time or under the same compatibility level.** Check the product-specific documentation, current deployment tier, release status and database compatibility before using preview or recently introduced syntax.
+
+## I.2 Deployment decision matrix
+
+| Requirement | Prefer exploring | Investigate before approval |
+| :--- | :--- | :--- |
+| New cloud-native application with isolated database | Azure SQL Database | Elastic pools, service tier, compatibility, latency, connectivity |
+| Existing app relies on Agent jobs and three-part cross-DB names | Azure SQL Managed Instance | Agent step limitations, network, migration prerequisites |
+| Full host access, vendor installer or custom OS agents | SQL Server on Azure VM | Patching, backup design, HA/DR, cost and security |
+| Thousands of tenant databases with scheduled common SQL maintenance | Azure SQL Database plus Elastic Jobs or approved orchestration | Job agent, identity, runtime target expansion, cost, retries |
+| Predictably idle single application database | Azure SQL Database serverless (where suitable) | Auto-pause support, connection retries, warm-up latency, minimum charges |
+| Highly sensitive regulated database | Evaluate all options against controls | Contract, Entra ID, network isolation, audit destinations, DR and residence |
+
+## I.3 Azure SQL Database versus Managed Instance: the trap catalog
+
+- **SQL Server Agent:** absent in Azure SQL Database; available with restrictions in Managed Instance. Use Elastic Jobs, Azure Automation or approved orchestration for Database.
+- **`msdb` and server-level objects:** many legacy `msdb` and instance-level procedures cannot be used in Azure SQL Database. Managed Instance offers greater compatibility with documented limitations.
+- **Backups:** Azure SQL Database and Managed Instance automate database backups; point-in-time restores and regional recovery use managed service controls. On a VM, your team remains responsible for selecting and validating the appropriate backup strategy.
+- **Cross-database queries:** normal three-part references within an instance work differently: supported on MI, not natively on Azure SQL Database. Do not hide this difference behind a synthetic local test.
+- **Maintenance:** avoid running blanket rebuild-everything jobs in managed services. Evaluate Query Store, automatic tuning, observed fragmentation only where relevant, workload cost, database tier and transaction log impact.
+- **High availability:** managed Azure SQL HA does not mean the customer should re-create a Windows Server Failover Cluster. DR is a separate RPO/RTO and failover decision.
+- **Performance limits:** identify compute service tier and resource governance before attributing a timeout to a SQL Server host bottleneck.
+- **Security:** Azure resource roles (control plane) and database grants (data plane) are separate; enforce both.
+
+## I.4 Read-only Azure SQL inventory lab
+
+**Goal:** collect minimal service facts without making changes. Start with the following query using a permitted sandbox database. Test it against the service/version you plan to document, because even metadata visibility can vary by role.
+
+```sql
+-- SAFE INTENT: read-only, current connection only.
+SELECT
+    DB_NAME() AS connected_database,
+    SERVERPROPERTY('EngineEdition') AS engine_edition_code,
+    SERVERPROPERTY('ProductVersion') AS engine_product_version,
+    SYSUTCDATETIME() AS observed_utc;
+```
+
+Next, for **Azure SQL Database only**, with required permissions, observe a recent resource snapshot:
+
+```sql
+SELECT TOP (20)
+    end_time,
+    avg_cpu_percent,
+    avg_data_io_percent,
+    avg_log_write_percent,
+    avg_memory_usage_percent
+FROM sys.dm_db_resource_stats
+ORDER BY end_time DESC;
+```
+
+**Interpretation:** A high CPU fraction is a capacity signal. Correlate to Query Store and request metrics; it does not prove an index is missing. This DMV has limited retention. Capture longer trends through Azure monitoring where appropriate. Never turn these snapshots into a claim about the true cost without billing data.
+
+**Evidence template:** environment alias (redacted), product, approved identity, query hash, UTC timestamp, rows returned, relevant permissions, observed error or outcome, follow-up hypothesis. If a query fails because of permission or service limitation, record it as a learning observation rather than increasing privileges.
+
+## I.5 Managed Instance SQL Agent compatibility lab
+
+1. Inventory SQL Agent jobs from the source SQL Server using an approved, masked report.
+2. Group job steps into T-SQL, SSIS, PowerShell, CmdExec, file-system actions and other types.
+3. Check the documented Managed Instance Agent differences for each step, including proxies, job alert capabilities and external resource access.
+4. Ask Copilot for a *compatibility inventory*, never a direct unattended job deployment.
+5. Determine whether a job requires an external Azure workflow or architecture redesign.
+6. Create a per-job migration card: owner, dependencies, schedule (UTC), permissions, failure policy, output, run time, monitoring and rollback.
+
+**Acceptance:** Every nonportable step has an owner and a tested replacement or a reason to stop the migration. Do not call migration successful simply because a job definition imported.
+
+## I.6 Azure SQL Database Elastic Jobs lab (design first)
+
+Elastic Jobs are a managed orchestration choice for scheduled Transact-SQL across Azure SQL Database targets. They involve an Elastic Job agent and a **job database**, and the job agent/job database are not cost-free. Their target groups can dynamically include databases on a server or in a pool, which creates a scope-management responsibility.
+
+**Procedure:** (1) Define an approved read-only query, (2) specify the target allowlist and database exclusions, (3) choose a managed identity if supported in your design, (4) specify UTC schedule and max runtime, (5) require per-target logging, (6) define retries and alert thresholds, (7) approve the resource budget and network path, (8) test on one sandbox target, (9) verify log collection and rollback. **No provisioning or job execution was performed to produce this book.**
+
+**Safety checkpoint:** Dynamic target enumeration can widen the blast radius as new tenant databases are created. The reviewer must understand the runtime target set and the access held by the agent.
+
+## I.7 Azure SQL backup, restoration and DR lab
+
+**Scenario:** Recover an accidentally updated table on a fictional application database. Start by defining whether you need individual row recovery or a full database point-in-time restore. A point-in-time restore typically creates a restored database that must be compared or used for recovery under controlled access; it is not a magical undo button on a live application table.
+
+1. Document database backup retention and whether the requested recovery point is within it.
+2. Estimate restored database cost, region, endpoint security, and application impacts.
+3. Seek explicit authorization for creating a test-restored database; tag it for cleanup.
+4. If authorized, initiate PITR to a **different** database with the selected supported method.
+5. Verify access, schema, selected synthetic records and application smoke tests. Record duration and unresolved dependencies.
+6. Cleanup the test resource after approval, keeping evidence and audit records.
+7. For regional disasters, compare failover groups, active geo-replication and geo-restore, and separate **planned** from **forced** failover and their data-loss consequences.
+
+**Acceptance:** Measured or explicitly NOT EXECUTED RTO, RPO statement, recovery proof, security impact and owner approval. Any claim of tested recovery must include actual execution evidence.
+
+## I.8 Azure SQL security, monitoring and approval lab
+
+For a lab database, create an evidence checklist with these categories: Azure RBAC access; database grants and roles; Microsoft Entra integration; managed identities for workflows; public network access, private endpoint and DNS; auditing destination and retention; Defender for SQL; SQL vulnerability assessment process; Query Store and Azure Monitor signals; approved Copilot data handling. Classify each item as **Observed / Not observed / Not applicable**. Ask Copilot only to organize and explain sanitized outputs, never to certify compliance by itself.
+
+## I.9 FinOps measurement playbook
+
+Select a month of real authorized billing data or instructor-provided synthetic figures. Identify currency, price agreement, licensing discounts, compute tier, provisioned or serverless usage, storage, backup storage, Elastic Jobs, monitoring and data egress. Compare reserved-capacity eligibility, Azure Hybrid Benefit rules, serverless auto-pause ability and elastic-pool workload concentration. Use Azure pricing resources and your actual agreement; **the manuscript intentionally publishes no fabricated October 2026 unit-price table**.
+
+**Special caution:** General Purpose serverless auto-pause support is not interchangeable with Hyperscale's preview auto-pause behavior as documented at the review date. Inactivity conditions and service features can prevent pause and affect costs. A cost-optimized tier that breaks latency SLOs is not an optimization.
+
+## I.10 Azure SQL applied prompts
+
+```text
+You are an Azure SQL Database (PaaS) DBA assistant. Do not suggest
+SQL Server Agent, xp_cmdshell, instance-wide settings, direct disk backups,
+or OS access. I need a read-only health query and an approved Elastic Jobs
+design. Explain permissions, retention limits, UTC schedule, cost surfaces,
+and rollback boundaries. Cite product-specific Microsoft Learn pages.
+```
+
+```text
+We are considering Azure SQL Managed Instance for a SQL Server 2025
+application. Inventory dependencies on SQL Agent step types, cross-database
+queries, linked servers, CLR, files, mail, backups and authentication.
+Produce a migration blocker table. Do not assume full SQL Server parity.
+```
+
+```text
+We have an Azure SQL Database with occasional CPU saturation. Here are
+sanitized recent resource statistics and Query Store summaries.
+Offer falsifiable hypotheses and safe checks. Distinguish query regression
+from resource ceiling, and explain why a scale-up might not address the
+underlying cause. Do not invent Azure prices or benchmark gains.
+```
+
+## I.11 Authoritative vendor references reviewed for this appendix
+
+- [Azure SQL Database and Managed Instance feature comparison](https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison?view=azuresql)
+- [What is Azure SQL Database?](https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview?view=azuresql)
+- [Azure SQL Database purchasing models](https://learn.microsoft.com/en-us/azure/sql-database/sql-database-purchase-models)
+- [Azure SQL Database serverless](https://learn.microsoft.com/en-us/azure/azure-sql/database/serverless-tier-overview?view=azuresql)
+- [Azure SQL Database cost management](https://learn.microsoft.com/en-us/azure/azure-sql/database/cost-management?view=azuresql)
+- [Automate Azure SQL tasks](https://learn.microsoft.com/en-us/azure/azure-sql/database/job-automation-overview?view=azuresql)
+- [Azure SQL Elastic Jobs](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview?view=azuresql)
+- [Managed Instance T-SQL differences](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/transact-sql-tsql-differences-sql-server?view=azuresql)
+- [Automatic backups](https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql)
+- [Azure SQL disaster recovery](https://learn.microsoft.com/en-us/azure/azure-sql/database/disaster-recovery-guidance?view=azuresql)
+- [Azure SQL performance bottlenecks](https://learn.microsoft.com/en-us/azure/azure-sql/database/identify-query-performance-issues?view=azuresql)
+- [Azure SQL security best practices](https://learn.microsoft.com/en-us/azure/azure-sql/database/security-best-practice?view=azuresql)
+- [GitHub Copilot in SSMS product coverage](https://learn.microsoft.com/en-us/ssms/copilot/copilot-in-ssms-overview)
+
+**Verification:** Sources were consulted for these platform distinctions; deployed feature support, licensing, UI labels and pricing must be re-verified at release. Every hands-on step above remains **NOT EXECUTED** until tested against an authorized live or disposable Azure SQL environment.
+
