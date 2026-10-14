@@ -1,9 +1,32 @@
-<!--
-Publication master manuscript | Fourth Edition | October 2026
-Editorial status: substantive consolidated draft for professional copyediting, code execution tests, fact checking, legal review, permissions, and EPUB/PDF conversion.
-Source basis: three supplied manuscripts; the existing consolidated production manuscript is the primary text.
-No ISBN or publisher imprint is claimed.
+---
+title: "AI-Powered SQL Server DBA"
+subtitle: "Automating Your Work with GitHub Copilot"
+author:
+  - "Ahsan Kabir"
+date: "October 2026"
+lang: en-US
+rights: "Copyright © 2026 Ahsan Kabir. All rights reserved."
+subject:
+  - "SQL Server 2025"
+  - "Database administration"
+  - "GitHub Copilot"
+  - "SQL Server Management Studio"
+  - "Enterprise AI governance"
+toc: true
+toc-depth: 2
+numbersections: false
+---
+
+<!-- EDITION CONTROL
+Fourth Edition • technical/editorial review 14 October 2026
+Primary content: three user-supplied manuscript drafts.
+Supplemental material: explicitly marked and anchored to official vendor documentation.
+This Markdown is a conversion-ready master source for EPUB and print workflows,
+NOT an already typeset, proofed EPUB/PDF nor a claim that SQL Server code was executed.
+No ISBN, external endorsement, or publisher imprint is asserted.
 -->
+
+> **Release status and integrity statement.** This is an editorially revised **publication candidate**, not a signed-off commercial release. Product claims documented in the verification register have been checked against Microsoft and GitHub documentation available on the review date. Markdown renderability and static code checks were performed. **SQL Server/SSMS/PowerShell execution, database-specific integration tests, performance benchmarks, link-by-link verification, independent author biography review, third-party rights clearance, and print proof review remain release gates.** Do not represent those unperformed tests as completed. All SQL changes require a dedicated sandbox before publication or use.
 
 # AI-Powered SQL Server DBA
 ## Automating Your Work with GitHub Copilot
@@ -20,7 +43,7 @@ No ISBN or publisher imprint is claimed.
 
 Copyright © 2026 Ahsan Kabir / Country Formation Inc. All rights reserved.
 
-No part of this publication may be reproduced, distributed, or transmitted in any form or by any means without prior written permission, except for brief quotations in critical reviews and other uses permitted by applicable copyright law. For permission requests, contact the author through the official professional or repository channels.
+All rights reserved. Reproduction or distribution requires permission except where permitted by applicable law. For permission requests, contact the author through the official professional or repository channels.
 
 This manuscript is an educational and professional-development resource. Product names, features, licensing terms, interfaces, and vendor policies can change. Before publication and before applying a procedure in a live environment, verify current details against the relevant official documentation and your organization's approved standards.
 
@@ -97,45 +120,81 @@ Thank you to the SQL Server and data-platform community, the practitioners who s
 
 ## Contents
 
-- **Publisher’s Technical Update — SQL Server 2025, SSMS, and GitHub Copilot** (supplement following appendices)
+**Orientation:** [Publication and Technical Verification Record](#publication-and-technical-verification-record) · [SQL Server 2025 and Copilot Product Corrections](#technical-update-verified-microsoft-and-github-claims) · [Code Testing and Limitations](#code-validation-report-and-execution-gates)
 
-- **Part I — The AI and Data Architecture Reality**
-  - Chapter 1: The Engineering Reality of AI in the Database Tier
-  - Chapter 2: The GitHub Copilot Enterprise Workbench
-- **Part II — The AI-Augmented SQL Server Developer**
-  - Chapter 3: Accelerating Modern T-SQL Development
-  - Chapter 4: AI-Assisted Query Optimization and Intelligent Query Processing
-  - Chapter 5: Automated Testing, Debugging, and Documentation
-- **Part III — The AI-Augmented SQL Server DBA**
-  - Chapter 6: Intelligent Performance Troubleshooting
-  - Chapter 7: Strategic Indexing, Statistics, and Memory Optimization
-  - Chapter 8: Concurrency, Blocking, and Deadlock Resolution
-  - Chapter 9: Hybrid Fleet Management and Automated Maintenance
-- **Part IV — Enterprise Governance, Security, and AI Guardrails**
-  - Chapter 10: Data Privacy, GDPR, and the Security Perimeter
-  - Chapter 11: Autonomous Agents and Custom Copilot Extensions
-  - Chapter 12: Incident Response and Accountability
-- **Part V — Career Evolution and the Enterprise Roadmap**
-  - Chapter 13: From Syntax to Strategy
-  - Chapter 14: The 90-Day AI Integration Roadmap
-  - Chapter 15: The Future of Data Engineering
-- **Part VI — Enterprise Agent Architecture and Verification**
-  - From SQL Server Data to Autonomic DBA Agents
-  - The 7-Step AI SQL Verification Pipeline
-  - SQL Server 2025 Vector Search and In-Database AI examples
-- **Part VII — The 30-Day Hands-On Training Workbook**
-  - Phase 1: Foundations, Workspace Setup, and Prompt Engineering (Days 1–7)
-  - Phase 2: Performance Tuning, Execution Plans, and Concurrency (Days 8–15)
-  - Phase 3: Administrative Automation and Scripting (Days 16–22)
-  - Phase 4: Enterprise Architecture, Multi-Agent Systems, and Production Guardrails (Days 23–30)
-- **Part VIII — Seven Hands-On Capstone Labs**
-- **Appendices and Professional Resources**
-  - Enterprise prompt library
-  - Security and production guardrail checklists
-  - Glossary and SQL Server 2025 quick reference
-  - Further reading and author information
+**Core technical chapters**
+
+- [Part I — AI and Data Architecture](#part-i-the-2025-ai--data-architecture-reality): [Chapter 1 — Engineering Reality](#chapter-1-the-engineering-reality-of-ai-in-the-database-tier); [Chapter 2 — Copilot Enterprise Workbench](#chapter-2-the-github-copilot-enterprise-workbench)
+- [Part II — AI-Assisted SQL Development](#part-ii-the-ai-augmented-sql-server-2025-developer): [Chapter 3 — Modern T-SQL](#chapter-3-accelerating-modern-t-sql-development); [Chapter 4 — IQP and Query Tuning](#chapter-4-ai-assisted-query-optimization--intelligent-query-processing-iqp); [Chapter 5 — Tests and Documentation](#chapter-5-automated-testing-debugging-and-documentation)
+- [Part III — DBA Operations](#part-iii-the-ai-augmented-sql-server-2025-dba): [Chapter 6 — Troubleshooting](#chapter-6-intelligent-performance-troubleshooting-in-sql-server-2025); [Chapter 7 — Indexing](#chapter-7-strategic-indexing-statistics-and-memory-optimization); [Chapter 8 — Concurrency](#chapter-8-concurrency-blocking-and-deadlock-resolution); [Chapter 9 — Fleet Management](#chapter-9-hybrid-fleet-management-and-automated-maintenance)
+- [Part IV — Security and Governance](#part-iv-enterprise-governance-security-and-ai-guardrails): [Chapter 10 — Privacy](#chapter-10-data-privacy-gdpr-and-the-security-perimeter); [Chapter 11 — Agents](#chapter-11-autonomous-agents-and-custom-copilot-extensions); [Chapter 12 — Incident Accountability](#chapter-12-incident-response-and-the-accountability-mandate)
+- [Part V — Career and Roadmap](#part-v-career-evolution-and-the-2025-roadmap): [Chapter 13 — Career Path](#chapter-13-from-syntax-to-strategy-the-four-career-paths); [Chapter 14 — 90-Day Plan](#chapter-14-the-90-day-ai-integration-roadmap-for-enterprises); [Chapter 15 — Future](#chapter-15-the-future-of-data-engineering)
+- [Part VI — Enterprise Agents and Seven-Step Verification](#part-vi-enterprise-agent-architecture-and-verification)
+- [Part VII — Complete 30-Day Professional Workbook](#part-vii-the-30-day-hands-on-training-workbook), including [Day 28: FinOps](#day-28-finops--cloud-compute-cost-optimization), [Day 29: Backlog](#day-29-taking-the-backlog-to-zero), and [Day 30: Final Capstone](#day-30-final-capstone-project--skills-assessment)
+- [Part VIII — Seven Capstone Labs](#part-viii-seven-hands-on-capstone-labs)
+
+**Reference material and publication controls**
+
+- [Additional Professional Resources](#additional-professional-resources)
+- [Appendix A — Enterprise Prompt Library](#appendix-a-the-ultimate-enterprise-prompt-library-for-sql-server-2025--copilot)
+- [Appendix B — CISO Security Checklist](#appendix-b-the-cisos-checklist-deploying-github-copilot-enterprise-securely)
+- [Appendix C — IQP and JSON Reference](#appendix-c-sql-server-2025-iqp-and-native-json-quick-reference-for-ai-prompting)
+- [Appendix D — Recommended Reading](#appendix-d-recommended-reading-and-continuous-learning-resources)
+- [Appendix E — Validated Lab Supplements: Days 28–30](#appendix-e-validated-lab-supplements-for-days-28-29-and-30)
+- [Appendix F — SQL and Script Verification Playbook](#appendix-f-code-review-and-execution-test-playbook)
+- [Appendix G — Enterprise Release and Change-Control Templates](#appendix-g-enterprise-release-and-change-control-templates)
+- [Appendix H — Editorial and Publishing Production Checklist](#appendix-h-editorial-and-publishing-production-checklist)
+
 
 ---
+
+---
+
+# Publication and Technical Verification Record
+
+**Review cut-off:** October 14, 2026. **Source basis:** supplied drafts; editorial corrections marked in this section and the final appendices. A professional technical book is not certified because a model says it is. This edition separates official vendor facts from source-derived narrative, illustrative techniques, and scripts that still require execution.
+
+## Verification legend
+
+- **DOCUMENTED:** checked against a primary Microsoft/GitHub reference linked in this edition; deployment prerequisites still apply.
+- **STATIC REVIEW:** syntax and document structure inspected without invoking a live SQL engine.
+- **ILLUSTRATIVE:** original training scenario, simulated result, or hypothetical business story; not independently verified real engagement.
+- **NOT EXECUTED:** requires SQL Server 2025, SSMS 22, Copilot access, PowerShell, Azure, or similar environment unavailable in this editing runtime.
+- **AUTHOR REVIEW REQUIRED:** personal quotations, claims of workshops, client results, years of experience, permissions for screenshots, and biography.
+
+## Technical update: verified Microsoft and GitHub claims
+
+| Product claim or topic | Reviewed editorial treatment | Evidence |
+| :--- | :--- | :--- |
+| SQL Server 2025 | SQL Server 2025 is version 17.x; database compatibility **170** must be confirmed per database. An upgraded database may retain an older level. | [What's New in SQL Server 2025](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025?view=sql-server-ver17) |
+| Native JSON | The binary `json` type is GA in SQL Server 2025. JSON features have individual version/compatibility requirements; avoid conflating text JSON functions with the native type. | [Native JSON data type](https://learn.microsoft.com/en-us/sql/t-sql/data-types/json-data-type?view=sql-server-ver17) |
+| JSON indexing | `CREATE JSON INDEX` is in SQL Server 2025 but data type, syntax and workload assumptions must be checked. | [Work with JSON](https://learn.microsoft.com/en-us/sql/relational-databases/json/json-data-sql-server?view=sql-server-ver17) |
+| Vector type vs. approximate vector indexing | The `vector` type and vector functions are not the same as index-based approximate nearest neighbor retrieval. On SQL Server 2025, `CREATE VECTOR INDEX` and `VECTOR_SEARCH` are **preview**, requiring `PREVIEW_FEATURES`; do not frame them as unconditional GA production capabilities. | [Vector data type](https://learn.microsoft.com/en-us/sql/t-sql/data-types/vector-data-type?view=sql-server-ver17); [VECTOR_SEARCH](https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql?view=sql-server-ver17) |
+| SQL Server editions | Edition-dependent features and scale limits must be checked against the official 2025 matrix; a Developer license is for development/test, not production. | [Editions and supported features](https://learn.microsoft.com/en-us/sql/sql-server/editions-and-components-of-sql-server-latest?view=sql-server-ver17) |
+| SSMS Copilot support | GitHub Copilot is available **in SSMS 22+**, with Copilot access and the **AI Assistance** workload. Chat and code completions are documented. The current manuscript must not deny or assume universal SSMS support. | [SSMS Copilot getting started](https://learn.microsoft.com/en-us/ssms/github-copilot/get-started); [Installation](https://learn.microsoft.com/en-us/ssms/github-copilot/installation-state) |
+| SSMS Ask-mode read-only checks | SSMS Copilot's classifier is **not a security boundary**; actual SQL permissions must enforce read-only access. Its execution context and database instructions require explicit administrator consideration. | [GitHub Copilot Chat in SSMS](https://learn.microsoft.com/en-us/ssms/copilot/copilot-in-ssms-chat) |
+| SSMS database instructions | Database instructions backed by extended properties require **SSMS 22.3+**. They are not a universal feature of every SSMS 22 release. | [Database instructions](https://learn.microsoft.com/en-us/ssms/github-copilot/database-instructions) |
+| Azure Data Studio | **Retired on February 28, 2026**; transition to VS Code + MSSQL extension or SSMS for full administration. Earlier training references are historical rather than recommended 2026 setup instructions. | [Azure Data Studio retirement](https://learn.microsoft.com/en-us/azure-data-studio/whats-happening-azure-data-studio) |
+| Copilot exclusions | GitHub Copilot has admin-managed repository/organization/enterprise **content-exclusion settings**. `.copilotignore` is **not** an officially documented universal security mechanism; exclusions **do not apply to certain agent/edit/cloud agent workflows**. | [Content exclusion limitations](https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion); [Agent scope](https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent) |
+| Copilot Business vs. Enterprise | Avoid claims that Business is inherently unsafe or that all privacy, model-training, residency and IP terms are universal or static. Validate current plan terms, policy, contract and feature matrix. | [GitHub Copilot documentation](https://docs.github.com/en/copilot) |
+| Query Store statistics | `avg_duration` and `avg_cpu_time` are reported in **microseconds**; runtime stats are interval-aggregated, can have multiple rows per plan/interval, and require weighted aggregation for reliable comparisons. | [Query Store runtime statistics](https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-query-store-runtime-stats-transact-sql?view=sql-server-ver17) |
+| Microsoft Defender for SQL | Treat Defender for SQL as a **threat-protection service**, not a substitute for engine telemetry or a blanket performance advisor. | [Microsoft Defender for SQL](https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-sql-introduction) |
+| AI-proposed performance fixes | Engine evidence, business invariants and workload impact determine whether a change is acceptable. A plan or missing-index suggestion is not proof of a safe fix. | [Query Store monitoring](https://learn.microsoft.com/en-us/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store?view=sql-server-ver17) |
+
+**Legacy source-text reading rule.** Wherever a preserved original story, example, or chapter conflicts with this verified register, **this register and the current official source take precedence**. Unverified incident stories, sample dollar amounts, laboratory timings and claims about named people are teaching vignettes—not asserted independently verified outcomes.
+
+## Mandatory training-environment safeguards
+
+1. Run all mutation examples in disposable Developer or other explicitly licensed test environments. Never run them on shared databases, including production `tempdb`.
+2. Treat `DROP`, `TRUNCATE`, `DELETE`, `UPDATE`, `ALTER DATABASE`, `DBCC FREEPROCCACHE`, `KILL`, permission changes and cloud scale commands as **change-controlled**, even when presented in a lab.
+3. Do **not** paste passwords, connection strings, proprietary schemas, raw production query text, deadlock XML containing user values, or client records into Copilot without data classification, authorization, and minimization.
+4. Prefer SQL-backed least-privilege identities, not a model classification of read-only intent. Review tool invocation and connection target before any automation.
+5. The illustrative editor prompt patterns `@workspace`, `#file`, and agent names vary by host/version. Test current behavior in the chosen editor, rather than relying on literal syntax from an older screenshot.
+6. For U.S. and European compliance, have counsel/security map **actual** contractual controls to HIPAA/GDPR/SOX/SOC 2 obligations. This book does not itself certify compliance.
+
+## Code validation report and execution gates
+
+A reproducible static scan of the SQL/PowerShell blocks, fenced-code integrity, front matter, chapters, restored Days 28–30, and navigation was performed as part of the source build. Its results are summarized in Appendix F. A conversion smoke test is also run with Pandoc when available. **No live SQL Server 2025, GitHub Copilot account, Azure subscription, or PowerShell runtime was available for executing the manuscript's database and cloud scripts.** Accordingly, SQL Server execution tests are **NOT EXECUTED** and the author/QA team must complete the test matrix in Appendix F before distributing this as a fully validated technical reference.
 
 # PART I: The 2025 AI & Data Architecture Reality
 
@@ -261,7 +320,7 @@ But we don't just use it blindly. We use it strategically.
 *   We use **Copilot Chat** with `@workspace` to explain a 2,000-line legacy stored procedure.
 *   We use **Inline Completions** to write the boilerplate for a new `dbatools` PowerShell script.
 *   We use **Copilot Workspace** to refactor a cursor-based loop into a set-based CTE.
-*   We use **Enterprise Knowledge Bases** to ensure the AI generates code that adheres to our specific company naming conventions and security policies.
+*   We use **approved repository context and retrieved internal documentation** to ensure the AI generates code that adheres to our specific company naming conventions and security policies.
 
 *Rule of thumb:* If it takes more than 10 seconds to type it out manually, and it’s a standard pattern, let the AI generate it. Save your brainpower for the architecture.
 
@@ -327,7 +386,7 @@ Grab your coffee. Let’s build your new command center.
 To understand the Enterprise workbench, you need to understand that "Copilot" is no longer a single feature. It is a spectrum of autonomy. Think of it like hiring a team. You have the guy who finishes your sentences, the consultant you can argue with, and the autonomous worker who just gets the job done while you sleep.
 
 ### 1. Copilot Inline (The Sentence Finisher)
-This is the classic experience. You are typing in SSMS or Azure Data Studio, and gray ghost text appears. It’s fantastic for boilerplate: writing `TRY/CATCH` blocks, generating `INSERT` statements for temp tables, or finishing a `WHERE` clause.
+This is the classic experience. You are typing in SSMS or Visual Studio Code with MSSQL extension, and gray ghost text appears. It’s fantastic for boilerplate: writing `TRY/CATCH` blocks, generating `INSERT` statements for temp tables, or finishing a `WHERE` clause.
 * **The DBA Use Case:** You type `-- Check for databases with auto-shrink enabled` and hit Enter. Copilot instantly writes the `sys.databases` query. It’s muscle memory. It’s fast. But it requires you to be in the driver's seat.
 
 ### 2. Copilot Chat (The Sounding Board)
@@ -343,7 +402,7 @@ This is the 2025 game-changer. This is where we transition from "AI Assistant" t
 
 ---
 
-## 2.2 Enterprise Knowledge Bases: Indexing Internal Wikis, Confluence, and DBA Runbooks
+## 2.2 Repository Context, Approved Documentation, and Retrieval for DBA Runbooks
 
 Here is a universal truth in IT: **Your company already has the answers, but they are buried in a 600-page Confluence page titled "DBA Standards v4 (FINAL_FINAL_v2)" that hasn't been updated since 2019.**
 
@@ -398,24 +457,25 @@ We stopped the Shadow IT problem not by writing a 50-page policy document, but b
 
 ---
 
-## 2.4 IDE Integration: Copilot in SSMS, Azure Data Studio, and VS Code
+## 2.4 The Supported 2026 Workbench: SSMS 22 and VS Code
 
-The AI is only as good as the environment it lives in. As a SQL Server professional, you likely have a favorite IDE. Let’s look at how Copilot integrates into the "Big Three" and how to choose your weapon.
+In this edition there are **two supported mainstream workflows** for the exercises. Choose the one that fits the task and enterprise policy rather than assuming features carry over between editors.
 
-### 1. SQL Server Management Studio (SSMS)
-* **The Vibe:** The old reliable. It’s clunky, it’s Windows-only, and we all complain about it, but we can't quit it.
-* **The Copilot Experience:** Microsoft officially brought Copilot to SSMS (starting in SSMS 20). It lives in a dedicated sidebar.
-* **The DBA Reality:** This is crucial for legacy DBAs who refuse to leave SSMS. You can highlight a messy query, click the Copilot icon, and ask it to refactor it *without ever leaving the SSMS window*. You don't have to copy-paste code into a browser (which is a massive security risk).
+### 1. GitHub Copilot in SQL Server Management Studio 22+
 
-### 2. Azure Data Studio (ADS)
-* **The Vibe:** The modern, cross-platform bridge. It’s built on the same engine as VS Code but tailored for data.
-* **The Copilot Experience:** ADS has native, deep integration with GitHub Copilot. It supports Inline, Chat, and crucially, **Notebooks**.
-* **The DBA Reality:** This is my daily driver for hybrid work. If I am managing on-prem SQL Server 2025 via Azure Arc, ADS is where I live. I can write a Markdown explanation of a performance issue, embed the T-SQL query, use Copilot to optimize the query, and run it against the Azure Arc-enabled server all in the same Notebook.
+**Verified setup (Microsoft Learn):** Install or upgrade to SSMS 22 or later; in Visual Studio Installer select the **AI Assistance** workload; sign in using a GitHub account with Copilot access; connect to an approved sandbox database; open the Copilot Chat pane from the badge. Microsoft documents T-SQL code completion, chat, and database-context assistance. The **database instructions** feature in extended properties requires SSMS **22.3 or later**. Copilot's read-only classifier is not a privilege boundary: **SQL Server permissions are**.
 
-### 3. Visual Studio Code (VS Code)
-* **The Vibe:** The polyglot powerhouse. It’s not just for SQL; it’s for everything.
-* **The Copilot Experience:** This is where Copilot is most powerful. You get the full suite: Inline, Chat, Workspace, and the Coding Agent.
-* **The DBA Reality:** When I am writing complex PowerShell scripts using `dbatools`, building CI/CD pipelines in YAML, or writing infrastructure-as-code (Bicep/Terraform) for Azure SQL, I am in VS Code.
+**DBA workflow:** Ask for a draft query; independently inspect and authorize generated commands, test the SQL, compare Query Store and actual execution-plan evidence, then retain the reviewed script in Git. Never assume Copilot cannot issue a state-changing operation solely because it is in Ask mode.
+
+### 2. Visual Studio Code + MSSQL extension + organization-approved GitHub Copilot
+
+Choose this environment for Git repositories, SQL database projects, refactoring, multi-file review, PowerShell/dbatools scripting, GitHub Actions, and clearly approved agent workflows. Install the MSSQL extension and current Copilot integration according to vendor instructions. Model availability, slash commands, workspace context, code actions and agent entitlements **change**; verify the current build and company policies before teaching specific shortcuts.
+
+### 3. Azure Data Studio — retired
+
+**Do not install Azure Data Studio for a new 2026 course.** Microsoft retired it on **February 28, 2026**; it no longer receives support and security updates. Source stories referring to ADS elsewhere in this book describe historical workflows. For new work, migrate the `.sql` scripts and notebooks to supported tooling where appropriate; SSMS remains suitable for full DBA administration.
+
+**Official sources:** [Microsoft SSMS Copilot setup](https://learn.microsoft.com/en-us/ssms/github-copilot/get-started), [install AI Assistance](https://learn.microsoft.com/en-us/ssms/github-copilot/installation-state), [ADS retirement](https://learn.microsoft.com/en-us/azure-data-studio/whats-happening-azure-data-studio).
 
 ---
 
@@ -758,7 +818,7 @@ Traditionally, you would start injecting `PRINT` statements, or stepping through
 
 In 2025, we don't do that anymore. We use Copilot to inject intelligent breadcrumbs.
 
-When faced with a massive, failing black-box procedure, I open it in Azure Data Studio, highlight the entire thing, and open Copilot Chat.
+When faced with a massive, failing black-box procedure, I open it in Visual Studio Code with MSSQL extension, highlight the entire thing, and open Copilot Chat.
 
 ```text
 This stored procedure is throwing an arithmetic overflow error, but it only happens when the @BatchID parameter is greater than 5000.
@@ -782,7 +842,7 @@ Boom. You found it. Line 1,842. The `@RunningTotal` was declared as an `INT`, an
 
 ### Using Copilot to Explain State Changes
 
-If you are using VS Code or Azure Data Studio's integrated debugger, Copilot can also help you understand *why* a variable changed. You can pause the debugger, highlight a complex expression, and ask Copilot Chat: *"Explain how the value of @Result is calculated on this specific line, given the current values of the input parameters."* It acts as a real-time translator for complex, nested T-SQL logic.
+If you are using VS Code or Visual Studio Code with MSSQL extension's integrated debugger, Copilot can also help you understand *why* a variable changed. You can pause the debugger, highlight a complex expression, and ask Copilot Chat: *"Explain how the value of @Result is calculated on this specific line, given the current values of the input parameters."* It acts as a real-time translator for complex, nested T-SQL logic.
 
 ---
 
@@ -879,7 +939,7 @@ This is where Copilot transitions from a code generator to a **Diagnostic Triage
 
 I was mentoring a DBA named David in Sydney. David was brilliant at writing complex T-SQL, but when production melted down, he would run 20 different diagnostic scripts, get 20 different result sets, and freeze. He was suffering from analysis paralysis.
 
-I told him to stop running scripts and start prompting. We opened Copilot Chat in Azure Data Studio, and I taught him the **Structured Triage Prompt**:
+I told him to stop running scripts and start prompting. We opened Copilot Chat in Visual Studio Code with MSSQL extension, and I taught him the **Structured Triage Prompt**:
 
 ```text
 Act as a Principal SQL Server DBA. The production server is experiencing severe latency.
@@ -1263,7 +1323,7 @@ Most DBAs export it as an `.xdl` file, open it in SSMS, and look at the graphica
 
 I was on a bridge call with a retail client in London. Their checkout system was deadlocking every 20 minutes. The XML graph was massive because it involved four different tables and three different stored procedures. The developers were panicking.
 
-I exported the XML, copied the raw text, and pasted it directly into Copilot Chat in Azure Data Studio.
+I exported the XML, copied the raw text, and pasted it directly into Copilot Chat in Visual Studio Code with MSSQL extension.
 
 ```text
 I am pasting the raw XML deadlock graph from SQL Server.
@@ -1576,7 +1636,7 @@ I opened VS Code, created a new file called `Invoke-AutomatedRestoreValidation.p
 
 ```text
 Act as a Principal SQL Server Automation Engineer.
-Write a production-ready PowerShell script using the 'dbatools' module to automate backup validation.
+Write a production-oriented PowerShell draft requiring review and tests using the 'dbatools' module to automate backup validation.
 The script must:
 1. Accept parameters for the Source SQL Instance, the Target (validation) SQL Instance, and the Database Name.
 2. Find the latest full and log backups for the database on the Source.
@@ -1697,21 +1757,24 @@ Rewrite this log to replace any real IP addresses with 10.0.0.x, replace any rea
 Do not change the technical structure of the error or the wait types.
 ```
 
-Copilot will instantly scrub the log, making it safe to analyze.
+**Correction:** Copilot is not a guaranteed redaction service. Redact and classify the log with approved tools *before* any prompt is sent.
 
 > **🧠 Field Note: Treat the Prompt Box Like a Public Billboard**
 > Assume that everything you type into the AI chat will eventually be published on the internet. If you wouldn't paste it into a public StackOverflow question, do not paste it into Copilot.
 
 ---
 
-## 10.3 Configuring `.copilotignore`, Entra ID, and Telemetry Guardrails
+## 10.3 Configuring Copilot Content Exclusions, Identity, and Telemetry Guardrails
 
-We touched on `.copilotignore` in Chapter 2, but in an enterprise context, it is not just a suggestion; it is a critical security control. Combined with Microsoft Entra ID (formerly Azure AD) and network policies, you can build an impenetrable perimeter.
+> **2026 correction — security-critical:** GitHub Copilot does not provide a universal `.copilotignore`-file security boundary. Configure supported exclusions through GitHub administrative settings and understand that **Edit/Agent mode and cloud-agent behavior may not honor them**. The source examples below show *patterns to consider for a broader secrets/DLP design*, not a verified way to prevent context access. See the verified product register above.
+
+
+We touched on GitHub Copilot repository/organization **content-exclusion settings** in Chapter 2, but in an enterprise context, it is not just a suggestion; it is a critical security control. Combined with Microsoft Entra ID (formerly Azure AD) and network policies, you can build a layered but fallible security posture.
 
 ### The Defense-in-Depth Stack
 
-1.  **Layer 1: The `.copilotignore` File:**
-    This prevents the IDE from even *reading* sensitive files into the context window.
+1.  **Layer 1: The GitHub Copilot repository/organization **content-exclusion settings** File:**
+    GitHub-administered exclusions can limit content access in supported Copilot features, but **cannot guarantee** that an agent or an editor never sees the files; use access controls, secret isolation and DLP.
     ```text
     # .copilotignore for Enterprise DBAs
     *.publishsettings
@@ -1727,7 +1790,7 @@ We touched on `.copilotignore` in Chapter 2, but in an enterprise context, it is
     Your corporate network proxy should be configured to inspect outbound traffic to `api.github.com`. If a DBA tries to paste a regex pattern matching a credit card number into the prompt, the corporate DLP solution should intercept and block the request before it leaves the network.
 
 > **🧠 Field Note: The "Defense in Depth" Rule**
-> Never rely on a single security control. `.copilotignore` protects the IDE context. Entra ID protects the identity. DLP protects the network. Layer them.
+> Never rely on a single security control. GitHub Copilot repository/organization **content-exclusion settings** protects the IDE context. Entra ID protects the identity. DLP protects the network. Layer them.
 
 ---
 
@@ -1888,7 +1951,7 @@ Security and governance are not roadblocks to AI adoption; they are the foundati
 
 1.  **Respect Data Residency:** Use GitHub Copilot Enterprise to ensure code is not retained for training, and configure geo-boundaries for GDPR compliance.
 2.  **Sanitize Everything:** Treat the prompt box like a public billboard. Never paste PII, credentials, or raw production logs. Use AI to help you sanitize data before analyzing it.
-3.  **Layer Your Defenses:** Combine `.copilotignore`, Entra ID Conditional Access, and network DLP to create an impenetrable security perimeter.
+3.  **Layer Your Defenses:** Combine GitHub Copilot repository/organization **content-exclusion settings**, Entra ID Conditional Access, and network DLP to create a layered but fallible security posture.
 4.  **Use Ledger for AI Audits:** Leverage SQL Server Ledger to create tamper-evident, cryptographically secure audit trails for every action an AI Agent takes.
 5.  **Enforce Least Privilege:** Never give an AI Agent `sysadmin`. Scope its permissions strictly to the task at hand.
 6.  **Build HAMS:** Use Hierarchical and Auditable Multi-Agent Systems. Let the Writer Agent build, and let the Auditor Agent police. You just approve the final result.
@@ -2144,7 +2207,7 @@ The Hybrid Cloud DBA has abandoned the "server hugger" mentality. You don't care
 
 This path is for the visionaries. If you care about the big picture, data governance, cost optimization, and aligning technology with business goals, this is your lane.
 
-The Enterprise Data Architect doesn't spend their day looking at execution plans. They spend their day looking at data flows, cost forecasts, and security boundaries. They use AI to simulate workloads, predict storage growth, and design data meshes. They are the ones who tell the CIO, "If we migrate this workload to Azure SQL and use IQP v4, we will save $2 million a year in compute costs while improving SLA compliance."
+The Enterprise Data Architect doesn't spend their day looking at execution plans. They spend their day looking at data flows, cost forecasts, and security boundaries. They use AI to simulate workloads, predict storage growth, and design data meshes. They are the ones who tell the CIO, "If we migrate this workload to Azure SQL and use the relevant documented IQP features, we will save $2 million a year in compute costs while improving SLA compliance."
 
 **The Career Trajectory:** You transition from a "Technical Expert" to a "Business Leader." You become the bridge between the IT department and the boardroom.
 
@@ -2180,7 +2243,7 @@ Here is your 90-day roadmap to transform from a traditional DBA/Developer into a
 
 **The Goal:** Get the tools set up, secure the perimeter, and build basic muscle memory without breaking anything.
 
-*   **Week 1: The Secure Setup.** Work with IT to provision GitHub Copilot Enterprise. Configure your Entra ID Conditional Access policies. Set up your `.copilotignore` file to ensure no secrets or PII can ever be read by the IDE.
+*   **Week 1: The Secure Setup.** Work with IT to provision GitHub Copilot Enterprise. Configure your Entra ID Conditional Access policies. Set up your GitHub Copilot repository/organization **content-exclusion settings** file to ensure no secrets or PII can ever be read by the IDE.
 *   **Week 2: The Knowledge Base.** Gather your team’s DBA standards, naming conventions, and runbooks. Index them into the Copilot Enterprise Knowledge Base. Test it by asking Copilot to write a script that follows your specific internal rules.
 *   **Week 3: Basic Augmentation.** Start using Copilot Inline for boilerplate (TRY/CATCH blocks, PowerShell loops). Use Copilot Chat to explain complex legacy code.
 *   **Week 4: The "No-Blind-Trust" Rule.** Establish a personal rule: *I will not execute a single line of AI-generated code in production without reviewing it and checking the execution plan.*
@@ -2192,7 +2255,7 @@ Here is your 90-day roadmap to transform from a traditional DBA/Developer into a
 **The Goal:** Move from "accepting AI output" to "ruthlessly validating AI output." This is where you separate yourself from the amateurs.
 
 *   **Week 5: Execution Plan Mastery.** Feed raw Execution Plan XMLs into Copilot Chat. Learn to ask it to identify Non-SARGable predicates and implicit conversions. Compare its findings with your own manual analysis.
-*   **Week 6: IQP v4 Awareness.** Start learning how SQL Server 2025’s Intelligent Query Processing interacts with AI suggestions. Learn when to reject an AI-suggested index because the engine's PSP optimization already handles it.
+*   **Week 6: the relevant documented IQP features Awareness.** Start learning how SQL Server 2025’s Intelligent Query Processing interacts with AI suggestions. Learn when to reject an AI-suggested index because the engine's PSP optimization already handles it.
 *   **Week 7: Query Store Telemetry.** Use Copilot to write complex Query Store regression scripts. Validate every AI-tuned query against historical baselines. Prove the performance gain with hard data.
 *   **Week 8: The "Write-Tax" Calculation.** Start using `sys.dm_db_index_operational_stats` to evaluate the DML overhead of every AI-suggested index.
 
@@ -2599,7 +2662,7 @@ AI will happily concatenate strings to build dynamic SQL. This is how “Little 
 
 - Never allow `EXEC(@SQL)` with raw input. Force `sp_executesql` with proper parameters.
 - Scan every generated script for secrets, connection strings, and unmasked credentials.
-- Use a strict `.copilotignore` (or equivalent) so your IDE doesn’t accidentally beam production connection strings and backup files to the mothership.
+- Use a strict GitHub Copilot repository/organization **content-exclusion settings** (or equivalent) so your IDE doesn’t accidentally beam production connection strings and backup files to the mothership.
 - Treat every AI-generated dynamic SQL statement as guilty until proven parameterized.
 
 I once saw a developer paste an AI-generated migration script that contained a clear-text SA password in a comment “for convenience.” The security team’s reaction was… educational.
@@ -2695,6 +2758,9 @@ Treat these examples the same way you treat any other AI-generated code: run the
 
 # PART VII: The 30-Day Hands-On Training Workbook
 
+> **2026 edition classroom convention:** Where preserved source sessions still mention Azure Data Studio, SSMS 19/20, generic Copilot workspace tokens, or a standalone `.copilotignore` file, follow the verified product register and the modern Day 1 setup instead. Older walkthroughs are training context, not installation instructions or assurances of security.
+
+
 The workbook translates the core ideas into a progressive practice plan. Use a sandbox, capture before-and-after measurements, and maintain a lab journal. Do not use production credentials or unmasked production data in prompts.
 
 ## Day 1: Setting Up the AI Workbench
@@ -2702,7 +2768,7 @@ The workbook translates the core ideas into a progressive practice plan. Use a s
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
 **Instructor Profile:** Senior SQL Server DBA with expertise in Microsoft AI integrations, GitHub Copilot, and modern database tooling.
 **Audience:** Experienced SQL Server DBAs (US & Europe)
-**Prerequisites:** Intermediate-to-Advanced SQL Server knowledge, basic familiarity with VS Code or Azure Data Studio
+**Prerequisites:** Intermediate-to-Advanced SQL Server knowledge, basic familiarity with VS Code or Visual Studio Code with MSSQL extension
 **Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
 
 ---
@@ -2714,8 +2780,8 @@ The workbook translates the core ideas into a progressive practice plan. Use a s
 By the end of this module, you will be able to:
 
 1. Articulate how Large Language Models (LLMs) interact with database IDEs through GitHub Copilot and Copilot Chat.
-2. Configure a secure, enterprise-ready AI workbench in SSMS 22 / Azure Data Studio (latest) or VS Code.
-3. Implement telemetry guardrails (`.copilotignore`) to protect sensitive connection strings and credentials—critical for GDPR (EU) and SOC2/HIPAA/SOX (US) compliance.
+2. Configure a secure, enterprise-ready AI workbench in SSMS 22 or VS Code with the MSSQL extension or VS Code.
+3. Implement telemetry guardrails (GitHub Copilot repository/organization **content-exclusion settings**) to protect sensitive connection strings and credentials—critical for GDPR (EU) and SOC2/HIPAA/SOX (US) compliance.
 4. Leverage inline completions and workspace context variables (`#file`, `@workspace`) to generate contextually accurate T-SQL.
 5. Validate your setup by generating a production-grade T-SQL query using only a natural language comment prompt.
 
@@ -2727,19 +2793,19 @@ Before beginning this lab, ensure you have the following:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or Visual Studio Code (v1.85+) |
 | **GitHub Account** | A GitHub account with an active Copilot subscription (Individual, Business, or Enterprise) |
 | **SQL Server Instance** | Access to a SQL Server instance (2016+) for validation. A local Developer Edition or an Azure SQL Database is sufficient. |
 | **Network** | Outbound HTTPS access to `api.github.com` and `copilot-proxy.githubusercontent.com` (confirm with your IT/Security team if behind a corporate proxy) |
 | **OS** | Windows 10/11, macOS 12+, or Ubuntu 20.04+ |
 
-> **🇪🇺 European Compliance Note (GDPR):** If your organization operates under GDPR, confirm with your Data Protection Officer (DPO) that GitHub Copilot's data handling policies align with your internal data governance framework. GitHub Copilot for Business and Enterprise tiers offer enhanced data retention controls where code snippets are not retained or used for model training.
+> **🇪🇺 European Compliance Note (GDPR):** If your organization operates under GDPR, confirm with your Data Protection Officer (DPO) that GitHub Copilot's data handling policies align with your internal data governance framework. Review the current GitHub Copilot Business/Enterprise data-use, prompt-retention and training commitments against the executed agreement.
 >
-> **🇺🇸 US Compliance Note (SOC2/HIPAA/SOX):** For organizations under SOC2, HIPAA, or SOX, GitHub Copilot Enterprise provides IP indemnification, audit logs, and strict privacy controls. Ensure your procurement team has selected the appropriate tier.
+> **🇺🇸 US Compliance Note (SOC2/HIPAA/SOX):** For organizations under SOC2, HIPAA, or SOX, Copilot security, audit, intellectual-property, data use and training terms vary by plan and contract. Have procurement/security confirm them in writing before use with regulated workloads.
 
 ---
 
-## 📖 Section 1: Theory – How AI Meets the Database IDE
+## Section 1: Theory – How AI Meets the Database IDE
 
 ### 1.1 The Architecture: LLMs, Copilot, and Your IDE
 
@@ -2801,13 +2867,13 @@ If you paste a massive DDL script with thousands of tables into a single file an
 | **Trigger** | Automatic as you type | Manual (`Ctrl+I` or Chat panel) | Manual (SSMS sidebar) |
 | **Context Window** | ~2K–8K tokens | Up to 128K tokens | Varies by version |
 | **Best For** | Rapidly writing boilerplate `JOIN` clauses or `TRY...CATCH` blocks | Explaining undocumented legacy procedures, Q&A | T-SQL generation within the classic SSMS workflow |
-| **IDE** | VS Code, Azure Data Studio | VS Code, Azure Data Studio | SQL Server Management Studio 20+ |
+| **IDE** | VS Code, Visual Studio Code with MSSQL extension | VS Code, Visual Studio Code with MSSQL extension | SQL Server Management Studio 22+ |
 
-**Professional Recommendation:** For this training series, we will use **Azure Data Studio** as our primary IDE. DBAs are increasingly transitioning to ADS/VS Code for AI-assisted script authoring while retaining SSMS for legacy administrative dialogues.
+**Professional Recommendation:** For this training series, we will use **VS Code with the MSSQL extension** as our primary code-focused IDE. DBAs are increasingly transitioning to ADS/VS Code for AI-assisted script authoring while retaining SSMS for legacy administrative dialogues.
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Workspace Configuration & Context Variables
+## Section 2: Copilot Focus – Workspace Configuration & Context Variables
 
 ### 2.1 Inline Completions
 
@@ -2836,103 +2902,46 @@ Context variables allow you to explicitly direct Copilot's attention, shifting i
 | **`@workspace`** | `@workspace` | Commands Copilot to index and search all open files. *"@workspace How is the User table referenced across all scripts?"* |
 | **`#selection`** | Highlight code, then ask | Analyze only the highlighted block. *"Explain why this query is non-SARGable."* |
 
-### 2.3 The `.copilotignore` File – Your Security Perimeter
+### 2.3 Protecting the Context Boundary: GitHub Admin Settings and Database Permissions
 
-This file tells Copilot which files and directories to **exclude from AI telemetry**. Think of it as the `.gitignore` for AI. DBAs frequently handle scripts containing sensitive connection strings, legacy passwords, or proprietary schema configurations. We must exclude these from ever traversing the network.
+For Business/Enterprise organization-managed accounts, configure supported Copilot content-exclusion settings at the repository, organization or enterprise level and test the actual behavior. **A local `.copilotignore` file is not a documented universal Copilot control.** Edit/Agent and cloud-agent workflows have exceptions, so **file permissions, secrets management, code-review rules and DLP** are also required. Do not store credentials in source-control workspaces in the first place.
+
+> **Pause & Inspect:** Can the agent read a sensitive path despite exclusions? Does it run with a SQL login having unnecessary rights? If either answer is yes, the proposed setup fails the course security gate.
 
 ---
 
-## 🔬 Section 3: LAB 1 – Setting Up Your AI Workbench
+## Section 3: LAB 1 – Setting Up Your AI Workbench
 
 ### Lab Overview
 
 | Item | Detail |
 |---|---|
-| **Goal** | Install GitHub Copilot, implement security guardrails via `.copilotignore`, and validate inline T-SQL generation. |
+| **Goal** | Install GitHub Copilot, implement security guardrails via GitHub Copilot repository/organization **content-exclusion settings**, and validate inline T-SQL generation. |
 | **Time** | 90 minutes |
 | **Deliverable** | A working AI-augmented IDE that safely generates T-SQL from natural language prompts. |
 
 ---
 
-### Step 1: Install Azure Data Studio and GitHub Copilot Extension
+### Step 1: Install the supported editor and Copilot
 
-1. Download and install **Azure Data Studio**.
-2. Navigate to the **Extensions** panel (`Ctrl+Shift+X`).
-3. Search for and install both **GitHub Copilot** and **GitHub Copilot Chat**.
-4. Authenticate by clicking the sign-in prompt in the bottom right corner to authorize your GitHub account.
+**Option A (SSMS):** Install **SSMS 22+** through Microsoft's documented installer, enable the **AI Assistance** workload, and sign into GitHub Copilot. Open a new query window connected to an approved **lab database**. Confirm the Copilot Chat pane appears; follow the official setup page linked above.
 
----
+**Option B (VS Code):** Install a current supported Visual Studio Code release, the **MSSQL extension**, GitHub Copilot as approved by your organization, and SQL Server connectivity. Authenticate; validate the exact workspace/agent capabilities that your assigned Copilot plan exposes.
 
-### Step 2: Connect to Your SQL Server Instance
+### Step 2: Establish a least-privilege database connection
 
-1. In Azure Data Studio, click **"New Connection"**.
-2. Enter your connection details (`localhost` or server name).
-3. Click **Connect** and verify the server appears in the **Connections** panel.
+1. Confirm the server name, instance, database and login explicitly using the connection UI.
+2. Execute a **read-only** environment fingerprint such as `SELECT @@SERVERNAME AS InstanceName, DB_NAME() AS DatabaseName;`.
+3. Confirm the login cannot write to production or sensitive tables. Do not give any AI-based tool a broad `sysadmin` credential for a lab.
 
----
+### Step 3: Configure and test supported content exclusions
 
-### Step 3: Create the `.copilotignore` File
+1. Create a **private test repository** containing only synthetic schema DDL, a harmless stored procedure and a public sample README.
+2. Have your GitHub admin create **repository/organization/enterprise content-exclusion entries** for sensitive paths following [official GitHub instructions](https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot). Avoid assuming a local `.copilotignore` file is recognized.
+3. Verify exclusion behavior in your **actual supported Copilot feature and editor** and document any exceptions. GitHub states that excluded content can still be exposed to certain agent modes; least privilege and secret separation are the primary safeguards.
+4. Demonstrate a harmless test prompt about synthetic schema. If any real credential, production endpoint or record appears in context, stop and notify the designated security owner.
 
-This is your security perimeter. Create this file at the root of your workspace folder to ensure sensitive configuration files and connection strings with explicit passwords are excluded.
-
-1. Go to **File → Open Folder** and select your `SQL-DBA-Workspace` directory.
-2. Create a new file named `.copilotignore`.
-3. Paste the following exact content (which includes critical legacy script exclusions):
-
-```text
-# ============================================
-# .copilotignore – AI Telemetry Exclusion File
-# Purpose: Prevent sensitive DBA configuration
-# files from being included in Copilot context
-# ============================================
-
-# Connection configuration files (may contain credentials)
-*.json
-!package.json
-*connection*.config
-
-# Environment files with secrets
-.env
-.env.*
-*.env
-
-# Legacy scripts with hardcoded credentials
-/legacy_migrations/
-*pwd*.sql
-*password*.sql
-
-# PowerShell credential files
-*.xml
-*.cred
-*.pfx
-*.p12
-
-# Redgate / SQL Compare / SQL Prompt config
-*.rgsettings
-*.sqlprompt
-
-# SSMS connection export files
-*.ssms
-*.regsrvr
-
-# Any file explicitly marked as sensitive
-**/sensitive/
-**/credentials/
-**/secrets/
-
-# Backup and log files (may contain data samples)
-*.bak
-*.trn
-*.log
-*.csv
-*.xlsx
-
-# Git internals
-.git/
-```
-4. Save the file. GitHub Copilot will immediately cease providing completions or reading context from these matched files.
-
----
+**Field note:** A model's promise not to read a file does not enforce a boundary. Database permissions and approved enterprise policy do.
 
 ### Step 4: Configure Copilot Settings for SQL/T-SQL
 
@@ -2945,7 +2954,7 @@ This is your security perimeter. Create this file at the root of your workspace 
 
 ### Step 5: Validate Inline Completion – Your First AI-Generated T-SQL
 
-1. Create a **new SQL file** in Azure Data Studio and set the language mode to **SQL**.
+1. Create a **new SQL file** in Visual Studio Code with MSSQL extension and set the language mode to **SQL**.
 2. Ensure you are connected to your instance.
 3. Type the following prompt comment exactly as written, press `Enter`, and wait 1-2 seconds:
 
@@ -2982,7 +2991,7 @@ This is your security perimeter. Create this file at the root of your workspace 
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls and Troubleshooting
+## Section 4: Common Pitfalls and Troubleshooting
 
 | Issue | Cause | Resolution |
 |---|---|---|
@@ -2990,16 +2999,16 @@ This is your security perimeter. Create this file at the root of your workspace 
 | "GitHub Copilot could not connect" | Corporate proxy blocking outbound HTTPS | Work with IT to whitelist `api.github.com` and `*.githubusercontent.com`. |
 | Suggestions are generic, not schema-aware | No context provided | Use `#file` and `@workspace` to provide schema context. |
 | Copilot suggests deprecated syntax | LLM trained on older patterns | Add a comment at the top: `-- Target: SQL Server 2025 (Compatibility Level 170). Use modern data types only.` |
-| `.copilotignore` not being respected | File in wrong location/syntax error | Ensure it is at the workspace root and formatting matches standard `.gitignore` rules. |
+| GitHub Copilot repository/organization **content-exclusion settings** not being respected | File in wrong location/syntax error | Do not rely on a local ignore file. Use the GitHub-administered exclusion interface, confirm supported hosts and test the policy. |
 
 ---
 
-## ✅ Section 5: Day 1 Checklist
+## Section 5: Day 1 Checklist
 
-- [ ] Azure Data Studio (or VS Code) installed with GitHub Copilot/Chat extensions
+- [ ] Visual Studio Code with MSSQL extension (or VS Code) installed with GitHub Copilot/Chat extensions
 - [ ] Successfully authenticated to GitHub
 - [ ] Connected to a SQL Server instance from the IDE
-- [ ] Created and populated `.copilotignore` with security exclusions (including legacy credential patterns)
+- [ ] Created and populated GitHub Copilot repository/organization **content-exclusion settings** with security exclusions (including legacy credential patterns)
 - [ ] Verified that sensitive files are excluded from Copilot context
 - [ ] Configured Copilot settings to enable inline suggestions for SQL
 - [ ] Successfully generated a T-SQL query from a natural language comment using inline completion
@@ -3009,7 +3018,7 @@ This is your security perimeter. Create this file at the root of your workspace 
 
 ---
 
-## 🔮 What's Next: Day 2 Preview
+## What's Next: Day 2 Preview
 
 In **Day 2: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning**, you will:
 - Capture a live execution plan XML from a deliberately slow query
@@ -3046,7 +3055,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – The Need for Guardrails
+## Section 1: Theory – The Need for Guardrails
 
 ### 1.1 The "Generic Code" Problem
 
@@ -3077,11 +3086,11 @@ A good AI rule must be explicit and deterministic. AI struggles with vague adjec
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Reusable Prompt Templates
+## Section 2: Copilot Focus – Reusable Prompt Templates
 
 ### 2.1 Centralizing Guidelines via Workspace Files
 
-While Copilot Chat (in VS Code / Azure Data Studio) allows you to set custom instructions in the global settings, DBAs often work across multiple client environments or projects, each with different standards.
+While Copilot Chat (in VS Code / Visual Studio Code with MSSQL extension) allows you to set custom instructions in the global settings, DBAs often work across multiple client environments or projects, each with different standards.
 
 The most scalable method is to keep a `DBA_Rules.md` (or `.github/copilot-instructions.md`) file directly in the workspace repository.
 
@@ -3101,7 +3110,7 @@ This reinforces the model's attention on the rules document.
 
 ---
 
-## 🔬 Section 3: LAB 2 – Enforcing Enterprise Standards
+## Section 3: LAB 2 – Enforcing Enterprise Standards
 
 ### Lab Overview
 
@@ -3115,7 +3124,7 @@ This reinforces the model's attention on the rules document.
 
 ### Step 1: Create the Guardrail Document
 
-1. Open your `SQL-DBA-Workspace` in Azure Data Studio (or VS Code).
+1. Open your `SQL-DBA-Workspace` in Visual Studio Code with MSSQL extension (or VS Code).
 2. At the root of the workspace, create a new file named `DBA_Rules.md`.
 3. Paste the following enterprise standards into the file and save it:
 
@@ -3207,7 +3216,7 @@ Let's test the AI's ability to maintain context and apply rules to modifications
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls and Troubleshooting
+## Section 4: Common Pitfalls and Troubleshooting
 
 | Issue | Cause | Resolution |
  | ----- | ----- | ----- |
@@ -3217,7 +3226,7 @@ Let's test the AI's ability to maintain context and apply rules to modifications
 
 ---
 
-## ✅ Section 5: Day 2 Checklist
+## Section 5: Day 2 Checklist
 
 - [ ] Created the `DBA_Rules.md` file in the workspace root.
 - [ ] Defined explicit rules for schema prefixes, naming conventions, and data types.
@@ -3228,7 +3237,7 @@ Let's test the AI's ability to maintain context and apply rules to modifications
 
 ---
 
-## 🔮 What's Next: Day 3 Preview
+## What's Next: Day 3 Preview
 
 In **Day 3: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning**, we will shift from code generation to performance optimization. You will learn how to:
 * Capture a live execution plan XML from a deliberately slow query.
@@ -3256,7 +3265,7 @@ By the end of this module, you will be able to:
 4. Utilize context files (`schema_context.sql`) to dramatically improve the accuracy and performance of AI-generated queries.
 5. Leverage Copilot Chat to write complex aggregations against your specific business architecture.
 
-## 📖 Section 1: Theory – The "Blind AI" Problem and RAG
+## Section 1: Theory – The "Blind AI" Problem and RAG
 
 ### 1.1 The "Blind AI" Problem
 
@@ -3279,7 +3288,7 @@ When practicing RAG, security is the absolute highest priority.
 
 **Golden Rule:** We only ever feed *schema definitions* (DDL) to the AI, never the actual data. This ensures compliance with GDPR (Europe) and SOC2/HIPAA (US).
 
-## 🎯 Section 2: Copilot Focus – Context Injection
+## Section 2: Copilot Focus – Context Injection
 
 ### 2.1 Preparing the Context File
 
@@ -3294,7 +3303,7 @@ We use the `#file` variable in Copilot Chat to inject our prepared schema.
 * **The Setup:** Save the extracted DDL into a file named `schema_context.sql`.
 * **The Injection:** Ask Copilot Chat to reference that file when generating your query. Because the LLM can now "see" the exact table structures, keys, and relationships, it will generate a query that executes flawlessly on the first try.
 
-## 🔬 Section 3: LAB 3 – Executing a Schema RAG Workflow
+## Section 3: LAB 3 – Executing a Schema RAG Workflow
 
 ### Lab Overview
 
@@ -3308,7 +3317,7 @@ We use the `#file` variable in Copilot Chat to inject our prepared schema.
 
 You can use the AdventureWorks sample database or a test database of your choosing.
 
-1. Open **Azure Data Studio** or **SSMS**.
+1. Open **Visual Studio Code with MSSQL extension** or **SSMS**.
 2. Locate three related tables representing a standard sales flow (e.g., `Sales.Customer`, `Sales.SalesOrderHeader`, and `Sales.SalesOrderDetail` in AdventureWorks).
 3. Script out these tables as `CREATE TO` statements.
    * *In SSMS: Right-click database -> Tasks -> Generate Scripts -> Select specific database objects -> Ensure "Types of data to script" is set to "Schema only".*
@@ -3316,7 +3325,7 @@ You can use the AdventureWorks sample database or a test database of your choosi
 
 ### Step 2: Cleanse and Save the Context File
 
-1. In your `SQL-DBA-Workspace` in Azure Data Studio/VS Code, create a new file named `schema_context.sql`.
+1. In your `SQL-DBA-Workspace` in Visual Studio Code with MSSQL extension/VS Code, create a new file named `schema_context.sql`.
 2. Paste the generated `CREATE TABLE` scripts into this file.
 3. **Optimize for Tokens:** Manually delete (or use Find/Replace) any unnecessary bloat to save tokens. Remove `EXEC sys.sp_addextendedproperty` statements, storage alignments (`ON [PRIMARY]`), and identity seed details if they aren't relevant to writing a query.
 4. Save the file. Your file should cleanly show the table structures, columns, types, and constraints.
@@ -3346,7 +3355,7 @@ Include the customer's ID, Name, and format the total spend to two decimal place
 3. Click **"Insert at Cursor"** to place the code into `CustomerSpendAnalysis.sql`.
 4. Run the query against your database to verify execution.
 
-## ⚠️ Section 4: Common Pitfalls and Troubleshooting
+## Section 4: Common Pitfalls and Troubleshooting
 
 | Issue | Cause | Resolution |
  | ----- | ----- | ----- |
@@ -3354,7 +3363,7 @@ Include the customer's ID, Name, and format the total spend to two decimal place
 | Copilot Chat says "File too large" | Token limit exceeded | You exported too many tables or too much noise (extended properties). Trim the DDL to only the 3-5 tables strictly necessary for the query. |
 | Accidental Data Leakage | Exported DML instead of DDL | ALWAYS verify your script only contains `CREATE TABLE` statements. Never include `INSERT` statements in your context file. |
 
-## ✅ Section 5: Day 3 Checklist
+## Section 5: Day 3 Checklist
 
 * \[ \] Successfully extracted schema-only (DDL) scripts for 3 related tables.
 * \[ \] Cleansed the DDL of unnecessary metadata to optimize token usage.
@@ -3363,7 +3372,7 @@ Include the customer's ID, Name, and format the total spend to two decimal place
 * \[ \] Validated that the AI utilized the exact table and column names from the injected context.
 * \[ \] Understood the critical security distinction between sharing schema (safe) and sharing data (unsafe).
 
-## 🔮 What's Next: Day 4 Preview
+## What's Next: Day 4 Preview
 
 In **Day 4: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning**, we will shift from writing code to optimizing it. You will learn how to:
 
@@ -3399,7 +3408,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or Visual Studio Code (v1.85+) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2019+ or Azure SQL Database (needed for temporal table features) |
 | **Network** | Outbound HTTPS to `api.github.com` (Standard Copilot endpoints) |
@@ -3411,7 +3420,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Conceptual to Physical Data Modeling with AI
+## Section 1: Theory – Conceptual to Physical Data Modeling with AI
 
 Welcome back, everyone. Take your seats. Today, we are tackling the most notoriously difficult translation job in IT: turning what the product managers *say* into what the database engine actually *does*.
 
@@ -3458,7 +3467,7 @@ To control this, we must manage the context window. If your Agile requirements d
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Zero-to-DDL Translation
+## Section 2: Copilot Focus – Zero-to-DDL Translation
 
 Today, we rely heavily on Copilot Chat, rather than inline completions. Generating an entire relational model requires the broader context window that Chat provides.
 
@@ -3484,7 +3493,7 @@ Billing-Project-Workspace/
 
 ---
 
-## 🔬 Section 3: LAB 4 – Hands-on Laboratory
+## Section 3: LAB 4 – Hands-on Laboratory
 
 Alright, let's get our hands dirty. The business just dropped a massive requirement on our desks for a new SaaS platform.
 
@@ -3528,7 +3537,7 @@ Before you hit execute... pause for 5 seconds. Read the script top to bottom. Do
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Here is the reality of AI-generated schemas. They look beautiful at first glance, but they hide operational landmines.
 
@@ -3542,7 +3551,7 @@ Here is the reality of AI-generated schemas. They look beautiful at first glance
 
 ---
 
-## ✅ Section 5: Day 4 Verification Checklist
+## Section 5: Day 4 Verification Checklist
 
 Let's make sure we hit our marks today. Check these off on your screens:
 
@@ -3554,7 +3563,7 @@ Let's make sure we hit our marks today. Check these off on your screens:
 
 ---
 
-## 🔮 What's Next: Day 5 Preview
+## What's Next: Day 5 Preview
 
 You've built the schema. Now, the developers are going to write terrible queries against it.
 
@@ -3592,7 +3601,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or Visual Studio Code (v1.85+) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2016+ or Azure SQL Database |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -3604,7 +3613,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – AI and the B-Tree
+## Section 1: Theory – AI and the B-Tree
 
 Welcome back, everyone. Today we tackle the DBA's bread and butter: Indexing.
 
@@ -3649,7 +3658,7 @@ The AI will often just list columns alphabetically or in the order they appear i
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Index Strategy Mechanics
+## Section 2: Copilot Focus – Index Strategy Mechanics
 
 We will use Copilot Chat to analyze access patterns and suggest advanced indexing strategies, including `INCLUDE` columns and filtered indexes.
 
@@ -3672,7 +3681,7 @@ Performance-Tuning-Workspace/
 
 ---
 
-## 🔬 Section 3: LAB 5 – Hands-on Laboratory
+## Section 3: LAB 5 – Hands-on Laboratory
 
 Alright, let's get into the lab. We have a massive `Transactions` table, and the nightly reporting query is timing out. We need to design the perfect covering index.
 
@@ -3746,7 +3755,7 @@ Copy your vetted `CREATE NONCLUSTERED INDEX` statement, review it one last time,
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 AI loves to suggest indexes. It doesn't love to think about storage costs.
 
@@ -3759,7 +3768,7 @@ AI loves to suggest indexes. It doesn't love to think about storage costs.
 
 ---
 
-## ✅ Section 5: Day 5 Verification Checklist
+## Section 5: Day 5 Verification Checklist
 
 Check these off to confirm you've mastered AI index generation:
 
@@ -3771,7 +3780,7 @@ Check these off to confirm you've mastered AI index generation:
 
 ---
 
-## 🔮 What's Next: Day 6 Preview
+## What's Next: Day 6 Preview
 
 You now know how to build the perfect schema and the perfect index. But what happens when the ORM (Entity Framework or Hibernate) sends a nightmare query to your engine?
 
@@ -3807,7 +3816,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or Visual Studio Code (v1.85+) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2016+ or Azure SQL Database |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -3819,7 +3828,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Bringing TDD to the Database
+## Section 1: Theory – Bringing TDD to the Database
 
 Welcome back. Take your seats. Today, we confront the reality of database engineering: **We are terrible at testing our own code.**
 
@@ -3861,7 +3870,7 @@ Today, we fix this. AI is exceptionally good at generating synthetic data and wr
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Mock Data and Assertions
+## Section 2: Copilot Focus – Mock Data and Assertions
 
 We will use Copilot Chat to build isolated testing scripts. By "isolated," we mean tests that do not rely on existing data in the database, using either `#TempTables` or `BEGIN TRAN / ROLLBACK` wrappers.
 
@@ -3883,7 +3892,7 @@ TDD-Project-Workspace/
 
 ---
 
-## 🔬 Section 3: LAB 6 – Hands-on Laboratory
+## Section 3: LAB 6 – Hands-on Laboratory
 
 Alright, let's build this. We are going to deploy a slightly flawed stored procedure for calculating discounts, and then use AI to build a test harness that catches the flaw.
 
@@ -3957,7 +3966,7 @@ Now, ask Copilot to update the test harness:
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Writing tests with AI is fast, but it requires strict oversight.
 
@@ -3970,7 +3979,7 @@ Writing tests with AI is fast, but it requires strict oversight.
 
 ---
 
-## ✅ Section 5: Day 6 Verification Checklist
+## Section 5: Day 6 Verification Checklist
 
 Ensure you have completed the following before wrapping up:
 
@@ -3982,7 +3991,7 @@ Ensure you have completed the following before wrapping up:
 
 ---
 
-## 🔮 What's Next: Day 7 Preview
+## What's Next: Day 7 Preview
 
 You now have a robust schema, highly tuned indexes, and automated unit tests. But how do we deploy this safely across environments?
 
@@ -4020,7 +4029,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or Visual Studio Code (v1.85+) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **Workspace** | The combined workspace files generated in Labs 1 through 6 |
 | **Network** | Offline-capable for the audit; outbound HTTPS for prompt refinement |
@@ -4032,7 +4041,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Evaluating the Copilot Partnership
+## Section 1: Theory – Evaluating the Copilot Partnership
 
 Welcome to the end of Week 1, everyone. Take a breath. We’ve covered a massive amount of ground—from setting up secure AI workspaces to building physical data models and unit tests out of thin air.
 
@@ -4061,7 +4070,7 @@ The AI knows that `sys.dm_os_...` is a pattern for OS-level DMVs. It knows you a
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Refining the Prompt Engineering
+## Section 2: Copilot Focus – Refining the Prompt Engineering
 
 The difference between a junior AI user and a senior AI user is the quality of their prompts. We are moving away from **Zero-Shot Prompting** (asking a question with no context) to **Few-Shot Parameterized Prompting**.
 
@@ -4086,7 +4095,7 @@ DBA-Master-Workspace/
 
 ---
 
-## 🔬 Section 3: LAB 7 – Hands-on Laboratory
+## Section 3: LAB 7 – Hands-on Laboratory
 
 Today's lab is a retrospective audit and a consolidation of our assets.
 
@@ -4135,7 +4144,7 @@ Look at the prompts above. Notice how we replaced specific file names with `[TAB
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Reviewing AI output requires a specific mindset. Watch out for these traps:
 
@@ -4148,7 +4157,7 @@ Reviewing AI output requires a specific mindset. Watch out for these traps:
 
 ---
 
-## ✅ Section 5: Day 7 Verification Checklist
+## Section 5: Day 7 Verification Checklist
 
 Check these off before we dismiss the class for the week:
 
@@ -4160,7 +4169,7 @@ Check these off before we dismiss the class for the week:
 
 ---
 
-## 🔮 What's Next: Week 2 Preview
+## What's Next: Week 2 Preview
 
 Congratulations on completing Week 1: *The AI-Augmented DBA Foundation.*
 
@@ -4198,7 +4207,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or Visual Studio Code (v1.85+) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2016+ or Azure SQL Database |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -4210,7 +4219,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – The SARGability Crisis
+## Section 1: Theory – The SARGability Crisis
 
 Welcome to Phase 2, everyone. Week 1 was all about building schemas and indexes correctly. But what happens when developers write queries that completely ignore the beautiful indexes we just built?
 
@@ -4243,7 +4252,7 @@ In SQL Server, if you wrap an indexed column in a function, the optimizer goes b
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Prompting for Performance
+## Section 2: Copilot Focus – Prompting for Performance
 
 AI models are exceptionally good at pattern recognition, which makes them perfect for translating non-SARGable predicates into range queries.
 
@@ -4265,7 +4274,7 @@ Performance-Tuning-Workspace/
 
 ---
 
-## 🔬 Section 3: LAB 8 – Hands-on Laboratory
+## Section 3: LAB 8 – Hands-on Laboratory
 
 Let's prove the math. We are going to generate a table with 100,000 rows, write a terrible query, measure the I/O penalty, and have Copilot fix it for us.
 
@@ -4354,7 +4363,7 @@ SET STATISTICS IO OFF;
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 SARGability is strict. Here is where the AI—or your developers—might still get it wrong.
 
@@ -4367,7 +4376,7 @@ SARGability is strict. Here is where the AI—or your developers—might still g
 
 ---
 
-## ✅ Section 5: Day 8 Verification Checklist
+## Section 5: Day 8 Verification Checklist
 
 Confirm you have mastered SARGability refactoring:
 
@@ -4379,7 +4388,7 @@ Confirm you have mastered SARGability refactoring:
 
 ---
 
-## 🔮 What's Next: Day 9 Preview
+## What's Next: Day 9 Preview
 
 Today we looked at text-based I/O statistics. Tomorrow, things get visual.
 
@@ -4410,7 +4419,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or Visual Studio Code (v1.85+) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2012+ or Azure SQL Database (required for Window Functions) |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -4420,7 +4429,7 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Replacing an established cursor with a set-based update alters the foundational logic of a financial calculation (e.g., running balances). Under SOX, any logical change to financial calculation engines requires a documented parity test. The before and after balances must match exactly to a fraction of a cent.
 
-## 📖 Section 1: Theory – The Tragedy of RBAR
+## Section 1: Theory – The Tragedy of RBAR
 
 Welcome back. Take your seats. Today we are hunting a DBA's oldest enemy: RBAR. Row-By-Agonizing-Row.
 
@@ -4451,7 +4460,7 @@ We want **Declarative Set-Based** code. We want to tell SQL Server *what* we wan
 
 > **Field Note:** I once parachuted into a critical healthcare system where the nightly billing routine was taking 14 hours. The business was threatening to buy millions of dollars in flash storage to fix it. We opened the code and found a nested cursor calling a scalar function inside a WHILE loop. It was executing over 40 million context switches per night. We spent one hour refactoring it into a single CTE with a Window Function. Execution time dropped from 14 hours to 42 seconds. No new hardware required. Let's learn how to do that using Copilot.
 
-## 🎯 Section 2: Copilot Focus – Refactoring Prompts
+## Section 2: Copilot Focus – Refactoring Prompts
 
 Translating a 200-line nested cursor into a 10-line set-based query requires Copilot to deeply understand the *intent* of the code, not just the syntax.
 
@@ -4472,7 +4481,7 @@ Cursor-Removal-Workspace/
     └── 02_SetBased_Rewrite.sql    <-- Copilot's blazing fast rewrite
 ```
 
-## 🔬 Section 3: LAB 9 – Hands-on Laboratory
+## Section 3: LAB 9 – Hands-on Laboratory
 
 We have inherited a legacy banking script that calculates running account balances. It uses a cursor. We are going to benchmark it, laugh at how slow it is, and then ask Copilot to obliterate it.
 
@@ -4613,7 +4622,7 @@ SET STATISTICS TIME OFF;
 
 > ⚡ **Lab Micro-Challenge:** Ask Copilot what the phrase `ROWS UNBOUNDED PRECEDING` does in the window function, and why leaving it out might cause a massive performance hit due to on-disk spooling.
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Window functions are powerful but tricky. Watch out for AI hallucinations here.
 
@@ -4623,7 +4632,7 @@ Window functions are powerful but tricky. Watch out for AI hallucinations here.
 | **Missing Framing Clause** | AI forgets `ROWS UNBOUNDED PRECEDING`. By default, SQL Server uses `RANGE UNBOUNDED PRECEDING`, which causes heavy TempDB spooling. | Add to prompt: *"Ensure the window function framing explicitly uses ROWS, not RANGE, for optimal performance."* |
 | **CTE Update Fails** | AI tries to update a CTE that uses an aggregate function in the `SELECT` list (which is illegal). | Verify the AI applied the window function to a derived column, and the `UPDATE` targets the physical column mapped in the CTE. |
 
-## ✅ Section 5: Day 9 Verification Checklist
+## Section 5: Day 9 Verification Checklist
 
 Confirm you have mastered cursor eradication:
 
@@ -4633,7 +4642,7 @@ Confirm you have mastered cursor eradication:
 - [ ] I executed the set-based update and verified the massive reduction in elapsed time.
 - [ ] I understand the distinction between Row-By-Agonizing-Row (RBAR) and Declarative SQL.
 
-## 🔮 What's Next: Day 10 Preview
+## What's Next: Day 10 Preview
 
 You've eliminated scans and eradicated cursors. But sometimes, queries are still slow, and you can't figure out why.
 
@@ -4668,7 +4677,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
  | ----- | ----- |
-| **IDE** | Azure Data Studio (v1.48+) or SSMS v19+ (For easy graphical/XML toggling) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or SSMS 22+ (For easy graphical/XML toggling) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2016+ or Azure SQL Database |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -4678,11 +4687,11 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** When tuning queries that impact SOX-compliant financial reporting, ensure you document the AI's explanation of the execution plan change in your Jira/ServiceNow ticket. Auditors want to see *why* an index was added, not just that an AI suggested it.
 
-## 📖 Section 1: Theory – The XML Under the Hood
+## Section 1: Theory – The XML Under the Hood
 
 Welcome back, class. Today, we are opening the black box.
 
-When you click "Include Actual Execution Plan" in SSMS or Azure Data Studio, you get a beautiful graphical tree of operators (Index Seeks, Hash Matches, Sorts). But SQL Server doesn't generate pictures; it generates a highly detailed XML document. The UI simply renders that XML.
+When you click "Include Actual Execution Plan" in SSMS or Visual Studio Code with MSSQL extension, you get a beautiful graphical tree of operators (Index Seeks, Hash Matches, Sorts). But SQL Server doesn't generate pictures; it generates a highly detailed XML document. The UI simply renders that XML.
 
 When a query is slow, we usually look for the operator with the highest "Cost %". But the *why* is buried in the XML: Did it spill to TempDB? Were the estimated rows drastically different from the actual rows? Did implicit conversion prevent a seek?
 
@@ -4713,7 +4722,7 @@ LLMs are phenomenal at reading XML. However, a massive execution plan can easily
 
 > **Field Note:** I once watched a mid-level DBA paste a 15MB execution plan XML into a web-based LLM. The browser crashed instantly. When he finally got a smaller chunk to load, he asked the AI "Why is this slow?" The AI gave a generic answer about indexing. We then grabbed just the `<Warnings>` node which contained `<SpillToTempDb>`. We fed *only that node* to Copilot and asked, "Why did this spill?" Copilot instantly pointed out that outdated statistics caused a massive memory grant underestimation. **Precision prompting requires precision context.**
 
-## 🎯 Section 2: Copilot Focus – Diagnostic Prompting
+## Section 2: Copilot Focus – Diagnostic Prompting
 
 We are using Copilot Chat today as an automated performance diagnostic assistant.
 
@@ -4733,7 +4742,7 @@ Execution-Plan-Workspace/
 
 ```
 
-## 🔬 Section 3: LAB 10 – Hands-on Laboratory
+## Section 3: LAB 10 – Hands-on Laboratory
 
 Let's force SQL Server to make a heavy-handed decision. We will join two large, unindexed tables. SQL Server will be forced to use a Hash Match. We will extract the XML and ask Copilot to explain the optimizer's math.
 
@@ -4816,7 +4825,7 @@ The AI should then recommend creating Clustered Indexes or Non-Clustered Indexes
 
 > ⚡ **Lab Micro-Challenge:** Look back at your XML. Did the AI mention anything about a **Missing Index** warning? Sometimes the XML contains a `<MissingIndexes>` node at the top level of the `<QueryPlan>`. Find it, paste it into Copilot, and ask it to parse the XML into a deployable `CREATE INDEX` statement.
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Parsing XML with AI requires a careful touch to avoid context limits.
 
@@ -4827,7 +4836,7 @@ Parsing XML with AI requires a careful touch to avoid context limits.
 | **PII Data Leakage** | You pasted the `<ParameterList>` node containing real user emails or SSNs. | ALWAYS scrub the `<ColumnReference>` and `<ParameterList>` nodes of literal string values before passing to an LLM. |
 | **XML is malformed in Chat** | You missed the closing `</RelOp>` tag when copying. | Ensure the XML tree is well-formed before pasting, or the AI will struggle to parse the nested operators. |
 
-## ✅ Section 5: Day 10 Verification Checklist
+## Section 5: Day 10 Verification Checklist
 
 Confirm your execution plan analysis skills are sharp:
 
@@ -4841,7 +4850,7 @@ Confirm your execution plan analysis skills are sharp:
 
 * \[ \] I used Copilot to accurately explain the optimizer's choice and suggest an indexing strategy to resolve it.
 
-## 🔮 What's Next: Day 11 Preview
+## What's Next: Day 11 Preview
 
 We have optimized indexes, removed cursors, and analyzed execution plans. But what happens when perfectly good queries start blocking each other?
 
@@ -4872,7 +4881,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | SSMS v19+ (Required for easy dual-session simulation) or Azure Data Studio |
+| **IDE** | SSMS 22+ (Required for easy dual-session simulation) or Visual Studio Code with MSSQL extension |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2012+ (Requires Extended Events support) |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -4882,7 +4891,7 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Deadlocks are not inherently errors; they are the engine protecting data consistency. However, high deadlock rates in financial systems trigger SLA violations. When applying AI-generated fixes, ensure you document whether the fix alters transaction boundaries (which impacts auditability) or just physical structures (like indexes).
 
-## 📖 Section 1: Theory – The Mechanics of a Deadlock
+## Section 1: Theory – The Mechanics of a Deadlock
 
 Welcome back, everyone. Today we tackle the scariest error message a developer can receive: *Transaction (Process ID X) was deadlocked on lock resources with another process and has been chosen as the deadlock victim.*
 
@@ -4911,7 +4920,7 @@ Historically, DBAs parsed Trace Flag 1222 output or tried to read the graphical 
 
 > **Field Note:** I once consulted for a logistics company where developers tried to "fix" deadlocks by plastering `WITH (NOLOCK)` on every single query in the application. Sure, the deadlocks stopped, but their inventory reports started showing ghost shipments that had been rolled back. We removed the `NOLOCK` hints, pulled the Deadlock XMLs, and fed them to an LLM. It turned out they just needed a single non-clustered covering index to prevent an escalating Page Lock from turning into a Table Lock. Never compromise data integrity to fix a deadlock!
 
-## 🎯 Section 2: Copilot Focus – Deadlock XML Translation
+## Section 2: Copilot Focus – Deadlock XML Translation
 
 The XML deadlock report is dense and intimidating. Copilot excels at reading these graphs and summarizing the conflict in plain English.
 
@@ -4934,7 +4943,7 @@ Concurrency-Workspace/
     └── 04_Deadlock_Report.xml     <-- Extracted XE XML for Copilot
 ```
 
-## 🔬 Section 3: LAB 11 – Hands-on Laboratory
+## Section 3: LAB 11 – Hands-on Laboratory
 
 Today, we are going to intentionally break our database. We will open two separate query windows, force a deadlock, extract the evidence from the system health extended event, and let AI tell us how we messed up.
 
@@ -5036,7 +5045,7 @@ The AI's suggested fix should not be an index in this specific case (since it's 
 
 > ⚡ **Lab Micro-Challenge:** What happens if a deadlock is caused by a `SELECT` blocking an `UPDATE`? Ask Copilot Chat: *"If a deadlock occurs between a reader (Shared lock) and a writer (Exclusive lock), how does turning on READ COMMITTED SNAPSHOT ISOLATION (RCSI) fix the problem?"*
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Extracting and parsing deadlocks can be tricky. Watch out for these snags:
 
@@ -5047,7 +5056,7 @@ Extracting and parsing deadlocks can be tricky. Watch out for these snags:
 | **AI suggests `WITH (NOLOCK)`** | LLMs sometimes suggest "easy" fixes that compromise data integrity. | Reject the suggestion in chat: *"I cannot use NOLOCK as it permits dirty reads. Suggest a covering index or isolation level fix instead."* |
 | **Can't trigger the deadlock** | Your scripts executed too fast, or you put them all in one window. | You must use two separate physical SPIDs (windows) and pause manually before crossing the updates. |
 
-## ✅ Section 5: Day 11 Verification Checklist
+## Section 5: Day 11 Verification Checklist
 
 Confirm your concurrency diagnostic skills are locked in:
 
@@ -5057,7 +5066,7 @@ Confirm your concurrency diagnostic skills are locked in:
 - [ ] I used Copilot to translate the XML into plain English, identifying the Victim and Winner.
 - [ ] I understand that standardizing object access order is the primary defense against cross-table deadlocks.
 
-## 🔮 What's Next: Day 12 Preview
+## What's Next: Day 12 Preview
 
 We have optimized the queries and resolved the deadlocks. Now it is time to write code that writes code.
 
@@ -5088,7 +5097,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or SSMS v19+ |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or SSMS 22+ |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2019+ (Required for Memory-Optimized TempDB metadata features) |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -5098,7 +5107,7 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** TempDB is a shared instance-level resource. A bad query from an ad-hoc reporting user can crash TempDB, bringing down a SOX-compliant financial application running on the same instance. Resolving TempDB contention is a critical availability control.
 
-## 📖 Section 1: Theory – The TempDB Bottleneck
+## Section 1: Theory – The TempDB Bottleneck
 
 Welcome back, everyone. Today we are talking about the public restroom of SQL Server: **TempDB**. Everyone uses it, no one cleans up after themselves, and there is always a line for the door.
 
@@ -5122,7 +5131,7 @@ If you have 500 concurrent connections all creating and dropping `#temp` tables 
 
 > **Field Note:** I once got a Sev-1 call at 3 AM. The entire production database was unresponsive. CPU was at 2%, disk IO was low, but no queries were completing. We checked `sys.dm_os_waiting_tasks` and saw 800 sessions waiting on `PAGELATCH_EX` on resource `2:1:3` (the SGAM page). A developer had deployed an ORM update that fired a massive query with a wildly inaccurate `ORDER BY`, causing gigabytes of data to "spill" to TempDB. The allocation bottleneck froze the instance. We killed the SPID and the server instantly recovered. Today, we use AI to identify and fix these before they cause an outage.
 
-## 🎯 Section 2: Copilot Focus – Deciphering DMVs
+## Section 2: Copilot Focus – Deciphering DMVs
 
 DMV output is just raw tabular data. Copilot is excellent at interpreting this data, identifying the offending SPID, and writing the T-SQL to mitigate the architectural flaw.
 
@@ -5143,7 +5152,7 @@ TempDB-Tuning-Workspace/
     └── 03_Memory_Optimized_Fix.sql <-- The architectural fix
 ```
 
-## 🔬 Section 3: LAB 12 – Hands-on Laboratory
+## Section 3: LAB 12 – Hands-on Laboratory
 
 Let's generate some pain. We are going to simulate heavy TempDB usage, capture the raw DMV data, feed it to Copilot, and have it generate a modern memory-optimized solution.
 
@@ -5210,7 +5219,7 @@ Paste the AI's rewritten code into a new window and execute it.
 
 > ⚡ **Lab Micro-Challenge:** SQL Server 2019 introduced a game-changing feature for this exact problem. Ask Copilot Chat: *"What is SQL Server 2019 Memory-Optimized TempDB Metadata? Provide the ALTER SERVER CONFIGURATION command to enable it, and explain how it solves PFS contention without rewriting application code."*
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Dealing with TempDB is dealing with the core of the engine. AI sometimes misses the nuance of instance-level configurations.
 
@@ -5220,7 +5229,7 @@ Dealing with TempDB is dealing with the core of the engine. AI sometimes misses 
 | **"Memory Optimized Filegroup not found"** | If the AI suggests `MEMORY_OPTIMIZED = ON` for a table variable, your database must have a memory-optimized filegroup. | Prompt Copilot to: *"Provide the prerequisite DDL to add a memory-optimized filegroup to the current database."* |
 | **Table Variable Spills** | AI swaps `#table` for `@table`, but table variables don't have column statistics, causing terrible query plans later. | Prompt: *"If the dataset is larger than 100 rows, ensure you include OPTION (RECOMPILE) so the optimizer doesn't guess 1 row for the table variable."* |
 
-## ✅ Section 5: Day 12 Verification Checklist
+## Section 5: Day 12 Verification Checklist
 
 Check these off before we close out for the day:
 
@@ -5230,7 +5239,7 @@ Check these off before we close out for the day:
 - [ ] I used AI to refactor the procedural loop into a Memory-Optimized Table Type or Table Variable.
 - [ ] I understand the physical difference between a disk-bound temp table and a memory-optimized one.
 
-## 🔮 What's Next: Day 13 Preview
+## What's Next: Day 13 Preview
 
 We have conquered schemas, indexes, deadlocks, and now TempDB. But what if the data itself is the problem?
 
@@ -5266,7 +5275,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or SSMS v19+ |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or SSMS 22+ |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2016+ or Azure SQL Database (Query Store must be enabled) |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -5278,7 +5287,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – The "Runs Fast on My Machine" Syndrome
+## Section 1: Theory – The "Runs Fast on My Machine" Syndrome
 
 Welcome back, everyone. Grab your coffee, because today we are tackling the ghost in the machine: **Parameter Sniffing**.
 
@@ -5306,7 +5315,7 @@ If the first execution is for a customer with 2 records, it caches an Index Seek
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Query Store Triage
+## Section 2: Copilot Focus – Query Store Triage
 
 Query Store holds the historical runtime statistics of our queries. By feeding this variance data into Copilot alongside the T-SQL, we can bypass hours of manual plan analysis.
 
@@ -5327,7 +5336,7 @@ Param-Sniffing-Workspace/
 
 ---
 
-## 🔬 Section 3: LAB 13 – Hands-on Laboratory
+## Section 3: LAB 13 – Hands-on Laboratory
 
 Today, we are going to intentionally build a table with heavily skewed data, create a stored procedure, trigger parameter sniffing, and then use Copilot to solve the riddle.
 
@@ -5421,7 +5430,7 @@ Read the AI's comparison carefully.
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Fixing parameter sniffing is an art. Don't let AI use a sledgehammer when a scalpel is needed.
 
@@ -5433,7 +5442,7 @@ Fixing parameter sniffing is an art. Don't let AI use a sledgehammer when a scal
 
 ---
 
-## ✅ Section 5: Day 13 Verification Checklist
+## Section 5: Day 13 Verification Checklist
 
 Verify your mastery of parameter sniffing:
 - [ ] I successfully generated a dataset with heavy cardinality skew.
@@ -5444,7 +5453,7 @@ Verify your mastery of parameter sniffing:
 
 ---
 
-## 🔮 What's Next: Day 14 Preview
+## What's Next: Day 14 Preview
 
 We have optimized the queries, fixed the deadlocks, and tamed the optimizer. But how do we deploy all this code safely?
 
@@ -5474,7 +5483,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or SSMS v19+ |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or SSMS 22+ |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2012+ or Azure SQL Database |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -5484,7 +5493,7 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** For incident response in highly regulated environments, diagnostic scripts should be standardized, peer-reviewed, and stored in source control. Today, we will use AI to draft these scripts, which you must then validate and commit to your enterprise repo. Ad-hoc "guessing" during a Sev-1 outage violates availability and change control standards.
 
-## 📖 Section 1: Theory – The Database EKG
+## Section 1: Theory – The Database EKG
 
 Welcome back, everyone. Take your seats. Today, we are learning how to read the vital signs of SQL Server using Dynamic Management Views (DMVs).
 
@@ -5517,7 +5526,7 @@ However, we must understand the *grain* of the data to catch the AI when it make
 
 > **Field Note:** Years ago, a junior DBA was investigating high CPU on our primary trading database. He wrote a quick DMV query, saw a session with massive wait times, and killed it. The problem? He didn't filter out system sessions. He killed the Log Writer thread. The entire database engine immediately shut down to protect data integrity. We were down for 45 minutes during peak trading. **Rule #1 of DMVs: Always filter `session_id > 50`!** Let's make sure our AI knows this rule.
 
-## 🎯 Section 2: Copilot Focus – Natural Language to T-SQL Diagnostics
+## Section 2: Copilot Focus – Natural Language to T-SQL Diagnostics
 
 Generating DMV scripts with Copilot requires precise nouns. If you just ask, "Write a query to find slow things," it will write garbage. You must explicitly name the domains you want: "Sessions, Requests, SQL Text, and Wait Types."
 
@@ -5538,7 +5547,7 @@ Diagnostics-Workspace/
     └── 03_High_CPU_Waits.sql      <-- Our Lab 14 script
 ```
 
-## 🔬 Section 3: LAB 14 – Hands-on Laboratory
+## Section 3: LAB 14 – Hands-on Laboratory
 
 A massive spike in CPU has just triggered an alert on your monitoring dashboard. You need a script *immediately* to find out who is burning CPU, what their code is, and if they are blocking anyone else.
 
@@ -5592,7 +5601,7 @@ Execute this against your test instance. Unless you have an active workload runn
 
 > ⚡ **Lab Micro-Challenge:** Let's upgrade this script. When a query is running, `sys.dm_exec_sql_text` returns the *entire* stored procedure, which might be 2,000 lines long. We only want the *exact statement* executing right now. Ask Copilot: *"Update this script to calculate and extract the exact statement executing using statement_start_offset and statement_end_offset from dm_exec_requests."* Watch the complex math it generates!
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Generating diagnostic scripts with AI is fast, but it requires deep architectural knowledge to verify.
 
@@ -5603,7 +5612,7 @@ Generating diagnostic scripts with AI is fast, but it requires deep architectura
 | **Missing Blocking Context** | AI didn't include `blocking_session_id`. | Prompt: *"Ensure blocking_session_id is selected from dm_exec_requests to identify lead blockers."* |
 | **Result is entirely NULL text** | Missing the DMF invocation. | Prompt: *"You must use CROSS APPLY sys.dm_exec_sql_text to resolve the sql_handle into plain text."* |
 
-## ✅ Section 5: Day 14 Verification Checklist
+## Section 5: Day 14 Verification Checklist
 
 Verify your mastery of AI-assisted DMV querying:
 
@@ -5613,7 +5622,7 @@ Verify your mastery of AI-assisted DMV querying:
 - [ ] I identified whether the AI attempted to incorrectly join aggregate wait stats to live session requests.
 - [ ] I successfully executed the diagnostic query on a live instance without syntax errors.
 
-## 🔮 What's Next: Day 15 Preview
+## What's Next: Day 15 Preview
 
 Tomorrow is the final day of Phase 2! We are going to tie everything we've learned about performance tuning, deadlocks, and DMVs together.
 
@@ -5648,7 +5657,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or Visual Studio Code (v1.85+) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **Workspace** | Your saved metrics and scripts from Days 8 through 14 |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -5660,7 +5669,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Proving Your Value
+## Section 1: Theory – Proving Your Value
 
 Welcome to the end of Phase 2, everyone. Take a breath. Over the last week, we have eliminated cursors, bypassed parameter sniffing, fixed SARGability, and diagnosed deadlocks. You have saved your servers millions of CPU cycles.
 
@@ -5695,7 +5704,7 @@ This is where Large Language Models act as your personal Technical Writer.
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Data Formatting and Math
+## Section 2: Copilot Focus – Data Formatting and Math
 
 Copilot is excellent at structuring unstructured data. By providing raw, messy notes, we can command the AI to organize it into professional markdown tables and calculate the deltas.
 
@@ -5717,7 +5726,7 @@ Reporting-Workspace/
 
 ---
 
-## 🔬 Section 3: LAB 15 – Hands-on Laboratory
+## Section 3: LAB 15 – Hands-on Laboratory
 
 Today, we are putting down the T-SQL and picking up the pen. We will take our raw benchmark data from the previous 7 days and use Copilot to generate a stunning Phase 2 tuning report.
 
@@ -5766,7 +5775,7 @@ Use your IDE's Markdown preview feature (`Ctrl+Shift+V` in VS Code/ADS) to view 
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Using AI for reporting is powerful, but it requires diligent proofreading.
 
@@ -5778,7 +5787,7 @@ Using AI for reporting is powerful, but it requires diligent proofreading.
 
 ---
 
-## ✅ Section 5: Day 15 Verification Checklist
+## Section 5: Day 15 Verification Checklist
 
 Ensure you have closed out Phase 2 properly:
 
@@ -5790,7 +5799,7 @@ Ensure you have closed out Phase 2 properly:
 
 ---
 
-## 🔮 What's Next: Phase 3 Preview
+## What's Next: Phase 3 Preview
 
 Congratulations on completing Phase 2: *Performance Tuning & Concurrency.* You are now equipped to tune any query that crosses your desk.
 
@@ -5826,7 +5835,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 |---|---|
-| **IDE** | Azure Data Studio (v1.48+) or Visual Studio Code (v1.85+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or Visual Studio Code (v1.85+) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2016+ (Enterprise Edition preferred for `ONLINE = ON` features). A configured CMS is optional but recommended. |
 | **PowerShell** | PowerShell v5.1 or v7+, with the `dbatools` module installed (`Install-Module dbatools`). |
@@ -5836,7 +5845,7 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Scheduled administrative tasks (like Index Rebuilds) and Backup SLAs are strictly audited controls. The PowerShell HTML report we generate today serves directly as "Evidence of Operation" for SOC2 auditors proving that daily backups are being verified across the fleet.
 
-## 📖 Section 1: Theory – The Two Vectors of Automation
+## Section 1: Theory – The Two Vectors of Automation
 
 Welcome to Phase 3, everyone. You have spent the last two weeks tuning individual queries. Starting today, we scale up. We are moving from managing *databases* to managing *fleets*.
 
@@ -5874,7 +5883,7 @@ If you are managing 50 SQL Servers, you cannot log into each one to check backup
 
 > **Field Note:** I once walked into a shop with 140 SQL Servers. The DBAs spent the first two hours of *every single day* manually clicking through SSMS to verify backups. I sat down, used an AI assistant to draft a `dbatools` script looping through their CMS, and exported a color-coded HTML report. We scheduled it to run at 7:00 AM. I gave that team 10 hours of their week back. Automation is how you elevate from a technician to an architect.
 
-## 🎯 Section 2: Copilot Focus – Writing Code That Writes Code
+## Section 2: Copilot Focus – Writing Code That Writes Code
 
 Whether writing Dynamic T-SQL or PowerShell, Copilot removes the friction of syntax so you can focus on the logical rules.
 
@@ -5886,7 +5895,7 @@ Whether writing Dynamic T-SQL or PowerShell, Copilot removes the friction of syn
 
 ---
 
-## 🔬 Section 3: LAB 16 – Hands-on Laboratory
+## Section 3: LAB 16 – Hands-on Laboratory
 
 Today, our lab has two distinct parts. First, we will generate a self-aware, in-engine index maintenance routine. Second, we will step out to the OS and generate a fleet-wide backup compliance report.
 
@@ -5934,7 +5943,7 @@ Now, we shift to PowerShell. Make sure you have opened a PowerShell terminal in 
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Automation scales your impact, but it also scales your mistakes.
 
@@ -5947,7 +5956,7 @@ Automation scales your impact, but it also scales your mistakes.
 
 ---
 
-## ✅ Section 5: Day 16 Verification Checklist
+## Section 5: Day 16 Verification Checklist
 
 Ensure you are ready for advanced automation:
 
@@ -5959,7 +5968,7 @@ Ensure you are ready for advanced automation:
 
 ---
 
-## 🔮 What's Next: Day 17 Preview
+## What's Next: Day 17 Preview
 
 Today you got a taste of what PowerShell and `dbatools` can do with AI assistance.
 
@@ -6005,7 +6014,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Modern Fleet Management with dbatools
+## Section 1: Theory – Modern Fleet Management with dbatools
 
 Alright, folks, take your seats. We are shifting gears today. For the past two weeks, we’ve been using a sniper rifle: T-SQL. T-SQL is perfect for deep, surgical performance tuning on a *single* instance.
 
@@ -6048,9 +6057,9 @@ Copilot knows PowerShell *very* well. But historically, Microsoft pushed the ter
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Multi-Instance Scripting
+## Section 2: Copilot Focus – Multi-Instance Scripting
 
-Today, we are moving out of Azure Data Studio and strictly into **Visual Studio Code**, utilizing the PowerShell extension.
+Today, we are moving out of Visual Studio Code with MSSQL extension and strictly into **Visual Studio Code**, utilizing the PowerShell extension.
 
 | Feature | Syntax / Usage | DBA Practical Use Case |
 |---|---|---|
@@ -6060,7 +6069,7 @@ Today, we are moving out of Azure Data Studio and strictly into **Visual Studio 
 
 ---
 
-## 🔬 Section 3: LAB 17 – Hands-on Laboratory
+## Section 3: LAB 17 – Hands-on Laboratory
 
 Let's build a real-world DBA tool. We need a script that synchronizes missing SQL Agent jobs from a primary server to a disaster recovery (DR) server, but we want it fully logged and safely executed.
 
@@ -6137,7 +6146,7 @@ Once it looks right, save the file. Open a terminal in VS Code and run it agains
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 | Issue / Error Message | Root Cause | Field-Tested Fix |
 |---|---|---|
@@ -6149,7 +6158,7 @@ Once it looks right, save the file. Open a terminal in VS Code and run it agains
 
 ---
 
-## ✅ Section 5: Day 17 Verification Checklist
+## Section 5: Day 17 Verification Checklist
 
 - [ ] I successfully installed and imported the `dbatools` module in VS Code.
 - [ ] I forced Copilot to generate a PowerShell script utilizing specific `dbatools` cmdlets.
@@ -6159,7 +6168,7 @@ Once it looks right, save the file. Open a terminal in VS Code and run it agains
 
 ---
 
-## 🔮 What's Next: Day 18 Preview
+## What's Next: Day 18 Preview
 
 Today we moved objects between servers. Tomorrow, we secure the enterprise.
 
@@ -6209,7 +6218,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Schrödinger's Backup
+## Section 1: Theory – Schrödinger's Backup
 
 Welcome back, everyone. Take your seats. Today we tackle the single most important job you have as a DBA: **Protecting the data.**
 
@@ -6241,7 +6250,7 @@ If your nightly backup job reports "Success," but the underlying `.bak` file was
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Scripting Defensive Operations
+## Section 2: Copilot Focus – Scripting Defensive Operations
 
 When generating disaster recovery scripts, we must prompt Copilot to be extremely defensive. Network shares drop, files get locked by antivirus, and backups get corrupted.
 
@@ -6266,7 +6275,7 @@ DR-Automation-Workspace/
 
 ---
 
-## 🔬 Section 3: LAB 18 – Hands-on Laboratory
+## Section 3: LAB 18 – Hands-on Laboratory
 
 Today, we are going to build an automated auditor. We will create a logging table, use Copilot to write a PowerShell script that tests backup files, and then we will intentionally feed it a corrupted file to ensure it alerts us properly.
 
@@ -6280,7 +6289,7 @@ Today, we are going to build an automated auditor. We will create a logging tabl
 
 ### Step 1: Create the Compliance Ledger
 
-Open Azure Data Studio or SSMS and run this T-SQL to create your audit table. We will use `tempdb` for the lab, but in reality, this lives in your `DBA_Admin` database.
+Open Visual Studio Code with MSSQL extension or SSMS and run this T-SQL to create your audit table. We will use `tempdb` for the lab, but in reality, this lives in your `DBA_Admin` database.
 
 ```sql
 USE tempdb;
@@ -6337,7 +6346,7 @@ Run your PowerShell script again.
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Backup files are massive and fragile. Expect these real-world issues:
 
@@ -6350,7 +6359,7 @@ Backup files are massive and fragile. Expect these real-world issues:
 
 ---
 
-## ✅ Section 5: Day 18 Verification Checklist
+## Section 5: Day 18 Verification Checklist
 
 Confirm your DR automation is bulletproof:
 - [ ] I created a centralized compliance audit table for DR readiness.
@@ -6361,7 +6370,7 @@ Confirm your DR automation is bulletproof:
 
 ---
 
-## 🔮 What's Next: Day 19 Preview
+## What's Next: Day 19 Preview
 
 You have mastered index maintenance and backup validation using PowerShell. But how do we monitor the real-time health of AlwaysOn Availability Groups across multiple data centers?
 
@@ -6392,7 +6401,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 | ----- | ----- |
-| **IDE** | Azure Data Studio (v1.48+) or SSMS v19+ |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or SSMS 22+ |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2016+ or Azure SQL Database |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -6402,7 +6411,7 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** SOX audits specifically target Segregation of Duties (SoD). A developer cannot have `sysadmin` or `db_owner` in production because they could alter financial data without leaving an application-level audit trail. The remediation scripts we build today are your primary tool for passing a SOX ITGC (IT General Controls) audit.
 
-## 📖 Section 1: Theory – The "db_owner" Epidemic
+## Section 1: Theory – The "db_owner" Epidemic
 
 Welcome back, everyone. Today we are talking about security.
 
@@ -6436,7 +6445,7 @@ Look at the workflow on the screen behind me. We are going to use AI to build a 
 
 > **Field Note:** I once took over an environment where the previous DBA granted `sysadmin` to a third-party reporting tool because it "needed to read system views." A week later, that tool was compromised via a zero-day vulnerability. The attackers used the reporting tool's SQL login to run `xp_cmdshell`, drop ransomware on the underlying OS, and encrypt the backups. If that account had simply been granted `VIEW SERVER STATE` instead of `sysadmin`, the attack would have stopped at the database layer.
 
-## 🎯 Section 2: Copilot Focus – Security Script Generation
+## Section 2: Copilot Focus – Security Script Generation
 
 The LLM only knows relational security theory. It will gleefully write a script to revoke access. **You** must provide the guardrails so it doesn't accidentally lock out `sa` or `NT AUTHORITY\SYSTEM`.
 
@@ -6457,7 +6466,7 @@ Security-Audit-Workspace/
     └── 03_Create_Custom_Roles.sql      <-- PoLP role definitions
 ```
 
-## 🔬 Section 3: LAB 19 – Hands-on Laboratory
+## Section 3: LAB 19 – Hands-on Laboratory
 
 Today, we are going to act as the security auditor. We will plant a rogue user in our sandbox, use Copilot to build a script to find them, and then use Copilot again to strip their rights and apply a custom role.
 
@@ -6477,7 +6486,7 @@ Execute this in a new query window to create a fake application login that has f
 ```sql
 USE master;
 GO
-CREATE LOGIN [RogueAppUser] WITH PASSWORD = 'StrongPassword123!';
+CREATE LOGIN [RogueAppUser] WITH PASSWORD = '<REPLACE_WITH_A_RANDOM_SECRET_IN_SECURE_VAULT>';
 -- Oh no, they made it a sysadmin!
 ALTER SERVER ROLE sysadmin ADD MEMBER [RogueAppUser];
 GO
@@ -6525,7 +6534,7 @@ Copy the script, review it one last time, and hit `F5`.
 
 > ⚡ **Lab Micro-Challenge:** Run your Audit script from Step 2 again. `RogueAppUser` should completely disappear from the results! You have successfully secured the instance. Next, ask Copilot: *"How do I query SQL Server to verify what permissions the new `db_executor` role actually has?"*
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Security scripting is dangerous. A single wrong word can take down an application.
 
@@ -6536,7 +6545,7 @@ Security scripting is dangerous. A single wrong word can take down an applicatio
 | **Cannot revoke sysadmin from 'sa'** | The audit script didn't filter system accounts, and the DBA blindly ran the remediation. | Always enforce `WHERE name NOT IN ('sa')` in your AI prompts. |
 | **Application breaks after remediation** | The application actually needed to run `TRUNCATE TABLE` (which requires schema modification rights). | Test role changes in Staging. Use SQL Server Profiler / Extended Events to catch `Permission Denied` errors. |
 
-## ✅ Section 5: Day 19 Verification Checklist
+## Section 5: Day 19 Verification Checklist
 
 Confirm your security automation skills:
 
@@ -6546,7 +6555,7 @@ Confirm your security automation skills:
 - [ ] I used Copilot to generate a safe `REVOKE` and `GRANT` remediation script.
 - [ ] I understand how to create and map users to a custom `db_executor` role to satisfy PoLP.
 
-## 🔮 What's Next: Day 20 Preview
+## What's Next: Day 20 Preview
 
 You have mastered local instance security. But the world is moving to the cloud.
 
@@ -6577,7 +6586,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
 | ----- | ----- |
-| **IDE** | Azure Data Studio (v1.48+) or SSMS v19+ |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or SSMS 22+ |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2016+ Enterprise Edition (or Standard 2016 SP1+) |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -6587,7 +6596,7 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Audit logs (like the ones we are partitioning today) must be retained according to strict corporate policies. When utilizing a sliding window, ensure your AI-generated script explicitly logs the success or failure of the `SWITCH` operation to a central monitoring table so auditors can verify the retention SLA is met.
 
-## 📖 Section 1: Theory – The Sliding Window
+## Section 1: Theory – The Sliding Window
 
 Welcome back, everyone. Today we are tackling the heavy lifting of Data Lifecycle Management: **Table Partitioning**.
 
@@ -6616,7 +6625,7 @@ To maintain this over time, we use a **Sliding Window**.
 
 > **Field Note:** I once inherited a 4-Terabyte payment processing table. The nightly cleanup job ran a `DELETE` statement that took 7 hours and routinely caused transaction log full errors, taking down the application. We implemented partitioning. The exact same data cleanup—using a `SWITCH` to an archive table followed by a `TRUNCATE`—took exactly 14 milliseconds. The challenge? The syntax for `SPLIT`, `SWITCH`, and `MERGE` is notoriously tedious to write dynamically. Today, we make the AI write it for us.
 
-## 🎯 Section 2: Copilot Focus – Scaffolding Partition Logic
+## Section 2: Copilot Focus – Scaffolding Partition Logic
 
 Copilot is exceptional at managing boilerplate T-SQL. Partition maintenance requires heavily parameterized dynamic SQL to calculate the next boundary date and the oldest boundary date.
 
@@ -6637,7 +6646,7 @@ Partitioning-Workspace/
     └── 03_Verification_Queries.sql   <-- DMVs to prove it worked
 ```
 
-## 🔬 Section 3: LAB 20 – Hands-on Laboratory
+## Section 3: LAB 20 – Hands-on Laboratory
 
 Today, we will set up a monthly partitioned audit log. Then, we will challenge Copilot to write the highly complex maintenance stored procedure required to slide the window forward, archiving the oldest month.
 
@@ -6744,7 +6753,7 @@ EXEC dbo.usp_MaintainAuditPartitions;
 Run the validation query again. Partition 2 should now be empty (0 rows), and the boundary for `2026-01-01` has been merged away!
 Check your archive table: `SELECT * FROM dbo.AuditLog_Archive;` — The data is there, moved in milliseconds.
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Partition switching is incredibly strict. If one byte is out of alignment, it fails.
 
@@ -6755,7 +6764,7 @@ Partition switching is incredibly strict. If one byte is out of alignment, it fa
 | **Foreign Key / Check Constraint mismatch** | Partitioned tables have specific boundary logic. The staging table lacks the matching CHECK constraint. | Before switching, you must create a `CHECK` constraint on the Archive table matching the boundary you are switching in. |
 | **"Partition function can only be altered if no partition scheme..."** | The NEXT USED filegroup is not set. | To `SPLIT` a new boundary, you must first issue `ALTER PARTITION SCHEME [Name] NEXT USED [Filegroup]`. |
 
-## ✅ Section 5: Day 20 Verification Checklist
+## Section 5: Day 20 Verification Checklist
 
 Confirm your advanced architecture skills:
 
@@ -6765,7 +6774,7 @@ Confirm your advanced architecture skills:
 * [ ] I executed the `SWITCH` and `MERGE` operations seamlessly without physical data movement delays.
 * [ ] I verified the metadata shift using `sys.partitions` and `sys.partition_range_values`.
 
-## 🔮 What's Next: Day 21 Preview
+## What's Next: Day 21 Preview
 
 We've mastered in-engine automation and data archiving. Now, it's time to bridge the gap between Dev and Ops.
 
@@ -6812,7 +6821,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – The High Availability Heartbeat
+## Section 1: Theory – The High Availability Heartbeat
 
 Welcome back, class. Today we enter the world of mission-critical uptime: **Always On Availability Groups (AG)**.
 
@@ -6850,7 +6859,7 @@ To monitor this health, we look at the internal engine DMVs—specifically `sys.
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Fleet-Wide AG Monitoring via PowerShell
+## Section 2: Copilot Focus – Fleet-Wide AG Monitoring via PowerShell
 
 Writing multi-replica health checks in raw T-SQL requires querying instance-local DMVs. Writing it in PowerShell allows you to query a central dashboard or poll all AG nodes dynamically.
 
@@ -6871,7 +6880,7 @@ HA-Monitoring-Workspace/
 
 ---
 
-## 🔬 Section 3: LAB 1️⃣7️⃣ (Lab 21) – Hands-on Laboratory
+## Section 3: LAB 1️⃣7️⃣ (Lab 21) – Hands-on Laboratory
 
 Today, we are going to act as systems engineers. We will use Copilot to write a comprehensive PowerShell script that monitors AG synchronization lag and triggers an automated warning if thresholds are breached.
 
@@ -6911,7 +6920,7 @@ Save your script. Open your PowerShell terminal in VS Code and execute it:
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Monitoring high availability structures requires careful handling of cluster states.
 
@@ -6924,7 +6933,7 @@ Monitoring high availability structures requires careful handling of cluster sta
 
 ---
 
-## ✅ Section 5: Day 21 Verification Checklist
+## Section 5: Day 21 Verification Checklist
 
 Confirm your high availability monitoring skills are active:
 
@@ -6936,7 +6945,7 @@ Confirm your high availability monitoring skills are active:
 
 ---
 
-## 🔮 What's Next: Day 22 Preview
+## What's Next: Day 22 Preview
 
 You have mastered fleet-wide PowerShell automation, security auditing, data partitioning, and high-availability health checks.
 
@@ -6979,7 +6988,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Database / IDE Details |
 | ----- | ----- |
-| **IDE** | Azure Data Studio (v1.48+) or SQL Server Management Studio (SSMS v19+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or SQL Server Management Studio (SSMS 22+) |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
 | **SQL Server Engine** | SQL Server 2016+ or Azure SQL Managed Instance (Agent service must be running) |
 | **Assets** | Completed automation scripts from Days 16 through 21 |
@@ -6989,7 +6998,7 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Automated jobs performing maintenance, index rebuilds, or backup verifications must be documented, version-controlled, and programmatically deployable. Hardcoding jobs through the SSMS GUI violates infrastructure-as-code principles. Using T-SQL deployment scripts stored in Git satisfies SOC2 audit requirements for change control.
 
-## 📖 Section 1: Theory – Programmatic Automation in `msdb`
+## Section 1: Theory – Programmatic Automation in `msdb`
 
 Welcome back, class. This is our final administrative session of Phase 3. Over the past week, we have written brilliant PowerShell scripts for fleet backups, security audits, partitioning, and AG health checks.
 
@@ -7021,7 +7030,7 @@ While most DBAs right-click in SSMS and use the Job Wizard to create jobs, enter
 
 > **Field Note:** Years ago, a brilliant junior DBA spent three days tuning our index maintenance script. He deployed it via the SSMS GUI on our primary production server. Two weeks later, during a major migration, we had to spin up a secondary DR cluster. Guess what was missing? The index maintenance job. Because it wasn't scripted in code, it was left behind. Always codify your infrastructure. If it isn't in code, it doesn't exist.
 
-## 🎯 Section 2: Copilot Focus – Generating Idempotent Deployment Scripts
+## Section 2: Copilot Focus – Generating Idempotent Deployment Scripts
 
 Writing `sp_add_job` scripts manually is agonizing. You have to capture return codes, declare `@job_id UNIQUEIDENTIFIER` variables, and pass massive strings of T-SQL into `@command`. Copilot handles this boilerplate text effortlessly.
 
@@ -7041,7 +7050,7 @@ Agent-Automation-Workspace/
     └── 02_Deploy_Maintenance_Job.sql <-- The AI-generated msdb wrapper
 ```
 
-## 🔬 Section 3: LAB 22 – Hands-on Laboratory
+## Section 3: LAB 22 – Hands-on Laboratory
 
 Today, we are taking one of our powerful automation scripts from earlier in the week (such as our index maintenance script from Day 16) and wrapping it into a robust, idempotent T-SQL deployment script using `msdb.dbo.sp_add_job`.
 
@@ -7060,7 +7069,7 @@ Imagine our payload is the optimized index maintenance script we wrote on Day 16
 
 ### Step 2: The Copilot Prompt
 
-Open Azure Data Studio or SSMS. Open Copilot Chat (`Ctrl+Alt+I`) and type this exact prompt:
+Open Visual Studio Code with MSSQL extension or SSMS. Open Copilot Chat (`Ctrl+Alt+I`) and type this exact prompt:
 
 > *"Acting as an Enterprise SQL Server DevOps Engineer, write an idempotent T-SQL deployment script that creates a SQL Agent job named 'DBA-Automated-Maintenance'.*
 > *Requirements:*
@@ -7092,7 +7101,7 @@ You should see a series of `Command(s) completed successfully` messages.
 
 ### Step 5: Verify in Object Explorer
 
-1. In SSMS or Azure Data Studio, expand **SQL Server Agent** -> **Jobs**.
+1. In SSMS or Visual Studio Code with MSSQL extension, expand **SQL Server Agent** -> **Jobs**.
 
 2. Refresh the folder. You should see **DBA-Automated-Maintenance** listed!
 
@@ -7103,7 +7112,7 @@ You should see a series of `Command(s) completed successfully` messages.
 
 > ⚡ **Lab Micro-Challenge:** Let's test the execution. Right-click your new job in Object Explorer and select **"Start Job at Step..."**. Watch it run successfully. Next, modify the job step command via T-SQL to intentionally throw an error (e.g., `RAISERROR('Simulated Failure', 16, 1);`), run it again, and check your Job History to see the 3 automatic retries in action!
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Programmatic agent deployment requires strict adherence to system stored procedure parameters.
 
@@ -7114,7 +7123,7 @@ Programmatic agent deployment requires strict adherence to system stored procedu
 | **Job fails immediately upon run** | The user context running the job step lacks permissions on target objects. | Ensure `@database_name` parameter in `sp_add_jobstep` explicitly targets the correct context (e.g., `master` or your user database). |
 | **Notifications fail to send** | Database Mail is not configured on the SQL Server instance. | Ensure Database Mail (`sysmail_help_account_sp`) is enabled and configured before attaching email alerts to Agent jobs. |
 
-## ✅ Section 5: Day 22 Verification Checklist
+## Section 5: Day 22 Verification Checklist
 
 Confirm your SQL Server Agent automation skills are deployment-ready:
 
@@ -7128,7 +7137,7 @@ Confirm your SQL Server Agent automation skills are deployment-ready:
 
 * \[ \] I executed the deployment script and successfully verified the job's presence and configuration in SQL Server Agent.
 
-## 🔮 What's Next: Phase 3 Conclusion & Course Wrap-up
+## What's Next: Phase 3 Conclusion & Course Wrap-up
 
 Congratulations! You have completed Phase 3: *Administrative Automation & Scripting*, and with it, the core technical curriculum of the **AI-Augmented SQL Server DBA** training program.
 
@@ -7174,17 +7183,17 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
  | ----- | ----- |
-| **IDE** | Visual Studio Code (v1.85+) or Azure Data Studio with GitHub Copilot extension |
+| **IDE** | Visual Studio Code (v1.85+) or Visual Studio Code with MSSQL extension with GitHub Copilot extension |
 | **Subscriptions** | GitHub Copilot (Business/Enterprise preferred) |
-| **Workspace** | Dedicated VS Code workspace with active `.copilotignore` file |
+| **Workspace** | Dedicated VS Code workspace with active GitHub Copilot repository/organization **content-exclusion settings** file |
 | **Network** | Outbound HTTPS to `api.github.com` |
 | **OS** | Windows, macOS, or Linux |
 
-> 🇪🇺 **European Compliance Callout (GDPR):** Multi-agent workflows often require sharing raw schema snippets or legacy procedural code across agent handoffs. Ensure your `.copilotignore` file is active and that no real consumer PII or unmasked database dumps are pasted into persona system prompts.
+> 🇪🇺 **European Compliance Callout (GDPR):** Multi-agent workflows often require sharing raw schema snippets or legacy procedural code across agent handoffs. Ensure your GitHub Copilot repository/organization **content-exclusion settings** file is active and that no real consumer PII or unmasked database dumps are pasted into persona system prompts.
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Enterprise control frameworks require separation of duties (SoD)—the developer who writes code cannot be the sole approver. HAMS models this control digitally by forcing an independent "Auditor Agent" to inspect scripts for security and concurrency vulnerabilities prior to human review.
 
-## 📖 Section 1: Theory – Moving Beyond Single Prompts
+## Section 1: Theory – Moving Beyond Single Prompts
 
 Welcome back, everyone. Take your seats. Today we explore the bleeding edge of AI-augmented systems administration: **Hierarchical and Auditable Multi-Agent Systems (HAMS)**.
 
@@ -7226,7 +7235,7 @@ HAMS solves this by applying the engineering principle of **Separation of Concer
 
 > **Field Note:** In traditional software engineering, you never merge your own pull request without a code review. Why do we treat AI-generated SQL any differently? Establishing a multi-agent review loop prevents 90% of the runtime errors that slip past tired DBAs working late-night shifts.
 
-## 🎯 Section 2: Copilot Focus – Configuring Agent Personas
+## Section 2: Copilot Focus – Configuring Agent Personas
 
 To build a multi-agent workflow in your IDE, you define clear role constraints using Markdown system prompt headers or distinct chat threads.
 
@@ -7250,7 +7259,7 @@ Multi-Agent-Workspace/
 
 ```
 
-## 🔬 Section 3: LAB 23 – Hands-on Laboratory
+## Section 3: LAB 23 – Hands-on Laboratory
 
 Today, we will configure our first dual-agent pipeline in VS Code. We will pass a legacy, inefficient stored procedure through our Writer Agent, and then subject the result to our Auditor Agent.
 
@@ -7306,7 +7315,7 @@ Output a structured Markdown report detailing severity levels (Critical, Warning
 
 > ⚡ **Lab Micro-Challenge:** Ask the Auditor Agent: *"Does this script safely handle deadlocks or transaction rollbacks if an exception occurs mid-execution?"* Observe how the Auditor suggests adding `SET XACT_ABORT ON;` to enforce clean error handling.
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Multi-agent setups require strict adherence to context boundaries.
 
@@ -7316,7 +7325,7 @@ Multi-agent setups require strict adherence to context boundaries.
 | **Context Window Bleed** | Passing too many large files into a single chat thread causes the LLM to lose focus. | Keep agent files modular. Clear chat history between the Writer phase and the Auditor phase. |
 | **Hallucinated Schema Objects** | The Writer invents tables or columns not present in your base architecture. | Always provide the base DDL schema file alongside the legacy code prompt. |
 
-## ✅ Section 5: Day 23 Verification Checklist
+## Section 5: Day 23 Verification Checklist
 
 Confirm your multi-agent architecture skills are established:
 
@@ -7330,7 +7339,7 @@ Confirm your multi-agent architecture skills are established:
 
 * \[ \] I understand how separation of duties in AI workflows reduces production bugs.
 
-## 🔮 What's Next: Course Conclusion
+## What's Next: Course Conclusion
 
 Congratulations! You have completed Day 23, stepping into the advanced paradigm of Multi-Agent Architectures (HAMS).
 
@@ -7369,7 +7378,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Details |
  | ----- | ----- |
-| **IDE** | Azure Data Studio (v1.48+) or SQL Server Management Studio (SSMS v19+) |
+| **IDE** | Visual Studio Code (current supported version, MSSQL extension) or SQL Server Management Studio (SSMS 22+) |
 | **Subscriptions** | GitHub Copilot |
 | **SQL Server Engine** | SQL Server 2016+ or Azure SQL Database with a test database containing mock user data |
 | **Network** | Outbound HTTPS to `api.github.com` |
@@ -7379,7 +7388,7 @@ By the end of this module, you will be able to:
 >
 > 🇺🇸 **US Compliance Callout (SOC2 / HIPAA / SOX):** Auditors evaluate how third-party plugins and AI helpers interact with your data tier. Using a dedicated low-privilege login (`AI_DiagnosticService`) provides clear separation of duties and an immutable audit trail, ensuring compliance with strict IT General Controls (ITGC).
 
-## 📖 Section 1: Theory – Securing AI Access & Preventing PII Exfiltration
+## Section 1: Theory – Securing AI Access & Preventing PII Exfiltration
 
 Welcome back, everyone. Today we address a critical security frontier: **Least-Privilege AI Authentication**.
 
@@ -7408,7 +7417,7 @@ To safely leverage AI, we must implement a **Metadata-Only Security Model**:
 
 > **Field Note:** Early in the enterprise AI wave, a team connected an automated troubleshooting bot to their primary database using an `sa` connection string so it "wouldn't run into permission errors." Within two weeks, a diagnostic dump accidentally packaged customer email columns into a public debugging log. Never compromise your security perimeter for convenience. Build the guardrails first.
 
-## 🎯 Section 2: Copilot Focus – Least-Privilege Scaffolding
+## Section 2: Copilot Focus – Least-Privilege Scaffolding
 
 When prompting Copilot to write diagnostic scripts or security setups, you must explicitly demand fine-grained permission assignments rather than broad roles.
 
@@ -7418,7 +7427,7 @@ When prompting Copilot to write diagnostic scripts or security setups, you must 
 | **Explicit Denials** | `"Deny SELECT on user table schemas"` | Forcing security checks that ensure data exfiltration paths are mathematically sealed. |
 | **Context Validation** | `"Test execution under restricted login"` | Writing validation scripts using `EXECUTE AS LOGIN` to test boundary enforcement. |
 
-## 🔬 Section 3: LAB 24 – Constructing the Restricted Security Role
+## Section 3: LAB 24 – Constructing the Restricted Security Role
 
 In today's lab, we will build a dedicated, low-privilege login for our AI diagnostic workflow, assign it read-only metadata rights, and verify that it can read server health metrics while being completely blocked from reading customer PII tables.
 
@@ -7497,7 +7506,7 @@ GO
 > * Did Test 2 throw an explicit `The SELECT permission was denied on the object 'Customers'` error?
 > * *Raise your hand if your security boundaries are fully operational!*
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Securing AI service integrations requires vigilance against common permission creep patterns.
 
@@ -7507,7 +7516,7 @@ Securing AI service integrations requires vigilance against common permission cr
 | **Copilot suggests `db_datareader`** | LLMs default to standard read roles when asked to give access to a database. | Correct the prompt: *"Do not use db_datareader. We require metadata-only access with explicit DENY SELECT on schemas."* |
 | **`EXECUTE AS LOGIN` fails** | The current user lacks permission to impersonate logins. | Ensure you are executing the test block under a `sysadmin` account context. |
 
-## ✅ Section 5: Day 24 Verification Checklist
+## Section 5: Day 24 Verification Checklist
 
 Confirm your least-privilege AI security architecture is secure:
 
@@ -7521,13 +7530,13 @@ Confirm your least-privilege AI security architecture is secure:
 
 * \[ \] I understand how this architecture protects data compliance under GDPR and SOC 2 frameworks.
 
-## 🔮 What's Next: Course Conclusion & Summary
+## What's Next: Course Conclusion & Summary
 
 Congratulations on completing Day 24: *Least-Privilege AI Authentication Architectures*.
 
 You have now completed the entire extended curriculum of the **AI-Augmented SQL Server DBA** training program. You are equipped with enterprise-grade prompt engineering, advanced performance tuning, multi-agent governance, fleet automation, and hardened security models.
 
-Deploy your secure audit roles, enforce your `.copilotignore` boundaries, and enjoy a faster, safer DBA workflow!
+Deploy your secure audit roles, enforce tested least-privilege, agent access, and documented Copilot exclusions, and enjoy a faster, safer DBA workflow!
 
 
 ## Day 25: Automated Pre-Deployment CI/CD Guardrails
@@ -7556,7 +7565,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Specification | Notes for DBAs |
 | :--- | :--- | :--- |
-| **IDE** | VS Code (v1.85+) or Azure Data Studio (v1.47+) | Must have GitHub Copilot Chat extension installed and active. |
+| **IDE** | VS Code (v1.85+) or Visual Studio Code (current supported version, MSSQL extension) | Must have GitHub Copilot Chat extension installed and active. |
 | **Source Control** | GitHub Account (Free, Pro, or Enterprise) | Required for Pull Requests and GitHub Actions execution. |
 | **LLM Endpoint** | Azure OpenAI or standard OpenAI API Key | Will be stored securely as a GitHub Repository Secret for the runner. |
 | **Target Engine** | SQL Server 2025 / Azure SQL Database | Local Developer edition is fine for testing the rejected scripts. |
@@ -7570,7 +7579,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – AI Validation in CI/CD Pipelines
+## Section 1: Theory – AI Validation in CI/CD Pipelines
 
 Welcome to Day 25, everyone. Grab your coffee and take a seat.
 
@@ -7631,7 +7640,7 @@ By the end of this module, you will be able to:
 
 | Requirement | Specification | Notes for DBAs |
 | :--- | :--- | :--- |
-| **IDE** | VS Code (v1.85+) or Azure Data Studio | Required for script authoring and folder manipulation. |
+| **IDE** | VS Code (v1.85+) or Visual Studio Code with MSSQL extension | Required for script authoring and folder manipulation. |
 | **Subscriptions** | Azure OpenAI API or GitHub Copilot API | Active API key required. We will use environment variables, *never* hardcode keys. |
 | **SQL Engine** | SQL Server 2025 or Azure SQL | Used as the standard syntax target for modernization. |
 | **Network / Ports** | Outbound TCP 443 (HTTPS) | Ensure corporate firewalls allow outbound API calls to `api.openai.com` or `*.openai.azure.com`. |
@@ -7645,7 +7654,7 @@ By the end of this module, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Orchestrating Large-Scale Schema Migrations
+## Section 1: Theory – Orchestrating Large-Scale Schema Migrations
 
 Welcome back, everyone. Take your seats. Yesterday we built CI/CD guardrails to keep bad code out. Today, we are going on the offensive.
 
@@ -7702,7 +7711,7 @@ By the end of this session, you will be able to:
 
 | Requirement | Specification |
 | :--- | :--- |
-| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **IDE** | VS Code (latest) or Visual Studio Code with MSSQL extension with GitHub Copilot extension installed. |
 | **Subscriptions** | Active GitHub Copilot License (Business or Enterprise preferred). |
 | **SQL Server Engine** | SQL Server 2019 or 2022 (Developer or Enterprise Edition). |
 | **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`, plus access to internal Slack/Teams webhook URLs. |
@@ -7714,7 +7723,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Event-Driven Automation
+## Section 1: Theory – Event-Driven Automation
 
 Welcome back, everyone. Settle in. Today, we are moving from *observability* to *action*.
 
@@ -7748,7 +7757,7 @@ Here is the deterministic architecture we are building today:
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Generating Remediation Routines
+## Section 2: Copilot Focus – Generating Remediation Routines
 
 When drafting remediation scripts, your Copilot context is everything. You cannot just ask for a "fix." You must provide the exact parameters.
 
@@ -7774,7 +7783,7 @@ Before you write the script, ensure your repository looks like this so Copilot h
 
 ---
 
-## 🔬 Section 3: LAB 27 – Hands-on Laboratory
+## Section 3: LAB 27 – Hands-on Laboratory
 
 Alright, roll up your sleeves. Open VS Code. Raise your hand if your Azure SQL Edge container isn't running from yesterday.
 
@@ -7784,7 +7793,7 @@ Alright, roll up your sleeves. Open VS Code. Raise your hand if your Azure SQL E
 | Automate Error 1105 Remediation | `localhost\SQL2022` | 90 Minutes | 1 Setup SQL, 1 PS Script, 1 Webhook Alert |
 
 ### Step 1: Create the Vulnerable Scenario
-Run this in SSMS or Azure Data Studio. We are creating a database with a tiny, artificially restricted file to easily trigger Error 1105.
+Run this in SSMS or Visual Studio Code with MSSQL extension. We are creating a database with a tiny, artificially restricted file to easily trigger Error 1105.
 
 ```sql
 -- Create a tiny database
@@ -7873,7 +7882,7 @@ Finished early? Ask Copilot to refactor the PowerShell script to calculate the c
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 If your script isn't firing or fixing the issue, check these common traps:
 
@@ -7887,7 +7896,7 @@ If your script isn't firing or fixing the issue, check these common traps:
 
 ---
 
-## ✅ Section 5: Day 27 Verification Checklist
+## Section 5: Day 27 Verification Checklist
 
 Ensure you have completed and understood the following before logging off today:
 
@@ -7899,9 +7908,9 @@ Ensure you have completed and understood the following before logging off today:
 
 ---
 
-## 🔮 What's Next: Day 28 Preview
+## What's Next: Day 28 Preview
 
-Tomorrow, we tackle **AI-Driven Index Tuning and Parameter Sniffing Remediation**. We'll learn how to feed actual XML execution plans into Copilot to generate highly accurate composite index recommendations, and more importantly, how to use AI to safely validate those indexes against workload histograms before creating them in production.
+Next, we tackle **FinOps and cloud compute cost optimization**. We'll learn how to feed actual XML execution plans into Copilot to generate highly accurate composite index recommendations, and more importantly, how to use AI to safely validate those indexes against workload histograms before creating them in production.
 
 *Homework:* Ensure your `AdventureWorks2022` database is restored and you have Query Store enabled on your sandbox instance. We will need the telemetry data.
 
@@ -7909,6 +7918,8 @@ Tomorrow, we tackle **AI-Driven Index Tuning and Parameter Sniffing Remediation*
 
 
 ## Day 28: FinOps & Cloud Compute Cost Optimization
+
+> **Edition 2026 safety addendum.** **Risk profile:** Cloud pricing and database scaling. Any `ALTER DATABASE` in the original exercise is illustrative and must not target a real production or billable resource without approved change control.
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
 **Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
@@ -7935,7 +7946,7 @@ By the end of this session, you will be able to:
 
 | Requirement | Specification |
 | :--- | :--- |
-| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **IDE** | VS Code (latest) or Visual Studio Code with MSSQL extension with GitHub Copilot extension installed. |
 | **Subscriptions** | Active GitHub Copilot License, read-access to an Azure/AWS billing sandbox (optional). |
 | **SQL Server Engine** | Azure SQL Database or Managed Instance (Concepts apply to AWS RDS). |
 | **Network / Endpoints** | Standard outbound HTTPS (TCP 443) to `api.github.com`. |
@@ -7947,7 +7958,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Database FinOps & Token Realities
+## Section 1: Theory – Database FinOps & Token Realities
 
 Alright, grab a seat. Let’s talk about money.
 
@@ -7983,7 +7994,7 @@ Here is the analytical flow we are building:
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Structured Telemetry Analysis
+## Section 2: Copilot Focus – Structured Telemetry Analysis
 
 To get reliable financial analysis from Copilot, we need to constrain its creativity. We aren't asking for code right now; we are asking for data processing.
 
@@ -8010,7 +8021,7 @@ To get reliable financial analysis from Copilot, we need to constrain its creati
 
 ---
 
-## 🔬 Section 3: LAB 28 – Hands-on Laboratory
+## Section 3: LAB 28 – Hands-on Laboratory
 
 Time to get our hands dirty. Open VS Code. We are going to feed Copilot a mock telemetry file and ask it to play CFO.
 
@@ -8071,7 +8082,7 @@ Finished early? Cloud scaling operations run asynchronously. Ask Copilot to modi
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Watch out for these landmines when using AI for cloud cost optimization:
 
@@ -8085,7 +8096,7 @@ Watch out for these landmines when using AI for cloud cost optimization:
 
 ---
 
-## ✅ Section 5: Day 28 Verification Checklist
+## Section 5: Day 28 Verification Checklist
 
 Check these off before you run any FinOps scripts in production:
 
@@ -8097,9 +8108,9 @@ Check these off before you run any FinOps scripts in production:
 
 ---
 
-## 🔮 What's Next: Day 29 Preview
+## What's Next: Day 29 Preview
 
-Tomorrow, we dive deep into **AI-Driven Execution Plan Analysis and Parameter Sniffing**. We've touched on it before, but now we are going to learn how to safely export XML execution plans, feed them directly into the LLM context window, and have Copilot highlight exactly which node is causing the cardinality estimation failure.
+Next, we address **the DBA backlog, reproducible triage, and auditable AI review**. We've touched on it before, but now we are going to learn how to safely export XML execution plans, feed them directly into the LLM context window, and have Copilot highlight exactly which node is causing the cardinality estimation failure.
 
 *Homework:* Ensure you have a local instance of SQL Server running with Query Store enabled, as we will be pulling historical XML plans for analysis.
 
@@ -8107,6 +8118,8 @@ Tomorrow, we dive deep into **AI-Driven Execution Plan Analysis and Parameter Sn
 
 
 ## Day 29: Taking the Backlog to Zero
+
+> **Edition 2026 safety addendum.** **Risk profile:** Backlog automation and diagnostic data exposure. Use scrubbed scripts/deadlocks, avoid sending production objects to assistants, and require independent writer/auditor review.
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
 **Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
@@ -8133,7 +8146,7 @@ By the end of this session, you will be able to:
 
 | Requirement | Specification |
 | :--- | :--- |
-| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **IDE** | VS Code (latest) or Visual Studio Code with MSSQL extension with GitHub Copilot extension installed. |
 | **Subscriptions** | Active GitHub Copilot License (Business or Enterprise preferred). |
 | **SQL Server Engine** | SQL Server 2019/2022 or Azure SQL Database. |
 | **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`. |
@@ -8145,7 +8158,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Systematically Clearing Technical Debt
+## Section 1: Theory – Systematically Clearing Technical Debt
 
 Alright folks, settle in. Today we are tackling the monster under the bed: the DBA Backlog.
 
@@ -8177,7 +8190,7 @@ Here is the deterministic flow:
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Multi-Agent Prompting
+## Section 2: Copilot Focus – Multi-Agent Prompting
 
 To clear the backlog effectively, you must master role-playing within the Copilot chat.
 
@@ -8203,7 +8216,7 @@ To clear the backlog effectively, you must master role-playing within the Copilo
 
 ---
 
-## 🔬 Section 3: LAB 29 – Hands-on Laboratory
+## Section 3: LAB 29 – Hands-on Laboratory
 
 Open your IDE. We are going to process three simulated backlog tickets in record time. Raise your hand if you don't have the lab files extracted.
 
@@ -8247,7 +8260,7 @@ In a real enterprise, you must prove the value of AI. Open a markdown file and d
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 | Issue / Error Message | Root Cause | Field-Tested Fix |
 | :--- | :--- | :--- |
@@ -8259,7 +8272,7 @@ In a real enterprise, you must prove the value of AI. Open a markdown file and d
 
 ---
 
-## ✅ Section 5: Day 29 Verification Checklist
+## Section 5: Day 29 Verification Checklist
 
 - [ ] I can articulate the difference between the Writer Agent and Auditor Agent prompts.
 - [ ] I successfully parsed a Deadlock XML graph using Copilot and identified the root cyclic dependency.
@@ -8269,16 +8282,18 @@ In a real enterprise, you must prove the value of AI. Open a markdown file and d
 
 ---
 
-## 🔮 What's Next: Day 30 Preview
+## What's Next: Day 30 Preview
 
-Tomorrow is the big one: **Day 30: The Capstone – Automated Enterprise Migration & Code Conversion**. We will take everything we’ve learned over the last 29 days and use AI to convert a legacy, on-prem Oracle database schema and workload directly into Azure SQL Database, including automated testing pipelines.
+Next is **Day 30: The Final Capstone — building a governed audit-log service in a sandbox**. We will take everything we’ve learned over the last 29 days and use AI to convert a legacy, on-prem Oracle database schema and workload directly into Azure SQL Database, including automated testing pipelines.
 
 *Homework:* Rest up, review your notes on context window management, and make sure your Azure CLI is authenticated.
 
 ---
 
 
-## Day 30: Final Capstone Project & Certification
+## Day 30: Final Capstone Project & Skills Assessment
+
+> **Edition 2026 safety addendum.** **Risk profile:** DDL, CI/CD credentials, and deployment. Build only in a disposable sandbox; the course capstone is a **skills assessment**, not a vendor-issued certification.
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
 **Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
@@ -8317,7 +8332,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – The AI Data Architect
+## Section 1: Theory – The AI Data Architect
 
 Welcome to the finish line, folks. Take a deep breath. Over the last 29 days, we've broken down every component of SQL Server administration and rebuilt it using AI.
 
@@ -8351,7 +8366,7 @@ You must act as the **State Manager**. You will use the AI Orchestrator workflow
 
 ---
 
-## 🎯 Section 2: Copilot Focus – End-to-End Orchestration
+## Section 2: Copilot Focus – End-to-End Orchestration
 
 Today is about chaining context. You will use a master workspace directory.
 
@@ -8376,7 +8391,7 @@ Have Copilot generate this empty structure first:
 
 ---
 
-## 🔬 Section 3: LAB 30 – Hands-on Laboratory
+## Section 3: LAB 30 – Hands-on Laboratory
 
 Alright, hands off the keyboard (mostly). Your job is to prompt, review, and approve.
 
@@ -8416,7 +8431,7 @@ Finished early? Ask your Auditor Agent to review the entire workspace and genera
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 | Issue / Error Message | Root Cause | Field-Tested Fix |
 | :--- | :--- | :--- |
@@ -8428,9 +8443,9 @@ Finished early? Ask your Auditor Agent to review the entire workspace and genera
 
 ---
 
-## ✅ Section 5: Day 30 Verification Checklist
+## Section 5: Day 30 Verification Checklist
 
-Before you declare victory and claim your certification, verify:
+Before you declare victory and complete your capstone self-assessment, verify:
 - [ ] I successfully deployed 100% of the architecture using only prompts.
 - [ ] I utilized the Auditor Agent pattern to review the schemas and procedures for performance bottlenecks (like page splits or blocking).
 - [ ] I enforced CI/CD best practices, ensuring secrets were never hardcoded in the AI-generated YAML.
@@ -8439,7 +8454,7 @@ Before you declare victory and claim your certification, verify:
 
 ---
 
-## 🎓 Conclusion: You are an AI-Augmented DBA
+## Conclusion: You are an AI-Augmented DBA
 
 Congratulations. You have completed the 30-day transformation. You are no longer just keeping the lights on; you are writing the code that automates the power grid. Keep practicing, keep challenging the AI's output, and always remember: the machine types fast, but you are the architect.
 
@@ -8453,23 +8468,23 @@ Congratulations. You have completed the 30-day transformation. You are no longer
 
 The following labs are intended for workshops or team practice. Each lab should finish with reviewed artifacts, test evidence, a short risk assessment, and a documented decision about what should—or should not—move toward production.
 
-## LAB 1: The Foundation – Setting Up Your AI Co-Pilot in SSMS & Azure Data Studio
+## LAB 1: The Foundation – Setting Up Your AI Co-Pilot in SSMS 22 & VS Code
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
 **Instructor Profile:** Senior SQL Server DBA & Microsoft AI Integration Specialist
 **Audience:** Experienced SQL Server DBAs (US & Europe)
-**Prerequisites:** Basic familiarity with SQL Server Management Studio (SSMS), Azure Data Studio (ADS), and dynamic management views (DMVs).
+**Prerequisites:** Basic familiarity with SQL Server Management Studio (SSMS), Visual Studio Code (MSSQL extension), and dynamic management views (DMVs).
 **Estimated Completion Time:** 4 Hours (Theory: 90 mins | Focus & Workflow: 60 mins | Lab: 90 mins)
 
 ---
 
 ## 📋 Module & Learning Objectives
 
-**Module Objective:** Establish a secure, enterprise-compliant AI development environment within SSMS and Azure Data Studio, mastering context injection to force the LLM to generate highly specific, metadata-aware T-SQL rather than generic textbook syntax.
+**Module Objective:** Establish a secure, enterprise-compliant AI development environment within SSMS and Visual Studio Code with MSSQL extension, mastering context injection to force the LLM to generate highly specific, metadata-aware T-SQL rather than generic textbook syntax.
 
 By the end of this session, you will be able to:
 - **Articulate** the architectural difference between public AI chatbots and secure IDE-integrated AI assistants.
-- **Construct** an enterprise-grade AI workspace within Azure Data Studio and SSMS 22 / Azure Data Studio (latest).
+- **Construct** an enterprise-grade AI workspace within Visual Studio Code with MSSQL extension and SSMS 22 or VS Code with the MSSQL extension.
 - **Enforce** strict context boundaries using `#file` and `@workspace` markers to prevent PII/metadata leakage.
 - **Diagnose** hallucinated T-SQL by scrutinizing AI-generated dynamic management view (DMV) joins.
 - **Validate** your setup by successfully prompting Copilot to generate a complex, schema-aware database discovery report.
@@ -8480,7 +8495,7 @@ By the end of this session, you will be able to:
 
 | Requirement | Specification |
 | :--- | :--- |
-| **IDE** | SSMS 22.x (latest build) OR Azure Data Studio (ADS) 1.48+ |
+| **IDE** | SSMS 22.x (latest build) OR Visual Studio Code (MSSQL extension) 1.48+ |
 | **Subscriptions** | Active GitHub Copilot License (Business or Enterprise preferred for telemetry block) |
 | **SQL Server Engine** | SQL Server 2019/2022 Developer Edition or local container |
 | **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com` and Microsoft auth endpoints |
@@ -8492,7 +8507,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Secure AI Integration & Context Injection
+## Section 1: Theory – Secure AI Integration & Context Injection
 
 Welcome to Day 1, everyone. Grab a coffee, grab a seat. We are starting a 30-day journey to fundamentally change how you interact with the SQL Server engine.
 
@@ -8503,7 +8518,7 @@ They are right. Out-of-the-box, an LLM doesn't know if you are running a 5MB blo
 Here is the deterministic architecture of how Copilot Chat interacts with your IDE:
 
 ```text
-[ IDE (SSMS 22 / Azure Data Studio (latest) / ADS) ]
+[ IDE (SSMS 22 or VS Code with the MSSQL extension / ADS) ]
        |
        |-- (User highlights script or specifies #file)
        v
@@ -8525,7 +8540,7 @@ Here is the deterministic architecture of how Copilot Chat interacts with your I
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Context Injection Mechanics
+## Section 2: Copilot Focus – Context Injection Mechanics
 
 Stop typing long paragraphs explaining your database to the AI. Use IDE context markers to inject exact schema definitions.
 
@@ -8550,9 +8565,9 @@ For this series, organize your local machine like this to maintain context:
 
 ---
 
-## 🔬 Section 3: LAB 1 – Hands-on Laboratory
+## Section 3: LAB 1 – Hands-on Laboratory
 
-Let's get this running. Open Azure Data Studio (or SSMS 22 / Azure Data Studio (latest)). Follow my screen closely. Raise your hand if you hit an authentication loop.
+Let's get this running. Open Visual Studio Code with MSSQL extension (or SSMS 22 or VS Code with the MSSQL extension). Follow my screen closely. Raise your hand if you hit an authentication loop.
 
 **Lab Overview Table**
 | Goal | Target Instance | Duration | Deliverables |
@@ -8560,7 +8575,7 @@ Let's get this running. Open Azure Data Studio (or SSMS 22 / Azure Data Studio (
 | Connect Copilot & Generate Admin Script | `localhost` / Sandbox | 60 Minutes | IDE Configured, 1 Discovery Script |
 
 ### Step 1: Install & Configure GitHub Copilot Chat
-1. In Azure Data Studio, click the **Extensions** icon (Ctrl+Shift+X).
+1. In Visual Studio Code with MSSQL extension, click the **Extensions** icon (Ctrl+Shift+X).
 2. Search for `GitHub Copilot` and `GitHub Copilot Chat`. Install both.
 3. You will be prompted to sign in to GitHub. Use the account tied to your Enterprise/Business license.
 4. Verify the Copilot Chat icon appears in your left-hand activity bar.
@@ -8591,7 +8606,7 @@ Finished early? Ask Copilot to modify the script so that instead of just reporti
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 | Issue / Error Message | Root Cause | Field-Tested Fix |
 | :--- | :--- | :--- |
@@ -8603,10 +8618,10 @@ Finished early? Ask Copilot to modify the script so that instead of just reporti
 
 ---
 
-## ✅ Section 5: Day 1 Verification Checklist
+## Section 5: Day 1 Verification Checklist
 
 Ensure you have completed and understood the following before logging off today:
-- [ ] I have successfully authenticated GitHub Copilot inside Azure Data Studio or SSMS 22 / Azure Data Studio (latest).
+- [ ] I have successfully authenticated GitHub Copilot inside Visual Studio Code with MSSQL extension or SSMS 22 or VS Code with the MSSQL extension.
 - [ ] I understand why pasting raw enterprise code into a public web browser AI is a security violation.
 - [ ] I successfully used the `#file` marker to force Copilot to read my local T-SQL schema.
 - [ ] I reviewed the AI's DMV joins for accuracy before executing the discovery report.
@@ -8614,7 +8629,7 @@ Ensure you have completed and understood the following before logging off today:
 
 ---
 
-## 🔮 What's Next: Day 2 Preview
+## What's Next: Day 2 Preview
 
 Tomorrow, we move from administration to optimization. In **Day 2: AI-Assisted Query Refactoring & Anti-Pattern Detection**, we will learn how to feed 2,000-line legacy "spaghetti code" stored procedures into Copilot and instruct it to hunt for implicit conversions, cursor loops, and deprecated JOIN syntax without altering the underlying business logic.
 
@@ -8650,7 +8665,7 @@ By the end of this session, you will be able to:
 
 | Requirement | Specification |
 | :--- | :--- |
-| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **IDE** | VS Code (latest) or Visual Studio Code with MSSQL extension with GitHub Copilot extension installed. |
 | **Subscriptions** | Active GitHub Copilot License (Business or Enterprise). |
 | **SQL Server Engine** | SQL Server 2019/2022 Developer Edition or Azure SQL Sandbox. |
 | **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`. |
@@ -8662,7 +8677,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – The XML Parsing Advantage
+## Section 1: Theory – The XML Parsing Advantage
 
 Welcome back, everyone. Take your seats. Yesterday, we got the engine running. Today, we put it to work.
 
@@ -8698,7 +8713,7 @@ Here is the analytical flow we are executing today:
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Real-Time Analysis Prompts
+## Section 2: Copilot Focus – Real-Time Analysis Prompts
 
 To get the AI to act as a senior tuning mentor, you must constrain its focus. Do not just paste the XML and say "fix this."
 
@@ -8724,7 +8739,7 @@ Set up your folder for today's lab so Copilot has the right context.
 
 ---
 
-## 🔬 Section 3: LAB 2 – Hands-on Laboratory
+## Section 3: LAB 2 – Hands-on Laboratory
 
 Alright, open your IDEs. Let's feed the machine some bad code.
 
@@ -8777,7 +8792,7 @@ Finished early? Take the `CREATE INDEX` script Copilot generated. Open a new cha
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Watch out for these issues when analyzing execution plans with AI:
 
@@ -8791,7 +8806,7 @@ Watch out for these issues when analyzing execution plans with AI:
 
 ---
 
-## ✅ Section 5: Day 2 Verification Checklist
+## Section 5: Day 2 Verification Checklist
 
 Ensure you have completed and understood the following before logging off:
 
@@ -8803,7 +8818,7 @@ Ensure you have completed and understood the following before logging off:
 
 ---
 
-## 🔮 What's Next: Day 3 Preview
+## What's Next: Day 3 Preview
 
 Tomorrow, we move from reactive tuning to proactive maintenance. In **Day 3: Automated Baseline Generation & Anomaly Detection**, we will use Copilot to write complex Extended Events (XE) sessions and parse the resulting `.xel` files to establish a performance baseline, automatically detecting when a new deployment degrades your server's health.
 
@@ -8839,7 +8854,7 @@ By the end of this session, you will be able to:
 
 | Requirement | Specification |
 | :--- | :--- |
-| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **IDE** | VS Code (latest) or Visual Studio Code with MSSQL extension with GitHub Copilot extension installed. |
 | **Subscriptions** | Active GitHub Copilot License (Business or Enterprise). |
 | **SQL Server Engine** | SQL Server 2019/2022 (Developer Edition) or Azure SQL Database. |
 | **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`. |
@@ -8851,7 +8866,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – RBAR vs. Set-Based Reality
+## Section 1: Theory – RBAR vs. Set-Based Reality
 
 Welcome back to the classroom, everyone. Grab a seat. Today, we put on our surgical gloves.
 
@@ -8884,7 +8899,7 @@ Here is the workflow:
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Deconstruction & Translation
+## Section 2: Copilot Focus – Deconstruction & Translation
 
 When dealing with massive legacy scripts, you cannot ask the AI to rewrite the whole file at once. You will hit token limits, and the AI will hallucinate. You must use the `#selection` marker.
 
@@ -8910,9 +8925,9 @@ When dealing with massive legacy scripts, you cannot ask the AI to rewrite the w
 
 ---
 
-## 🔬 Section 3: LAB 3 – Hands-on Laboratory
+## Section 3: LAB 3 – Hands-on Laboratory
 
-Alright, open SSMS 22 / Azure Data Studio (latest) or VS Code. We are going to surgically remove a cursor.
+Alright, open SSMS 22 or VS Code with the MSSQL extension or VS Code. We are going to surgically remove a cursor.
 
 **Lab Overview Table**
 | Goal | Target Instance | Duration | Deliverables |
@@ -9007,7 +9022,7 @@ Finished early? Ask Copilot to refactor its own set-based query to use a Common 
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 | Issue / Error Message | Root Cause | Field-Tested Fix |
 | :--- | :--- | :--- |
@@ -9019,7 +9034,7 @@ Finished early? Ask Copilot to refactor its own set-based query to use a Common 
 
 ---
 
-## ✅ Section 5: Day 3 Verification Checklist
+## Section 5: Day 3 Verification Checklist
 
 - [ ] I can explain why Window Functions are architecturally superior to cursors for calculating running totals.
 - [ ] I successfully used the `#selection` marker to focus Copilot on a specific block of bad code.
@@ -9029,7 +9044,7 @@ Finished early? Ask Copilot to refactor its own set-based query to use a Common 
 
 ---
 
-## 🔮 What's Next: Day 4 Preview
+## What's Next: Day 4 Preview
 
 Tomorrow, we pivot to Disaster Recovery. In **Day 4: AI-Driven Corruption Analysis & Page Restores**, we will use Copilot to parse dense `DBCC CHECKDB` error logs, identify exactly which pages are torn, and auto-generate the exact, surgical page-level restore commands required to bring the database back online without a full file restore.
 
@@ -9050,7 +9065,7 @@ Tomorrow, we pivot to Disaster Recovery. In **Day 4: AI-Driven Corruption Analys
 
 ## 📋 Module & Learning Objectives
 
-**Module Objective:** Transition DBAs from writing manual syntax to defining architectural intent, leveraging AI to scaffold production-ready PowerShell scripts, `dbatools` integrations, and Pester unit tests in seconds.
+**Module Objective:** Transition DBAs from writing manual syntax to defining architectural intent, leveraging AI to scaffold production-oriented PowerShell draft requiring review and testss, `dbatools` integrations, and Pester unit tests in seconds.
 
 By the end of this session, you will be able to:
 - **Articulate** the shift from procedural script writing to intent-based AI scaffolding for enterprise database automation.
@@ -9077,7 +9092,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Intent-Based Automation
+## Section 1: Theory – Intent-Based Automation
 
 Alright everyone, find your seats. Today is going to save you hundreds of hours this year.
 
@@ -9114,7 +9129,7 @@ Here is the deterministic flow we are building today:
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Top-Level Intent & Testing
+## Section 2: Copilot Focus – Top-Level Intent & Testing
 
 To get Copilot to generate complete scripts rather than mere snippets, we use Top-Level Intent Comments.
 
@@ -9141,7 +9156,7 @@ Set up your folder so Copilot understands this is a modular project:
 
 ---
 
-## 🔬 Section 3: LAB 4 – Hands-on Laboratory
+## Section 3: LAB 4 – Hands-on Laboratory
 
 Open VS Code. Verify your PowerShell extension is active. Let's build a reporting tool that would normally take three hours, in about ten minutes.
 
@@ -9194,7 +9209,7 @@ Finished early? The AI gave you a basic HTML report. Ask Copilot Chat to modify 
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 | Issue / Error Message | Root Cause | Field-Tested Fix |
 | :--- | :--- | :--- |
@@ -9206,7 +9221,7 @@ Finished early? The AI gave you a basic HTML report. Ask Copilot Chat to modify 
 
 ---
 
-## ✅ Section 5: Day 4 Verification Checklist
+## Section 5: Day 4 Verification Checklist
 
 - [ ] I can explain the difference between typing syntax and defining architectural intent in PowerShell.
 - [ ] I successfully used top-level comment blocks to guide Copilot's inline generation.
@@ -9216,7 +9231,7 @@ Finished early? The AI gave you a basic HTML report. Ask Copilot Chat to modify 
 
 ---
 
-## 🔮 What's Next: Day 5 Preview
+## What's Next: Day 5 Preview
 
 Tomorrow, we combine everything we've learned about architecture and security. In **Day 5: Security Auditing & Automated RBAC Generation**, we will use Copilot to parse complex Active Directory group structures and automatically generate idempotent T-SQL Role-Based Access Control (RBAC) scripts to enforce the Principle of Least Privilege across your entire database fleet.
 
@@ -9252,7 +9267,7 @@ By the end of this session, you will be able to:
 
 | Requirement | Specification |
 | :--- | :--- |
-| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **IDE** | VS Code (latest) or Visual Studio Code with MSSQL extension with GitHub Copilot extension installed. |
 | **Subscriptions** | Active GitHub Copilot License (Business or Enterprise). |
 | **SQL Server Engine** | SQL Server 2019/2022 (Developer Edition) configured with a simulated or real Availability Group. |
 | **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`. |
@@ -9264,7 +9279,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Dynamic Diagnostics & The 2 AM Incident
+## Section 1: Theory – Dynamic Diagnostics & The 2 AM Incident
 
 Welcome back, everyone. Take your seats. Today, we are dealing with the most stressful part of our job: the 2 AM page.
 
@@ -9297,7 +9312,7 @@ Here is the deterministic architectural flow for today's lab:
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Contextual Runbook Generation
+## Section 2: Copilot Focus – Contextual Runbook Generation
 
 To get the AI to generate accurate infrastructure scripts, we must feed it the topology without exposing sensitive data.
 
@@ -9323,7 +9338,7 @@ To get the AI to generate accurate infrastructure scripts, we must feed it the t
 
 ---
 
-## 🔬 Section 3: LAB 5 – Hands-on Laboratory
+## Section 3: LAB 5 – Hands-on Laboratory
 
 Open your IDEs. Let's simulate a suspended AG scenario and generate our response tools.
 
@@ -9368,7 +9383,7 @@ Finished early? Ask Copilot to write a PowerShell script using the `dbatools` mo
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 Watch out for these issues when generating HA/DR scripts with AI:
 
@@ -9382,7 +9397,7 @@ Watch out for these issues when generating HA/DR scripts with AI:
 
 ---
 
-## ✅ Section 5: Day 5 Verification Checklist
+## Section 5: Day 5 Verification Checklist
 
 Ensure you have completed and understood the following before logging off:
 
@@ -9394,7 +9409,7 @@ Ensure you have completed and understood the following before logging off:
 
 ---
 
-## 🔮 What's Next: Day 6 Preview
+## What's Next: Day 6 Preview
 
 Tomorrow, we dive into **Security Auditing & Automated RBAC Generation**. We will use Copilot to parse complex Active Directory group structures and automatically generate idempotent T-SQL Role-Based Access Control (RBAC) scripts to enforce the Principle of Least Privilege across your entire database fleet.
 
@@ -9430,7 +9445,7 @@ By the end of this session, you will be able to:
 
 | Requirement | Specification |
 | :--- | :--- |
-| **IDE** | VS Code (latest) or Azure Data Studio with GitHub Copilot extension installed. |
+| **IDE** | VS Code (latest) or Visual Studio Code with MSSQL extension with GitHub Copilot extension installed. |
 | **Subscriptions** | Active GitHub Copilot License (Business or Enterprise). |
 | **SQL Server Engine** | SQL Server 2019/2022 (Developer/Enterprise) or Azure SQL Database (Note: Audit specs differ slightly in Azure SQL). |
 | **Network / Endpoints** | Outbound HTTPS (TCP 443) to `api.github.com`. |
@@ -9442,7 +9457,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – Surviving the Auditor
+## Section 1: Theory – Surviving the Auditor
 
 Welcome back, everyone. Take your seats. Today, we are dealing with the auditors.
 
@@ -9478,7 +9493,7 @@ Here is the deterministic architectural flow for today's automated audit:
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Discovery & Remediation Prompts
+## Section 2: Copilot Focus – Discovery & Remediation Prompts
 
 To turn multi-day audits into 15-minute tasks, you must chain your prompts logically. Discovery first, Remediation second, Monitoring third.
 
@@ -9506,7 +9521,7 @@ Set up your folder for today's lab to keep your audit artifacts organized:
 
 ---
 
-## 🔬 Section 3: LAB 6 – Hands-on Laboratory
+## Section 3: LAB 6 – Hands-on Laboratory
 
 Open your IDEs. Let's run a security audit on your local instance.
 
@@ -9547,7 +9562,7 @@ Finished early? Ask Copilot to write a PowerShell script that parses the `.sqlau
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 | Issue / Error Message | Root Cause | Field-Tested Fix |
 | :--- | :--- | :--- |
@@ -9559,7 +9574,7 @@ Finished early? Ask Copilot to write a PowerShell script that parses the `.sqlau
 
 ---
 
-## ✅ Section 5: Day 6 Verification Checklist
+## Section 5: Day 6 Verification Checklist
 
 Ensure you have completed and understood the following before logging off today:
 - [ ] I understand how to use AI to rapidly query system catalogs for compliance reporting.
@@ -9570,7 +9585,7 @@ Ensure you have completed and understood the following before logging off today:
 
 ---
 
-## 🔮 What's Next: Day 7 Preview
+## What's Next: Day 7 Preview
 
 Tomorrow, we are moving into the realm of data engineering. In **Day 7: AI-Assisted ETL & Data Pipeline Refactoring**, we will use Copilot to analyze clunky, row-by-row SSIS packages and legacy bulk inserts, transforming them into highly parallelized, set-based Azure Data Factory pipelines or modern T-SQL `OPENROWSET` architectures.
 
@@ -9618,7 +9633,7 @@ By the end of this session, you will be able to:
 
 ---
 
-## 📖 Section 1: Theory – The Multi-Agent Paradigm
+## Section 1: Theory – The Multi-Agent Paradigm
 
 Welcome back, everyone. Take your seats. Today is the day we graduate from mechanics to factory managers.
 
@@ -9649,7 +9664,7 @@ Here is the deterministic flow of a multi-agent migration:
 
 ---
 
-## 🎯 Section 2: Copilot Focus – Systemic Prompts
+## Section 2: Copilot Focus – Systemic Prompts
 
 To process files in bulk, you must use systemic prompts that establish strict operational boundaries.
 
@@ -9676,7 +9691,7 @@ To process files in bulk, you must use systemic prompts that establish strict op
 
 ---
 
-## 🔬 Section 3: LAB 7 – Hands-on Laboratory
+## Section 3: LAB 7 – Hands-on Laboratory
 
 Open your IDEs. Let's execute a bulk migration refactoring.
 
@@ -9718,7 +9733,7 @@ Finished early? Write a prompt that commands Copilot to generate a `dbatools` Po
 
 ---
 
-## ⚠️ Section 4: Common Pitfalls & Troubleshooting
+## Section 4: Common Pitfalls & Troubleshooting
 
 | Issue / Error Message | Root Cause | Field-Tested Fix |
 | :--- | :--- | :--- |
@@ -9729,7 +9744,7 @@ Finished early? Write a prompt that commands Copilot to generate a `dbatools` Po
 
 ---
 
-## ✅ Section 5: Day 7 Verification Checklist
+## Section 5: Day 7 Verification Checklist
 
 Ensure you have completed and understood the following before logging off today:
 - [ ] I understand the mindset shift from writing manual code to orchestrating AI agents.
@@ -9750,10 +9765,10 @@ These seven labs are designed for real-world workshops, internal corporate train
 > **Noticeable Matter before you begin any LAB**
 > Every lab in this series has been battle-tested with senior DBAs in US and European enterprises. The most common difficulties you will face are not technical syntax errors — they are **context leakage**, **over-trust of AI output**, and **skipping the human approval gate**. Treat every Safety Checkpoint as a hard stop.
 
-### LAB 1: The Foundation — Setting Up Your AI Co-Pilot in SSMS & Azure Data Studio
+### LAB 1: The Foundation — SSMS 22 and VS Code with the MSSQL Extension
 
 > **Real Difficulty**
-> The single most common failure I see is a senior DBA installing Copilot, getting beautiful-looking T-SQL, and later discovering a connection string or production schema quietly travelled to the cloud because `.copilotignore` was never created.
+> One illustrative failure pattern is a senior DBA installing Copilot, getting beautiful-looking T-SQL, and later discovering a connection string or production schema quietly travelled to the cloud because `.copilotignore` was never created.
 > **Noticeable Matter**: Always start on a restored copy or dedicated sandbox. Confirm Business/Enterprise licensing before any regulated data is involved.
 
 Secure environment setup, `.copilotignore` configuration, and first high-value completions.
@@ -9812,7 +9827,7 @@ Writer + Auditor agent pipelines for bulk modernization and safe deployment mani
 
 # Additional Professional Resources
 
-## Supplementary Appendix
+## Supplementary Appendix — Quick-Reference Material from the Training Draft
 
 ### A. Glossary of AI + SQL Server Terms
 
@@ -9828,7 +9843,7 @@ Writer + Auditor agent pipelines for bulk modernization and safe deployment mani
 - **System Prompt / Rules File**: Pre-conditioning the AI with enterprise coding standards before generation.
 - **Token**: Approximate unit of text processed by LLMs (roughly ¾ of an English word).
 - **VECTOR / Vector Search**: SQL Server 2025 native support for storing and searching embeddings.
-- **.copilotignore**: File that excludes paths from Copilot context and telemetry (analogous to `.gitignore`).
+- **.copilotignore**: Deprecated source-draft shorthand; use supported GitHub content exclusion settings with documented limits.
 
 ### B. GitHub Copilot Prompt Cheat Sheet for DBAs (Expanded & Enterprise-Ready)
 
@@ -9899,7 +9914,7 @@ Hand this short checklist to your CISO, DPO, or Security team.
 - [ ] Require human approval for any agent that can merge or deploy.
 
 **Phase 3 – Telemetry & Secrets Guardrails**
-- [ ] Mandate a standardized `.copilotignore` in every repository root.
+- [ ] Mandate administrator-managed Copilot content-exclusion settings where supported.
 - [ ] Exclude connection strings, `.env`, credential files, and production schema dumps from context.
 - [ ] Confirm organization-level content exclusion policies are active.
 
@@ -9914,15 +9929,6 @@ Hand this short checklist to your CISO, DPO, or Security team.
 Ahsan Kabir is a Principal Consultant IT at Country Formation Inc. and a Senior SQL Server DBA with deep expertise in Microsoft AI integrations, GitHub Copilot, and modern database tooling. He has worked hands-on across United States and European enterprises, mentoring teams through the transition from traditional DBA practices to AI-augmented data platform architecture. This book captures the practical, safety-first training framework he uses with clients facing real change control, regulatory pressure, and 2 a.m. accountability.
 
 ---
-
-
----
-
-*End of Book*
-
-**AI‐Powered SQL Server DBA: Automating Your Work with GitHub Copilot (Fourth Edition)**
-© 2026 Ahsan Kabir, Country Formation Inc.
-Always test AI-generated code in non-production environments before deployment.
 
 
 ---
@@ -9981,7 +9987,7 @@ Rewrite this text to strictly anonymize it:
 **Use Case:** You need to automate a task across your hybrid SQL Server fleet.
 ```text
 Act as a Principal SQL Server Automation Engineer.
-Write a production-ready PowerShell script using the 'dbatools' module to [INSERT TASK, e.g., validate the last 30 days of backups across our Azure Arc-enabled SQL Server fleet].
+Write a production-oriented PowerShell draft requiring review and tests using the 'dbatools' module to [INSERT TASK, e.g., validate the last 30 days of backups across our Azure Arc-enabled SQL Server fleet].
 Constraints:
 1. Read the target server list from a CSV file.
 2. Implement strict Try/Catch error handling. If a server is offline, log the error and continue to the next server.
@@ -10006,12 +10012,12 @@ I am pasting the raw XML deadlock graph from SQL Server below.
 
 # Appendix B: The CISO’s Checklist: Deploying GitHub Copilot Enterprise Securely
 
-Hand this checklist to your Chief Information Security Officer (CISO) or Data Protection Officer (DPO). It proves you aren't just playing with cool toys; you are engineering a secure, compliant enterprise deployment.
+Hand this checklist to your Chief Information Security Officer (CISO) or Data Protection Officer (DPO). It documents important review controls; it does not, by itself, prove that a deployment is secure or compliant.
 
 ### Phase 1: Licensing, Data Boundary, and Legal
-- [ ] **Procure GitHub Copilot Enterprise:** Ensure you are on the Enterprise tier, *not* Individual or Business. (Enterprise guarantees code is not retained for model training).
-- [ ] **Configure the Data Boundary:** In the GitHub Enterprise settings, explicitly select your geographic data boundary (e.g., EU Data Boundary for GDPR compliance) to ensure telemetry and prompts are processed locally.
-- [ ] **Sign the DPA and IP Indemnity:** Ensure the Data Processing Agreement (DPA) is signed. Verify the IP indemnification clause is active to protect the company from copyright infringement claims.
+- [ ] **Procure GitHub Copilot Enterprise:** Choose Business or Enterprise based on documented capabilities, enterprise policy, and procurement requirements; do not assume Business is categorically unsuitable. (Confirm the current Business/Enterprise training, retention, and contractual terms rather than assuming an Enterprise-only guarantee).
+- [ ] **Configure the Data Boundary:** Document actual region-specific processing and storage commitments in the applicable contract and vendor documentation; do not assume that all Copilot prompts remain inside an EU boundary.
+- [ ] **Sign the DPA and IP Indemnity:** Ensure the Data Processing Agreement (DPA) is signed. Verify the applicable contractual intellectual-property protections and eligibility conditions are documented to protect the company from copyright infringement claims.
 
 ### Phase 2: Identity and Access Management (Entra ID)
 - [ ] **Enforce Conditional Access:** Configure Microsoft Entra ID (Azure AD) Conditional Access policies. Copilot should *only* be accessible from company-managed, compliant devices (e.g., Intune-enrolled laptops).
@@ -10019,9 +10025,9 @@ Hand this checklist to your Chief Information Security Officer (CISO) or Data Pr
 - [ ] **Implement Just-In-Time (JIT) Access:** For high-risk actions (like using the Copilot Coding Agent in production repos), require step-up authentication (MFA prompt) before the agent can execute.
 
 ### Phase 3: IDE and Telemetry Guardrails
-- [ ] **Deploy `.copilotignore`:** Mandate a standardized `.copilotignore` file in all root repositories to exclude `*.json` (connection strings), `*.env`, `*.bak`, and `**/secrets/` from the AI context window.
+- [ ] **Deploy `.copilotignore`:** Mandate GitHub-managed content-exclusion rules and independent DLP/secret scanning to exclude sensitive connection strings, `.env`, backup files, and secrets using supported rules and independent access controls window.
 - [ ] **Configure Network DLP:** Ensure your corporate web proxy or Cloud Access Security Broker (CASB) is inspecting outbound traffic to `api.github.com` to block the exfiltration of regex-matched PII, PHI, or credentials.
-- [ ] **Disable Telemetry Sharing:** In the IDE settings (VS Code / Azure Data Studio), ensure "GitHub Copilot: Send Telemetry" is disabled if your internal privacy policies require it.
+- [ ] **Disable Telemetry Sharing:** In the IDE settings (VS Code / Visual Studio Code with MSSQL extension), ensure "GitHub Copilot: Send Telemetry" is disabled if your internal privacy policies require it.
 
 ### Phase 4: Autonomous Agent Governance
 - [ ] **Define the Blast Radius:** AI Agents (like the Copilot Coding Agent) must be restricted to non-production branches by default.
@@ -10090,7 +10096,7 @@ The AI landscape and SQL Server engine evolve rapidly. Here is your curated read
 *   AI Orchestrator, 1.1, 15.2
 *   Always On Availability Groups (AG), 5.5, 11.2
 *   Azure Arc-enabled SQL Server, 2.4, 9.1, 13.2
-*   Azure Data Studio (ADS), 2.4
+*   Visual Studio Code (MSSQL extension), 2.4
 
 **B**
 *   Blast Radius, 1.1, 11.2, 12.3
@@ -10187,6 +10193,304 @@ The AI landscape and SQL Server engine evolve rapidly. Here is your curated read
 
 ---
 
+
+
+---
+
+# Appendix E: Validated Lab Supplements for Days 28, 29, and 30
+
+This section adds complete, self-contained exercises to the **original Day 28, Day 29, and Day 30 lessons above**. The lessons are not replaced. They are included in the workbook in full, and these supplements provide independent checks, deliverables, expected findings, and risk controls. **The T-SQL below is intended for SQL Server 2019+ syntax when run in a sandbox; it was statically reviewed but not executed against an engine during manuscript preparation.**
+
+## E.1 Day 28 — FinOps: cost projection without provisioning or scaling anything
+
+**Business question:** A team proposes a smaller cloud service tier based on low average CPU. How will we communicate estimated savings and potential risks without touching the live subscription?
+
+**Expected outcome:** A documented cost delta, stated assumptions, and a list of reasons the proposed change might fail. No cloud resources are created or modified.
+
+```sql
+-- Day 28: read-only, self-contained arithmetic exercise.
+-- Illustrative USD figures, NOT vendor quotes or live pricing.
+WITH RateCard AS
+(
+    SELECT CAST(1220.00 AS decimal(12,2)) AS CurrentMonthlyUSD,
+           CAST(840.00 AS decimal(12,2)) AS ProposedMonthlyUSD,
+           CAST(150.00 AS decimal(12,2)) AS ExpectedExtraStorageUSD,
+           CAST(95.00 AS decimal(12,2)) AS EstimatedEgressUSD
+)
+SELECT CurrentMonthlyUSD,
+       ProposedMonthlyUSD,
+       ExpectedExtraStorageUSD,
+       EstimatedEgressUSD,
+       CurrentMonthlyUSD - (ProposedMonthlyUSD + ExpectedExtraStorageUSD + EstimatedEgressUSD)
+           AS NetMonthlySavingsUSD,
+       CAST(
+           100.0 * (CurrentMonthlyUSD - ProposedMonthlyUSD - ExpectedExtraStorageUSD - EstimatedEgressUSD)
+           / NULLIF(CurrentMonthlyUSD, 0)
+           AS decimal(6,2)
+       ) AS EstimatedPercentSavings
+FROM RateCard;
+```
+
+**Static calculation check:** $1,220 − ($840 + $150 + $95) = **$135 per month**, or approximately **11.07%**. This deliberately illustrates why ignoring storage and egress overstates savings.
+
+**Acceptance checklist:** Attach a timestamped and jurisdiction-correct provider quote, workload percentiles rather than averages alone, peak throughput/IOPS and memory observations, resilience implications, rollback window, data-transfer costs, business-owner sign-off, and an evidence-backed post-change test plan. Never send an executable `ALTER DATABASE` statement to a live Azure or AWS account directly from an AI agent.
+
+**Micro-challenge:** Imagine a 95th percentile CPU of 38% but max I/O of 97%. Would a CPU-only reduction be justified? Explain how lower service tiers can alter concurrency, I/O capacity, storage limits, or availability. Do not answer solely by the average CPU number.
+
+## E.2 Day 29 — Taking the backlog to zero without inventing fixes
+
+**Business question:** How can a DBA distinguish what the evidence supports, what needs further investigation, and what must not be changed automatically?
+
+Use the following *sample ticket table in memory*. This example **does not** connect to any real monitoring service or modify a production schema.
+
+```sql
+-- Day 29: deterministic triage classification (sandbox / read-only).
+WITH Tickets AS
+(
+    SELECT * FROM (VALUES
+        (101, 'Repeated timeout',        3, 1, 1),
+        (102, 'Failed restore drill',    5, 1, 0),
+        (103, 'Index suggestion',       2, 0, 0),
+        (104, 'Permission request',     4, 1, 0)
+    ) AS v(TicketID, Summary, Severity, HasEvidence, HasApprovedRunbook)
+)
+SELECT TicketID, Summary, Severity,
+       CASE
+           WHEN HasEvidence = 0 THEN 'COLLECT EVIDENCE'
+           WHEN HasApprovedRunbook = 0 THEN 'HUMAN REVIEW'
+           ELSE 'CANDIDATE FOR CONTROLLED AUTOMATION'
+       END AS NextAction
+FROM Tickets
+ORDER BY Severity DESC, TicketID;
+```
+
+**Expected assertions:** Ticket 103 = `COLLECT EVIDENCE`; 102 and 104 = `HUMAN REVIEW`; 101 = `CANDIDATE FOR CONTROLLED AUTOMATION`. Even an automation candidate requires a bounded target, a dry-run or replay, written approval, an emergency stop, and rollback.
+
+**Writer/Auditor prompt:** "Writer: return one proposed next diagnostic step per ticket, the evidence it needs, and what could go wrong. Auditor: independently inspect the evidence chain; label unsupported hypotheses and reject any production-changing command. Output a table; do not execute tools."
+
+**Deliverables:** A prioritized queue, evidence references with timestamps, rejected suggestions, owner assignments, and a before/after measurement plan. **A shrinking ticket count is not proof of better service reliability.**
+
+## E.3 Day 30 — Governed audit-log schema capstone
+
+**Scenario:** Produce a small auditable database component under source control. The book's original lab remains the principal workshop; the following is a minimal repeatable testing scaffold.
+
+1. In SSMS 22, connect to a **disposable lab database**; confirm `DB_NAME()` in the query editor and use a low-privilege account where possible.
+2. In a VS Code/MSSQL or SSMS 22 Copilot environment approved by your organization, ask for a schema with `Applications`, `Users`, and `AuditLogs`; require explicit foreign keys and UTC-aware timestamps. Review the response rather than trusting it.
+3. Use the script below **only in a disposable lab database**. Unlike production deployment, the code intentionally creates a test schema and table.
+
+```sql
+-- Day 30: sandbox-only DDL and test data. Do not run in production.
+IF SCHEMA_ID(N'Training') IS NULL
+    EXEC(N'CREATE SCHEMA Training');
+GO
+IF OBJECT_ID(N'Training.AuditLogs', N'U') IS NULL
+BEGIN
+    CREATE TABLE Training.AuditLogs
+    (
+        AuditLogID bigint IDENTITY(1,1) NOT NULL PRIMARY KEY,
+        ApplicationName nvarchar(128) NOT NULL,
+        ActorName nvarchar(128) NOT NULL,
+        EventType nvarchar(60) NOT NULL,
+        EventTimeUTC datetime2(3) NOT NULL
+            CONSTRAINT DF_Training_AuditLogs_EventTimeUTC DEFAULT SYSUTCDATETIME(),
+        Details nvarchar(4000) NULL
+    );
+END;
+GO
+BEGIN TRANSACTION;
+    INSERT INTO Training.AuditLogs (ApplicationName, ActorName, EventType, Details)
+    VALUES (N'CapstoneLab', N'TestActor', N'CREATE', N'Synthetic event; no personal data');
+
+    SELECT AuditLogID, ApplicationName, EventType, EventTimeUTC
+    FROM Training.AuditLogs
+    WHERE ApplicationName = N'CapstoneLab';
+ROLLBACK TRANSACTION; -- ensures synthetic test insert leaves no committed row
+GO
+```
+
+**Important:** This is a bounded test fragment, not a full implementation of the original three-table specification; the learner's deliverable must include that broader schema with FK enforcement, non-PII test fixtures, idempotent deployment, secretless CI/CD authentication, and an independently reviewed migration and rollback plan.
+
+**Capstone rubric (100 points):** schema correctness 25; security/least privilege 20; test quality 20; performance and observability 15; code review and change control 15; presentation of limitations 5. Suggested course pass threshold: **80/100**, with **no critical security or data-integrity failures**. This is an instructional scoring rubric, **not a third-party or Microsoft/GitHub certification**.
+
+## E.4 Day 28–30 completeness map
+
+| Original training item | Location in this book | Added release deliverable |
+| :--- | :--- | :--- |
+| Day 28 — FinOps & Cloud Compute Cost Optimization | Part VII, Day 28; original **LAB 28** retained | E.1 cost arithmetic, governance checks, peak-cost risk |
+| Day 29 — Taking the Backlog to Zero | Part VII, Day 29; original **LAB 29** retained | E.2 deterministic ticket triage, auditor acceptance criteria |
+| Day 30 — Final Capstone Project & Skills Assessment | Part VII, Day 30; original **LAB 30** retained | E.3 schema/test scaffold, 100-point rubric |
+
+---
+
+# Appendix F: Code Review and Execution Test Playbook
+
+## F.1 Test result categories
+
+| Test type | Status for this Markdown edition | What counts as passing |
+| :--- | :--- | :--- |
+| Structural Markdown parse and fenced blocks | **AUTOMATED STATIC TEST** | No unclosed fences; expected chapters, Days 1–30, Lab 28–30 and Appendix A–H markers present |
+| Pandoc conversion smoke test | **AUTOMATED BUILD TEST** | Successful conversion of the Markdown source to an intermediate HTML or EPUB file without fatal error |
+| SQL example inventory and risk-token scan | **AUTOMATED STATIC TEST** | SQL code blocks inventoried; potentially mutating statements separately marked as lab-only |
+| Read-only arithmetic logic (Day 28) | **INDEPENDENT CALCULATION** | $135/month and approximately 11.07% estimated savings for illustrative numbers |
+| T-SQL compilation and runtime assertions | **NOT EXECUTED** | Run against SQL Server 2025 and test each stated pre/postcondition |
+| PowerShell/dbatools invocation and Pester tests | **NOT EXECUTED** | Execute on a designated machine with approved versions and safe mock targets |
+| Copilot in SSMS/VS Code UI workflows | **NOT EXECUTED** | Record installed version, licensing, model/feature availability, screenshots and limitations |
+| Live cloud/Arc/Availability Group scenarios | **NOT EXECUTED** | Repeat in dedicated test subscription/VM estate with approved credentials and rollback |
+| Independent copyedit / factual testimonial verification | **AUTHOR/EDITOR REVIEW REQUIRED** | Written sign-off on names, employer, anecdotes, conference quotations and claims |
+
+## F.2 SQL Server 2025 acceptance-testing instructions
+
+**Test harness prerequisites:** Isolated SQL Server 2025 Developer instance (license for dev/test only); SSMS 22 with build number recorded; a disposable database (`BookValidationLab` recommended); optional GitHub Copilot access via licensed/approved account. Never execute this checklist on real customer data or shared instances.
+
+**Smoke test A — environment:**
+
+```sql
+-- Read-only; run in the disposable environment.
+SELECT CAST(SERVERPROPERTY('ProductVersion') AS nvarchar(128)) AS ProductVersion,
+       CAST(SERVERPROPERTY('Edition') AS nvarchar(128)) AS Edition,
+       CAST(SERVERPROPERTY('ProductMajorVersion') AS int) AS MajorVersion,
+       DB_NAME() AS ConnectedDatabase;
+SELECT name, compatibility_level, state_desc
+FROM sys.databases
+WHERE database_id = DB_ID();
+```
+
+Accept only a configuration that matches the example's stated prerequisites. For SQL Server 2025, `MajorVersion = 17`; verify compatibility level separately (often 170 for new databases, but not guaranteed after upgrade).
+
+**Smoke test B — Query Store:** Verify Query Store is enabled for the current database, that read permissions allow its catalog views, and that duration/CPU microsecond units are not confused with milliseconds. If runtime statistics are unavailable, mark the lab **SKIPPED — PREREQUISITE NOT MET**, not passed.
+
+**Smoke test C — changes:** For every stored procedure/table/index lab, take a disposable database snapshot or verified backup where appropriate, check objects and row counts before execution, run the sample, assert results and constraints, then revert by test-database reset. A `ROLLBACK` does not reverse every possible administrative change; do not assume it protects database/instance operations.
+
+**Smoke test D — vector:** Use native vector storage functions only when SQL Server build and tooling support them. Do not turn on preview vector indexing in production. For a preview-index test, record `PREVIEW_FEATURES` state and the vendor's currently supported syntax before running anything.
+
+**Smoke test E — automation:** Use mock outputs for AG, Azure Arc, dbatools and cloud-cost examples. Never infer support for `-WhatIf` unless the specific command implements `ShouldProcess` or explicitly documents it. Validate cmdlet names/parameters using `Get-Command` and `Get-Help` on the installed module versions.
+
+## F.3 Priority code-review checklist
+
+- [ ] Identify data modifications in `INSERT`, `UPDATE`, `DELETE`, `MERGE`, `TRUNCATE`, `DROP` and `ALTER` samples; verify `WHERE` clauses, cardinality, FKs, and transaction semantics.
+- [ ] Inspect `KILL`, `DBCC FREEPROCCACHE`, `ALTER DATABASE`, file growth, `GRANT`, `DENY`, `EXECUTE AS`, and `xp_cmdshell` for dedicated test-environment scope and actual privilege needs.
+- [ ] Reject examples using `NOLOCK` for reconciliations without explicit correctness justification.
+- [ ] Verify the order and effect of `GO` batch boundaries, `CREATE OR ALTER` compatibility, temporary objects, and referential integrity.
+- [ ] For Query Store calculations, use interval filtering and execution-count weighting; never average averages as though each plan/interval were equally representative.
+- [ ] Use actual execution plans, logical read counts, CPU duration, elapsed time and workload concurrency rather than accepting performance estimates from the model.
+- [ ] Flag invented/proprietary stored procedures such as `sp_WhoIsActive` (community tool, not built in) and third-party `dbatools` functions; document installation prerequisites.
+- [ ] Secure screenshots, real credentials, telemetry export samples and data dumps; replace confidential values with sanitized fixtures before release.
+
+## F.4 Reproducible publication build command
+
+The following are **authoring commands**, not SQL Server code. They require `pandoc` and suitable fonts/build tooling on the production workstation:
+
+```text
+# Kindle / general EPUB source conversion:
+pandoc AI_Powered_SQL_Server_DBA_Fourth_Edition_2026_Technically_Reviewed_Book.md \
+  --from=gfm+yaml_metadata_block --to=epub3 --toc --toc-depth=2 \
+  -o AI_Powered_SQL_Server_DBA_Fourth_Edition.epub
+
+# Print-oriented intermediary HTML for editorial review:
+pandoc AI_Powered_SQL_Server_DBA_Fourth_Edition_2026_Technically_Reviewed_Book.md \
+  --from=gfm+yaml_metadata_block --to=html5 --standalone --toc \
+  -o manuscript_proof.html
+```
+
+For print, separately typeset to the chosen U.S. trim size, set running headers and folios, evaluate code-block overflow, check long tables, fix widows/orphans, embed licensed fonts, and prepare a print-safe PDF. **A Markdown file by itself is not a finished Kindle package or print-ready PDF.**
+
+---
+
+# Appendix G: Enterprise Release and Change-Control Templates
+
+## G.1 Pull request / release gate
+
+```text
+Change title:
+Owner and backup approver:
+Change ticket / pull request URL:
+Affected instance(s), database(s), edition(s), build(s):
+Data classification and sensitivity:
+Business invariants:
+Script review (peer + DBA):
+Copilot/model used, prompt version, sanitized context:
+Static code checks completed:
+SQL Server 2025 runtime tests completed:
+Performance baseline and after comparison:
+HA/DR, availability and recovery dependencies:
+Least-privilege verification:
+Expected lock/time/space impact:
+Proposed time window and communications:
+Rollback steps, trigger criteria and owner:
+Security/compliance approvals:
+Decision: APPROVED / REJECTED / NEEDS EVIDENCE
+```
+
+## G.2 Incident analysis worksheet
+
+```text
+Incident number / service / severity:
+Timestamps and timezone:
+Observed customer impact and detection source:
+Evidence: waits, Query Store, XEvents, error log, AG state:
+Facts vs. hypotheses (separate columns):
+Changes in the 24 hours preceding the incident:
+AI suggestions reviewed and rejected:
+Human incident commander / approvers:
+Containment actions and reversal steps:
+Verified root cause vs. contributing factors:
+Corrective actions with owners and due dates:
+Data privacy or security escalation:
+```
+
+## G.3 Prompt request for safe DBA review
+
+> Target: SQL Server 2025 but do not assume edition, CU, compatibility level, Query Store configuration, or privileges. Use only the **sanitized** schema and telemetry supplied. Identify missing information. Produce **a draft** T-SQL diagnostic or migration for a **sandbox**, annotate permissions, risks, and test cases, and do not execute commands. Return explicit reasons for rejecting the solution, including performance, concurrency, business-rule, and data-protection risks. Do not invent a benchmark, vendor feature, or actual incident result.
+
+## G.4 Lab completion sign-off
+
+| Criterion | Evidence to attach | Reviewer |
+| :--- | :--- | :--- |
+| Correctness | Expected/actual result fixtures and exceptions | DBA lead |
+| Performance | Before/after plan and workload measurement | Performance engineer |
+| Security | Credential scan and least-privilege proof | Security lead |
+| Repeatability | Lab reset script and build steps | QA / DevOps |
+| Operability | Incident playbook, stop conditions, rollback | Operations lead |
+
+---
+
+# Appendix H: Editorial and Publishing Production Checklist
+
+## H.1 Editorial and accuracy release gates
+
+- [ ] Review all claims about **Ahsan Kabir** or **Country Formation Inc.**, including credentials, affiliations, conference appearances, anecdotes, and years of experience, with the author.
+- [ ] Mark all dramatic vignettes explicitly **illustrative** unless the author supplies written substantiation and client permission.
+- [ ] Check all product claims against Microsoft/GitHub documentation **again at publication time**, especially SSMS build-specific features, Copilot policy, Agent Mode and SQL Server 2025 preview status.
+- [ ] Run every intended executable example in a **clean** lab matching the book's prerequisites. Attach results in the QA record.
+- [ ] Verify the current docs, extension names and links; replace anything retired, relocated or restricted by license/edition.
+- [ ] Review all privacy, GDPR, HIPAA, SOX and SOC 2 statements with qualified counsel/security; avoid guaranteeing compliance.
+- [ ] Complete a full human line-by-line copyedit for spelling, voice consistency, footnotes, units, punctuation, code labels, callout headings, and training-vs-book repetition.
+- [ ] Get legal rights clearance for code derived from third parties, screenshots, charts, quoted material, personal quotations and trademarks.
+- [ ] Obtain author approval for copyright page, acknowledgements and bio. No placeholder ISBN, editorial testimonial or invented endorsement should appear in final release.
+
+## H.2 Kindle EPUB production gates
+
+- [ ] Convert the Markdown to EPUB3; validate with the target EPUB checker and test in Kindle Previewer on several font sizes.
+- [ ] Confirm a navigable NCX/nav TOC, correct chapter headings, metadata, running content order, and live hyperlinks.
+- [ ] Replace or resize tables wider than a phone page; if necessary supply a linearized equivalent and explain code listings for small screens.
+- [ ] Verify code wrapping/scrolling, typographic quotes, emoji rendering, ASCII diagrams, lists and safe line breaks.
+- [ ] Supply a licensed, legible cover image separately only after approval; this text edition does not fabricate one.
+
+## H.3 Print production gates
+
+- [ ] Choose paperback/hardcover trim size (for example, 7 x 10 in. can suit code-heavy technical texts); set margins, bleed, spine and paper specifications per printer.
+- [ ] Produce print-ready PDF/X or printer-approved PDF as required; check embedded fonts, grayscale contrast, symbols, diagrams and code overflow.
+- [ ] Regenerate page-number cross-references and a **page-based index** only *after* final pagination. Current keyword index references chapters, not page numbers.
+- [ ] Review final interior proof and physical/soft proof: page breaks, widows/orphans, code indentation, tables, footnotes and QR/URL legibility.
+- [ ] Obtain edition-specific ISBN(s) or leave them absent pending publishing registration; do not invent identifiers or a U.S. publisher imprint.
+
+## H.4 Source preservation and integration note
+
+This edition retained the original Parts I–VIII, the 30-day workbook (including Days 28, 29, and 30 with original LAB 28–30 content), the seven capstone labs, and the original appendices. New editorial and technical guidance was added **without treating it as a verbatim source quotation**. Where the source is outdated or contradicted by current primary documentation, the verified technical register supersedes it, and the remaining legacy prose is historical or illustrative.
+
+---
+
+
 # Publisher's Technical Update: SQL Server 2025, SSMS, and GitHub Copilot
 
 *Editorial expansion prepared for the Fourth Edition. This section supplements the supplied manuscripts; it is not represented as original source text.*
@@ -10264,7 +10568,7 @@ ORDER BY rs.avg_duration DESC;
 
 The Fourth Edition discusses native JSON support, vector data/search, and AI-adjacent database workflows. Treat each example as **version- and configuration-dependent**. In particular, verify exact syntax, preview versus generally available status, service dependencies, indexing support, and edition constraints against the current SQL Server 2025 documentation. Vector similarity retrieval is not the same as granting a language model access to live business data.
 
-For Intelligent Query Processing, distinguish the actual feature (for example, Parameter Sensitive Plan optimization or cardinality-estimation feedback) from an informal label such as “IQP v4.” Avoid claiming that an engine feature makes index design unnecessary; benchmark the actual workload.
+For Intelligent Query Processing, distinguish the actual feature (for example, Parameter Sensitive Plan optimization or cardinality-estimation feedback) from an informal label such as “the relevant documented IQP features.” Avoid claiming that an engine feature makes index design unnecessary; benchmark the actual workload.
 
 ## Seven practical approval gates
 
@@ -10313,3 +10617,8 @@ The following items require verification **before commercial release**; their ap
 - Microsoft Learn, Query Store: https://learn.microsoft.com/sql/relational-databases/performance/monitoring-performance-by-using-the-query-store
 
 *Links are reference starting points; check their current content and availability during final production.*
+
+
+---
+
+*End of consolidated Fourth Edition manuscript. Editorial review completed; live engine/agent testing, permissions, author/legal approval and final EPUB/print proofing remain outstanding publication gates.*
