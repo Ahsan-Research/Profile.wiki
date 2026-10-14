@@ -120,9 +120,20 @@ Thank you to the SQL Server and data-platform community, the practitioners who s
 
 ---
 
+<a name="contents"></a>
+
 ## Contents
 
-**Core technical chapters**
+**Start here**
+
+- [Copyright and publication notice](#copyright-and-publication-notice)
+- [Important technical, security, and AI disclaimer](#important-technical-security-and-ai-disclaimer)
+- [Preface: Why This Book Exists](#preface-why-this-book-exists)
+- [Publication and technical verification record](#publication-and-technical-verification-record)
+- [Azure SQL editorial verification register](#azure-sql-verification-register)
+- [Code validation report and execution gates](#code-validation-report-and-execution-gates)
+
+**Core technical chapters — one hyperlink per item**
 
 - **[Part I — AI and Data Architecture](#part-1)**
   - [Chapter 1 — Engineering Reality](#chapter-1)
@@ -132,76 +143,90 @@ Thank you to the SQL Server and data-platform community, the practitioners who s
   - [Chapter 4 — IQP and Query Tuning](#chapter-4)
   - [Chapter 5 — Tests and Documentation](#chapter-5)
 - **[Part III — DBA Operations](#part-3)**
+  - [Azure SQL performance and Query Store](#azure-sql-performance)
+  - [Azure SQL platform choices and fleet operations](#azure-sql-platform)
   - [Chapter 6 — Troubleshooting](#chapter-6)
   - [Chapter 7 — Indexing](#chapter-7)
   - [Chapter 8 — Concurrency](#chapter-8)
   - [Chapter 9 — Fleet Management](#chapter-9)
-  - [Azure SQL performance, Query Store, and automatic tuning (new)](#azure-sql-performance)
-  - [Azure SQL deployment models and fleet operations (new)](#azure-sql-platform)
 - **[Part IV — Security and Governance](#part-4)**
+  - [Azure SQL security and governance](#azure-sql-security)
   - [Chapter 10 — Privacy](#chapter-10)
   - [Chapter 11 — Agents](#chapter-11)
   - [Chapter 12 — Incident Accountability](#chapter-12)
-  - [Azure SQL security and governance (new)](#azure-sql-security)
 - **[Part V — Career and Roadmap](#part-5)**
   - [Chapter 13 — Career Path](#chapter-13)
   - [Chapter 14 — 90-Day Plan](#chapter-14)
-  - [Chapter 15 — Future](#chapter-15)
+  - [Chapter 15 — Future of Data Engineering](#chapter-15)
 - **[Part VI — Enterprise Agents and Seven-Step Verification](#part-6)**
 - **[Part VII — Complete 30-Day Professional Workbook](#part-7)**
-  - [Expanded instructor-guided Labs 1–30](#expanded-daily-labs)
-  - [Day 01 — Guided lab](#workbook-day-01)
-  - [Day 02 — Guided lab](#workbook-day-02)
-  - [Day 03 — Guided lab](#workbook-day-03)
-  - [Day 04 — Guided lab](#workbook-day-04)
-  - [Day 05 — Guided lab](#workbook-day-05)
-  - [Day 06 — Guided lab](#workbook-day-06)
-  - [Day 07 — Guided lab](#workbook-day-07)
-  - [Day 08 — Guided lab](#workbook-day-08)
-  - [Day 09 — Guided lab](#workbook-day-09)
-  - [Day 10 — Guided lab](#workbook-day-10)
-  - [Day 11 — Guided lab](#workbook-day-11)
-  - [Day 12 — Guided lab](#workbook-day-12)
-  - [Day 13 — Guided lab](#workbook-day-13)
-  - [Day 14 — Guided lab](#workbook-day-14)
-  - [Day 15 — Guided lab](#workbook-day-15)
-  - [Day 16 — Guided lab](#workbook-day-16)
-  - [Day 17 — Guided lab](#workbook-day-17)
-  - [Day 18 — Guided lab](#workbook-day-18)
-  - [Day 19 — Guided lab](#workbook-day-19)
-  - [Day 20 — Guided lab](#workbook-day-20)
-  - [Day 21 — Guided lab](#workbook-day-21)
-  - [Day 22 — Guided lab](#workbook-day-22)
-  - [Day 23 — Guided lab](#workbook-day-23)
-  - [Day 24 — Guided lab](#workbook-day-24)
-  - [Day 25 — Guided lab](#workbook-day-25)
-  - [Day 26 — Guided lab](#workbook-day-26)
-  - [Day 27 — Guided lab](#workbook-day-27)
-  - [Day 28 — Guided lab](#workbook-day-28)
-  - [Day 29 — Guided lab](#workbook-day-29)
-  - [Day 30 — Guided lab](#workbook-day-30)
+  - [Instructor-guided daily lab framework](#expanded-daily-labs)
+  - [Day 01 — Setting Up the AI Workbench](#workbook-day-01)
+  - [Day 02 — System Prompting and Enterprise Guidelines](#workbook-day-02)
+  - [Day 03 — Schema RAG and Context Injection](#workbook-day-03)
+  - [Day 04 — Business Requirements and Data Models](#workbook-day-04)
+  - [Day 05 — Index Mechanics](#workbook-day-05)
+  - [Day 06 — Unit Testing T-SQL](#workbook-day-06)
+  - [Day 07 — Weekly Review and Retrospective](#workbook-day-07)
+  - [Day 08 — SARGable Query Refactoring](#workbook-day-08)
+  - [Day 09 — Cursor Removal and Set-Based Refactoring](#workbook-day-09)
+  - [Day 10 — Execution Plan XML](#workbook-day-10)
+  - [Day 11 — Deadlock Graphs](#workbook-day-11)
+  - [Day 12 — TempDB Contention](#workbook-day-12)
+  - [Day 13 — Parameter Sensitivity and Query Store](#workbook-day-13)
+  - [Day 14 — DMV Investigations](#workbook-day-14)
+  - [Day 15 — Performance Benchmark](#workbook-day-15)
+  - [Day 16 — Index and Fleet Automation Scaffolding](#workbook-day-16)
+  - [Day 17 — PowerShell and dbatools](#workbook-day-17)
+  - [Day 18 — Disaster Recovery Readiness](#workbook-day-18)
+  - [Day 19 — Security Auditing and Permissions](#workbook-day-19)
+  - [Day 20 — Partitioning and Archiving](#workbook-day-20)
+  - [Day 21 — Availability Groups](#workbook-day-21)
+  - [Day 22 — SQL Server Agent Automation](#workbook-day-22)
+  - [Day 23 — Multi-Agent Architecture](#workbook-day-23)
+  - [Day 24 — Least-Privilege Authentication](#workbook-day-24)
+  - [Day 25 — CI/CD Deployment Guardrails](#workbook-day-25)
+  - [Day 26 — Migration Pipeline](#workbook-day-26)
+  - [Day 27 — Self-Healing Incident Simulation](#workbook-day-27)
+  - [Day 28 — Azure SQL FinOps](#workbook-day-28)
+  - [Day 29 — Backlog Prioritization](#workbook-day-29)
+  - [Day 30 — Final Capstone and Skills Assessment](#workbook-day-30)
 - **[Part VIII — Seven Capstone Labs](#part-8)**
-  - [Azure SQL applied migration and disaster recovery workshop](#azure-sql-workshop)
+  - [Capstone Lab 1 — Secure Copilot Setup in SSMS and VS Code](#capstone-lab-1)
+  - [Capstone Lab 2 — Execution Plans and Query Tuning](#capstone-lab-2)
+  - [Capstone Lab 3 — Legacy Procedure Refactoring](#capstone-lab-3)
+  - [Capstone Lab 4 — PowerShell and dbatools Automation](#capstone-lab-4)
+  - [Capstone Lab 5 — HA/DR Runbooks](#capstone-lab-5)
+  - [Capstone Lab 6 — Security Audits and Least Privilege](#capstone-lab-6)
+  - [Capstone Lab 7 — Migration and Multi-Agent Workflows](#capstone-lab-7)
+  - [Azure SQL migration and disaster recovery workshop](#azure-sql-workshop)
 
-**Appendices and publishing references**
+**Appendices — included in this file**
 
-- [Appendix A — The Ultimate Enterprise Prompt Library for SQL Server 2025 & Copilot](#appendix-a)
-- [Appendix B — The CISO’s Checklist: Deploying GitHub Copilot Enterprise Securely](#appendix-b)
-- [Appendix C — SQL Server 2025 IQP and Native JSON Quick Reference for AI Prompting](#appendix-c)
-- [Appendix D — Recommended Reading and Continuous Learning Resources](#appendix-d)
-- [Appendix E — Validated Lab Supplements for Days 28, 29, and 30](#appendix-e)
-- [Appendix F — Code Review and Execution Test Playbook](#appendix-f)
-- [Appendix G — Enterprise Release and Change-Control Templates](#appendix-g)
-- [Appendix H — Editorial and Publishing Production Checklist](#appendix-h)
+- [Appendix A — Enterprise Prompt Library](#appendix-a)
+- [Appendix B — CISO Security Checklist](#appendix-b)
+- [Appendix C — IQP and JSON Reference](#appendix-c)
+- [Appendix D — Further Reading](#appendix-d)
+- [Appendix E — Days 28–30 Lab Supplements](#appendix-e)
+- [Appendix F — SQL and Script Verification Playbook](#appendix-f)
+- [Appendix G — Change-Control Templates](#appendix-g)
+- [Appendix H — Editorial and Publishing Checklist](#appendix-h)
 - [Appendix I — Azure SQL DBA Field Guide](#appendix-i)
-- [Publication and Technical Verification Record](#publication-and-technical-verification-record)
-- [Azure SQL editorial verification register](#azure-sql-verification-register)
-- [Code Validation Report and Execution Gates](#code-validation-report-and-execution-gates)
 
+**Book navigation and release guidance**
+
+- [Official product documentation and verification](#azure-sql-verification-register)
+- [Code validation limitations](#code-validation-report-and-execution-gates)
+- [Final publishing checklist](#appendix-h)
+
+
+> **Single-file integrity note (October 2026).** The complete source manuscript, not an outline or excerpt, follows: Parts I–VIII, Chapters 1–15, all thirty detailed workbook days, all seven capstone labs, the Azure SQL workshop, and Appendices A–I. Internal bookmarks use GitHub's documented `<a name="…"></a>` convention. Book content remains subject to live SQL Server/Azure execution testing, independent technical review, and commercial print proofing.
+
+> **Navigation:** All entries above use *same-file fragment links*, such as `[Day 19](#workbook-day-19)`; none points to a separate GitHub Wiki page. This complete manuscript must be uploaded or pasted to **one real GitHub Wiki page or a repository `.md` file** before its GitHub-hosted links can work. The old `(Fourth-Edition-v2)` Wiki URLs cannot be repaired solely by editing this local Markdown file. GitHub-compatible named anchors appear immediately before their sections.
 
 ---
 
-<a id="azure-sql-verification-register"></a>
+<a name="azure-sql-verification-register"></a>
 
 ## Azure SQL Editorial Verification Register — October 2026
 
@@ -264,10 +289,10 @@ The Azure SQL additions above draw on Microsoft Learn references (not on unverif
 
 A reproducible static scan of the SQL/PowerShell blocks, fenced-code integrity, front matter, chapters, restored Days 28–30, and navigation was performed as part of the source build. Its results are summarized in Appendix F. A conversion smoke test is also run with Pandoc when available. **No live SQL Server 2025, GitHub Copilot account, Azure subscription, or PowerShell runtime was available for executing the manuscript's database and cloud scripts.** Accordingly, SQL Server execution tests are **NOT EXECUTED** and the author/QA team must complete the test matrix in Appendix F before distributing this as a fully validated technical reference.
 
-<a id="part-1"></a>
+<a name="part-1"></a>
 
 # PART I: The 2025 AI & Data Architecture Reality
-<a id="chapter-1"></a>
+<a name="chapter-1"></a>
 
 # Chapter 1: The Engineering Reality of AI in the Database Tier
 > *"I have a confession to make. When I first watched GitHub Copilot generate a flawless, 50-line T-SQL script in three seconds, I didn't feel amazed. I felt a brief, terrifying spike of existential dread. Then I looked closer at the code, realized it was missing a `WHERE` clause that would have updated the entire `Customers` table, and felt a wave of profound relief. Welcome to the AI era, folks. It’s not magic; it’s engineering. And engineering requires paranoia."*
@@ -437,7 +462,7 @@ Let’s put it all together in a real-world scenario. A developer complains that
 
 ---
 
-<a id="chapter-2"></a>
+<a name="chapter-2"></a>
 
 # Chapter 2: The GitHub Copilot Enterprise Workbench
 > *"In 2018, my workbench was a dual-monitor setup, a half-empty cup of coffee, a 400-page PDF of internal wiki documentation I was too afraid to search, and a sticky note that said 'DON'T DROP PROD'. In 2025, my workbench is the exact same physical desk, but the digital one has been completely transformed. I don't search the wiki anymore; the AI has read it. I don't just write scripts; I orchestrate agents. Welcome to the new workbench. Let’s get you set up."*
@@ -581,10 +606,10 @@ Include strict error handling and output the results to a centralized logging ta
 
 ---
 
-<a id="part-2"></a>
+<a name="part-2"></a>
 
 # PART II: The AI-Augmented SQL Server 2025 Developer
-<a id="chapter-3"></a>
+<a name="chapter-3"></a>
 
 # Chapter 3: Accelerating Modern T-SQL Development
 > *"There is a specific kind of silence that falls over a database team when a 2,000-line stored procedure finishes running in 45 minutes instead of 4 hours. It’s not the silence of relief. It’s the silence of pure, unadulterated shock. Then, someone whispers, 'Did we just get hacked by our own code?' Welcome to the joy of legacy refactoring. But this time, we have a secret weapon."*
@@ -697,7 +722,7 @@ The AI had made a logical assumption. It assumed a refund was a single, one-to-o
 
 ---
 
-<a id="chapter-4"></a>
+<a name="chapter-4"></a>
 
 # Chapter 4: AI-Assisted Query Optimization & Intelligent Query Processing (IQP)
 > *"There are two types of database professionals in this world. Those who have spent four hours staring at a 50,000-line Execution Plan XML until their retinas burned, and those who are lying. When SQL Server 2025 introduced Intelligent Query Processing v4, the engine got its own brain. But when GitHub Copilot looks at your slow query, it’s using a completely different brain. The magic happens when you know which brain to trust, and when to make them work together."*
@@ -783,7 +808,7 @@ Look at the **Actual Number of Rows** vs. the **Estimated Number of Rows**. If t
 3. **Beware the Workload Blindspot:** AI optimizes for the single query in a vacuum. Always evaluate the "write tax" of an AI-suggested covering index.
 4. **Validate with Telemetry, Not Trust:** Never deploy an AI-tuned query without validating it against Query Store, checking DOP Feedback, and reviewing the Actual Execution Plan.
 
-<a id="chapter-5"></a>
+<a name="chapter-5"></a>
 
 # Chapter 5: Automated Testing, Debugging, and Documentation
 > *"There is a special circle of hell reserved for database professionals who say, 'I’ll write the unit tests and update the wiki after we deploy to production.' We all know how that story ends. It ends at 3:00 AM on a Sunday, staring at a 2,000-line stored procedure written by a guy named Dave who retired in 2019, praying to the SQL Server gods that you don't break the dependency chain. But what if I told you that the very tools you use to write the code can now write the tests, debug the black boxes, and generate the documentation before your coffee gets cold?"*
@@ -984,10 +1009,10 @@ In Chapter 6, we cross the aisle. We are going to look at the world of the SQL S
 
 Grab your headset. The pager is about to ring.
 
-<a id="part-3"></a>
+<a name="part-3"></a>
 
 # PART III: The AI-Augmented SQL Server 2025 DBA
-<a id="chapter-6"></a>
+<a name="chapter-6"></a>
 
 # Chapter 6: Intelligent Performance Troubleshooting in SQL Server 2025
 > *"There is a specific phrase that strikes more fear into the heart of a SQL Server DBA than any other. It’s not 'The database is corrupted.' It’s not 'We lost the transaction log.' It’s the words spoken by a panicked application manager: 'The server is slow, and nothing has changed.' Spoiler alert: Something always changes. But in 2025, we don't have to hunt for it in the dark. We have the engine's telemetry, we have GitHub Copilot, and we have a framework for finding the truth."*
@@ -1199,7 +1224,7 @@ In Chapter 7, we are going to look at High Availability, Disaster Recovery, and 
 
 Take a deep breath. The pager is quiet for now. But let's prepare for the storm.
 
-<a id="azure-sql-performance"></a>
+<a name="azure-sql-performance"></a>
 
 ## Azure SQL Performance Evidence: Query Store, Resource Governance, and Automatic Tuning
 
@@ -1250,7 +1275,7 @@ reversion condition, and the metric that would disprove the hypothesis.
 
 **Primary documentation:** [Detect performance bottlenecks](https://learn.microsoft.com/en-us/azure/azure-sql/database/identify-query-performance-issues?view=azuresql), [Automatic tuning](https://learn.microsoft.com/en-us/azure/sql-database/sql-database-automatic-tuning-enable), [Azure SQL monitoring](https://learn.microsoft.com/en-us/azure/azure-sql/database/monitor-tune-overview?view=azuresql).
 
-<a id="chapter-7"></a>
+<a name="chapter-7"></a>
 
 # Chapter 7: Strategic Indexing, Statistics, and Memory Optimization
 > *"There is a dangerous myth in database administration that every performance problem can be solved by adding an index. It’s the database equivalent of putting a bigger engine in a car that has square wheels. In 2025, AI can suggest an index in three seconds. But it takes a seasoned DBA to know if that index will actually save the day, or if it will just quietly suffocate your transaction log. Let’s talk about the art of storage."*
@@ -1426,7 +1451,7 @@ Grab your helmet. It’s about to get violent.
 
 ***
 
-<a id="chapter-8"></a>
+<a name="chapter-8"></a>
 
 # Chapter 8: Concurrency, Blocking, and Deadlock Resolution
 > *"There is a sound that every SQL Server DBA knows. It’s not a sound you hear with your ears. It’s the sound of a production server completely freezing up. The applications are timing out, the helpdesk phones are ringing, and the monitoring dashboard is bleeding red. You check the wait stats, and you see it: LCK_M_X. The server isn't slow. The server is paralyzed. Welcome to the dark arts of concurrency."*
@@ -1612,7 +1637,7 @@ In Chapter 9, we are going to tackle Hybrid Fleet Management, High Availability,
 
 Stay tuned. The storm is coming.
 
-<a id="azure-sql-platform"></a>
+<a name="azure-sql-platform"></a>
 
 ## Azure SQL in the Enterprise: Choose the Deployment Model Before the Prompt
 
@@ -1644,7 +1669,7 @@ Stay tuned. The storm is coming.
 
 **Primary documentation:** [Azure SQL engine feature comparison](https://learn.microsoft.com/en-us/azure/azure-sql/database/features-comparison?view=azuresql), [Managed Instance T-SQL differences](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/transact-sql-tsql-differences-sql-server?view=azuresql), [SSMS Copilot product coverage](https://learn.microsoft.com/en-us/ssms/copilot/copilot-in-ssms-overview).
 
-<a id="chapter-9"></a>
+<a name="chapter-9"></a>
 
 # Chapter 9: Hybrid Fleet Management and Automated Maintenance
 > *"There is a specific type of vertigo that hits you when you realize you are no longer managing a database. You are managing an ecosystem. You have SQL Server 2025 on-premises in Frankfurt, Azure SQL Managed Instances in Virginia, and SQL Server 2016 running on a dusty VM in a closet in Tokyo that nobody knows about. You aren't a DBA anymore. You're an air traffic controller. And the radar screen is blinking red."*
@@ -1850,7 +1875,7 @@ In Chapter 10, we are entering the vault. We are going to tackle Data Privacy, G
 
 Lock your doors. We are going into security mode.
 
-<a id="part-4"></a>
+<a name="part-4"></a>
 
 # PART IV: Enterprise Governance, Security, and AI Guardrails
 > *"There are DBAs who have been fired for a bad deployment, and there are DBAs who have been fined millions of dollars and sent to federal prison for a bad data breach. In the world of enterprise database administration, performance tuning keeps you employed. Security and compliance keep you out of handcuffs. Welcome to the most important section of this book."*
@@ -1879,7 +1904,7 @@ Lock your doors. Check your badges. Let’s secure the perimeter.
 
 **Primary documentation:** [Automation overview](https://learn.microsoft.com/en-us/azure/azure-sql/database/job-automation-overview?view=azuresql), [Elastic Jobs](https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-jobs-overview?view=azuresql), [Automated backups](https://learn.microsoft.com/en-us/azure/azure-sql/database/automated-backups-overview?view=azuresql), [Azure SQL disaster recovery](https://learn.microsoft.com/en-us/azure/azure-sql/database/disaster-recovery-guidance?view=azuresql).
 
-<a id="chapter-10"></a>
+<a name="chapter-10"></a>
 
 # Chapter 10: Data Privacy, GDPR, and the Security Perimeter
 > *"A junior developer once pasted a 500-line JSON payload into a public AI chatbot to ask for help parsing it. It took him three seconds to realize the payload contained the unencrypted credit card numbers and home addresses of 10,000 premium customers. It took the company three weeks and $250,000 in legal fees to mitigate the breach. Never, ever forget: The prompt box is a public billboard."*
@@ -2006,7 +2031,7 @@ If an auditor asks, *"Did the AI agent drop the `Customers` table last Tuesday?"
 
 ---
 
-<a id="azure-sql-security"></a>
+<a name="azure-sql-security"></a>
 
 ## Azure SQL Security, Identity, and AI Guardrails
 
@@ -2030,7 +2055,7 @@ Have the trainee inventory: authorized admin identities; database role membershi
 
 **Primary documentation:** [Azure SQL security playbook](https://learn.microsoft.com/en-us/azure/azure-sql/database/security-best-practice?view=azuresql), [Secure Azure SQL Database](https://learn.microsoft.com/en-us/azure/azure-sql/database/secure-database?view=azuresql).
 
-<a id="chapter-11"></a>
+<a name="chapter-11"></a>
 
 # Chapter 11: Autonomous Agents and Custom Copilot Extensions
 > *"Autocomplete finishes your sentences. Agents finish your Jira tickets. The psychological shift from 'using a tool' to 'managing a digital worker' is the most profound change in the history of software engineering. But if you give a digital worker the keys to the production server without a leash, you don't get innovation. You get an incident."*
@@ -2166,7 +2191,7 @@ In Part V, we will map out your future. We will look at the four distinct career
 
 Take a deep breath. The hard technical part is done. Now, let’s talk about you.
 
-<a id="chapter-12"></a>
+<a name="chapter-12"></a>
 
 # Chapter 12: Incident Response and the Accountability Mandate
 > *"There is a specific type of silence that falls over a war room when a major production system goes down. It’s not a peaceful silence. It’s the heavy, suffocating silence of thirty people realizing their salaries are currently tied to how fast they can fix a broken database. In that room, you will hear a lot of theories. You will see a lot of dashboards. And if you are using AI, you will see a chatbot confidently suggesting you 'restart the service.' Here is the truth about incident response: When the building is on fire, the AI is just a very fast guy with a clipboard. You are the fire chief."*
@@ -2358,7 +2383,7 @@ In Part V, we are going to look in the mirror. We will map out the four distinct
 
 Take a deep breath. The pager is quiet. The coffee is hot. Let’s talk about your future.
 
-<a id="part-5"></a>
+<a name="part-5"></a>
 
 # PART V: Career Evolution and the 2025 Roadmap
 > *"I remember the exact moment I realized my career had fundamentally changed. I was sitting in a leadership meeting, and the CIO asked how we were going to handle the upcoming migration of 400 databases to our new hybrid cloud architecture. Two years ago, I would have panicked. I would have started mentally calculating the hundreds of late nights, the manual scripting, and the inevitable burnout. But this time, I just smiled, pulled up a slide showing my AI-augmented deployment pipeline, and said, 'We’ve already automated 80% of it. The agents are just waiting for your approval to start.' The room went silent. That’s when I knew: I wasn't just surviving the AI shift. I was leading it."*
@@ -2375,7 +2400,7 @@ Grab your coffee. Let’s talk about your future.
 
 ---
 
-<a id="chapter-13"></a>
+<a name="chapter-13"></a>
 
 # Chapter 13: From Syntax to Strategy: The Four Career Paths
 The era of the "generalist" DBA who just keeps the lights on is ending. In 2025, the market rewards deep specialization combined with AI fluency. You need to pick a lane and master it.
@@ -2436,7 +2461,7 @@ The AI Integration Specialist understands how to build Retrieval-Augmented Gener
 
 ---
 
-<a id="chapter-14"></a>
+<a name="chapter-14"></a>
 
 # Chapter 14: The 90-Day AI Integration Roadmap for Enterprises
 You’ve picked your path. Now, how do you actually execute?
@@ -2494,7 +2519,7 @@ You must translate your technical wins into business outcomes.
 
 ---
 
-<a id="chapter-15"></a>
+<a name="chapter-15"></a>
 
 # Chapter 15: The Future of Data Engineering
 We have reached the end of the roadmap. But the technology isn't stopping. Let’s look over the horizon. What does the next five years look like for the data professional?
@@ -2562,7 +2587,7 @@ Cheers, and may your pagers stay silent.
 
 ---
 
-<a id="part-6"></a>
+<a name="part-6"></a>
 
 # PART VI: Enterprise Agent Architecture and Verification
 This part consolidates the agent-architecture walkthrough, the seven-step verification pipeline, and the SQL Server 2025 vector-search examples from the training draft. Treat the examples as design patterns that require version-specific validation.
@@ -2922,7 +2947,6 @@ Skip it… and you’ll be updating your résumé while the CTO is still typing 
 Happy tuning. And for the love of all that is holy — keep the coffee hot and the execution plans open.
 
 ---
-ils | Single-handed ticket execution | Orchestrating Writer/Auditor Multi-Agent teams |
 
 ---
 
@@ -2964,11 +2988,11 @@ Treat these examples the same way you treat any other AI-generated code: run the
 
 ---
 
-<a id="part-7"></a>
+<a name="part-7"></a>
 
 # PART VII: The 30-Day Hands-On Training Workbook
 
-<a id="expanded-daily-labs"></a>
+<a name="expanded-daily-labs"></a>
 
 **How to use the expanded sessions.** Each of Days 1–30 now closes with an **Instructor-Guided Lab** that supplies learning goals, six numbered steps, prompt template, Pause & Inspect checkpoint, expected artifacts, troubleshooting, an Azure SQL transfer note, and a ten-point rubric. The original lessons and code are preserved above their companions. Days 25 and 26 now have explicit practical lab sequences.
 > **2026 edition classroom convention:** Where preserved source sessions still mention Azure Data Studio, SSMS 19/20, generic Copilot workspace tokens, or a standalone `.copilotignore` file, follow the verified product register and the modern Day 1 setup instead. Older walkthroughs are training context, not installation instructions or assurances of security.
@@ -2976,7 +3000,7 @@ Treat these examples the same way you treat any other AI-generated code: run the
 
 The workbook translates the core ideas into a progressive practice plan. Use a sandbox, capture before-and-after measurements, and maintain a lab journal. Do not use production credentials or unmasked production data in prompts.
 
-<a id="workbook-day-01"></a>
+<a name="workbook-day-01"></a>
 
 ## Day 1: Setting Up the AI Workbench
 
@@ -3246,7 +3270,7 @@ In **Day 2: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning**
 ---
 
 
-<a id="guided-lab-01"></a>
+<a name="guided-lab-01"></a>
 
 ### Instructor-Guided Lab 01 — Establish a safe Copilot workbench
 
@@ -3310,7 +3334,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-02"></a>
+<a name="workbook-day-02"></a>
 
 ## Day 2: System Prompting & Enterprise Guidelines
 
@@ -3526,7 +3550,7 @@ In **Day 3: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning**
 * Use AI to safely refactor legacy queries to eliminate non-SARGable predicates.
 
 
-<a id="guided-lab-02"></a>
+<a name="guided-lab-02"></a>
 
 ### Instructor-Guided Lab 02 — Turn policy into deterministic review checks
 
@@ -3579,7 +3603,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-03"></a>
+<a name="workbook-day-03"></a>
 
 ## Day 3: Schema RAG (Retrieval-Augmented Generation) & Context Injection
 
@@ -3717,7 +3741,7 @@ In **Day 4: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning**
 * Use AI to safely refactor legacy queries to eliminate non-SARGable predicates.
 
 
-<a id="guided-lab-03"></a>
+<a name="guided-lab-03"></a>
 
 ### Instructor-Guided Lab 03 — Build a minimized schema-context package
 
@@ -3770,7 +3794,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-04"></a>
+<a name="workbook-day-04"></a>
 
 ## Day 4: Converting Business Requirements into Data Models
 
@@ -3965,7 +3989,7 @@ Bring your worst-performing queries tomorrow. Class dismissed!
 ---
 
 
-<a id="guided-lab-04"></a>
+<a name="guided-lab-04"></a>
 
 ### Instructor-Guided Lab 04 — Translate a business requirement into constraints
 
@@ -4018,7 +4042,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-05"></a>
+<a name="workbook-day-05"></a>
 
 ## Day 5: Understanding Index Mechanics with AI
 
@@ -4235,7 +4259,7 @@ In **Day 6: Execution Plan Analysis & Legacy Code Refactoring**, we are going to
 ---
 
 
-<a id="guided-lab-05"></a>
+<a name="guided-lab-05"></a>
 
 ### Instructor-Guided Lab 05 — Evaluate an index as a workload decision
 
@@ -4288,7 +4312,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-06"></a>
+<a name="workbook-day-06"></a>
 
 ## Day 6: Unit Testing T-SQL Code
 
@@ -4503,7 +4527,7 @@ Make sure you have an active GitHub account and basic familiarity with Git commi
 ---
 
 
-<a id="guided-lab-06"></a>
+<a name="guided-lab-06"></a>
 
 ### Instructor-Guided Lab 06 — Write unit tests that challenge AI code
 
@@ -4556,7 +4580,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-07"></a>
+<a name="workbook-day-07"></a>
 
 ## Day 7: Weekly Review & Retrospective
 
@@ -4736,7 +4760,7 @@ Rest up, patch your local instances, and I will see you on Monday!
 ---
 
 
-<a id="guided-lab-07"></a>
+<a name="guided-lab-07"></a>
 
 ### Instructor-Guided Lab 07 — Retrospective with an evidence-first demonstration
 
@@ -4789,7 +4813,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-08"></a>
+<a name="workbook-day-08"></a>
 
 ## Phase 2: Day 8: Non-SARGable Query Refactoring
 
@@ -5006,7 +5030,7 @@ Today we looked at text-based I/O statistics. Tomorrow, things get visual.
 In **Day 9: AI and the Execution Plan**, we are going to extract raw, complex XML execution plans from SQL Server, feed the actual XML into Copilot, and have the AI identify hidden warnings, sort spills to TempDB, and Bookmark Lookups.
 
 
-<a id="guided-lab-08"></a>
+<a name="guided-lab-08"></a>
 
 ### Instructor-Guided Lab 08 — Rewrite predicates for index seeking
 
@@ -5069,7 +5093,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-09"></a>
+<a name="workbook-day-09"></a>
 
 ## Phase 2: Day 9: Cursor Removal & Set-Based Refactoring
 
@@ -5325,7 +5349,7 @@ You've eliminated scans and eradicated cursors. But sometimes, queries are still
 In **Day 10: XML Execution Plan AI Analysis**, we are going to extract the raw XML execution plan of a complex, struggling query. We will feed that raw XML directly into Copilot Chat and have the AI act as an automated execution plan analyzer, identifying sort warnings, implicit conversions, and missing index spools.
 
 
-<a id="guided-lab-09"></a>
+<a name="guided-lab-09"></a>
 
 ### Instructor-Guided Lab 09 — Refactor a cursor with mathematical parity
 
@@ -5378,7 +5402,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-10"></a>
+<a name="workbook-day-10"></a>
 
 ## Phase 2: Day 10: Parsing Execution Plan XMLs
 
@@ -5588,7 +5612,7 @@ We have optimized indexes, removed cursors, and analyzed execution plans. But wh
 In **Day 11: Wait Statistics & Blocking Analysis**, we are going to use AI to analyze output from `sys.dm_os_wait_stats` and `sp_WhoIsActive`. You will learn how to feed blocking chains into Copilot to identify lead blockers and suggest isolation level changes (like `READ COMMITTED SNAPSHOT`).
 
 
-<a id="guided-lab-10"></a>
+<a name="guided-lab-10"></a>
 
 ### Instructor-Guided Lab 10 — Read an actual plan without inventing causality
 
@@ -5641,7 +5665,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-11"></a>
+<a name="workbook-day-11"></a>
 
 ## Phase 2: Day 11: Deciphering Deadlock XML Graphs
 
@@ -5859,7 +5883,7 @@ We have optimized the queries and resolved the deadlocks. Now it is time to writ
 In **Day 12: AI for Dynamic SQL & Meta-Programming**, we will use Copilot to generate robust, injection-safe Dynamic SQL. You will learn how to automate maintenance tasks by querying `sys.tables` and generating mass `ALTER INDEX` scripts dynamically, while letting the AI handle the nightmare of escaping single quotes!
 
 
-<a id="guided-lab-11"></a>
+<a name="guided-lab-11"></a>
 
 ### Instructor-Guided Lab 11 — Reconstruct a deadlock as a timeline
 
@@ -5912,7 +5936,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-12"></a>
+<a name="workbook-day-12"></a>
 
 ## Phase 2: Day 12: TempDB Contention & Allocation Bottlenecks
 
@@ -6089,7 +6113,7 @@ In **Day 13: Data Type Optimization & Page Compression**, we will use Copilot to
 ---
 
 
-<a id="guided-lab-12"></a>
+<a name="guided-lab-12"></a>
 
 ### Instructor-Guided Lab 12 — Separate TempDB symptoms from causes
 
@@ -6142,7 +6166,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-13"></a>
+<a name="workbook-day-13"></a>
 
 ## Phase 2: Day 13: Parameter Sniffing & Query Store Analysis
 
@@ -6356,7 +6380,7 @@ We have optimized the queries, fixed the deadlocks, and tamed the optimizer. But
 In **Day 14: Infrastructure as Code (IaC) & Database Migrations**, we will use Copilot to bridge the gap between DBAs and DevOps. You will learn how to generate `dbatools` PowerShell scripts, automate schema deployments, and write YAML pipelines to take our optimized code from Dev, to Staging, and safely into Production.
 
 
-<a id="guided-lab-13"></a>
+<a name="guided-lab-13"></a>
 
 ### Instructor-Guided Lab 13 — Diagnose parameter-sensitive plans with Query Store
 
@@ -6409,7 +6433,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-14"></a>
+<a name="workbook-day-14"></a>
 
 ## Phase 2: Day 14: Dynamic Management View (DMV) Deep Dive
 
@@ -6580,7 +6604,7 @@ Tomorrow is the final day of Phase 2! We are going to tie everything we've learn
 In **Day 15: Concurrency and Isolation Levels**, we will use Copilot to analyze our workload and recommend isolation level changes. We will safely refactor applications to use `READ COMMITTED SNAPSHOT ISOLATION (RCSI)` and learn how to have the AI write the rollback validation scripts.
 
 
-<a id="guided-lab-14"></a>
+<a name="guided-lab-14"></a>
 
 ### Instructor-Guided Lab 14 — Build a least-privilege diagnostic query pack
 
@@ -6643,7 +6667,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-15"></a>
+<a name="workbook-day-15"></a>
 
 ## Phase 2: Day 15: Performance Tuning Milestone & Benchmark
 
@@ -6827,7 +6851,7 @@ Prepare your terminals, class dismissed!
 ---
 
 
-<a id="guided-lab-15"></a>
+<a name="guided-lab-15"></a>
 
 ### Instructor-Guided Lab 15 — Demonstrate a fair performance benchmark
 
@@ -6880,7 +6904,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-16"></a>
+<a name="workbook-day-16"></a>
 
 ## Phase 3: Day 16: Engine & Fleet Automation Scaffolding
 
@@ -7046,7 +7070,7 @@ Today you got a taste of what PowerShell and `dbatools` can do with AI assistanc
 Tomorrow, in **Day 17: Mass Deployments and Configuration Drift**, we push the boundaries of fleet management. You will learn how to use Copilot to write automation scripts that synchronize `sp_configure` settings across 100 servers, migrate entire instances (logins, jobs, linked servers) in a few lines of code, and validate configuration baselines.
 
 
-<a id="guided-lab-16"></a>
+<a name="guided-lab-16"></a>
 
 ### Instructor-Guided Lab 16 — Draft safe automation with dry-run boundaries
 
@@ -7099,7 +7123,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-17"></a>
+<a name="workbook-day-17"></a>
 
 ## Day 17: PowerShell & dbatools Integration
 
@@ -7305,7 +7329,7 @@ Class dismissed!
 ---
 
 
-<a id="guided-lab-17"></a>
+<a name="guided-lab-17"></a>
 
 ### Instructor-Guided Lab 17 — Practice dbatools scripting with preflight checks
 
@@ -7358,7 +7382,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-18"></a>
+<a name="workbook-day-18"></a>
 
 ## Phase 3: Day 18: Automated Disaster Recovery (DR) Readiness Checks
 
@@ -7558,7 +7582,7 @@ You have mastered index maintenance and backup validation using PowerShell. But 
 In **Day 19: Availability Group Health Monitoring**, we will use Copilot to write aggressive, real-time alerting scripts. We will query the AG DMVs to calculate replica synchronization lag in seconds and automatically trigger warnings if the secondary falls too far behind the primary!
 
 
-<a id="guided-lab-18"></a>
+<a name="guided-lab-18"></a>
 
 ### Instructor-Guided Lab 18 — Prove recoverability rather than a green backup icon
 
@@ -7611,7 +7635,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-19"></a>
+<a name="workbook-day-19"></a>
 
 ## Phase 3: Day 19: Security Auditing & Permission Automation
 
@@ -7798,7 +7822,7 @@ You have mastered local instance security. But the world is moving to the cloud.
 In **Day 20: Cloud Migration & Azure SQL Readiness**, we are going to use AI to assess our on-premises databases for cloud compatibility. We will use Copilot to analyze Data Migration Assistant (DMA) reports, identify blocking features (like FileStream or Cross-Database queries), and generate the refactoring code needed to make our databases Azure-ready.
 
 
-<a id="guided-lab-19"></a>
+<a name="guided-lab-19"></a>
 
 ### Instructor-Guided Lab 19 — Audit permissions without making surprise grants
 
@@ -7851,7 +7875,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-20"></a>
+<a name="workbook-day-20"></a>
 
 ## Phase 3: Day 20: Automated Partitioning & Data Archiving
 
@@ -8072,7 +8096,7 @@ We've mastered in-engine automation and data archiving. Now, it's time to bridge
 In **Day 21: CI/CD Pipeline Generation & Source Control**, we will leverage Copilot to generate YAML deployment pipelines for GitHub Actions and Azure DevOps. You will learn how to take our carefully crafted T-SQL schemas and automate their deployment across Dev, Staging, and Production environments safely!
 
 
-<a id="guided-lab-20"></a>
+<a name="guided-lab-20"></a>
 
 ### Instructor-Guided Lab 20 — Design partitioning and archiving as a retention workflow
 
@@ -8125,7 +8149,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-21"></a>
+<a name="workbook-day-21"></a>
 
 ## Phase 3: Day 21: Always On Availability Groups (AG) Health Monitoring
 
@@ -8302,7 +8326,7 @@ Rest up, and I will see you tomorrow!
 ---
 
 
-<a id="guided-lab-21"></a>
+<a name="guided-lab-21"></a>
 
 ### Instructor-Guided Lab 21 — Monitor availability with the correct service-level model
 
@@ -8355,7 +8379,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-22"></a>
+<a name="workbook-day-22"></a>
 
 ## Phase 3: Day 22: SQL Server Agent Job Automation
 
@@ -8552,7 +8576,7 @@ Take everything you have built—your Prompt Bank, your scripts, and your automa
 Thank you for your dedication, and happy tuning!
 
 
-<a id="guided-lab-22"></a>
+<a name="guided-lab-22"></a>
 
 ### Instructor-Guided Lab 22 — Create a job with positive control and logs
 
@@ -8607,7 +8631,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-23"></a>
+<a name="workbook-day-23"></a>
 
 ## Phase 3: Day 23: Introduction to Multi-Agent Architectures (HAMS)
 
@@ -8804,7 +8828,7 @@ Congratulations! You have completed Day 23, stepping into the advanced paradigm 
 You now possess a complete, professional, 23-day curriculum spanning foundational AI setup, advanced performance tuning, infrastructure automation, security auditing, and multi-agent governance. Take these workflows, customize your prompt banks, and lead the AI-driven transformation of your database infrastructure!
 
 
-<a id="guided-lab-23"></a>
+<a name="guided-lab-23"></a>
 
 ### Instructor-Guided Lab 23 — Design a multi-agent pipeline without autonomous mutation
 
@@ -8857,7 +8881,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-24"></a>
+<a name="workbook-day-24"></a>
 
 ## Day 24: Least-Privilege AI Authentication Architectures
 
@@ -8924,6 +8948,7 @@ To safely leverage AI, we must implement a **Metadata-Only Security Model**:
 │                           ▼                                 │
 │  [SQL Server Enterprise Instance]                           │
 └─────────────────────────────────────────────────────────────┘
+```
 
 * **Separation of Concerns:** Diagnostic routines require access to engine telemetry, not row payloads.
 * **Zero-Trust Metadata:** By granting server-level operational visibility without table data rights, we give the AI the scalpel it needs without handing over the keys to the kingdom.
@@ -9052,7 +9077,7 @@ You have now completed the entire extended curriculum of the **AI-Augmented SQL 
 Deploy your secure audit roles, enforce tested least-privilege, agent access, and documented Copilot exclusions, and enjoy a faster, safer DBA workflow!
 
 
-<a id="guided-lab-24"></a>
+<a name="guided-lab-24"></a>
 
 ### Instructor-Guided Lab 24 — Prove least privilege by trying a denied operation
 
@@ -9105,7 +9130,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-25"></a>
+<a name="workbook-day-25"></a>
 
 ## Day 25: Automated Pre-Deployment CI/CD Guardrails
 
@@ -9181,7 +9206,7 @@ Let's look at the architecture of what we are building today:
 ```
 
 
-<a id="guided-lab-25"></a>
+<a name="guided-lab-25"></a>
 
 ### Instructor-Guided Lab 25 — Build CI/CD guardrails that reject unsafe database changes
 
@@ -9259,7 +9284,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-26"></a>
+<a name="workbook-day-26"></a>
 
 ## Day 26: Building an Automated Migration Pipeline
 
@@ -9332,7 +9357,7 @@ Let’s look at the ASCII architecture of what we are building today:
 ```
 
 
-<a id="guided-lab-26"></a>
+<a name="guided-lab-26"></a>
 
 ### Instructor-Guided Lab 26 — Design a migration pipeline with evidence and rollback
 
@@ -9385,7 +9410,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-27"></a>
+<a name="workbook-day-27"></a>
 
 ## Day 27: Self-Healing Incident Management
 
@@ -9620,7 +9645,7 @@ Next, we tackle **FinOps and cloud compute cost optimization**. We'll learn how 
 ---
 
 
-<a id="guided-lab-27"></a>
+<a name="guided-lab-27"></a>
 
 ### Instructor-Guided Lab 27 — Run a self-healing simulation with hard-stop gates
 
@@ -9673,7 +9698,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-28"></a>
+<a name="workbook-day-28"></a>
 
 ## Day 28: FinOps & Cloud Compute Cost Optimization
 
@@ -9875,7 +9900,7 @@ Next, we address **the DBA backlog, reproducible triage, and auditable AI review
 ---
 
 
-<a id="guided-lab-28"></a>
+<a name="guided-lab-28"></a>
 
 ### Instructor-Guided Lab 28 — Produce a defensible Azure SQL FinOps recommendation
 
@@ -9936,7 +9961,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-29"></a>
+<a name="workbook-day-29"></a>
 
 ## Day 29: Taking the Backlog to Zero
 
@@ -10112,7 +10137,7 @@ Next is **Day 30: The Final Capstone — building a governed audit-log service i
 ---
 
 
-<a id="guided-lab-29"></a>
+<a name="guided-lab-29"></a>
 
 ### Instructor-Guided Lab 29 — Reduce the backlog by prioritization, not AI auto-closing
 
@@ -10165,7 +10190,7 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
-<a id="workbook-day-30"></a>
+<a name="workbook-day-30"></a>
 
 ## Day 30: Final Capstone Project & Skills Assessment
 
@@ -10340,10 +10365,9 @@ Congratulations. You have completed the 30-day transformation. You are no longer
 
 ---
 
-<a id="part-8"></a>
 
 
-<a id="guided-lab-30"></a>
+<a name="guided-lab-30"></a>
 
 ### Instructor-Guided Lab 30 — Defend a capstone that integrates AI and human governance
 
@@ -10395,8 +10419,12 @@ claim that a test passed. Give a revert plan if any changes are proposed.
 
 
 
+<a name="part-8"></a>
+
 # PART VIII: Seven Hands-On Capstone Labs
 The following labs are intended for workshops or team practice. Each lab should finish with reviewed artifacts, test evidence, a short risk assessment, and a documented decision about what should—or should not—move toward production.
+
+<a name="capstone-lab-1"></a>
 
 ## LAB 1: The Foundation – Setting Up Your AI Co-Pilot in SSMS 22 & VS Code
 
@@ -10567,6 +10595,8 @@ Tomorrow, we move from administration to optimization. In **Day 2: AI-Assisted Q
 
 ---
 
+
+<a name="capstone-lab-2"></a>
 
 ## LAB 2: The Query Whisperer – Real-Time Execution Plan Analysis & Tuning
 
@@ -10756,6 +10786,8 @@ Tomorrow, we move from reactive tuning to proactive maintenance. In **Day 3: Aut
 
 ---
 
+
+<a name="capstone-lab-3"></a>
 
 ## LAB 3: The Legacy Surgeon – Refactoring Cursor Nightmares
 
@@ -10983,6 +11015,8 @@ Tomorrow, we pivot to Disaster Recovery. In **Day 4: AI-Driven Corruption Analys
 ---
 
 
+<a name="capstone-lab-4"></a>
+
 ## LAB 4: The Automation Architect – Generating Production-Ready PowerShell & dbatools
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -11170,6 +11204,8 @@ Tomorrow, we combine everything we've learned about architecture and security. I
 ---
 
 
+<a name="capstone-lab-5"></a>
+
 ## Day 5: The HA/DR Commander – Always On AG Troubleshooting & Runbooks
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -11348,6 +11384,8 @@ Tomorrow, we dive into **Security Auditing & Automated RBAC Generation**. We wil
 ---
 
 
+<a name="capstone-lab-6"></a>
+
 ## LAB 6: The Security Sentinel – Automating Audits & Least-Privilege Remediation
 
 **Author:** Ahsan Kabir, Principal Consultant IT, Country Formation Inc.
@@ -11523,6 +11561,8 @@ Tomorrow, we are moving into the realm of data engineering. In **Day 7: AI-Assis
 
 ---
 
+
+<a name="capstone-lab-7"></a>
 
 ## Day 7: The 10x Orchestrator – Large Scale Migrations & Multi-Agent Workflows
 
@@ -11755,7 +11795,7 @@ Writer + Auditor agent pipelines for bulk modernization and safe deployment mani
 
 ---
 
-<a id="azure-sql-workshop"></a>
+<a name="azure-sql-workshop"></a>
 
 ## Azure SQL Applied Workshop — Translate a DBA Runbook Safely
 
@@ -11885,7 +11925,7 @@ Ahsan Kabir is a Principal Consultant IT at Country Formation Inc. and a Senior 
 
 # Appendices: Enterprise Prompt Library and Reference Material
 
-<a id="appendix-a"></a>
+<a name="appendix-a"></a>
 
 # Appendix A: The Ultimate Enterprise Prompt Library for SQL Server 2025 & Copilot
 
@@ -11962,7 +12002,7 @@ I am pasting the raw XML deadlock graph from SQL Server below.
 
 ---
 
-<a id="appendix-b"></a>
+<a name="appendix-b"></a>
 
 # Appendix B: The CISO’s Checklist: Deploying GitHub Copilot Enterprise Securely
 
@@ -11990,7 +12030,7 @@ Hand this checklist to your Chief Information Security Officer (CISO) or Data Pr
 
 ---
 
-<a id="appendix-c"></a>
+<a name="appendix-c"></a>
 
 # Appendix C: SQL Server 2025 IQP and Native JSON Quick Reference for AI Prompting
 
@@ -12022,7 +12062,7 @@ AI models are trained on historical data. If you don't explicitly tell them you 
 
 ---
 
-<a id="appendix-d"></a>
+<a name="appendix-d"></a>
 
 # Appendix D: Recommended Reading and Continuous Learning Resources
 
@@ -12155,7 +12195,7 @@ The AI landscape and SQL Server engine evolve rapidly. Here is your curated read
 
 ---
 
-<a id="appendix-e"></a>
+<a name="appendix-e"></a>
 
 # Appendix E: Validated Lab Supplements for Days 28, 29, and 30
 
@@ -12282,7 +12322,7 @@ GO
 
 ---
 
-<a id="appendix-f"></a>
+<a name="appendix-f"></a>
 
 # Appendix F: Code Review and Execution Test Playbook
 
@@ -12358,7 +12398,7 @@ For print, separately typeset to the chosen U.S. trim size, set running headers 
 
 ---
 
-<a id="appendix-g"></a>
+<a name="appendix-g"></a>
 
 # Appendix G: Enterprise Release and Change-Control Templates
 
@@ -12418,7 +12458,7 @@ Data privacy or security escalation:
 
 ---
 
-<a id="appendix-h"></a>
+<a name="appendix-h"></a>
 
 # Appendix H: Editorial and Publishing Production Checklist
 
@@ -12592,7 +12632,7 @@ The following items require verification **before commercial release**; their ap
 
 
 
-<a id="appendix-i"></a>
+<a name="appendix-i"></a>
 
 # Appendix I: Azure SQL DBA Field Guide for GitHub Copilot and SSMS
 
@@ -12738,3 +12778,14 @@ underlying cause. Do not invent Azure prices or benchmark gains.
 
 **Verification:** Sources were consulted for these platform distinctions; deployed feature support, licensing, UI labels and pricing must be re-verified at release. Every hands-on step above remains **NOT EXECUTED** until tested against an authorized live or disposable Azure SQL environment.
 
+---
+
+## Single-File Navigation and Completeness Audit
+
+This master source contains the **actual chapter and lab body text**. It is not a list of external Wiki pages and does not require any other manuscript file to read Parts I–VIII or Appendices A–I. Links in the table of contents are relative document fragments, which can be re-used in a GitHub repository, GitHub Wiki, or Markdown/HTML e-book workflow.
+
+**Publishing on GitHub Wiki:** Open the intended actual wiki page, replace its content with this **entire file**, and save. Check that the Wiki page title exists and preview its heading links. If you want external links from another page, copy the address of the *published page*, rather than hard-coding a guessed title such as `Fourth-Edition-v2`. Do not append a separate Wiki-page URL to each chapter/day anchor in this master file.
+
+**Technical validation boundary:** An intact Markdown file with functioning local links is not proof that T-SQL and PowerShell code was executed on SQL Server 2025, Azure SQL Database, or Managed Instance. Complete the execution matrix in Appendix F and obtain author/security/production approval before presenting examples as field-tested.
+
+[Return to Contents](#contents)
